@@ -44,6 +44,9 @@ class DemoSeeder extends Seeder
     {
         $this->call(ProductionSeeder::class);
 
+        // Yerelde kayıt/ödeme denenebilsin diye yasal metinler yer tutucu içerikle yayımlanır (canlıda yapılmaz)
+        \App\Models\Page::where('kind', 'legal')->update(['status' => 'published', 'published_at' => now()]);
+
         $users = $this->users();
         $category = Category::query()->first() ?? Category::factory()->create();
 

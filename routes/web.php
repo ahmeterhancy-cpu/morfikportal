@@ -35,3 +35,17 @@ Route::get('/sitemap.xml', [SeoController::class, 'sitemap']);
 if (app()->environment(['local', 'testing'])) {
     Route::view('/_tasarim', 'dev.tasarim');
 }
+
+// E-posta doğrulama (6 haneli kod). Rota adı 'verification.notice': 'verified' ara katmanı buraya yönlendirir.
+Route::middleware('auth')->group(function () {
+    Route::get('/eposta-dogrula', [\App\Http\Controllers\Auth\EmailCodeController::class, 'show'])->name('verification.notice');
+    Route::post('/eposta-dogrula', [\App\Http\Controllers\Auth\EmailCodeController::class, 'verify'])->middleware('throttle:10,1')->name('verification.verify');
+    Route::post('/eposta-dogrula/yeniden', [\App\Http\Controllers\Auth\EmailCodeController::class, 'resend'])->middleware('throttle:3,1')->name('verification.send');
+});
+
+// Öğrenci paneli (Faz 6'da genişler)
+Route::middleware(['auth', 'verified'])->prefix('panel')->group(function () {
+    Route::get('/', [\App\Http\Controllers\Panel\AccountController::class, 'dashboard'])->name('panel');
+    Route::get('/hesabim', [\App\Http\Controllers\Panel\AccountController::class, 'account'])->name('panel.account');
+    Route::post('/hesabim/izinler', [\App\Http\Controllers\Panel\AccountController::class, 'consents'])->name('panel.consents');
+});

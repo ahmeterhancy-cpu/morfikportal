@@ -63,6 +63,7 @@ it('kapalı modüllerin sayfaları 404 verir ve sitemap dışında kalır', func
 });
 
 it('yasal metin taslakken uyarı gösterir, yayımlanınca içeriği', function () {
+    App\Models\Page::where('slug', 'kvkk')->update(['status' => 'draft']);
     $this->get('/yasal/kvkk')->assertSee('henüz yayımlanmadı');
 
     App\Models\Page::where('slug', 'kvkk')->update(['status' => 'published', 'body' => '<p>Gerçek metin</p>', 'published_at' => now()]);
@@ -108,5 +109,6 @@ it('çerez tercihi çerezi ve onay kayıtlarını yazar; reddedilince analitik y
 it('robots ve sitemap ortama göre davranır', function () {
     $this->get('/robots.txt')->assertSee('Disallow: /'); // test ortamı = üretim değil
 
-    $this->get('/sitemap.xml')->assertSee('/egitimler/demo-online-kurs')->assertSee('/etkinlikler/demo-atolye')->assertDontSee('/yasal/kvkk');
+    App\Models\Page::where('slug', 'kvkk')->update(['status' => 'draft']);
+    $this->get('/sitemap.xml')->assertSee('/egitimler/demo-online-kurs')->assertSee('/etkinlikler/demo-atolye')->assertDontSee('/yasal/kvkk')->assertSee('/yasal/gizlilik');
 });

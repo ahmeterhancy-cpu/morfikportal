@@ -7,6 +7,13 @@
         ]
     },
     {
+        "key": ":email adresine 6 haneli bir kod gönderdik.",
+        "area": "Giriş ve kayıt",
+        "files": [
+            "resources/views/auth/verify-code.blade.php"
+        ]
+    },
+    {
         "key": ":n ders",
         "area": "Site sayfaları",
         "files": [
@@ -66,8 +73,10 @@
     },
     {
         "key": "Ad soyad",
-        "area": "Site sayfaları",
+        "area": "Giriş ve kayıt",
         "files": [
+            "resources/views/auth/register.blade.php",
+            "resources/views/panel/account.blade.php",
             "resources/views/site/contact.blade.php"
         ]
     },
@@ -194,6 +203,13 @@
         ]
     },
     {
+        "key": "Bağlantı gönder",
+        "area": "Giriş ve kayıt",
+        "files": [
+            "resources/views/auth/forgot-password.blade.php"
+        ]
+    },
+    {
         "key": "Başarılı",
         "area": "Sistem mesajları",
         "files": [
@@ -222,6 +238,13 @@
             "app/Enums/OrderStatus.php",
             "app/Enums/PaymentStatus.php",
             "app/Enums/WaitlistStatus.php"
+        ]
+    },
+    {
+        "key": "Beni hatırla",
+        "area": "Giriş ve kayıt",
+        "files": [
+            "resources/views/auth/login.blade.php"
         ]
     },
     {
@@ -298,23 +321,37 @@
     },
     {
         "key": "Doğrula",
-        "area": "Site sayfaları",
+        "area": "Giriş ve kayıt",
         "files": [
+            "resources/views/auth/verify-code.blade.php",
             "resources/views/site/certificate-verify.blade.php"
         ]
     },
     {
         "key": "Doğrulama kodu",
-        "area": "Site sayfaları",
+        "area": "Giriş ve kayıt",
         "files": [
+            "resources/views/auth/verify-code.blade.php",
             "resources/views/site/certificate-verify.blade.php"
         ]
     },
     {
-        "key": "E-posta",
-        "area": "Üst menü ve alt bilgi",
+        "key": "Doğrulama kodunuz:",
+        "area": "Sistem mesajları",
         "files": [
+            "app/Notifications/VerificationCodeNotification.php"
+        ]
+    },
+    {
+        "key": "E-posta",
+        "area": "Giriş ve kayıt",
+        "files": [
+            "resources/views/auth/forgot-password.blade.php",
+            "resources/views/auth/login.blade.php",
+            "resources/views/auth/register.blade.php",
+            "resources/views/auth/reset-password.blade.php",
             "resources/views/components/site/newsletter.blade.php",
+            "resources/views/panel/account.blade.php",
             "resources/views/site/contact.blade.php"
         ]
     },
@@ -326,10 +363,53 @@
         ]
     },
     {
+        "key": "E-posta adresiniz doğrulandı.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Http/Controllers/Auth/EmailCodeController.php"
+        ]
+    },
+    {
+        "key": "E-posta adresinizi yazın, parola sıfırlama bağlantısı gönderelim.",
+        "area": "Giriş ve kayıt",
+        "files": [
+            "resources/views/auth/forgot-password.blade.php"
+        ]
+    },
+    {
+        "key": "E-posta doğrulama kodunuz",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Notifications/VerificationCodeNotification.php"
+        ]
+    },
+    {
+        "key": "E-postanızı doğrulayın",
+        "area": "Giriş ve kayıt",
+        "files": [
+            "resources/views/auth/verify-code.blade.php"
+        ]
+    },
+    {
+        "key": "E-postayı değiştirirseniz yeniden doğrulamanız gerekir.",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/account.blade.php"
+        ]
+    },
+    {
         "key": "Elle",
         "area": "Sistem mesajları",
         "files": [
             "app/Enums/EnrollmentSource.php"
+        ]
+    },
+    {
+        "key": "En az 8 karakter, harf ve rakam içermeli.",
+        "area": "Giriş ve kayıt",
+        "files": [
+            "resources/views/auth/register.blade.php",
+            "resources/views/auth/reset-password.blade.php"
         ]
     },
     {
@@ -373,8 +453,9 @@
     },
     {
         "key": "Eğitimlerim",
-        "area": "Sistem mesajları",
+        "area": "Öğrenci paneli",
         "files": [
+            "resources/views/panel/dashboard.blade.php",
             "app/Support/Navigation.php"
         ]
     },
@@ -451,9 +532,24 @@
     },
     {
         "key": "Giriş yap",
-        "area": "Üst menü ve alt bilgi",
+        "area": "Giriş ve kayıt",
         "files": [
+            "resources/views/auth/login.blade.php",
             "resources/views/components/layouts/site.blade.php"
+        ]
+    },
+    {
+        "key": "Giriş yapın",
+        "area": "Giriş ve kayıt",
+        "files": [
+            "resources/views/auth/register.blade.php"
+        ]
+    },
+    {
+        "key": "Girişe dön",
+        "area": "Giriş ve kayıt",
+        "files": [
+            "resources/views/auth/forgot-password.blade.php"
         ]
     },
     {
@@ -514,9 +610,17 @@
     },
     {
         "key": "Hesabım",
-        "area": "Sistem mesajları",
+        "area": "Öğrenci paneli",
         "files": [
+            "resources/views/panel/account.blade.php",
             "app/Support/Navigation.php"
+        ]
+    },
+    {
+        "key": "Hesabınız yok mu?",
+        "area": "Giriş ve kayıt",
+        "files": [
+            "resources/views/auth/login.blade.php"
         ]
     },
     {
@@ -528,8 +632,9 @@
     },
     {
         "key": "KVKK Aydınlatma Metni",
-        "area": "Site sayfaları",
+        "area": "Giriş ve kayıt",
         "files": [
+            "resources/views/auth/register.blade.php",
             "resources/views/site/contact.blade.php",
             "app/Support/Navigation.php"
         ]
@@ -539,6 +644,20 @@
         "area": "Sistem mesajları",
         "files": [
             "app/Enums/ConsentType.php"
+        ]
+    },
+    {
+        "key": "Kampanya ve duyurulardan e-posta/WhatsApp ile haberdar olmak istiyorum.",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/account.blade.php"
+        ]
+    },
+    {
+        "key": "Kampanya ve duyurulardan e-posta/WhatsApp ile haberdar olmak istiyorum. (isteğe bağlı)",
+        "area": "Giriş ve kayıt",
+        "files": [
+            "resources/views/auth/register.blade.php"
         ]
     },
     {
@@ -552,14 +671,37 @@
         "key": "Kaydet",
         "area": "Üst menü ve alt bilgi",
         "files": [
-            "resources/views/components/site/consent.blade.php"
+            "resources/views/components/site/consent.blade.php",
+            "resources/views/panel/account.blade.php"
         ]
     },
     {
         "key": "Kayıt ol",
-        "area": "Üst menü ve alt bilgi",
+        "area": "Giriş ve kayıt",
         "files": [
+            "resources/views/auth/register.blade.php",
             "resources/views/components/layouts/site.blade.php"
+        ]
+    },
+    {
+        "key": "Kayıt olun",
+        "area": "Giriş ve kayıt",
+        "files": [
+            "resources/views/auth/login.blade.php"
+        ]
+    },
+    {
+        "key": "Kayıt şu an kapalı.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Actions/Fortify/CreateNewUser.php"
+        ]
+    },
+    {
+        "key": "Kayıt şu an kapalı. Lütfen daha sonra tekrar deneyin.",
+        "area": "Giriş ve kayıt",
+        "files": [
+            "resources/views/auth/register.blade.php"
         ]
     },
     {
@@ -582,6 +724,34 @@
         "files": [
             "resources/views/site/books.blade.php",
             "app/Support/Navigation.php"
+        ]
+    },
+    {
+        "key": "Kod :n dakika geçerlidir. Bu işlemi siz yapmadıysanız bu e-postayı yok sayabilirsiniz.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Notifications/VerificationCodeNotification.php"
+        ]
+    },
+    {
+        "key": "Kod hatalı.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Http/Controllers/Auth/EmailCodeController.php"
+        ]
+    },
+    {
+        "key": "Kodu tekrar gönder",
+        "area": "Giriş ve kayıt",
+        "files": [
+            "resources/views/auth/verify-code.blade.php"
+        ]
+    },
+    {
+        "key": "Kodun süresi doldu. Yeni kod isteyin.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Http/Controllers/Auth/EmailCodeController.php"
         ]
     },
     {
@@ -648,6 +818,20 @@
         ]
     },
     {
+        "key": "Merhaba :name,",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Notifications/VerificationCodeNotification.php"
+        ]
+    },
+    {
+        "key": "Merhaba, :name",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/dashboard.blade.php"
+        ]
+    },
+    {
         "key": "Mesafeli Satış Sözleşmesi",
         "area": "Sistem mesajları",
         "files": [
@@ -673,6 +857,13 @@
         "area": "Sistem mesajları",
         "files": [
             "app/Enums/LessonType.php"
+        ]
+    },
+    {
+        "key": "Mevcut parola",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/account.blade.php"
         ]
     },
     {
@@ -785,7 +976,40 @@
         "area": "Üst menü ve alt bilgi",
         "files": [
             "resources/views/components/layouts/site.blade.php",
+            "resources/views/panel/dashboard.blade.php",
             "app/Support/Navigation.php"
+        ]
+    },
+    {
+        "key": "Parola",
+        "area": "Giriş ve kayıt",
+        "files": [
+            "resources/views/auth/login.blade.php",
+            "resources/views/auth/register.blade.php",
+            "resources/views/panel/account.blade.php"
+        ]
+    },
+    {
+        "key": "Parola (tekrar)",
+        "area": "Giriş ve kayıt",
+        "files": [
+            "resources/views/auth/register.blade.php"
+        ]
+    },
+    {
+        "key": "Parolamı unuttum",
+        "area": "Giriş ve kayıt",
+        "files": [
+            "resources/views/auth/forgot-password.blade.php",
+            "resources/views/auth/login.blade.php"
+        ]
+    },
+    {
+        "key": "Parolayı değiştir",
+        "area": "Giriş ve kayıt",
+        "files": [
+            "resources/views/auth/reset-password.blade.php",
+            "resources/views/panel/account.blade.php"
         ]
     },
     {
@@ -815,6 +1039,13 @@
         "area": "Site sayfaları",
         "files": [
             "resources/views/site/events/show.blade.php"
+        ]
+    },
+    {
+        "key": "Profil",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/account.blade.php"
         ]
     },
     {
@@ -864,6 +1095,13 @@
         "area": "Sistem mesajları",
         "files": [
             "app/Enums/EnrollmentSource.php"
+        ]
+    },
+    {
+        "key": "Satın alımlarınız ve eğitimleriniz bu hesapta saklanır.",
+        "area": "Giriş ve kayıt",
+        "files": [
+            "resources/views/auth/register.blade.php"
         ]
     },
     {
@@ -969,8 +1207,9 @@
     },
     {
         "key": "Siparişlerim",
-        "area": "Sistem mesajları",
+        "area": "Öğrenci paneli",
         "files": [
+            "resources/views/panel/dashboard.blade.php",
             "app/Support/Navigation.php"
         ]
     },
@@ -1072,9 +1311,17 @@
     },
     {
         "key": "Telefon",
-        "area": "Site sayfaları",
+        "area": "Öğrenci paneli",
         "files": [
+            "resources/views/panel/account.blade.php",
             "resources/views/site/contact.blade.php"
+        ]
+    },
+    {
+        "key": "Telefon (isteğe bağlı)",
+        "area": "Giriş ve kayıt",
+        "files": [
+            "resources/views/auth/register.blade.php"
         ]
     },
     {
@@ -1085,10 +1332,24 @@
         ]
     },
     {
+        "key": "Tercihi kaydet",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/account.blade.php"
+        ]
+    },
+    {
         "key": "Tercihler",
         "area": "Üst menü ve alt bilgi",
         "files": [
             "resources/views/components/site/consent.blade.php"
+        ]
+    },
+    {
+        "key": "The provided password does not match your current password.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Actions/Fortify/UpdateUserPassword.php"
         ]
     },
     {
@@ -1234,6 +1495,43 @@
         ]
     },
     {
+        "key": "Yeni kod gönderildi.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Http/Controllers/Auth/EmailCodeController.php"
+        ]
+    },
+    {
+        "key": "Yeni kod için lütfen bir dakika bekleyin.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Http/Controllers/Auth/EmailCodeController.php"
+        ]
+    },
+    {
+        "key": "Yeni parola",
+        "area": "Giriş ve kayıt",
+        "files": [
+            "resources/views/auth/reset-password.blade.php",
+            "resources/views/panel/account.blade.php"
+        ]
+    },
+    {
+        "key": "Yeni parola (tekrar)",
+        "area": "Giriş ve kayıt",
+        "files": [
+            "resources/views/auth/reset-password.blade.php",
+            "resources/views/panel/account.blade.php"
+        ]
+    },
+    {
+        "key": "Yeni parola belirleyin",
+        "area": "Giriş ve kayıt",
+        "files": [
+            "resources/views/auth/reset-password.blade.php"
+        ]
+    },
+    {
         "key": "Yeni tarihler eklenince duyuracağız.",
         "area": "Site sayfaları",
         "files": [
@@ -1304,6 +1602,13 @@
         ]
     },
     {
+        "key": "Zaten hesabınız var mı?",
+        "area": "Giriş ve kayıt",
+        "files": [
+            "resources/views/auth/register.blade.php"
+        ]
+    },
+    {
         "key": "Ziyaret istatistikleri.",
         "area": "Üst menü ve alt bilgi",
         "files": [
@@ -1340,6 +1645,13 @@
         ]
     },
     {
+        "key": "Çok fazla hatalı deneme. Yeni kod isteyin.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Http/Controllers/Auth/EmailCodeController.php"
+        ]
+    },
+    {
         "key": "Çok fazla istek",
         "area": "Hata sayfaları",
         "files": [
@@ -1351,6 +1663,13 @@
         "area": "Üst menü ve alt bilgi",
         "files": [
             "resources/views/components/layouts/panel.blade.php"
+        ]
+    },
+    {
+        "key": "Çıkış yap",
+        "area": "Giriş ve kayıt",
+        "files": [
+            "resources/views/auth/verify-code.blade.php"
         ]
     },
     {
@@ -1458,6 +1777,20 @@
         ]
     },
     {
+        "key": "İzin tercihiniz kaydedildi.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Http/Controllers/Panel/AccountController.php"
+        ]
+    },
+    {
+        "key": "İzinler",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/account.blade.php"
+        ]
+    },
+    {
         "key": "İçerik",
         "area": "Sistem mesajları",
         "files": [
@@ -1483,6 +1816,13 @@
         "area": "Site sayfaları",
         "files": [
             "resources/views/site/consulting.blade.php"
+        ]
+    },
+    {
+        "key": "’ni okudum ve anladım.",
+        "area": "Giriş ve kayıt",
+        "files": [
+            "resources/views/auth/register.blade.php"
         ]
     },
     {

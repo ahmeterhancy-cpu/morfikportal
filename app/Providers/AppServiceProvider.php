@@ -7,6 +7,7 @@ use App\Support\Settings;
 use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\URL;
+use Illuminate\Validation\Rules\Password;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -22,6 +23,8 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         Carbon::setLocale(config('app.locale'));
+
+        Password::defaults(fn () => Password::min(8)->letters()->numbers());
 
         // Polimorfik satın alınabilirler: tabloda sınıf adı yerine kısa takma ad
         Relation::morphMap([

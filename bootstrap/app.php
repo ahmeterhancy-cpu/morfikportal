@@ -20,6 +20,8 @@ $app = Application::configure(basePath: dirname(__DIR__))
         $middleware->alias([
             'ops' => \App\Http\Middleware\VerifyOpsAccess::class,
             'feature' => \App\Http\Middleware\EnsureFeatureEnabled::class,
+            'role' => \Spatie\Permission\Middleware\RoleMiddleware::class,
+            'verified' => \Illuminate\Auth\Middleware\EnsureEmailIsVerified::class,
         ]);
 
         // Güvenlik başlıkları (tüm yanıtlar)
