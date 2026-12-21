@@ -14,6 +14,8 @@ $app = Application::configure(basePath: dirname(__DIR__))
         then: function (): void {
             // Ops uç noktası: web grubu dışında (oturum/CSRF yok), kendi koruması var.
             Route::middleware('ops')->group(base_path('routes/ops.php'));
+            // Yönetim paneli (kendi ara katmanları dosyada)
+            Route::group([], base_path('routes/admin.php'));
         },
     )
     ->withMiddleware(function (Middleware $middleware): void {
