@@ -7,6 +7,7 @@ use App\Models\Faq;
 use App\Models\HomeBlock;
 use App\Models\Page;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Storage;
 
 /**
  * Zorunlu içerik iskeleti (database/seeders/data/*.json). İdempotent: var olan kayıt ezilmez,
@@ -16,6 +17,8 @@ class ContentSeeder extends Seeder
 {
     public function run(): void
     {
+        $this->copyImages();
+
         foreach ($this->json('categories') as $i => $row) {
             Category::firstOrCreate(['slug' => $row['slug']], $row + ['sort_order' => $i]);
         }
@@ -31,6 +34,18 @@ class ContentSeeder extends Seeder
         if (HomeBlock::count() === 0) {
             foreach ($this->json('home_blocks') as $i => $row) {
                 HomeBlock::create($row + ['sort_order' => $i]);
+            }
+        }
+    }
+
+    /** Site görselleri (lisans: docs/09) database/seeders/images → public/uploads/seed. Var olan dosya ezilmez. */
+    private function copyImages(): void
+    {
+        $disk = Storage::disk('public_uploads');
+        foreach (glob(database_path('seeders/images/*.jpg')) ?: [] as $file) {
+            $target = 'seed/'.basename($file);
+            if (! $disk->exists($target)) {
+                $disk->put($target, (string) file_get_contents($file));
             }
         }
     }

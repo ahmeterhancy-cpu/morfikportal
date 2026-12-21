@@ -123,3 +123,11 @@ if (! function_exists('upload_url')) {
         return $path ? asset('uploads/'.ltrim($path, '/')) : null;
     }
 }
+
+if (! function_exists('seed_image')) {
+    /** Site görseli (public/uploads/seed/<ad>.jpg); dosya yoksa null. */
+    function seed_image(string $name): ?string
+    {
+        return is_file(public_path('uploads/seed/'.$name.'.jpg')) ? asset('uploads/seed/'.$name.'.jpg') : null;
+    }
+}

@@ -2,6 +2,7 @@
     <div class="container-page py-10">
         <x-ui.breadcrumb :items="[__('Danışmanlık') => null]" />
         <h1 class="mt-4 text-3xl md:text-4xl">{{ __('Danışmanlık') }}</h1>
+        @if ($img = seed_image('danismanlik'))<img src="{{ $img }}" alt="" loading="lazy" class="mt-6 h-48 w-full rounded-lg object-cover md:h-64">@endif
         <p class="mt-3 max-w-2xl text-muted">{{ __('Paketi satın alın, ardından panelinizden müsait bir saat seçerek randevunuzu oluşturun.') }}</p>
         <div class="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             @forelse ($packages as $package)

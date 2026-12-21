@@ -55,6 +55,10 @@ class DemoSeeder extends Seeder
         $package = $this->consulting($users['egitmen']);
         $plan = $this->plans($online);
 
+        foreach ([['demo-kitap-1', 'Demo Kitap 1'], ['demo-kitap-2', 'Demo Kitap 2']] as $i => [$slug, $title]) {
+            \App\Models\Book::firstOrCreate(['slug' => $slug], ['title' => $title, 'author' => '[Yazar]', 'summary' => 'Demo kitap tanıtımı.', 'cover_path' => 'seed/kitap.jpg', 'sort_order' => $i]);
+        }
+
         Coupon::firstOrCreate(['code' => 'HOSGELDIN10'], ['type' => 'percent', 'value' => 10, 'scope' => 'all', 'is_active' => true]);
 
         $this->sales($users['ogrenci'], $users['egitmen'], $online, $workshop, $package, $plan);
@@ -93,6 +97,7 @@ class DemoSeeder extends Seeder
             'category_id' => $category->id,
             'instructor_id' => $instructor->id,
             'price' => 2500_00,
+            'cover_path' => 'seed/kurs-online.jpg',
             'status' => CourseStatus::Published,
             'is_featured' => true,
             'in_subscription' => true,
@@ -135,6 +140,7 @@ class DemoSeeder extends Seeder
             'category_id' => $category->id,
             'instructor_id' => $instructor->id,
             'price' => 1800_00,
+            'cover_path' => 'seed/atolye.jpg',
             'location' => 'Lefkoşa',
             'status' => CourseStatus::Published,
             'published_at' => now()->subWeeks(2),

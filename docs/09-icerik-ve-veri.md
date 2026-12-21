@@ -29,3 +29,16 @@ Site sıfırdan başlıyor; taşınacak veri yok. Gerçek içerik henüz yok, bu
 
 ## Demo senaryosu (DemoSeeder)
 Demo öğrenci (satın almış kurs, ilerleme, bileti, randevusu, sertifikası), demo eğitmen, demo yönetici, birkaç sipariş (paid/pending havale/failed), aktif abonelik. Demo kimlik bilgileri yalnız yerel; canlıda DemoSeeder çalışmaz.
+
+## Görseller (stok, lisanslı)
+Magnific/Freepik katalogundan, ücretsiz lisanslı ve yapay zekâ üretimi olmayan fotoğraflar. Web için küçültülüp `database/seeders/images/` altına konuldu; `ContentSeeder` bunları `public/uploads/seed/` altına kopyalar (var olan ezilmez). Kullanım koşulu: Freepik ücretsiz lisansı atıf ister; canlıya çıkmadan önce kaynak sayfalarındaki yazar atfı siteye (altbilgi veya "Görsel kaynakları" sayfası) eklenmeli ya da görseller kendi fotoğraflarınızla değiştirilmeli.
+
+| Dosya | Kullanım | Kaynak başlık (Freepik) |
+|---|---|---|
+| `kurs-online.jpg` | demo online kurs kapağı | Online remote courses student being focused |
+| `atolye.jpg` | demo atölye kapağı | Students at seminar |
+| `etkinlik.jpg` | Etkinlikler sayfası üst görseli | Educational event |
+| `danismanlik.jpg` | Danışmanlık sayfası üst görseli | Mid shot woman talking to man counselor |
+| `kitap.jpg` | demo kitap kapağı | Books stack and plants assortment |
+
+Gerçek kurs/etkinlik/kitap kapakları panelden yüklenir (`public/uploads`). Stok görseller yer tutucudur.
