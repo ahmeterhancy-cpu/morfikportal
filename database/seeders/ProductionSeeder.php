@@ -6,8 +6,7 @@ use Illuminate\Database\Seeder;
 
 /**
  * Canlıda gereken zorunlu veri (ops `seed-required`). İdempotent: tekrar çalıştırılabilir.
- * Yönetimden düzenlenen içerik firstOrCreate ile eklenir, var olan kayıt ezilmez.
- * Faz 2'de kategoriler, yasal sayfa iskeletleri, SSS, kitaplar, kurslar, ana sayfa blokları eklenir.
+ * Kurs, etkinlik, paket ve plan içeriği yönetim panelinden girilir; burada yalnız iskelet var.
  */
 class ProductionSeeder extends Seeder
 {
@@ -16,6 +15,7 @@ class ProductionSeeder extends Seeder
         $this->call([
             RoleSeeder::class,
             SettingSeeder::class,
+            ContentSeeder::class,
         ]);
     }
 }

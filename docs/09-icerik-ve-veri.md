@@ -15,7 +15,7 @@ Site sıfırdan başlıyor; taşınacak veri yok. Gerçek içerik henüz yok, bu
 | Kitap listesi (tanıtım) | bekleniyor | |
 
 ## Seed yapısı
-`data/seed/*.json` (kategoriler, kurslar, oturumlar, paketler, planlar, SSS, kitaplar, yasal sayfa iskeletleri, ana sayfa blokları). Faz 2'de `database/seeders/data`'ya kopyalanır (pakete girsin). `ProductionSeeder` idempotent; yer tutucu metinler `[Köşeli]` yazılır ve yayından önce değiştirilir.
+`database/seeders/data/*.json` (kategoriler, SSS, yasal sayfa iskeletleri, ana sayfa blokları). Tek kaynak burasıdır (pakete girer). Kurs/etkinlik/paket/plan içeriği panelden girilir; production seed bunları oluşturmaz. Faz 2 sonrası güncel eşleme aşağıda.
 
 ## Eşleme tablosu (Faz 2'de doldurulur)
 | seed dosyası | tablo | not |

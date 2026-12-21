@@ -45,7 +45,7 @@ Morfik Portal, online kurs, yüz yüze etkinlik, danışmanlık ve abonelik sata
 - İş mantığı `app/Actions` veya `app/Services`; controller ince.
 - Durumlar PHP backed enum. Her form FormRequest, yetki Policy/Gate.
 - Dış servisler interface arkasında, yerelde sahte sürücü: `PaymentGateway` (Tiko/Fake/Havale), `VideoProvider` (Bunny/Vimeo/YouTube), `MeetingProvider` (Zoom/Manual), `MessagingChannel` (WhatsApp/Sms/Log), `InvoiceProvider` (Null; e-Arşiv ilk sürümde yok).
-- Migration'lar geri alınabilir. Seed verisi `data/seed/*.json`'dan. `ProductionSeeder` idempotent (`updateOrCreate`).
+- Migration'lar geri alınabilir. Seed verisi `database/seeders/data/*.json`dan. `ProductionSeeder` idempotent (`updateOrCreate`).
 - Testler Pest. Ödeme callback'i, kupon, erişim, kontenjan ve randevu çakışması mutlaka testli.
 - Tüm bildirimler (parola sıfırlama dahil) kuyruğa alınır; SMTP hatası kullanıcıya 500 göstermez.
 - Gizli bilgiler sadece `.env`. `.env`, `deploy/` git'e girmez.

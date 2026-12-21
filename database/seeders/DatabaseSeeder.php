@@ -6,9 +6,13 @@ use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
 {
-    /** Yerelde Production + (Faz 2'den sonra) Demo; canlıda yalnız ProductionSeeder çalıştırılır. */
+    /** Yerelde Production + Demo; canlıda DemoSeeder asla çalışmaz (yalnız ProductionSeeder). */
     public function run(): void
     {
         $this->call(ProductionSeeder::class);
+
+        if (! app()->isProduction()) {
+            $this->call(DemoSeeder::class);
+        }
     }
 }

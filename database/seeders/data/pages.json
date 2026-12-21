@@ -1,0 +1,10 @@
+[
+  {"slug": "hakkimizda", "title": "Hakkımızda", "kind": "page", "status": "published", "body": "<p>[Morfik Portal hakkında kısa tanıtım metni]</p>"},
+  {"slug": "kvkk", "title": "KVKK Aydınlatma Metni", "kind": "legal", "status": "draft", "body": "<p>[KVKK aydınlatma metni hazırlanacak]</p>"},
+  {"slug": "acik-riza", "title": "Açık Rıza Metni", "kind": "legal", "status": "draft", "body": "<p>[Açık rıza metni hazırlanacak]</p>"},
+  {"slug": "gizlilik", "title": "Gizlilik Politikası", "kind": "legal", "status": "draft", "body": "<p>[Gizlilik politikası hazırlanacak]</p>"},
+  {"slug": "cerez", "title": "Çerez Politikası", "kind": "legal", "status": "draft", "body": "<p>[Çerez politikası hazırlanacak]</p>"},
+  {"slug": "mesafeli-satis", "title": "Mesafeli Satış Sözleşmesi", "kind": "legal", "status": "draft", "body": "<p>[Mesafeli satış sözleşmesi hazırlanacak]</p>"},
+  {"slug": "on-bilgilendirme", "title": "Ön Bilgilendirme Formu", "kind": "legal", "status": "draft", "body": "<p>[Ön bilgilendirme formu hazırlanacak]</p>"},
+  {"slug": "iade", "title": "İade ve İptal Koşulları", "kind": "legal", "status": "draft", "body": "<p>[İade ve iptal koşulları hazırlanacak]</p>"}
+]

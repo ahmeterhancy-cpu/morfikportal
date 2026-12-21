@@ -4,6 +4,7 @@ namespace App\Providers;
 
 use App\Services\Texts\OverridingLoader;
 use App\Support\Settings;
+use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
@@ -21,6 +22,14 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         Carbon::setLocale(config('app.locale'));
+
+        // Polimorfik satın alınabilirler: tabloda sınıf adı yerine kısa takma ad
+        Relation::morphMap([
+            'course_session' => \App\Models\CourseSession::class,
+            'consulting_package' => \App\Models\ConsultingPackage::class,
+            'subscription_plan' => \App\Models\SubscriptionPlan::class,
+            'course' => \App\Models\Course::class,
+        ]);
 
         if ($this->app->isProduction()) {
             URL::forceScheme('https');

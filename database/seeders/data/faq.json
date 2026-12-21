@@ -1,0 +1,8 @@
+[
+  {"category": "Satın alma", "question": "Hangi ödeme yöntemlerini kullanabilirim?", "answer": "Kredi/banka kartı ile güvenli ödeme sayfasından veya havale/EFT ile ödeme yapabilirsiniz. Havale ile yapılan ödemeler yönetici onayından sonra hesabınıza tanımlanır."},
+  {"category": "Satın alma", "question": "Havale yaptım, erişimim ne zaman açılır?", "answer": "Dekontunuz kontrol edildikten sonra siparişiniz onaylanır ve erişiminiz otomatik açılır. Onay e-posta ile bildirilir."},
+  {"category": "Online kurslar", "question": "Satın aldığım kursa ne kadar süre erişebilirim?", "answer": "Online kurslara ömür boyu erişebilirsiniz."},
+  {"category": "Etkinlikler", "question": "Yüz yüze etkinlik biletim nerede?", "answer": "Satın alma sonrası biletiniz Panelim › Biletlerim sayfasında QR kodla görünür. Etkinlik girişinde bu kodu gösterin."},
+  {"category": "Danışmanlık", "question": "Danışmanlık randevusunu nasıl alırım?", "answer": "Danışmanlık paketini satın aldıktan sonra Panelim › Randevularım sayfasından müsait saatlerden birini seçersiniz. Görüşme bağlantısı e-posta ile gönderilir."},
+  {"category": "Abonelik", "question": "Aboneliğim bitince ne olur?", "answer": "Abonelik süresi dolunca aboneliğe bağlı içeriklere erişim kapanır. Ayrıca satın aldığınız kurslar etkilenmez."}
+]

@@ -1,5 +1,12 @@
 [
     {
+        "key": "Abonelik",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Enums/EnrollmentSource.php"
+        ]
+    },
+    {
         "key": "Abonelik Planları",
         "area": "Sistem mesajları",
         "files": [
@@ -11,6 +18,14 @@
         "area": "Sistem mesajları",
         "files": [
             "app/Support/Navigation.php"
+        ]
+    },
+    {
+        "key": "Aktif",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Enums/EnrollmentStatus.php",
+            "app/Enums/SubscriptionStatus.php"
         ]
     },
     {
@@ -52,10 +67,24 @@
         ]
     },
     {
+        "key": "Analitik çerezler",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Enums/ConsentType.php"
+        ]
+    },
+    {
         "key": "Aradığınız sayfa taşınmış ya da hiç var olmamış olabilir.",
         "area": "Hata sayfaları",
         "files": [
             "resources/views/errors/404.blade.php"
+        ]
+    },
+    {
+        "key": "Arşiv",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Enums/CourseStatus.php"
         ]
     },
     {
@@ -73,10 +102,48 @@
         ]
     },
     {
+        "key": "Aylık",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Enums/SubscriptionPeriod.php"
+        ]
+    },
+    {
+        "key": "Açık rıza",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Enums/ConsentType.php"
+        ]
+    },
+    {
         "key": "Bakım çalışması",
         "area": "Hata sayfaları",
         "files": [
             "resources/views/errors/503.blade.php"
+        ]
+    },
+    {
+        "key": "Başarılı",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Enums/PaymentStatus.php"
+        ]
+    },
+    {
+        "key": "Başarısız",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Enums/OrderStatus.php",
+            "app/Enums/PaymentStatus.php"
+        ]
+    },
+    {
+        "key": "Bekliyor",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Enums/OrderStatus.php",
+            "app/Enums/PaymentStatus.php",
+            "app/Enums/WaitlistStatus.php"
         ]
     },
     {
@@ -101,10 +168,24 @@
         ]
     },
     {
+        "key": "Bunny Stream",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Enums/VideoProviderType.php"
+        ]
+    },
+    {
         "key": "Danışmanlık",
         "area": "Sistem mesajları",
         "files": [
             "app/Support/Navigation.php"
+        ]
+    },
+    {
+        "key": "Elle",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Enums/EnrollmentSource.php"
         ]
     },
     {
@@ -143,10 +224,24 @@
         ]
     },
     {
+        "key": "Gelmedi",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Enums/AppointmentStatus.php"
+        ]
+    },
+    {
         "key": "Genel",
         "area": "Sistem mesajları",
         "files": [
             "app/Support/Navigation.php"
+        ]
+    },
+    {
+        "key": "Geçerli",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Enums/TicketStatus.php"
         ]
     },
     {
@@ -185,6 +280,13 @@
         ]
     },
     {
+        "key": "Havale/EFT",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Enums/PaymentMethod.php"
+        ]
+    },
+    {
         "key": "Hesabım",
         "area": "Sistem mesajları",
         "files": [
@@ -203,6 +305,13 @@
         "area": "Sistem mesajları",
         "files": [
             "app/Support/Navigation.php"
+        ]
+    },
+    {
+        "key": "KVKK aydınlatma",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Enums/ConsentType.php"
         ]
     },
     {
@@ -231,6 +340,20 @@
         "area": "Sistem mesajları",
         "files": [
             "app/Support/Navigation.php"
+        ]
+    },
+    {
+        "key": "Kredi/banka kartı",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Enums/PaymentMethod.php"
+        ]
+    },
+    {
+        "key": "Kullanıldı",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Enums/TicketStatus.php"
         ]
     },
     {
@@ -276,10 +399,45 @@
         ]
     },
     {
+        "key": "Metin",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Enums/LessonType.php"
+        ]
+    },
+    {
         "key": "Mobil menü",
         "area": "Üst menü ve alt bilgi",
         "files": [
             "resources/views/components/layouts/site.blade.php"
+        ]
+    },
+    {
+        "key": "Okundu",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Enums/ContactStatus.php"
+        ]
+    },
+    {
+        "key": "Onay bekliyor",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Enums/ReviewStatus.php"
+        ]
+    },
+    {
+        "key": "Onaylandı",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Enums/ReviewStatus.php"
+        ]
+    },
+    {
+        "key": "Online kurs",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Enums/CourseType.php"
         ]
     },
     {
@@ -304,6 +462,13 @@
         ]
     },
     {
+        "key": "PDF",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Enums/LessonType.php"
+        ]
+    },
+    {
         "key": "Panel menüsü",
         "area": "Üst menü ve alt bilgi",
         "files": [
@@ -319,6 +484,21 @@
         ]
     },
     {
+        "key": "Pazarlama çerezleri",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Enums/ConsentType.php"
+        ]
+    },
+    {
+        "key": "Planlandı",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Enums/AppointmentStatus.php",
+            "app/Enums/EventSessionStatus.php"
+        ]
+    },
+    {
         "key": "Randevularım",
         "area": "Sistem mesajları",
         "files": [
@@ -330,6 +510,34 @@
         "area": "Sistem mesajları",
         "files": [
             "app/Support/Navigation.php"
+        ]
+    },
+    {
+        "key": "Reddedildi",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Enums/ReviewStatus.php"
+        ]
+    },
+    {
+        "key": "Sabit tutar",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Enums/CouponType.php"
+        ]
+    },
+    {
+        "key": "Satın aldı",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Enums/WaitlistStatus.php"
+        ]
+    },
+    {
+        "key": "Satın alma",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Enums/EnrollmentSource.php"
         ]
     },
     {
@@ -390,6 +598,20 @@
         ]
     },
     {
+        "key": "Seçili kategoriler",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Enums/CouponScope.php"
+        ]
+    },
+    {
+        "key": "Seçili kurslar",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Enums/CouponScope.php"
+        ]
+    },
+    {
         "key": "Siparişler",
         "area": "Sistem mesajları",
         "files": [
@@ -440,6 +662,38 @@
         ]
     },
     {
+        "key": "Süresi doldu",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Enums/EnrollmentStatus.php",
+            "app/Enums/SubscriptionStatus.php",
+            "app/Enums/WaitlistStatus.php"
+        ]
+    },
+    {
+        "key": "Tamamlandı",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Enums/AppointmentStatus.php",
+            "app/Enums/EventSessionStatus.php"
+        ]
+    },
+    {
+        "key": "Taslak",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Enums/CourseStatus.php",
+            "app/Enums/PageStatus.php"
+        ]
+    },
+    {
+        "key": "Ticari elektronik ileti",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Enums/ConsentType.php"
+        ]
+    },
+    {
         "key": "Topluluk",
         "area": "Sistem mesajları",
         "files": [
@@ -454,10 +708,38 @@
         ]
     },
     {
+        "key": "Tüm ürünler",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Enums/CouponScope.php"
+        ]
+    },
+    {
+        "key": "Video",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Enums/LessonType.php"
+        ]
+    },
+    {
+        "key": "Vimeo",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Enums/VideoProviderType.php"
+        ]
+    },
+    {
         "key": "WhatsApp ile yazın",
         "area": "Üst menü ve alt bilgi",
         "files": [
             "resources/views/components/layouts/site.blade.php"
+        ]
+    },
+    {
+        "key": "Yanıtlandı",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Enums/ContactStatus.php"
         ]
     },
     {
@@ -468,6 +750,28 @@
         ]
     },
     {
+        "key": "Yayında",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Enums/CourseStatus.php",
+            "app/Enums/PageStatus.php"
+        ]
+    },
+    {
+        "key": "Yeni",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Enums/ContactStatus.php"
+        ]
+    },
+    {
+        "key": "Yer teklif edildi",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Enums/WaitlistStatus.php"
+        ]
+    },
+    {
         "key": "Yorumlar",
         "area": "Sistem mesajları",
         "files": [
@@ -475,10 +779,38 @@
         ]
     },
     {
+        "key": "YouTube",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Enums/VideoProviderType.php"
+        ]
+    },
+    {
         "key": "Yönetici",
         "area": "Sistem mesajları",
         "files": [
             "app/Enums/Role.php"
+        ]
+    },
+    {
+        "key": "Yüz yüze",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Enums/CourseType.php"
+        ]
+    },
+    {
+        "key": "Yüzde",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Enums/CouponType.php"
+        ]
+    },
+    {
+        "key": "Yıllık",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Enums/SubscriptionPeriod.php"
         ]
     },
     {
@@ -510,6 +842,13 @@
         ]
     },
     {
+        "key": "Ödendi",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Enums/OrderStatus.php"
+        ]
+    },
+    {
         "key": "Özet",
         "area": "Sistem mesajları",
         "files": [
@@ -538,6 +877,13 @@
         ]
     },
     {
+        "key": "İade",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Enums/OrderStatus.php"
+        ]
+    },
+    {
         "key": "İade ve İptal Koşulları",
         "area": "Sistem mesajları",
         "files": [
@@ -549,6 +895,24 @@
         "area": "Sistem mesajları",
         "files": [
             "app/Support/Navigation.php"
+        ]
+    },
+    {
+        "key": "İptal",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Enums/AppointmentStatus.php",
+            "app/Enums/EventSessionStatus.php",
+            "app/Enums/OrderStatus.php",
+            "app/Enums/SubscriptionStatus.php",
+            "app/Enums/TicketStatus.php"
+        ]
+    },
+    {
+        "key": "İptal edildi",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Enums/EnrollmentStatus.php"
         ]
     },
     {
