@@ -28,6 +28,9 @@ $app = Application::configure(basePath: dirname(__DIR__))
         // Cloudflare/proxy arkasında gerçek istemci IP'si (ops IP izni, ödeme user_ip)
         $middleware->replace(\Illuminate\Http\Middleware\TrustProxies::class, \App\Http\Middleware\TrustConfiguredProxies::class);
 
+        // Çerez onayı tarayıcıda okunur/yazılır (şifrelenmez)
+        $middleware->encryptCookies(except: ['mp_consent']);
+
         // Ödeme bildirimi sunucudan gelir; imza ile doğrulanır (docs/06). Faz 5'te Tiko rotası eklenince açılır:
         // $middleware->validateCsrfTokens(except: ['odeme/tiko/bildirim']);
 

@@ -4,13 +4,13 @@ use App\Models\TextOverride;
 use App\Services\Texts\TextIndex;
 
 it('düzenlenen metin __() ile döner, silinince varsayılana düşer', function () {
-    expect(__('Çok yakında yayında.'))->toBe('Çok yakında yayında.');
+    expect(__('Abone ol'))->toBe('Abone ol');
 
-    $text = TextOverride::create(['key' => 'Çok yakında yayında.', 'value' => 'Yakında burada.']);
-    expect(__('Çok yakında yayında.'))->toBe('Yakında burada.');
+    $text = TextOverride::create(['key' => 'Abone ol', 'value' => 'Takip et']);
+    expect(__('Abone ol'))->toBe('Takip et');
 
     $text->delete();
-    expect(__('Çok yakında yayında.'))->toBe('Çok yakında yayında.');
+    expect(__('Abone ol'))->toBe('Abone ol');
 });
 
 it('metin dizini koddaki __() çağrılarıyla güncel', function () {

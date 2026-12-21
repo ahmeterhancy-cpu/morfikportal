@@ -1,8 +1,8 @@
-@props(['title' => null, 'description' => null, 'noindex' => false])
+@props(['title' => null, 'description' => null, 'noindex' => false, 'image' => null])
 @php
     $wa = preg_replace('/\D/', '', (string) setting('contact.whatsapp'));
 @endphp
-<x-layouts.base :title="$title" :description="$description" :noindex="$noindex" class="pb-16 lg:pb-0">
+<x-layouts.base :title="$title" :description="$description" :noindex="$noindex" :image="$image" class="pb-16 lg:pb-0">
     <x-slot:head>{{ $head ?? '' }}</x-slot:head>
 
     <header class="sticky top-0 z-40 border-b border-line bg-paper/95 backdrop-blur" x-data="{ open: false }" x-on:keydown.escape.window="open = false">
@@ -80,6 +80,8 @@
             <p class="container-page py-5 text-xs text-muted">© {{ now()->year }} {{ setting('company.title', 'Morfik Portal') }}. {{ __('Tüm hakları saklıdır.') }}</p>
         </div>
     </footer>
+
+    <x-site.consent />
 
     @if (strlen($wa) >= 10)
         <a href="{{ wa_link($wa) }}" target="_blank" rel="noopener" class="fixed bottom-20 right-4 z-30 grid size-12 place-items-center rounded-full bg-[#1f8f4a] text-white shadow-pop lg:bottom-6 lg:right-6" aria-label="{{ __('WhatsApp ile yazın') }}">

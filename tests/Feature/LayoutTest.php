@@ -5,7 +5,8 @@ use App\Support\Navigation;
 use Database\Seeders\RoleSeeder;
 
 it('ana sayfa site layout ile açılır', function () {
-    $this->get('/')->assertOk()->assertSee('Çok yakında yayında.')->assertSee('Eğitimler')->assertSee('Giriş yap');
+    $this->seed(Database\Seeders\ProductionSeeder::class);
+    $this->get('/')->assertOk()->assertSee('Eğitimler')->assertSee('Giriş yap');
 });
 
 it('tasarım sistemi sayfası yerelde açılır', function () {

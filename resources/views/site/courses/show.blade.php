@@ -1,0 +1,49 @@
+<x-layouts.site :title="$course->seo_title ?: $course->title" :description="$course->seo_description ?: $course->summary" :image="upload_url($course->cover_path)">
+    <x-slot:head>
+        <script type="application/ld+json">{!! json_encode(array_filter(['@context' => 'https://schema.org', '@type' => 'Course', 'name' => $course->title, 'description' => $course->summary, 'provider' => ['@type' => 'Organization', 'name' => setting('company.title', config('app.name'))], 'offers' => ['@type' => 'Offer', 'price' => number_format($course->price / 100, 2, '.', ''), 'priceCurrency' => 'TRY', 'availability' => 'https://schema.org/InStock'], 'aggregateRating' => $rating ? ['@type' => 'AggregateRating', 'ratingValue' => $rating, 'reviewCount' => $reviews->count()] : null]), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) !!}</script>
+    </x-slot:head>
+    <div class="container-page py-10">
+        <x-ui.breadcrumb :items="[__('Eğitimler') => url('/egitimler'), $course->title => null]" />
+        <div class="mt-6 grid gap-10 lg:grid-cols-3">
+            <div class="lg:col-span-2">
+                @if ($course->category)<p class="text-sm font-medium text-accent">{{ $course->category->name }}</p>@endif
+                <h1 class="mt-1 text-3xl md:text-4xl">{{ $course->title }}</h1>
+                <p class="mt-3 text-lg text-muted">{{ $course->summary }}</p>
+                <p class="mt-4 flex flex-wrap items-center gap-x-5 gap-y-1 text-sm text-muted">
+                    @if ($rating)<span>★ {{ number_format($rating, 1, ',', '') }} ({{ $reviews->count() }})</span>@endif
+                    @if ($course->instructor)<span>{{ $course->instructor->name }}</span>@endif
+                    <span>{{ __(':n ders', ['n' => $lessonCount]) }}</span>
+                </p>
+                <x-site.cover :course="$course" class="mt-6 rounded-lg" />
+
+                @if ($course->description)<div class="prose-morfik mt-8">{!! $course->description !!}</div>@endif
+
+                <h2 class="mt-12 text-2xl">{{ __('Müfredat') }}</h2>
+                <div class="mt-3 border-t border-line">
+                    @foreach ($course->sections as $section)
+                        <x-ui.accordion :title="$section->title" :open="$loop->first">
+                            <ul class="space-y-2">@foreach ($section->lessons as $lesson)
+                                <li class="flex items-center justify-between gap-3 text-sm"><span>{{ $lesson->title }}</span>@if ($lesson->is_preview)<x-ui.badge tone="brand">{{ __('Önizleme') }}</x-ui.badge>@endif</li>
+                            @endforeach</ul>
+                        </x-ui.accordion>
+                    @endforeach
+                </div>
+
+                @if ($reviews->isNotEmpty())
+                    <h2 class="mt-12 text-2xl">{{ __('Öğrenci yorumları') }}</h2>
+                    <div class="mt-4 space-y-4">@foreach ($reviews as $review)
+                        <x-ui.card><p class="text-accent">{{ str_repeat('★', $review->rating) }}</p><p class="mt-1">{{ $review->body }}</p><p class="mt-2 text-sm text-muted">{{ $review->user->name }}</p></x-ui.card>
+                    @endforeach</div>
+                @endif
+            </div>
+
+            <aside class="lg:sticky lg:top-24 lg:self-start">
+                <x-ui.card class="space-y-4">
+                    <x-ui.price :amount="$course->price" :old="$course->compare_price" class="text-2xl" />
+                    <x-site.buy-button type="course" :id="$course->id" :label="__('Sepete ekle')" size="lg" />
+                    <ul class="space-y-1.5 text-sm text-muted"><li>✓ {{ __('Ömür boyu erişim') }}</li>@if (feature('certificates') && $course->certificate_enabled)<li>✓ {{ __('Tamamlama sertifikası') }}</li>@endif<li>✓ {{ __('Havale/EFT veya kart ile ödeme') }}</li></ul>
+                </x-ui.card>
+            </aside>
+        </div>
+    </div>
+</x-layouts.site>

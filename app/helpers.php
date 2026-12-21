@@ -104,3 +104,22 @@ if (! function_exists('feature')) {
         return $override !== null ? (bool) $override : (bool) config('morfik.features.'.$name, false);
     }
 }
+
+if (! function_exists('consent')) {
+    /** Çerez onayı verildi mi: analytics | marketing (mp_consent çerezi). */
+    function consent(string $type): bool
+    {
+        $raw = request()->cookie('mp_consent');
+        $data = is_string($raw) ? json_decode($raw, true) : null;
+
+        return is_array($data) && (bool) ($data[$type === 'analytics' ? 'a' : 'm'] ?? false);
+    }
+}
+
+if (! function_exists('upload_url')) {
+    /** public/uploads altındaki dosyanın adresi. */
+    function upload_url(?string $path): ?string
+    {
+        return $path ? asset('uploads/'.ltrim($path, '/')) : null;
+    }
+}

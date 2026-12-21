@@ -1,5 +1,42 @@
 [
     {
+        "key": ":d gün geçerli",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/consulting.blade.php"
+        ]
+    },
+    {
+        "key": ":n ders",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/courses/show.blade.php"
+        ]
+    },
+    {
+        "key": ":n görüşme · :m dk",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/consulting.blade.php"
+        ]
+    },
+    {
+        "key": ":n yer kaldı",
+        "area": "Üst menü ve alt bilgi",
+        "files": [
+            "resources/views/components/site/session-card.blade.php",
+            "resources/views/site/events/show.blade.php"
+        ]
+    },
+    {
+        "key": "Abone ol",
+        "area": "Üst menü ve alt bilgi",
+        "files": [
+            "resources/views/components/site/newsletter.blade.php",
+            "resources/views/site/membership.blade.php"
+        ]
+    },
+    {
         "key": "Abonelik",
         "area": "Sistem mesajları",
         "files": [
@@ -14,10 +51,24 @@
         ]
     },
     {
+        "key": "Abonelik planları.",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/membership.blade.php"
+        ]
+    },
+    {
         "key": "Aboneliğim",
         "area": "Sistem mesajları",
         "files": [
             "app/Support/Navigation.php"
+        ]
+    },
+    {
+        "key": "Ad soyad",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/contact.blade.php"
         ]
     },
     {
@@ -55,7 +106,6 @@
         "area": "Ortak öğeler",
         "files": [
             "resources/views/components/ui/breadcrumb.blade.php",
-            "resources/views/welcome.blade.php",
             "app/Support/Navigation.php"
         ]
     },
@@ -67,6 +117,13 @@
         ]
     },
     {
+        "key": "Analitik",
+        "area": "Üst menü ve alt bilgi",
+        "files": [
+            "resources/views/components/site/consent.blade.php"
+        ]
+    },
+    {
         "key": "Analitik çerezler",
         "area": "Sistem mesajları",
         "files": [
@@ -74,10 +131,24 @@
         ]
     },
     {
+        "key": "Ara",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/courses/index.blade.php"
+        ]
+    },
+    {
         "key": "Aradığınız sayfa taşınmış ya da hiç var olmamış olabilir.",
         "area": "Hata sayfaları",
         "files": [
             "resources/views/errors/404.blade.php"
+        ]
+    },
+    {
+        "key": "Arama veya filtreyi değiştirip tekrar deneyin.",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/courses/index.blade.php"
         ]
     },
     {
@@ -138,6 +209,13 @@
         ]
     },
     {
+        "key": "Bekleme listesine katıl",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/events/show.blade.php"
+        ]
+    },
+    {
         "key": "Bekliyor",
         "area": "Sistem mesajları",
         "files": [
@@ -161,6 +239,27 @@
         ]
     },
     {
+        "key": "Bireysel danışmanlık paketleri.",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/consulting.blade.php"
+        ]
+    },
+    {
+        "key": "Bu koda ait sertifika bulunamadı.",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/certificate-verify.blade.php"
+        ]
+    },
+    {
+        "key": "Bu metin henüz yayımlanmadı.",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/legal.blade.php"
+        ]
+    },
+    {
         "key": "Bu sayfaya erişim yetkiniz yok",
         "area": "Hata sayfaları",
         "files": [
@@ -175,10 +274,55 @@
         ]
     },
     {
-        "key": "Danışmanlık",
+        "key": "Bültene kaydınız alındı.",
         "area": "Sistem mesajları",
         "files": [
+            "app/Http/Controllers/Site/ContactController.php"
+        ]
+    },
+    {
+        "key": "Danışmanlık",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/blocks/hero.blade.php",
+            "resources/views/site/consulting.blade.php",
             "app/Support/Navigation.php"
+        ]
+    },
+    {
+        "key": "Dolu",
+        "area": "Üst menü ve alt bilgi",
+        "files": [
+            "resources/views/components/site/session-card.blade.php"
+        ]
+    },
+    {
+        "key": "Doğrula",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/certificate-verify.blade.php"
+        ]
+    },
+    {
+        "key": "Doğrulama kodu",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/certificate-verify.blade.php"
+        ]
+    },
+    {
+        "key": "E-posta",
+        "area": "Üst menü ve alt bilgi",
+        "files": [
+            "resources/views/components/site/newsletter.blade.php",
+            "resources/views/site/contact.blade.php"
+        ]
+    },
+    {
+        "key": "E-posta adresiniz",
+        "area": "Üst menü ve alt bilgi",
+        "files": [
+            "resources/views/components/site/newsletter.blade.php"
         ]
     },
     {
@@ -189,23 +333,41 @@
         ]
     },
     {
-        "key": "Etkinlikler",
-        "area": "Sistem mesajları",
+        "key": "En yeni",
+        "area": "Site sayfaları",
         "files": [
+            "resources/views/site/courses/index.blade.php"
+        ]
+    },
+    {
+        "key": "Etkinlikler",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/events/index.blade.php",
+            "resources/views/site/events/show.blade.php",
             "app/Support/Navigation.php"
         ]
     },
     {
-        "key": "Eğitim platformu",
-        "area": "Diğer",
+        "key": "Eğitim ara…",
+        "area": "Site sayfaları",
         "files": [
-            "resources/views/welcome.blade.php"
+            "resources/views/site/courses/index.blade.php"
+        ]
+    },
+    {
+        "key": "Eğitim bulunamadı",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/courses/index.blade.php"
         ]
     },
     {
         "key": "Eğitimler",
-        "area": "Sistem mesajları",
+        "area": "Site sayfaları",
         "files": [
+            "resources/views/site/courses/index.blade.php",
+            "resources/views/site/courses/show.blade.php",
             "app/Support/Navigation.php"
         ]
     },
@@ -224,6 +386,27 @@
         ]
     },
     {
+        "key": "Filtrele",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/courses/index.blade.php"
+        ]
+    },
+    {
+        "key": "Fiyat: düşükten yükseğe",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/courses/index.blade.php"
+        ]
+    },
+    {
+        "key": "Fiyat: yüksekten düşüğe",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/courses/index.blade.php"
+        ]
+    },
+    {
         "key": "Gelmedi",
         "area": "Sistem mesajları",
         "files": [
@@ -234,6 +417,7 @@
         "key": "Genel",
         "area": "Sistem mesajları",
         "files": [
+            "app/Http/Controllers/Site/PageController.php",
             "app/Support/Navigation.php"
         ]
     },
@@ -242,6 +426,20 @@
         "area": "Sistem mesajları",
         "files": [
             "app/Enums/TicketStatus.php"
+        ]
+    },
+    {
+        "key": "Geçmiş",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/events/index.blade.php"
+        ]
+    },
+    {
+        "key": "Geçmiş etkinlik yok",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/events/index.blade.php"
         ]
     },
     {
@@ -266,6 +464,13 @@
         ]
     },
     {
+        "key": "Gönder",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/contact.blade.php"
+        ]
+    },
+    {
         "key": "Gösterge Paneli",
         "area": "Sistem mesajları",
         "files": [
@@ -287,6 +492,27 @@
         ]
     },
     {
+        "key": "Havale/EFT veya kart ile ödeme",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/courses/show.blade.php"
+        ]
+    },
+    {
+        "key": "Henüz kitap eklenmedi",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/books.blade.php"
+        ]
+    },
+    {
+        "key": "Henüz soru eklenmedi",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/faq.blade.php"
+        ]
+    },
+    {
         "key": "Hesabım",
         "area": "Sistem mesajları",
         "files": [
@@ -302,8 +528,9 @@
     },
     {
         "key": "KVKK Aydınlatma Metni",
-        "area": "Sistem mesajları",
+        "area": "Site sayfaları",
         "files": [
+            "resources/views/site/contact.blade.php",
             "app/Support/Navigation.php"
         ]
     },
@@ -322,6 +549,13 @@
         ]
     },
     {
+        "key": "Kaydet",
+        "area": "Üst menü ve alt bilgi",
+        "files": [
+            "resources/views/components/site/consent.blade.php"
+        ]
+    },
+    {
         "key": "Kayıt ol",
         "area": "Üst menü ve alt bilgi",
         "files": [
@@ -336,10 +570,32 @@
         ]
     },
     {
-        "key": "Kitaplar",
-        "area": "Sistem mesajları",
+        "key": "Kitap tanıtımları.",
+        "area": "Site sayfaları",
         "files": [
+            "resources/views/site/books.blade.php"
+        ]
+    },
+    {
+        "key": "Kitaplar",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/books.blade.php",
             "app/Support/Navigation.php"
+        ]
+    },
+    {
+        "key": "Kontenjan doldu",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/events/show.blade.php"
+        ]
+    },
+    {
+        "key": "Konu",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/contact.blade.php"
         ]
     },
     {
@@ -399,6 +655,20 @@
         ]
     },
     {
+        "key": "Mesajınız",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/contact.blade.php"
+        ]
+    },
+    {
+        "key": "Mesajınız alındı. En kısa sürede dönüş yapacağız.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Http/Controllers/Site/ContactController.php"
+        ]
+    },
+    {
         "key": "Metin",
         "area": "Sistem mesajları",
         "files": [
@@ -410,6 +680,20 @@
         "area": "Üst menü ve alt bilgi",
         "files": [
             "resources/views/components/layouts/site.blade.php"
+        ]
+    },
+    {
+        "key": "Müfredat",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/courses/show.blade.php"
+        ]
+    },
+    {
+        "key": "No: :n · Tarih: :d",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/certificate-verify.blade.php"
         ]
     },
     {
@@ -434,17 +718,17 @@
         ]
     },
     {
+        "key": "Online eğitimleri keşfedin.",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/courses/index.blade.php"
+        ]
+    },
+    {
         "key": "Online kurs",
         "area": "Sistem mesajları",
         "files": [
             "app/Enums/CourseType.php"
-        ]
-    },
-    {
-        "key": "Online kurslar, yüz yüze etkinlikler ve bireysel danışmanlık Morfik Portal’da buluşuyor.",
-        "area": "Diğer",
-        "files": [
-            "resources/views/welcome.blade.php"
         ]
     },
     {
@@ -462,10 +746,31 @@
         ]
     },
     {
+        "key": "Oturum ve güvenlik için gerekli, kapatılamaz.",
+        "area": "Üst menü ve alt bilgi",
+        "files": [
+            "resources/views/components/site/consent.blade.php"
+        ]
+    },
+    {
         "key": "PDF",
         "area": "Sistem mesajları",
         "files": [
             "app/Enums/LessonType.php"
+        ]
+    },
+    {
+        "key": "Paketi satın alın, ardından panelinizden müsait bir saat seçerek randevunuzu oluşturun.",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/consulting.blade.php"
+        ]
+    },
+    {
+        "key": "Paketleri incele",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/blocks/consulting.blade.php"
         ]
     },
     {
@@ -484,6 +789,13 @@
         ]
     },
     {
+        "key": "Pazarlama",
+        "area": "Üst menü ve alt bilgi",
+        "files": [
+            "resources/views/components/site/consent.blade.php"
+        ]
+    },
+    {
         "key": "Pazarlama çerezleri",
         "area": "Sistem mesajları",
         "files": [
@@ -496,6 +808,13 @@
         "files": [
             "app/Enums/AppointmentStatus.php",
             "app/Enums/EventSessionStatus.php"
+        ]
+    },
+    {
+        "key": "Planlanmış tarih yok",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/events/show.blade.php"
         ]
     },
     {
@@ -517,6 +836,13 @@
         "area": "Sistem mesajları",
         "files": [
             "app/Enums/ReviewStatus.php"
+        ]
+    },
+    {
+        "key": "Reklam ve yeniden hedefleme.",
+        "area": "Üst menü ve alt bilgi",
+        "files": [
+            "resources/views/components/site/consent.blade.php"
         ]
     },
     {
@@ -584,6 +910,29 @@
         ]
     },
     {
+        "key": "Sepete ekle",
+        "area": "Üst menü ve alt bilgi",
+        "files": [
+            "resources/views/components/site/buy-button.blade.php",
+            "resources/views/site/courses/show.blade.php",
+            "resources/views/site/events/show.blade.php"
+        ]
+    },
+    {
+        "key": "Sertifika doğrulama",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/certificate-verify.blade.php"
+        ]
+    },
+    {
+        "key": "Sertifika geçerli.",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/certificate-verify.blade.php"
+        ]
+    },
+    {
         "key": "Sertifikalar",
         "area": "Sistem mesajları",
         "files": [
@@ -641,6 +990,13 @@
         ]
     },
     {
+        "key": "Sitenin çalışması için zorunlu çerezler kullanılır. Analitik ve pazarlama çerezleri yalnızca izin verirseniz yüklenir.",
+        "area": "Üst menü ve alt bilgi",
+        "files": [
+            "resources/views/components/site/consent.blade.php"
+        ]
+    },
+    {
         "key": "Siteye dön",
         "area": "Üst menü ve alt bilgi",
         "files": [
@@ -671,6 +1027,27 @@
         ]
     },
     {
+        "key": "Sürüm :v · Yayın: :d",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/legal.blade.php"
+        ]
+    },
+    {
+        "key": "Sık sorulan sorular",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/faq.blade.php"
+        ]
+    },
+    {
+        "key": "Tamamlama sertifikası",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/courses/show.blade.php"
+        ]
+    },
+    {
         "key": "Tamamlandı",
         "area": "Sistem mesajları",
         "files": [
@@ -679,11 +1056,39 @@
         ]
     },
     {
+        "key": "Tarih seçin",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/events/show.blade.php"
+        ]
+    },
+    {
         "key": "Taslak",
         "area": "Sistem mesajları",
         "files": [
             "app/Enums/CourseStatus.php",
             "app/Enums/PageStatus.php"
+        ]
+    },
+    {
+        "key": "Telefon",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/contact.blade.php"
+        ]
+    },
+    {
+        "key": "Temizle",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/courses/index.blade.php"
+        ]
+    },
+    {
+        "key": "Tercihler",
+        "area": "Üst menü ve alt bilgi",
+        "files": [
+            "resources/views/components/site/consent.blade.php"
         ]
     },
     {
@@ -708,10 +1113,45 @@
         ]
     },
     {
+        "key": "Tüm kategoriler",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/courses/index.blade.php"
+        ]
+    },
+    {
+        "key": "Tüm online eğitimlere erişim",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/membership.blade.php"
+        ]
+    },
+    {
         "key": "Tüm ürünler",
         "area": "Sistem mesajları",
         "files": [
             "app/Enums/CouponScope.php"
+        ]
+    },
+    {
+        "key": "Tümünü gör",
+        "area": "Üst menü ve alt bilgi",
+        "files": [
+            "resources/views/components/site/section-title.blade.php"
+        ]
+    },
+    {
+        "key": "Tümünü kabul et",
+        "area": "Üst menü ve alt bilgi",
+        "files": [
+            "resources/views/components/site/consent.blade.php"
+        ]
+    },
+    {
+        "key": "Vazgeç",
+        "area": "Üst menü ve alt bilgi",
+        "files": [
+            "resources/views/components/site/consent.blade.php"
         ]
     },
     {
@@ -736,6 +1176,27 @@
         ]
     },
     {
+        "key": "Yaklaşan",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/events/index.blade.php"
+        ]
+    },
+    {
+        "key": "Yaklaşan etkinlik yok",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/events/index.blade.php"
+        ]
+    },
+    {
+        "key": "Yalnızca zorunlu",
+        "area": "Üst menü ve alt bilgi",
+        "files": [
+            "resources/views/components/site/consent.blade.php"
+        ]
+    },
+    {
         "key": "Yanıtlandı",
         "area": "Sistem mesajları",
         "files": [
@@ -746,7 +1207,8 @@
         "key": "Yasal",
         "area": "Üst menü ve alt bilgi",
         "files": [
-            "resources/views/components/layouts/site.blade.php"
+            "resources/views/components/layouts/site.blade.php",
+            "resources/views/site/legal.blade.php"
         ]
     },
     {
@@ -762,6 +1224,27 @@
         "area": "Sistem mesajları",
         "files": [
             "app/Enums/ContactStatus.php"
+        ]
+    },
+    {
+        "key": "Yeni eğitim ve etkinliklerden ilk siz haberdar olun.",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/blocks/newsletter.blade.php"
+        ]
+    },
+    {
+        "key": "Yeni tarihler eklenince duyuracağız.",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/events/show.blade.php"
+        ]
+    },
+    {
+        "key": "Yeni tarihler için bültene abone olabilirsiniz.",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/events/index.blade.php"
         ]
     },
     {
@@ -800,6 +1283,13 @@
         ]
     },
     {
+        "key": "Yüz yüze eğitim ve atölyeler.",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/events/index.blade.php"
+        ]
+    },
+    {
         "key": "Yüzde",
         "area": "Sistem mesajları",
         "files": [
@@ -814,10 +1304,39 @@
         ]
     },
     {
-        "key": "Çerez Politikası",
-        "area": "Sistem mesajları",
+        "key": "Ziyaret istatistikleri.",
+        "area": "Üst menü ve alt bilgi",
         "files": [
+            "resources/views/components/site/consent.blade.php"
+        ]
+    },
+    {
+        "key": "Zorunlu",
+        "area": "Üst menü ve alt bilgi",
+        "files": [
+            "resources/views/components/site/consent.blade.php"
+        ]
+    },
+    {
+        "key": "Çerez Politikası",
+        "area": "Üst menü ve alt bilgi",
+        "files": [
+            "resources/views/components/site/consent.blade.php",
             "app/Support/Navigation.php"
+        ]
+    },
+    {
+        "key": "Çerez bildirimi",
+        "area": "Üst menü ve alt bilgi",
+        "files": [
+            "resources/views/components/site/consent.blade.php"
+        ]
+    },
+    {
+        "key": "Çerez tercihleri",
+        "area": "Üst menü ve alt bilgi",
+        "files": [
+            "resources/views/components/site/consent.blade.php"
         ]
     },
     {
@@ -825,13 +1344,6 @@
         "area": "Hata sayfaları",
         "files": [
             "resources/views/errors/429.blade.php"
-        ]
-    },
-    {
-        "key": "Çok yakında yayında.",
-        "area": "Diğer",
-        "files": [
-            "resources/views/welcome.blade.php"
         ]
     },
     {
@@ -849,6 +1361,20 @@
         ]
     },
     {
+        "key": "Ömür boyu erişim",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/courses/show.blade.php"
+        ]
+    },
+    {
+        "key": "Önizleme",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/courses/show.blade.php"
+        ]
+    },
+    {
         "key": "Özet",
         "area": "Sistem mesajları",
         "files": [
@@ -863,6 +1389,13 @@
         ]
     },
     {
+        "key": "Öğrenci yorumları",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/courses/show.blade.php"
+        ]
+    },
+    {
         "key": "Öğrenciler",
         "area": "Sistem mesajları",
         "files": [
@@ -871,9 +1404,17 @@
     },
     {
         "key": "Üyelik",
-        "area": "Sistem mesajları",
+        "area": "Site sayfaları",
         "files": [
+            "resources/views/site/membership.blade.php",
             "app/Support/Navigation.php"
+        ]
+    },
+    {
+        "key": "Üyelik planları",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/membership.blade.php"
         ]
     },
     {
@@ -892,8 +1433,9 @@
     },
     {
         "key": "İletişim",
-        "area": "Sistem mesajları",
+        "area": "Site sayfaları",
         "files": [
+            "resources/views/site/contact.blade.php",
             "app/Support/Navigation.php"
         ]
     },
@@ -927,6 +1469,27 @@
         "area": "Üst menü ve alt bilgi",
         "files": [
             "resources/views/components/layouts/base.blade.php"
+        ]
+    },
+    {
+        "key": "Şu an aktif plan yok",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/membership.blade.php"
+        ]
+    },
+    {
+        "key": "Şu an satışta paket yok",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/consulting.blade.php"
+        ]
+    },
+    {
+        "key": "’ni okudum, kişisel verilerimin işlenmesini kabul ediyorum.",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/contact.blade.php"
         ]
     }
 ]

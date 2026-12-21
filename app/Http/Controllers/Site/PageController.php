@@ -1,0 +1,73 @@
+<?php
+
+namespace App\Http\Controllers\Site;
+
+use App\Enums\CourseType;
+use App\Enums\PageStatus;
+use App\Enums\ReviewStatus;
+use App\Http\Controllers\Controller;
+use App\Models\Certificate;
+use App\Models\Course;
+use App\Models\CourseSession;
+use App\Models\Faq;
+use App\Models\HomeBlock;
+use App\Models\Page;
+use App\Models\Review;
+use Illuminate\Http\Request;
+
+class PageController extends Controller
+{
+    public function home()
+    {
+        $blocks = HomeBlock::where('is_active', true)->orderBy('sort_order')->get();
+
+        return view('site.home', ['blocks' => $blocks]);
+    }
+
+    public function about()
+    {
+        $page = Page::where('slug', 'hakkimizda')->firstOrFail();
+        abort_unless($page->status === PageStatus::Published, 404);
+
+        return view('site.page', ['page' => $page]);
+    }
+
+    public function faq()
+    {
+        $faqs = Faq::where('is_published', true)->orderBy('sort_order')->get()->groupBy(fn ($f) => $f->category ?: __('Genel'));
+
+        return view('site.faq', ['groups' => $faqs]);
+    }
+
+    /** Yasal metin: yayımlanmadıysa sayfa görünür ama uyarı verir (kayıt/ödeme kilidi docs/05). */
+    public function legal(string $slug)
+    {
+        $page = Page::where('kind', 'legal')->where('slug', $slug)->firstOrFail();
+
+        return view('site.legal', ['page' => $page]);
+    }
+
+    public function verifyCertificate(Request $request)
+    {
+        $code = strtoupper(trim((string) $request->query('kod', '')));
+        $certificate = $code !== '' ? Certificate::with(['user', 'course'])->where('verification_code', $code)->first() : null;
+
+        return view('site.certificate-verify', ['code' => $code, 'certificate' => $certificate]);
+    }
+
+    /** Ana sayfa blokları için veri (partial'lar bunu kullanır). */
+    public static function blockData(HomeBlock $block): array
+    {
+        $limit = (int) ($block->settings['limit'] ?? 6);
+
+        return match ($block->type) {
+            'featured_courses' => ['courses' => Course::published()->where('type', CourseType::Online->value)->orderByDesc('is_featured')->orderByDesc('published_at')->limit($limit)->get()],
+            'upcoming_events' => ['sessions' => CourseSession::with('course')->whereHas('course', fn ($c) => $c->published())->where('status', 'scheduled')->where('starts_at', '>=', now())->orderBy('starts_at')->limit($limit)->get()],
+            'plans' => ['plans' => \App\Models\SubscriptionPlan::where('is_active', true)->orderBy('sort_order')->get()],
+            'reviews' => ['reviews' => Review::with(['user', 'course'])->where('status', ReviewStatus::Approved->value)->latest()->limit($limit)->get()],
+            'books' => ['books' => \App\Models\Book::where('is_published', true)->orderBy('sort_order')->limit(4)->get()],
+            'faq' => ['faqs' => Faq::where('is_published', true)->orderBy('sort_order')->limit($limit)->get()],
+            default => [],
+        };
+    }
+}
