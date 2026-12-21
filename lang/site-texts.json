@@ -1,0 +1,37 @@
+[
+    {
+        "key": "Asistan",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Enums/Role.php"
+        ]
+    },
+    {
+        "key": "Eğitmen",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Enums/Role.php"
+        ]
+    },
+    {
+        "key": "Yönetici",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Enums/Role.php"
+        ]
+    },
+    {
+        "key": "Çok yakında yayında.",
+        "area": "Diğer",
+        "files": [
+            "resources/views/welcome.blade.php"
+        ]
+    },
+    {
+        "key": "Öğrenci",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Enums/Role.php"
+        ]
+    }
+]

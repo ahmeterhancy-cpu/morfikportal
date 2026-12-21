@@ -1,0 +1,9 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+@theme {
+    /* Geçici sistem yazı tipi; marka yazı tipi ve renk token'ları Faz 1'de (docs/07) */
+    --font-sans: ui-sans-serif, system-ui, 'Segoe UI', sans-serif;
+}
