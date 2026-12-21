@@ -21,5 +21,5 @@ Karar gelene kadar `Varsayılan` ile ilerlenir ve `ilerleme.md`'ye yazılır.
 | 15 | Analitik/reklam (GA4, Meta Pixel) | Çerez onayı | Kimlik girilene kadar yüklenmez | |
 | 16 | Sertifika kuralları, numara biçimi | Sertifika | `MP-2026-000001`, tüm ders/gün tamamlama | |
 | 17 | Logo, marka renkleri, görsel yönü | Faz 1 | Faz 1'de iki yön önerilir | |
-| 18 | Saat dilimi: KKTC için `Asia/Famagusta`; hosting sunucu saati | Randevu/hatırlatma | Uygulama Famagusta, DB UTC | Famagusta (kullanıcı) |
+| 18 | Saat dilimi: KKTC için `Asia/Famagusta`; hosting sunucu saati | Randevu/hatırlatma | Uygulama Famagusta, DB uygulama saatinde (Famagusta) | Famagusta (kullanıcı) |
 | 19 | Staging yok | Risk | İlk yükleme bakım modunda, kayıt/ödeme kapalı; `docs/08` sırası | Staging yok (kullanıcı) |

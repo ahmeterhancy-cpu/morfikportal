@@ -19,7 +19,7 @@ Morfik Portal, online kurs, yüz yüze etkinlik, danışmanlık ve abonelik sata
 - **Ödeme:** Tiko + havale/EFT (admin onayı). Ödeme canlı modu onaysız açılmaz. Tiko API ayrıntıları `docs/06`'da "doğrulanacak" işaretlidir.
 - **Dil:** Arayüz yalnızca Türkçe (çok dilli altyapı kurma). Kod, tablo, kolon adları İngilizce. URL'ler Türkçe ve ASCII.
 - **Para:** TRY, veritabanında kuruş (integer), KDV dahil. Ekranda `₺39.995`.
-- **Saat dilimi:** `Asia/Famagusta` (KKTC). Tarih biçimi `26.10.2026`. Sunucu/DB saatleri ile tutarlılığı `docs/05`'te anlatıldı.
+- **Saat dilimi:** `Asia/Famagusta` (KKTC). Tarih biçimi `26.10.2026`. Sunucu saati farklı olabilir; zamanlamalar uygulama saatine göre kodda tanımlanır (`docs/02`).
 - **Satıcı:** Morfik Portal (tam yasal unvan sonra girilecek; ayar olarak tutulur, koda gömülmez).
 - **Modül anahtarları:** sertifika, randevu, kontenjan, üyelik sayfası hepsi tek anahtarla kapanır (`config/morfik.php` + ayarlar). Hepsi ilk sürümde AÇIK. Kapalı modülde rota 404, menü/footer/sitemap bağlantısı kalkar.
 - **Site Metinleri:** tüm sabit metinler baştan `__()` ile sarılır; Yönetim › Site Metinleri'nden değiştirilebilir (`text_overrides`). Faz 1'den itibaren uygula, sonradan sarmaya kalma.

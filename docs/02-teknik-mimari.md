@@ -81,7 +81,7 @@ OPS_TOKEN=  OPS_ALLOWED_IPS=
 ```
 
 ## Saat dilimi notu (KKTC)
-`APP_TIMEZONE=Asia/Famagusta`; DB'ye UTC yazılır, ekranda Famagusta. Hosting sunucu saati farklı olabilir; cron zamanlamaları bu yüzden uygulama saat dilimine göre kodda tanımlanır. Etkinlik/randevu saatleri Famagusta'dır. KKTC ve Türkiye yaz saati kuralları ayrışabilir; tz veritabanı güncel olmalı.
+`APP_TIMEZONE=Asia/Famagusta`; Laravel zaman damgalarını uygulama saat diliminde (Famagusta) yazar ve okur. Hosting sunucu saati farklı olabilir; cron zamanlamaları bu yüzden uygulama saat dilimine göre kodda tanımlanır. Etkinlik ve randevu saatleri Famagusta saatidir. KKTC ve Türkiye yaz saati kuralları ayrışabilir; tz veritabanı güncel olmalı.
 
 ## Güvenlik
 HTTPS zorunlu; giriş ve parola sıfırlamada rate limit; admin rotalarında rol + Policy; ödeme bildirim rotası CSRF dışı ama imza doğrulamalı; yüklemelerde MIME/boyut doğrulama ve `public/uploads/.htaccess` ile PHP kapalı; KVKK onay kayıtları `consents`; log'da kart verisi yok.
