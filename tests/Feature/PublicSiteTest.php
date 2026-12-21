@@ -13,6 +13,10 @@ it('tüm herkese açık sayfalar açılır', function (string $url) {
     $this->get($url)->assertOk();
 })->with(['/', '/egitimler', '/etkinlikler', '/danismanlik', '/uyelik', '/kitaplar', '/hakkimizda', '/sss', '/iletisim', '/sertifika-dogrula', '/yasal/kvkk', '/sitemap.xml', '/robots.txt']);
 
+it('ana sayfa başlığı site adını yalnız bir kez içerir', function () {
+    expect($this->get('/')->getContent())->toContain('<title>Morfik Portal</title>');
+});
+
 it('ana sayfa blokları veritabanından gelir', function () {
     $this->get('/')->assertSee('Öne çıkan eğitimler')->assertSee('Demo Online Kurs')->assertSee('Yaklaşan etkinlikler')->assertSee('Demo Atölye')
         ->assertSee('application/ld+json', false)->assertSee('Organization', false);
