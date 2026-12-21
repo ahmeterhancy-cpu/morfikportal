@@ -116,6 +116,7 @@ class CompleteOrder
             ['user_id' => $order->user_id, 'course_session_id' => $session->id],
             ['order_item_id' => $item->id, 'code' => strtoupper(Str::random(10)), 'status' => 'valid']
         );
+        app(\App\Services\Events\WaitlistService::class)->markConverted($order->user_id, $session);
         $this->grantCourse($order, $session->course, $item);
     }
 

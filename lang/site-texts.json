@@ -282,6 +282,27 @@
         ]
     },
     {
+        "key": "Bekleme listem",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/tickets.blade.php"
+        ]
+    },
+    {
+        "key": "Bekleme listesinden çıktınız.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Http/Controllers/Site/WaitlistController.php"
+        ]
+    },
+    {
+        "key": "Bekleme listesine eklendiniz. Yer açılırsa e-postayla haber vereceğiz.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Http/Controllers/Site/WaitlistController.php"
+        ]
+    },
+    {
         "key": "Bekleme listesine katıl",
         "area": "Site sayfaları",
         "files": [
@@ -305,9 +326,17 @@
         ]
     },
     {
-        "key": "Biletlerim",
-        "area": "Sistem mesajları",
+        "key": "Bilet QR kodu",
+        "area": "Öğrenci paneli",
         "files": [
+            "resources/views/panel/tickets.blade.php"
+        ]
+    },
+    {
+        "key": "Biletlerim",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/tickets.blade.php",
             "app/Support/Navigation.php"
         ]
     },
@@ -396,10 +425,25 @@
         ]
     },
     {
+        "key": "Bu oturum için bekleme listesi yok.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Events/WaitlistService.php"
+        ]
+    },
+    {
         "key": "Bu oturum için zaten biletiniz var.",
         "area": "Sistem mesajları",
         "files": [
-            "app/Services/Cart/CartManager.php"
+            "app/Services/Cart/CartManager.php",
+            "app/Services/Events/WaitlistService.php"
+        ]
+    },
+    {
+        "key": "Bu oturumda yer var, doğrudan satın alabilirsiniz.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Events/WaitlistService.php"
         ]
     },
     {
@@ -602,6 +646,13 @@
             "resources/views/site/events/index.blade.php",
             "resources/views/site/events/show.blade.php",
             "app/Support/Navigation.php"
+        ]
+    },
+    {
+        "key": "Etkinlikleri gör",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/tickets.blade.php"
         ]
     },
     {
@@ -870,6 +921,13 @@
         "area": "Site sayfaları",
         "files": [
             "resources/views/site/courses/show.blade.php"
+        ]
+    },
+    {
+        "key": "Henüz biletiniz yok",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/tickets.blade.php"
         ]
     },
     {
@@ -1484,10 +1542,24 @@
         ]
     },
     {
+        "key": "Satın al",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/tickets.blade.php"
+        ]
+    },
+    {
         "key": "Satın aldı",
         "area": "Sistem mesajları",
         "files": [
             "app/Enums/WaitlistStatus.php"
+        ]
+    },
+    {
+        "key": "Satın aldığınız etkinlik biletleri burada görünür.",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/tickets.blade.php"
         ]
     },
     {
@@ -1811,6 +1883,20 @@
         ]
     },
     {
+        "key": "Sırada",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/tickets.blade.php"
+        ]
+    },
+    {
+        "key": "Takvime ekle",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/tickets.blade.php"
+        ]
+    },
+    {
         "key": "Tamamlama sertifikası",
         "area": "Site sayfaları",
         "files": [
@@ -2129,6 +2215,13 @@
         ]
     },
     {
+        "key": "Yer açıldı! :t'e kadar satın alın",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/tickets.blade.php"
+        ]
+    },
+    {
         "key": "Yer teklif edildi",
         "area": "Sistem mesajları",
         "files": [
@@ -2239,6 +2332,13 @@
         "area": "Hata sayfaları",
         "files": [
             "resources/views/errors/429.blade.php"
+        ]
+    },
+    {
+        "key": "Çık",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/tickets.blade.php"
         ]
     },
     {

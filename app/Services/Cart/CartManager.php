@@ -133,10 +133,10 @@ class CartManager
         if ($session->status !== EventSessionStatus::Scheduled || $session->starts_at->isPast() || $session->course->status !== CourseStatus::Published) {
             throw new InvalidArgumentException(__('Bu etkinlik oturumu satışta değil.'));
         }
-        if (feature('event_capacity') && $session->remainingCapacity() === 0) {
+        $user = auth()->user();
+        if (feature('event_capacity') && app(\App\Services\Events\WaitlistService::class)->sellableFor($session, $user) === 0) {
             throw new InvalidArgumentException(__('Bu oturumun kontenjanı doldu.'));
         }
-        $user = auth()->user();
         if ($user && $session->tickets()->where('user_id', $user->id)->where('status', '!=', 'cancelled')->exists()) {
             throw new InvalidArgumentException(__('Bu oturum için zaten biletiniz var.'));
         }

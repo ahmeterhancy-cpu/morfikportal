@@ -3,6 +3,7 @@
 use App\Http\Controllers\Admin\CourseController;
 use App\Http\Controllers\Admin\CurriculumController;
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\EventSessionController;
 use App\Http\Controllers\Admin\QuizController;
 use Illuminate\Support\Facades\Route;
 
@@ -42,6 +43,21 @@ Route::middleware(['web', 'auth', 'verified', 'role:yonetici|egitmen|asistan'])-
         Route::post('/sinavlar/{quiz}/sorular', [QuizController::class, 'storeQuestion'])->name('question.store');
         Route::delete('/sorular/{question}', [QuizController::class, 'destroyQuestion'])->name('question.destroy');
     });
+
+    // Etkinlik oturumları, katılımcılar, yoklama
+    Route::get('etkinlikler/{course}/oturumlar', [EventSessionController::class, 'index'])->name('events.sessions');
+    Route::post('etkinlikler/{course}/oturumlar', [EventSessionController::class, 'store'])->name('events.sessions.store');
+    Route::prefix('oturumlar/{session}')->name('sessions.')->group(function () {
+        Route::get('/', [EventSessionController::class, 'show'])->name('show');
+        Route::put('/', [EventSessionController::class, 'update'])->name('update');
+        Route::delete('/', [EventSessionController::class, 'destroy'])->name('destroy');
+        Route::get('/katilimcilar.csv', [EventSessionController::class, 'export'])->name('export');
+    });
+    Route::post('biletler/{ticket}/giris', [EventSessionController::class, 'checkIn'])->name('tickets.checkin');
+    Route::delete('biletler/{ticket}/giris', [EventSessionController::class, 'undoCheckIn'])->name('tickets.undo');
+    Route::post('biletler/{ticket}/iptal', [EventSessionController::class, 'cancelTicket'])->name('tickets.cancel');
+    Route::get('bilet/{code}', [EventSessionController::class, 'lookup'])->name('tickets.lookup');
+    Route::post('bilet/{code}/giris', [EventSessionController::class, 'lookupCheckIn'])->name('tickets.lookup.checkin');
 
     // Ders eki indirme: private disk, imzalı olmayan ama yetki denetimli
     Route::get('/ekler/{attachment}', [CurriculumController::class, 'download'])->name('attachment.download');

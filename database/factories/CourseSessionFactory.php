@@ -19,6 +19,7 @@ class CourseSessionFactory extends Factory
             'venue' => 'Lefkoşa',
             'capacity' => 20,
             'status' => 'scheduled',
+            'waitlist_enabled' => true,
         ];
     }
 }

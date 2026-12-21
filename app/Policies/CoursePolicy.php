@@ -27,4 +27,10 @@ class CoursePolicy
     {
         return $user->hasRole('yonetici');
     }
+
+    /** Yoklama ve katılımcı listesi: yönetici ve asistan her etkinlikte, eğitmen kendi etkinliğinde. */
+    public function attend(User $user, Course $course): bool
+    {
+        return $user->hasAnyRole(['yonetici', 'asistan']) || ($user->hasRole('egitmen') && $course->instructor_id === $user->id);
+    }
 }

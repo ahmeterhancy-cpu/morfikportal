@@ -52,8 +52,17 @@ Route::middleware(['auth', 'verified'])->prefix('panel')->group(function () {
     Route::post('/dersler/{lesson}/tamamla', [\App\Http\Controllers\Panel\LearningController::class, 'complete'])->name('panel.lesson.complete');
     Route::post('/dersler/{lesson}/konum', [\App\Http\Controllers\Panel\LearningController::class, 'position'])->middleware('throttle:120,1')->name('panel.lesson.position');
     Route::post('/sinavlar/{quiz}', [\App\Http\Controllers\Panel\LearningController::class, 'quiz'])->middleware('throttle:30,1')->name('panel.quiz');
+    Route::get('/biletlerim', [\App\Http\Controllers\Panel\TicketController::class, 'index'])->middleware('feature:event_capacity')->name('panel.tickets');
+    Route::get('/biletlerim/{ticket}/qr.svg', [\App\Http\Controllers\Panel\TicketController::class, 'qr'])->name('panel.tickets.qr');
+    Route::get('/biletlerim/{ticket}/takvim.ics', [\App\Http\Controllers\Panel\TicketController::class, 'calendar'])->name('panel.tickets.ics');
     Route::get('/siparislerim', [\App\Http\Controllers\Panel\OrderController::class, 'index'])->name('panel.orders');
     Route::post('/hesabim/izinler', [\App\Http\Controllers\Panel\AccountController::class, 'consents'])->name('panel.consents');
+});
+
+// Bekleme listesi (giriş + doğrulanmış e-posta)
+Route::middleware(['auth', 'verified', 'feature:event_capacity'])->group(function () {
+    Route::post('/etkinlikler/oturum/{session}/bekleme-listesi', [\App\Http\Controllers\Site\WaitlistController::class, 'join'])->middleware('throttle:10,1')->name('waitlist.join');
+    Route::delete('/etkinlikler/oturum/{session}/bekleme-listesi', [\App\Http\Controllers\Site\WaitlistController::class, 'leave'])->name('waitlist.leave');
 });
 
 // Sepet (misafir de kullanabilir)
