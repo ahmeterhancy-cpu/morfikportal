@@ -2,8 +2,8 @@
     @if (session('status'))<x-ui.alert tone="success" class="mb-4">{{ session('status') }}</x-ui.alert>@endif
     <form method="GET" class="grid gap-3 sm:grid-cols-6">
         <div class="sm:col-span-2"><x-ui.input name="q" :value="$f['q'] ?? ''" :placeholder="__('Sipariş no, ad, e-posta')" aria-label="{{ __('Ara') }}" /></div>
-        <x-ui.select name="durum" :value="$f['durum'] ?? ''" :options="\App\Enums\OrderStatus::options()" :placeholder="__('Tüm durumlar')" />
-        <x-ui.select name="yontem" :value="$f['yontem'] ?? ''" :options="\App\Enums\PaymentMethod::options()" :placeholder="__('Tüm yöntemler')" />
+        <x-ui.select name="durum" aria-label="{{ __('Durum') }}" :value="$f['durum'] ?? ''" :options="\App\Enums\OrderStatus::options()" :placeholder="__('Tüm durumlar')" />
+        <x-ui.select name="yontem" aria-label="{{ __('Yöntem') }}" :value="$f['yontem'] ?? ''" :options="\App\Enums\PaymentMethod::options()" :placeholder="__('Tüm yöntemler')" />
         <x-ui.input name="baslangic" type="date" :value="$f['baslangic'] ?? ''" aria-label="{{ __('Başlangıç') }}" /><x-ui.input name="bitis" type="date" :value="$f['bitis'] ?? ''" aria-label="{{ __('Bitiş') }}" />
         <div class="flex gap-2 sm:col-span-6"><x-ui.button type="submit" variant="secondary">{{ __('Filtrele') }}</x-ui.button><x-ui.button :href="route('admin.orders.export', $f)" variant="ghost">{{ __('CSV indir') }}</x-ui.button></div>
     </form>

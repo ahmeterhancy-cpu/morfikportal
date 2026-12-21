@@ -5,8 +5,8 @@
 
         <form method="GET" class="mt-6 grid gap-3 md:grid-cols-4">
             <div class="md:col-span-2"><x-ui.input name="q" :value="$filters['q']" placeholder="{{ __('Eğitim ara…') }}" aria-label="{{ __('Ara') }}" /></div>
-            <x-ui.select name="kategori" :options="$categories->pluck('name', 'slug')->all()" :value="$filters['kategori']" :placeholder="__('Tüm kategoriler')" />
-            <x-ui.select name="sirala" :value="$filters['sirala']" :options="['yeni' => __('En yeni'), 'fiyat-artan' => __('Fiyat: düşükten yükseğe'), 'fiyat-azalan' => __('Fiyat: yüksekten düşüğe')]" />
+            <x-ui.select name="kategori" aria-label="{{ __('Kategori') }}" :options="$categories->pluck('name', 'slug')->all()" :value="$filters['kategori']" :placeholder="__('Tüm kategoriler')" />
+            <x-ui.select name="sirala" aria-label="{{ __('Sırala') }}" :value="$filters['sirala']" :options="['yeni' => __('En yeni'), 'fiyat-artan' => __('Fiyat: düşükten yükseğe'), 'fiyat-azalan' => __('Fiyat: yüksekten düşüğe')]" />
             <div class="md:col-span-4 flex gap-2"><x-ui.button type="submit">{{ __('Filtrele') }}</x-ui.button>@if ($filters['q'] || $filters['kategori'])<x-ui.button :href="url('/egitimler')" variant="ghost">{{ __('Temizle') }}</x-ui.button>@endif</div>
         </form>
 

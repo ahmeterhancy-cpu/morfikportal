@@ -36,6 +36,9 @@ class AppServiceProvider extends ServiceProvider
     {
         Carbon::setLocale(config('app.locale'));
 
+        // N+1 sorguları geliştirme ve testte hata verir (canlıda sessiz)
+        \Illuminate\Database\Eloquent\Model::preventLazyLoading(! $this->app->isProduction());
+
         Password::defaults(fn () => Password::min(8)->letters()->numbers());
 
         // Polimorfik satın alınabilirler: tabloda sınıf adı yerine kısa takma ad

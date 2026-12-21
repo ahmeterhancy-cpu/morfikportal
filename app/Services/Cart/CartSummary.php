@@ -27,7 +27,10 @@ final class CartSummary
             return new self(collect(), 0, 0, 0, null, null);
         }
 
-        $lines = $cart->items()->get()->map(function ($item) {
+        $items = $cart->items()->get();
+        $items->load(['purchasable' => fn ($q) => $q->morphWith([CourseSession::class => ['course']])]);
+
+        $lines = $items->map(function ($item) {
             $model = $item->purchasable;
             if (! $model) {
                 return null;

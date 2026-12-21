@@ -80,6 +80,7 @@ class CatalogController extends Controller
 
         $sessions = $course->sessions()->where('status', '!=', EventSessionStatus::Cancelled->value)
             ->where('starts_at', '>=', now())->orderBy('starts_at')->get();
+        $sessions->each->setRelation('course', $course); // N+1 önleme
 
         return view('site.events.show', ['course' => $course, 'sessions' => $sessions]);
     }

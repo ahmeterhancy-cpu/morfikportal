@@ -1,7 +1,7 @@
 <x-layouts.admin :title="__('Site Metinleri')">
     @if (session('status'))<x-ui.alert tone="success" class="mb-4">{{ session('status') }}</x-ui.alert>@endif
     <p class="mb-4 max-w-2xl text-sm text-muted">{{ __('Sitedeki sabit metinleri buradan değiştirebilirsiniz. Alanı boşaltıp kaydederseniz varsayılan metne dönülür.') }}</p>
-    <form method="GET" class="mb-5 flex flex-wrap gap-2"><div class="w-64"><x-ui.input name="q" :value="$q" :placeholder="__('Metin ara…')" aria-label="{{ __('Ara') }}" /></div><div class="w-56"><x-ui.select name="bolum" :value="$area" :options="$areas->mapWithKeys(fn ($a) => [$a => $a])->all()" :placeholder="__('Tüm bölümler')" /></div><x-ui.button type="submit" variant="secondary">{{ __('Filtrele') }}</x-ui.button></form>
+    <form method="GET" class="mb-5 flex flex-wrap gap-2"><div class="w-64"><x-ui.input name="q" :value="$q" :placeholder="__('Metin ara…')" aria-label="{{ __('Ara') }}" /></div><div class="w-56"><x-ui.select name="bolum" aria-label="{{ __('Bölüm') }}" :value="$area" :options="$areas->mapWithKeys(fn ($a) => [$a => $a])->all()" :placeholder="__('Tüm bölümler')" /></div><x-ui.button type="submit" variant="secondary">{{ __('Filtrele') }}</x-ui.button></form>
     <div class="max-w-4xl space-y-3">
         @forelse ($items as $item)
             <x-ui.card padding="p-4"><p class="text-xs text-muted">{{ $item['area'] }}</p>

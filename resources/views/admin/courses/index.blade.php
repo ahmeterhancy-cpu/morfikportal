@@ -5,7 +5,7 @@
     <div class="flex flex-wrap items-center justify-between gap-3">
         <form method="GET" class="flex flex-wrap gap-2">
             <div class="w-56"><x-ui.input name="q" :value="$filters['q'] ?? ''" :placeholder="__('Ara…')" aria-label="{{ __('Ara') }}" /></div>
-            <div class="w-40"><x-ui.select name="durum" :value="$filters['durum'] ?? ''" :options="\App\Enums\CourseStatus::options()" :placeholder="__('Tüm durumlar')" /></div>
+            <div class="w-40"><x-ui.select name="durum" aria-label="{{ __('Durum') }}" :value="$filters['durum'] ?? ''" :options="\App\Enums\CourseStatus::options()" :placeholder="__('Tüm durumlar')" /></div>
             <x-ui.button type="submit" variant="secondary">{{ __('Filtrele') }}</x-ui.button>
         </form>
         @can('create', App\Models\Course::class)<x-ui.button :href="route('admin.'.$base.'.create')">{{ $isOnline ? __('Yeni kurs') : __('Yeni etkinlik') }}</x-ui.button>@endcan

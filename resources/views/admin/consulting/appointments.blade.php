@@ -1,6 +1,6 @@
 <x-layouts.admin :title="__('Danışmanlık')">
     @include('admin.consulting._tabs', ['tab' => 'randevular'])
-    <form method="GET" class="mb-4 flex gap-2"><div class="w-48"><x-ui.select name="durum" :value="$durum" :options="\App\Enums\AppointmentStatus::options()" :placeholder="__('Tüm durumlar')" onchange="this.form.submit()" /></div></form>
+    <form method="GET" class="mb-4 flex gap-2"><div class="w-48"><x-ui.select name="durum" aria-label="{{ __('Durum') }}" :value="$durum" :options="\App\Enums\AppointmentStatus::options()" :placeholder="__('Tüm durumlar')" onchange="this.form.submit()" /></div></form>
     <div class="space-y-3">
         @forelse ($appointments as $a)
             <x-ui.card padding="p-4" class="space-y-3">

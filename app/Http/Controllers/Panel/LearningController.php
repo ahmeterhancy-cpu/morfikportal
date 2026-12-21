@@ -33,7 +33,7 @@ class LearningController extends Controller
     public function watch(Request $request, string $slug, VideoManager $video)
     {
         $user = $request->user();
-        $course = Course::published()->where('slug', $slug)->where('type', 'online')->with(['sections.lessons' => fn ($l) => $l->orderBy('sort_order'), 'quizzes.questions.options', 'lessons'])->firstOrFail();
+        $course = Course::published()->where('slug', $slug)->where('type', 'online')->with(['sections.lessons' => fn ($l) => $l->orderBy('sort_order'), 'quizzes.questions.options', 'lessons.attachments'])->firstOrFail();
         abort_unless($this->access->canAccess($user, $course), 403);
 
         $done = LessonProgress::where('user_id', $user->id)->whereNotNull('completed_at')->pluck('lesson_id')->all();

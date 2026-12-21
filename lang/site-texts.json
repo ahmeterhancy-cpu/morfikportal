@@ -1340,6 +1340,13 @@
         ]
     },
     {
+        "key": "Kategori",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/courses/index.blade.php"
+        ]
+    },
+    {
         "key": "Kaydet",
         "area": "Üst menü ve alt bilgi",
         "files": [
@@ -2403,6 +2410,13 @@
         ]
     },
     {
+        "key": "Sırala",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/courses/index.blade.php"
+        ]
+    },
+    {
         "key": "Takvime ekle",
         "area": "Öğrenci paneli",
         "files": [
@@ -2937,6 +2951,13 @@
         "area": "Hata sayfaları",
         "files": [
             "resources/views/errors/429.blade.php"
+        ]
+    },
+    {
+        "key": "Çok fazla istek. Lütfen bir dakika sonra tekrar deneyin.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Http/Middleware/ThrottleAuthEndpoints.php"
         ]
     },
     {

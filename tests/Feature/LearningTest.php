@@ -101,6 +101,7 @@ it('sınav: yanlış cevap geçmez ve tamamlamayı engeller; doğru cevap geçer
         $q = $quiz->questions()->create(['body' => $body, 'sort_order' => $i]);
         $q->options()->createMany([['body' => 'Doğru', 'is_correct' => true], ['body' => 'Yanlış', 'is_correct' => false]]);
     }
+    $quiz->load('questions.options');
     $this->actingAs($this->user);
     foreach ($this->lessons as $lesson) {
         $this->postJson('/panel/dersler/'.$lesson->id.'/tamamla');

@@ -55,7 +55,7 @@ class CompleteOrder
 
             $order->update(['status' => OrderStatus::Paid, 'paid_at' => now(), 'expires_at' => null]);
 
-            foreach ($order->items()->get() as $item) {
+            foreach ($order->items()->with('purchasable')->get() as $item) {
                 $this->deliver($order, $item);
             }
 
@@ -105,7 +105,7 @@ class CompleteOrder
 
     private function grantTicket(Order $order, CourseSession $session, OrderItem $item): void
     {
-        $session = CourseSession::whereKey($session->id)->lockForUpdate()->first();
+        $session = CourseSession::with('course')->whereKey($session->id)->lockForUpdate()->first();
 
         // Ödeme sırasında kontenjan dolmuşsa bilet yine verilir ama yönetime işaretlenir (iade/yeni oturum kararı elle).
         if (feature('event_capacity') && $session->remainingCapacity() === 0) {

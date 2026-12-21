@@ -26,6 +26,9 @@ $app = Application::configure(basePath: dirname(__DIR__))
             'verified' => \Illuminate\Auth\Middleware\EnsureEmailIsVerified::class,
         ]);
 
+        // Kayıt/parola sıfırlama istek sınırı
+        $middleware->web(append: [\App\Http\Middleware\ThrottleAuthEndpoints::class]);
+
         // Güvenlik başlıkları (tüm yanıtlar)
         $middleware->append(\App\Http\Middleware\SecurityHeaders::class);
 

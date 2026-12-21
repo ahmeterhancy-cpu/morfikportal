@@ -1,6 +1,6 @@
 <x-layouts.admin :title="__('Yorumlar')">
     @if (session('status'))<x-ui.alert tone="success" class="mb-4">{{ session('status') }}</x-ui.alert>@endif
-    <form method="GET" class="mb-4 w-48"><x-ui.select name="durum" :value="$durum" :options="\App\Enums\ReviewStatus::options()" onchange="this.form.submit()" /></form>
+    <form method="GET" class="mb-4 w-48"><x-ui.select name="durum" aria-label="{{ __('Durum') }}" :value="$durum" :options="\App\Enums\ReviewStatus::options()" onchange="this.form.submit()" /></form>
     <div class="max-w-3xl space-y-3">
         @forelse ($reviews as $r)
             <x-ui.card padding="p-4" class="space-y-2"><div class="flex flex-wrap items-center justify-between gap-2"><p class="font-medium">{{ $r->user->name }} <span class="text-sm font-normal text-muted">· {{ $r->course->title }}</span></p><span class="text-accent">{{ str_repeat('★', $r->rating) }}</span></div><p class="text-[0.95rem]">{{ $r->body }}</p>

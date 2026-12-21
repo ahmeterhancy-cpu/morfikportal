@@ -34,6 +34,13 @@ return [
         'membership_page' => (bool) env('MEMBERSHIP_PAGE', true), // /uyelik sayfası
     ],
 
+    // İçerik güvenliği politikası (SecurityHeaders). Tiko alan adları docs/06 doğrulanınca eklenir.
+    'csp' => [
+        'enabled' => (bool) env('CSP_ENABLED', true),
+        'frame_src' => array_filter(array_map('trim', explode(',', (string) env('CSP_EXTRA_FRAME', '')))),
+        'form_action' => array_filter(array_map('trim', explode(',', (string) env('CSP_EXTRA_FORM', '')))),
+    ],
+
     'currency' => [
         'code' => 'TRY',
         'symbol' => '₺',

@@ -1,5 +1,5 @@
 @props(['name', 'label' => null, 'options' => [], 'placeholder' => null])
-@php($id = $attributes->get('id', $name))
+@php($id = $attributes->get('id', \Illuminate\Support\Str::slug(str_replace(['[', ']'], '-', $name)).'-'.substr(md5(uniqid('', true)), 0, 6)))
 <div class="w-full">
     @if ($label)<x-ui.label for="{{ $id }}">{{ $label }}</x-ui.label>@endif
     <select id="{{ $id }}" name="{{ $name }}"

@@ -84,7 +84,7 @@
     <x-site.consent />
 
     @if (strlen($wa) >= 10)
-        <a href="{{ wa_link($wa) }}" target="_blank" rel="noopener" class="fixed bottom-20 right-4 z-30 grid size-12 place-items-center rounded-full bg-[#1f8f4a] text-white shadow-pop lg:bottom-6 lg:right-6" aria-label="{{ __('WhatsApp ile yazın') }}">
+        <a href="{{ wa_link($wa) }}" target="_blank" rel="noopener" class="fixed bottom-20 right-4 z-30 grid size-12 place-items-center rounded-full bg-[#187a3d] text-white shadow-pop lg:bottom-6 lg:right-6" aria-label="{{ __('WhatsApp ile yazın') }}">
             <x-layouts.icon name="whatsapp" class="size-6" />
         </a>
     @endif

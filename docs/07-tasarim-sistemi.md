@@ -21,8 +21,8 @@ Kaynak: `resources/css/app.css` › `@theme`. Canlı örnek: yerelde `/_tasarim`
 | Metin | `ink #14181f`, `muted #596270` |
 | Kenarlık | `line #e1e4e9`, `line-strong #c7ccd4` |
 | Marka (derin yeşil) | `brand #1f4d43`, `brand-700 #173b33`, `brand-100 #d5e4df`, `brand-50 #eaf1ee` |
-| Vurgu (turuncu, az kullan) | `accent #c0601f`, `accent-700 #9c4c15`, `accent-50 #fbefe5` |
-| Durum | success `#2b7a4b`, warning `#a8700f`, danger `#b42318` (+ `-50` zeminler) |
+| Vurgu (turuncu, az kullan) | `accent #a4501a`, `accent-700 #853f12`, `accent-50 #fbefe5` |
+| Durum | success `#276f44`, warning `#8a5b0b`, danger `#b42318` (+ `-50` zeminler) |
 | Yazı | Başlık ve gövde: sistem sans (650 ağırlık, dar harf aralığı). Dış font yok (KVKK ve hız). |
 | Köşe | sm 4, md 8, lg 12 px; hap yok |
 | Gölge | `shadow-card`, `shadow-pop` |
