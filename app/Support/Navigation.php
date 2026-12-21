@@ -90,6 +90,7 @@ final class Navigation
             ['label' => __('Ana Sayfa Blokları'), 'url' => '/yonetim/ana-sayfa', 'match' => 'yonetim/ana-sayfa*', 'group' => __('Site'), 'roles' => $admin],
             ['label' => __('Sayfalar'), 'url' => '/yonetim/sayfalar', 'match' => 'yonetim/sayfalar*', 'group' => __('Site'), 'roles' => $admin],
             ['label' => __('Site Metinleri'), 'url' => '/yonetim/site-metinleri', 'match' => 'yonetim/site-metinleri*', 'group' => __('Site'), 'roles' => $admin],
+            ['label' => __('Mesajlar'), 'url' => '/yonetim/mesajlar', 'match' => 'yonetim/mesajlar*', 'group' => __('Site'), 'roles' => [Role::Admin, Role::Assistant]],
             ['label' => __('Raporlar'), 'url' => '/yonetim/raporlar', 'match' => 'yonetim/raporlar*', 'group' => __('Site'), 'roles' => $admin],
             ['label' => __('Ayarlar'), 'url' => '/yonetim/ayarlar', 'match' => 'yonetim/ayarlar*', 'group' => __('Site'), 'roles' => $admin],
         ];

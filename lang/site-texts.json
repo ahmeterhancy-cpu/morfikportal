@@ -1478,6 +1478,13 @@
         ]
     },
     {
+        "key": "Mesajlar",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Support/Navigation.php"
+        ]
+    },
+    {
         "key": "Mesajınız",
         "area": "Site sayfaları",
         "files": [

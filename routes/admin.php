@@ -3,6 +3,14 @@
 use App\Http\Controllers\Admin\CertificateController;
 use App\Http\Controllers\Admin\ConsultingController;
 use App\Http\Controllers\Admin\CouponController;
+use App\Http\Controllers\Admin\HomeBlockController;
+use App\Http\Controllers\Admin\MessageController;
+use App\Http\Controllers\Admin\OrderController;
+use App\Http\Controllers\Admin\PageController;
+use App\Http\Controllers\Admin\ReportController;
+use App\Http\Controllers\Admin\SettingsController;
+use App\Http\Controllers\Admin\StudentController;
+use App\Http\Controllers\Admin\TextController;
 use App\Http\Controllers\Admin\ModerationController;
 use App\Http\Controllers\Admin\PlanController;
 use App\Http\Controllers\Admin\CourseController;
@@ -105,6 +113,39 @@ Route::middleware(['web', 'auth', 'verified', 'role:yonetici|egitmen|asistan'])-
     Route::get('sorular', [ModerationController::class, 'questions'])->name('questions');
     Route::put('sorular/{question}', [ModerationController::class, 'updateQuestion'])->name('questions.update');
     Route::post('sorular/{question}/yanit', [ModerationController::class, 'answer'])->name('questions.answer');
+
+    // Siparişler, öğrenciler, site yönetimi (yalnız yönetici; denetleyicilerde de kontrol edilir)
+    Route::prefix('siparisler')->name('orders.')->group(function () {
+        Route::get('/', [OrderController::class, 'index'])->name('index');
+        Route::get('/disa-aktar', [OrderController::class, 'export'])->name('export');
+        Route::get('/dekont/{transfer}', [OrderController::class, 'receipt'])->name('receipt');
+        Route::get('/{order}', [OrderController::class, 'show'])->name('show');
+        Route::post('/{order}/onayla', [OrderController::class, 'approve'])->name('approve');
+        Route::post('/{order}/reddet', [OrderController::class, 'reject'])->name('reject');
+        Route::post('/{order}/iptal', [OrderController::class, 'cancel'])->name('cancel');
+        Route::post('/{order}/iade', [OrderController::class, 'refund'])->name('refund');
+    });
+    Route::prefix('ogrenciler')->name('students.')->group(function () {
+        Route::get('/', [StudentController::class, 'index'])->name('index');
+        Route::get('/disa-aktar', [StudentController::class, 'export'])->name('export');
+        Route::get('/{student}', [StudentController::class, 'show'])->name('show');
+        Route::post('/{student}/erisim', [StudentController::class, 'grant'])->name('grant');
+        Route::delete('/{student}/erisim/{enrollment}', [StudentController::class, 'revoke'])->name('revoke');
+    });
+    Route::get('ana-sayfa', [HomeBlockController::class, 'index'])->name('home-blocks');
+    Route::put('ana-sayfa/{block}', [HomeBlockController::class, 'update'])->name('home-blocks.update');
+    Route::post('ana-sayfa/{block}/tasi', [HomeBlockController::class, 'move'])->name('home-blocks.move');
+    Route::get('sayfalar', [PageController::class, 'index'])->name('pages');
+    Route::get('sayfalar/{page}', [PageController::class, 'edit'])->name('pages.edit');
+    Route::put('sayfalar/{page}', [PageController::class, 'update'])->name('pages.update');
+    Route::get('site-metinleri', [TextController::class, 'index'])->name('texts');
+    Route::post('site-metinleri', [TextController::class, 'update'])->name('texts.update');
+    Route::get('raporlar', [ReportController::class, 'index'])->name('reports');
+    Route::get('ayarlar', [SettingsController::class, 'edit'])->name('settings');
+    Route::put('ayarlar', [SettingsController::class, 'update'])->name('settings.update');
+    Route::get('mesajlar', [MessageController::class, 'index'])->name('messages');
+    Route::put('mesajlar/{message}', [MessageController::class, 'update'])->name('messages.update');
+    Route::get('mesajlar/aboneler.csv', [MessageController::class, 'exportSubscribers'])->name('subscribers.export');
 
     // Ders eki indirme: private disk, imzalı olmayan ama yetki denetimli
     Route::get('/ekler/{attachment}', [CurriculumController::class, 'download'])->name('attachment.download');

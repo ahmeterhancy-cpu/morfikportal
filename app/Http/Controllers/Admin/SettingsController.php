@@ -1,0 +1,54 @@
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use App\Http\Controllers\Controller;
+use App\Support\Settings;
+use Illuminate\Http\Request;
+
+/** Yönetim › Ayarlar. Gizli anahtarlar (Tiko, Zoom, WhatsApp, video) burada DEĞİL, yalnız .env'dedir. */
+class SettingsController extends Controller
+{
+    public function edit(Request $request)
+    {
+        abort_unless($request->user()->hasRole('yonetici'), 403);
+
+        return view('admin.settings', ['accounts' => array_pad(array_values((array) setting('payment.bank_accounts', [])), 3, ['bank' => '', 'holder' => '', 'iban' => ''])]);
+    }
+
+    public function update(Request $request, Settings $settings)
+    {
+        abort_unless($request->user()->hasRole('yonetici'), 403);
+
+        $v = $request->validate([
+            'site.name' => ['required', 'string', 'max:120'], 'site.tagline' => ['nullable', 'string', 'max:200'],
+            'company.title' => ['required', 'string', 'max:200'], 'company.tax_office' => ['nullable', 'string', 'max:120'], 'company.tax_number' => ['nullable', 'string', 'max:30'],
+            'contact.phone' => ['nullable', 'string', 'max:40'], 'contact.email' => ['nullable', 'email', 'max:190'], 'contact.address' => ['nullable', 'string', 'max:500'], 'contact.whatsapp' => ['nullable', 'string', 'max:40'],
+            'social.instagram' => ['nullable', 'url'], 'social.youtube' => ['nullable', 'url'], 'social.x' => ['nullable', 'url'], 'social.facebook' => ['nullable', 'url'],
+            'payment.bank_transfer_expiry_days' => ['required', 'integer', 'between:1,30'],
+            'bank' => ['nullable', 'array', 'max:6'], 'bank.*.bank' => ['nullable', 'string', 'max:100'], 'bank.*.holder' => ['nullable', 'string', 'max:150'], 'bank.*.iban' => ['nullable', 'string', 'max:40'],
+            'appointments.cancel_hours' => ['required', 'integer', 'between:0,168'], 'appointments.reminder_hours' => ['required', 'integer', 'between:1,168'],
+            'appointments.link_visible_minutes' => ['required', 'integer', 'between:0,120'], 'appointments.min_lead_hours' => ['required', 'integer', 'between:0,168'],
+            'appointments.default_meeting_url' => ['nullable', 'url'],
+            'analytics.ga4_id' => ['nullable', 'regex:/^G-[A-Z0-9]+$/'], 'analytics.meta_pixel_id' => ['nullable', 'regex:/^\d{5,20}$/'],
+        ], [], ['site.name' => 'site adı', 'company.title' => 'şirket unvanı', 'analytics.ga4_id' => 'GA4 kimliği', 'analytics.meta_pixel_id' => 'Meta Pixel kimliği']);
+
+        foreach ($v as $group => $values) {
+            if (! is_array($values) || $group === 'bank') {
+                continue;
+            }
+            foreach ($values as $key => $value) {
+                $settings->set("{$group}.{$key}", is_numeric($value) && ! in_array($key, ['phone', 'whatsapp', 'tax_number', 'meta_pixel_id'], true) ? (int) $value : ($value === '' ? null : $value));
+            }
+        }
+
+        $settings->set('payment.bank_accounts', collect($v['bank'] ?? [])->filter(fn ($a) => filled($a['iban'] ?? null))->map(fn ($a) => ['bank' => $a['bank'] ?? '', 'holder' => $a['holder'] ?? '', 'iban' => strtoupper(preg_replace('/\s+/', ' ', trim($a['iban'])))])->values()->all());
+        $settings->set('payment.card_enabled', $request->boolean('payment_card_enabled'));
+        $settings->set('payment.bank_transfer_enabled', $request->boolean('payment_bank_transfer_enabled'));
+        foreach (['certificates', 'appointments', 'event_capacity', 'membership_page'] as $feature) {
+            $settings->set("features.{$feature}", $request->boolean("features_{$feature}"));
+        }
+
+        return back()->with('status', __('Ayarlar kaydedildi.'));
+    }
+}
