@@ -1,9 +1,138 @@
 [
     {
+        "key": "Abonelik Planları",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Support/Navigation.php"
+        ]
+    },
+    {
+        "key": "Aboneliğim",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Support/Navigation.php"
+        ]
+    },
+    {
+        "key": "Alt sekmeler",
+        "area": "Üst menü ve alt bilgi",
+        "files": [
+            "resources/views/components/layouts/panel.blade.php",
+            "resources/views/components/layouts/site.blade.php"
+        ]
+    },
+    {
+        "key": "Ana Sayfa Blokları",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Support/Navigation.php"
+        ]
+    },
+    {
+        "key": "Ana menü",
+        "area": "Üst menü ve alt bilgi",
+        "files": [
+            "resources/views/components/layouts/site.blade.php"
+        ]
+    },
+    {
+        "key": "Ana sayfa",
+        "area": "Ortak öğeler",
+        "files": [
+            "resources/views/components/ui/breadcrumb.blade.php",
+            "resources/views/welcome.blade.php",
+            "app/Support/Navigation.php"
+        ]
+    },
+    {
+        "key": "Ana sayfaya dön",
+        "area": "Hata sayfaları",
+        "files": [
+            "resources/views/errors/layout.blade.php"
+        ]
+    },
+    {
+        "key": "Aradığınız sayfa taşınmış ya da hiç var olmamış olabilir.",
+        "area": "Hata sayfaları",
+        "files": [
+            "resources/views/errors/404.blade.php"
+        ]
+    },
+    {
         "key": "Asistan",
         "area": "Sistem mesajları",
         "files": [
             "app/Enums/Role.php"
+        ]
+    },
+    {
+        "key": "Ayarlar",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Support/Navigation.php"
+        ]
+    },
+    {
+        "key": "Bakım çalışması",
+        "area": "Hata sayfaları",
+        "files": [
+            "resources/views/errors/503.blade.php"
+        ]
+    },
+    {
+        "key": "Biletlerim",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Support/Navigation.php"
+        ]
+    },
+    {
+        "key": "Bir şeyler ters gitti",
+        "area": "Hata sayfaları",
+        "files": [
+            "resources/views/errors/500.blade.php"
+        ]
+    },
+    {
+        "key": "Bu sayfaya erişim yetkiniz yok",
+        "area": "Hata sayfaları",
+        "files": [
+            "resources/views/errors/403.blade.php"
+        ]
+    },
+    {
+        "key": "Danışmanlık",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Support/Navigation.php"
+        ]
+    },
+    {
+        "key": "Etkinlikler",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Support/Navigation.php"
+        ]
+    },
+    {
+        "key": "Eğitim platformu",
+        "area": "Diğer",
+        "files": [
+            "resources/views/welcome.blade.php"
+        ]
+    },
+    {
+        "key": "Eğitimler",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Support/Navigation.php"
+        ]
+    },
+    {
+        "key": "Eğitimlerim",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Support/Navigation.php"
         ]
     },
     {
@@ -14,10 +143,356 @@
         ]
     },
     {
+        "key": "Genel",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Support/Navigation.php"
+        ]
+    },
+    {
+        "key": "Giriş",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Support/Navigation.php"
+        ]
+    },
+    {
+        "key": "Giriş yap",
+        "area": "Üst menü ve alt bilgi",
+        "files": [
+            "resources/views/components/layouts/site.blade.php"
+        ]
+    },
+    {
+        "key": "Gizlilik Politikası",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Support/Navigation.php"
+        ]
+    },
+    {
+        "key": "Gösterge Paneli",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Support/Navigation.php"
+        ]
+    },
+    {
+        "key": "Hakkımızda",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Support/Navigation.php"
+        ]
+    },
+    {
+        "key": "Hesabım",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Support/Navigation.php"
+        ]
+    },
+    {
+        "key": "Hesabınızın bu sayfayı görme yetkisi bulunmuyor.",
+        "area": "Hata sayfaları",
+        "files": [
+            "resources/views/errors/403.blade.php"
+        ]
+    },
+    {
+        "key": "KVKK Aydınlatma Metni",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Support/Navigation.php"
+        ]
+    },
+    {
+        "key": "Kapat",
+        "area": "Ortak öğeler",
+        "files": [
+            "resources/views/components/ui/modal.blade.php"
+        ]
+    },
+    {
+        "key": "Kayıt ol",
+        "area": "Üst menü ve alt bilgi",
+        "files": [
+            "resources/views/components/layouts/site.blade.php"
+        ]
+    },
+    {
+        "key": "Keşfet",
+        "area": "Üst menü ve alt bilgi",
+        "files": [
+            "resources/views/components/layouts/site.blade.php"
+        ]
+    },
+    {
+        "key": "Kitaplar",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Support/Navigation.php"
+        ]
+    },
+    {
+        "key": "Kuponlar",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Support/Navigation.php"
+        ]
+    },
+    {
+        "key": "Kurslar",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Support/Navigation.php"
+        ]
+    },
+    {
+        "key": "Kısa bir süre bekleyip tekrar deneyin.",
+        "area": "Hata sayfaları",
+        "files": [
+            "resources/views/errors/429.blade.php"
+        ]
+    },
+    {
+        "key": "Kısa süre sonra yeniden yayında olacağız.",
+        "area": "Hata sayfaları",
+        "files": [
+            "resources/views/errors/503.blade.php"
+        ]
+    },
+    {
+        "key": "Menü",
+        "area": "Üst menü ve alt bilgi",
+        "files": [
+            "resources/views/components/layouts/site.blade.php"
+        ]
+    },
+    {
+        "key": "Mesafeli Satış Sözleşmesi",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Support/Navigation.php"
+        ]
+    },
+    {
+        "key": "Mobil menü",
+        "area": "Üst menü ve alt bilgi",
+        "files": [
+            "resources/views/components/layouts/site.blade.php"
+        ]
+    },
+    {
+        "key": "Online kurslar, yüz yüze etkinlikler ve bireysel danışmanlık Morfik Portal’da buluşuyor.",
+        "area": "Diğer",
+        "files": [
+            "resources/views/welcome.blade.php"
+        ]
+    },
+    {
+        "key": "Online kurslar, yüz yüze etkinlikler ve bireysel danışmanlık.",
+        "area": "Üst menü ve alt bilgi",
+        "files": [
+            "resources/views/components/layouts/site.blade.php"
+        ]
+    },
+    {
+        "key": "Oturum süresi doldu",
+        "area": "Hata sayfaları",
+        "files": [
+            "resources/views/errors/419.blade.php"
+        ]
+    },
+    {
+        "key": "Panel menüsü",
+        "area": "Üst menü ve alt bilgi",
+        "files": [
+            "resources/views/components/layouts/panel.blade.php"
+        ]
+    },
+    {
+        "key": "Panelim",
+        "area": "Üst menü ve alt bilgi",
+        "files": [
+            "resources/views/components/layouts/site.blade.php",
+            "app/Support/Navigation.php"
+        ]
+    },
+    {
+        "key": "Randevularım",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Support/Navigation.php"
+        ]
+    },
+    {
+        "key": "Raporlar",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Support/Navigation.php"
+        ]
+    },
+    {
+        "key": "Satış",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Support/Navigation.php"
+        ]
+    },
+    {
+        "key": "Sayfa bulunamadı",
+        "area": "Hata sayfaları",
+        "files": [
+            "resources/views/errors/404.blade.php"
+        ]
+    },
+    {
+        "key": "Sayfa yolu",
+        "area": "Ortak öğeler",
+        "files": [
+            "resources/views/components/ui/breadcrumb.blade.php"
+        ]
+    },
+    {
+        "key": "Sayfalar",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Support/Navigation.php"
+        ]
+    },
+    {
+        "key": "Sayfayı yenileyip işlemi tekrar deneyin.",
+        "area": "Hata sayfaları",
+        "files": [
+            "resources/views/errors/419.blade.php"
+        ]
+    },
+    {
+        "key": "Sepet",
+        "area": "Üst menü ve alt bilgi",
+        "files": [
+            "resources/views/components/layouts/site.blade.php",
+            "app/Support/Navigation.php"
+        ]
+    },
+    {
+        "key": "Sertifikalar",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Support/Navigation.php"
+        ]
+    },
+    {
+        "key": "Sertifikalarım",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Support/Navigation.php"
+        ]
+    },
+    {
+        "key": "Siparişler",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Support/Navigation.php"
+        ]
+    },
+    {
+        "key": "Siparişlerim",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Support/Navigation.php"
+        ]
+    },
+    {
+        "key": "Site",
+        "area": "Üst menü ve alt bilgi",
+        "files": [
+            "resources/views/components/layouts/site.blade.php",
+            "app/Support/Navigation.php"
+        ]
+    },
+    {
+        "key": "Site Metinleri",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Support/Navigation.php"
+        ]
+    },
+    {
+        "key": "Siteye dön",
+        "area": "Üst menü ve alt bilgi",
+        "files": [
+            "resources/views/components/layouts/auth.blade.php"
+        ]
+    },
+    {
+        "key": "Sorular",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Support/Navigation.php"
+        ]
+    },
+    {
+        "key": "Sorunu kaydettik. Lütfen biraz sonra tekrar deneyin.",
+        "area": "Hata sayfaları",
+        "files": [
+            "resources/views/errors/500.blade.php"
+        ]
+    },
+    {
+        "key": "Topluluk",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Support/Navigation.php"
+        ]
+    },
+    {
+        "key": "Tüm hakları saklıdır.",
+        "area": "Üst menü ve alt bilgi",
+        "files": [
+            "resources/views/components/layouts/site.blade.php"
+        ]
+    },
+    {
+        "key": "WhatsApp ile yazın",
+        "area": "Üst menü ve alt bilgi",
+        "files": [
+            "resources/views/components/layouts/site.blade.php"
+        ]
+    },
+    {
+        "key": "Yasal",
+        "area": "Üst menü ve alt bilgi",
+        "files": [
+            "resources/views/components/layouts/site.blade.php"
+        ]
+    },
+    {
+        "key": "Yorumlar",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Support/Navigation.php"
+        ]
+    },
+    {
         "key": "Yönetici",
         "area": "Sistem mesajları",
         "files": [
             "app/Enums/Role.php"
+        ]
+    },
+    {
+        "key": "Çerez Politikası",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Support/Navigation.php"
+        ]
+    },
+    {
+        "key": "Çok fazla istek",
+        "area": "Hata sayfaları",
+        "files": [
+            "resources/views/errors/429.blade.php"
         ]
     },
     {
@@ -28,10 +503,66 @@
         ]
     },
     {
+        "key": "Çıkış",
+        "area": "Üst menü ve alt bilgi",
+        "files": [
+            "resources/views/components/layouts/panel.blade.php"
+        ]
+    },
+    {
+        "key": "Özet",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Support/Navigation.php"
+        ]
+    },
+    {
         "key": "Öğrenci",
         "area": "Sistem mesajları",
         "files": [
             "app/Enums/Role.php"
+        ]
+    },
+    {
+        "key": "Öğrenciler",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Support/Navigation.php"
+        ]
+    },
+    {
+        "key": "Üyelik",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Support/Navigation.php"
+        ]
+    },
+    {
+        "key": "İade ve İptal Koşulları",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Support/Navigation.php"
+        ]
+    },
+    {
+        "key": "İletişim",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Support/Navigation.php"
+        ]
+    },
+    {
+        "key": "İçerik",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Support/Navigation.php"
+        ]
+    },
+    {
+        "key": "İçeriğe geç",
+        "area": "Üst menü ve alt bilgi",
+        "files": [
+            "resources/views/components/layouts/base.blade.php"
         ]
     }
 ]

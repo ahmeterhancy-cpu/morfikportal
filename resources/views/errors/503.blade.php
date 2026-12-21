@@ -1,0 +1,5 @@
+@extends('errors.layout')
+@section('title', __('Bakım çalışması'))
+@section('code', '503')
+@section('heading', __('Bakım çalışması'))
+@section('message', __('Kısa süre sonra yeniden yayında olacağız.'))

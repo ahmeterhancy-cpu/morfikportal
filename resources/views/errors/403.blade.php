@@ -1,0 +1,5 @@
+@extends('errors.layout')
+@section('title', __('Bu sayfaya erişim yetkiniz yok'))
+@section('code', '403')
+@section('heading', __('Bu sayfaya erişim yetkiniz yok'))
+@section('message', __('Hesabınızın bu sayfayı görme yetkisi bulunmuyor.'))

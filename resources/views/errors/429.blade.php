@@ -1,0 +1,5 @@
+@extends('errors.layout')
+@section('title', __('Çok fazla istek'))
+@section('code', '429')
+@section('heading', __('Çok fazla istek'))
+@section('message', __('Kısa bir süre bekleyip tekrar deneyin.'))

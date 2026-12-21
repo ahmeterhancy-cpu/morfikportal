@@ -1,16 +1,7 @@
-<!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="robots" content="noindex">
-    <title>{{ config('app.name') }}</title>
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
-</head>
-<body class="min-h-screen grid place-items-center bg-white text-neutral-900 antialiased">
-    <main class="px-6 text-center">
-        <h1 class="text-3xl font-semibold tracking-tight">{{ config('app.name') }}</h1>
-        <p class="mt-3 text-neutral-600">{{ __('Çok yakında yayında.') }}</p>
-    </main>
-</body>
-</html>
+<x-layouts.site :title="__('Ana sayfa')">
+    <section class="container-page py-20 md:py-28">
+        <p class="text-sm font-medium text-accent">{{ __('Eğitim platformu') }}</p>
+        <h1 class="mt-3 max-w-2xl text-4xl md:text-5xl">{{ __('Çok yakında yayında.') }}</h1>
+        <p class="mt-5 max-w-xl text-lg text-muted">{{ __('Online kurslar, yüz yüze etkinlikler ve bireysel danışmanlık Morfik Portal’da buluşuyor.') }}</p>
+    </section>
+</x-layouts.site>

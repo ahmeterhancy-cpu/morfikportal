@@ -31,3 +31,7 @@ Varsayımlar / notlar:
 - `Navigation` sınıfı Faz 1'de menüler belli olunca yazılacak. Güvenlik başlıklarına Tiko alan adı Faz 5'te eklenecek.
 
 Kalan: yok. Sıradaki: `/faz 1` (tasarım yönü önerisi, onayınız gerekir).
+
+## Faz 1 — Tasarım sistemi ve site iskeleti
+Yön kullanıcıyla seçildi: kâğıt + derin yeşil (docs/07). Yapıldı: token'lar (`app.css`), `ui` bileşenleri (button, input, textarea, select, checkbox, label, badge, card, alert, modal, accordion, price, progress, empty, breadcrumb, logo), `layouts/{base,site,panel,admin,auth,icon}`, `Navigation` (modül ve role göre süzgeçli site/footer/mobil sekme/panel/admin menüleri), hata sayfaları (403/404/419/429/500/503, bağımsız layout), geçici ana sayfa, `/_tasarim` galerisi (yalnız local/testing). 33 test yeşil.
+Notlar: Alpine, Livewire ile geliyor (`@livewireScripts` her layout'ta; collapse/focus eklentileri dahil). Ekran görüntüleri `design/screens`'e kaydedilmedi; galeri sayfası ve token'lar kaynak. 1024 px'de menü sığmadığı için masaüstü menü `xl` eşiğine alındı; 375 px'de yatay taşma yok. `x-ui.button` ile `hidden` sınıfı çakışıyor (display sırası): gizlemeyi sarmalayıcıyla yap.
