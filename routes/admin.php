@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\ConsultingController;
 use App\Http\Controllers\Admin\CourseController;
 use App\Http\Controllers\Admin\CurriculumController;
 use App\Http\Controllers\Admin\DashboardController;
@@ -58,6 +59,22 @@ Route::middleware(['web', 'auth', 'verified', 'role:yonetici|egitmen|asistan'])-
     Route::post('biletler/{ticket}/iptal', [EventSessionController::class, 'cancelTicket'])->name('tickets.cancel');
     Route::get('bilet/{code}', [EventSessionController::class, 'lookup'])->name('tickets.lookup');
     Route::post('bilet/{code}/giris', [EventSessionController::class, 'lookupCheckIn'])->name('tickets.lookup.checkin');
+
+    // Danışmanlık (özellik anahtarı: appointments)
+    Route::middleware('feature:appointments')->prefix('danismanlik')->name('consulting.')->group(function () {
+        Route::get('/', [ConsultingController::class, 'appointments'])->name('appointments');
+        Route::put('/randevular/{appointment}', [ConsultingController::class, 'updateAppointment'])->name('appointments.update');
+        Route::post('/randevular/{appointment}/iptal', [ConsultingController::class, 'cancelAppointment'])->name('appointments.cancel');
+        Route::get('/paketler', [ConsultingController::class, 'packages'])->name('packages');
+        Route::post('/paketler', [ConsultingController::class, 'storePackage'])->name('packages.store');
+        Route::put('/paketler/{package}', [ConsultingController::class, 'updatePackage'])->name('packages.update');
+        Route::delete('/paketler/{package}', [ConsultingController::class, 'destroyPackage'])->name('packages.destroy');
+        Route::get('/musaitlik', [ConsultingController::class, 'availability'])->name('availability');
+        Route::post('/musaitlik', [ConsultingController::class, 'storeRule'])->name('rules.store');
+        Route::delete('/musaitlik/{rule}', [ConsultingController::class, 'destroyRule'])->name('rules.destroy');
+        Route::post('/istisnalar', [ConsultingController::class, 'storeException'])->name('exceptions.store');
+        Route::delete('/istisnalar/{exception}', [ConsultingController::class, 'destroyException'])->name('exceptions.destroy');
+    });
 
     // Ders eki indirme: private disk, imzalı olmayan ama yetki denetimli
     Route::get('/ekler/{attachment}', [CurriculumController::class, 'download'])->name('attachment.download');

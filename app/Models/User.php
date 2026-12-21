@@ -64,6 +64,11 @@ class User extends Authenticatable implements MustVerifyEmail
         return $this->hasMany(Certificate::class);
     }
 
+    public function availabilityRules()
+    {
+        return $this->hasMany(AvailabilityRule::class, 'instructor_id');
+    }
+
     public function taughtCourses()
     {
         return $this->hasMany(Course::class, 'instructor_id');

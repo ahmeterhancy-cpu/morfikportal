@@ -125,7 +125,9 @@ return new class extends Migration
             $table->timestamp('reminded_at')->nullable();
             $table->timestamps();
 
-            $table->unique(['instructor_id', 'starts_at']);      // çift kayıt DB'de engelli
+            // Çift kayıt DB'de engelli: slot_key yalnız aktif (iptal olmayan) randevuda dolu, iptalde null olur;
+            // böylece iptal edilen saat yeniden alınabilir (MySQL ve SQLite'ta birden fazla NULL serbesttir).
+            $table->string('slot_key', 60)->nullable()->unique();
         });
     }
 

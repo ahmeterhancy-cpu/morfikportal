@@ -55,6 +55,11 @@ Route::middleware(['auth', 'verified'])->prefix('panel')->group(function () {
     Route::get('/biletlerim', [\App\Http\Controllers\Panel\TicketController::class, 'index'])->middleware('feature:event_capacity')->name('panel.tickets');
     Route::get('/biletlerim/{ticket}/qr.svg', [\App\Http\Controllers\Panel\TicketController::class, 'qr'])->name('panel.tickets.qr');
     Route::get('/biletlerim/{ticket}/takvim.ics', [\App\Http\Controllers\Panel\TicketController::class, 'calendar'])->name('panel.tickets.ics');
+    Route::middleware('feature:appointments')->group(function () {
+        Route::get('/randevularim', [\App\Http\Controllers\Panel\AppointmentController::class, 'index'])->name('panel.appointments');
+        Route::post('/randevularim', [\App\Http\Controllers\Panel\AppointmentController::class, 'store'])->middleware('throttle:20,1')->name('panel.appointments.store');
+        Route::post('/randevularim/{appointment}/iptal', [\App\Http\Controllers\Panel\AppointmentController::class, 'cancel'])->name('panel.appointments.cancel');
+    });
     Route::get('/siparislerim', [\App\Http\Controllers\Panel\OrderController::class, 'index'])->name('panel.orders');
     Route::post('/hesabim/izinler', [\App\Http\Controllers\Panel\AccountController::class, 'consents'])->name('panel.consents');
 });

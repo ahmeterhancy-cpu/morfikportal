@@ -22,6 +22,13 @@
         ]
     },
     {
+        "key": ":d tarihine kadar",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/appointments.blade.php"
+        ]
+    },
+    {
         "key": ":email adresine 6 haneli bir kod gönderdik.",
         "area": "Giriş ve kayıt",
         "files": [
@@ -55,6 +62,13 @@
         "files": [
             "resources/views/components/site/session-card.blade.php",
             "resources/views/site/events/show.blade.php"
+        ]
+    },
+    {
+        "key": ":r / :t hak kaldı",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/appointments.blade.php"
         ]
     },
     {
@@ -397,6 +411,20 @@
         ]
     },
     {
+        "key": "Bu görüşme hakkı size ait değil.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Actions/Booking/BookAppointment.php"
+        ]
+    },
+    {
+        "key": "Bu gün için müsait saat kalmadı.",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/appointments.blade.php"
+        ]
+    },
+    {
         "key": "Bu koda ait sertifika bulunamadı.",
         "area": "Site sayfaları",
         "files": [
@@ -468,6 +496,20 @@
         ]
     },
     {
+        "key": "Bu randevu iptal edilemez.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Actions/Booking/CancelAppointment.php"
+        ]
+    },
+    {
+        "key": "Bu saat az önce başkası tarafından alındı. Lütfen başka bir saat seçin.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Actions/Booking/BookAppointment.php"
+        ]
+    },
+    {
         "key": "Bu sayfaya erişim yetkiniz yok",
         "area": "Hata sayfaları",
         "files": [
@@ -502,6 +544,13 @@
             "resources/views/site/blocks/hero.blade.php",
             "resources/views/site/consulting.blade.php",
             "app/Support/Navigation.php"
+        ]
+    },
+    {
+        "key": "Danışmanlık görüşmesi",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Meeting/ZoomMeetingProvider.php"
         ]
     },
     {
@@ -718,8 +767,9 @@
     },
     {
         "key": "Eğitmen",
-        "area": "Sistem mesajları",
+        "area": "Öğrenci paneli",
         "files": [
+            "resources/views/panel/appointments.blade.php",
             "app/Enums/Role.php"
         ]
     },
@@ -774,6 +824,13 @@
         ]
     },
     {
+        "key": "Geçersiz eğitmen.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Actions/Booking/BookAppointment.php"
+        ]
+    },
+    {
         "key": "Geçersiz ürün.",
         "area": "Sistem mesajları",
         "files": [
@@ -796,8 +853,9 @@
     },
     {
         "key": "Geçmiş",
-        "area": "Site sayfaları",
+        "area": "Öğrenci paneli",
         "files": [
+            "resources/views/panel/appointments.blade.php",
             "resources/views/site/events/index.blade.php"
         ]
     },
@@ -857,6 +915,55 @@
         "files": [
             "resources/views/checkout/bank.blade.php",
             "resources/views/site/contact.blade.php"
+        ]
+    },
+    {
+        "key": "Görüşme bağlantısı başlamadan :n dk önce burada görünür.",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/appointments.blade.php"
+        ]
+    },
+    {
+        "key": "Görüşme bağlantısı daha sonra paylaşılacak.",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/appointments.blade.php"
+        ]
+    },
+    {
+        "key": "Görüşme hakkınız kalmadı.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Actions/Booking/BookAppointment.php"
+        ]
+    },
+    {
+        "key": "Görüşme hakkınız yok",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/appointments.blade.php"
+        ]
+    },
+    {
+        "key": "Görüşme hakkınızın süresi bu tarihten önce dolacak.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Actions/Booking/BookAppointment.php"
+        ]
+    },
+    {
+        "key": "Görüşme haklarım",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/appointments.blade.php"
+        ]
+    },
+    {
+        "key": "Görüşmeye katıl",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/appointments.blade.php"
         ]
     },
     {
@@ -1395,10 +1502,24 @@
         ]
     },
     {
+        "key": "Paket",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/appointments.blade.php"
+        ]
+    },
+    {
         "key": "Paketi satın alın, ardından panelinizden müsait bir saat seçerek randevunuzu oluşturun.",
         "area": "Site sayfaları",
         "files": [
             "resources/views/site/consulting.blade.php"
+        ]
+    },
+    {
+        "key": "Paketlere bak",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/appointments.blade.php"
         ]
     },
     {
@@ -1500,10 +1621,60 @@
         ]
     },
     {
-        "key": "Randevularım",
+        "key": "Randevu alma şu an kapalı.",
         "area": "Sistem mesajları",
         "files": [
+            "app/Actions/Booking/BookAppointment.php"
+        ]
+    },
+    {
+        "key": "Randevu iptal edildi, görüşme hakkınız iade edildi.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Http/Controllers/Panel/AppointmentController.php"
+        ]
+    },
+    {
+        "key": "Randevu iptal edildi. Süre geçtiği için görüşme hakkınız iade edilmedi.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Http/Controllers/Panel/AppointmentController.php"
+        ]
+    },
+    {
+        "key": "Randevu iptal edilsin mi? :h saatten az kaldıysa hakkınız iade edilmez.",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/appointments.blade.php"
+        ]
+    },
+    {
+        "key": "Randevu için kullanılabilir hakkınız yok",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/appointments.blade.php"
+        ]
+    },
+    {
+        "key": "Randevularım",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/appointments.blade.php",
             "app/Support/Navigation.php"
+        ]
+    },
+    {
+        "key": "Randevunuz oluşturuldu.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Http/Controllers/Panel/AppointmentController.php"
+        ]
+    },
+    {
+        "key": "Randevuyu onayla",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/appointments.blade.php"
         ]
     },
     {
@@ -1525,6 +1696,13 @@
         "area": "Üst menü ve alt bilgi",
         "files": [
             "resources/views/components/site/consent.blade.php"
+        ]
+    },
+    {
+        "key": "Saat seçin",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/appointments.blade.php"
         ]
     },
     {
@@ -1730,6 +1908,13 @@
         ]
     },
     {
+        "key": "Seçtiğiniz saat artık müsait değil. Lütfen başka bir saat seçin.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Actions/Booking/BookAppointment.php"
+        ]
+    },
+    {
         "key": "Sipariş",
         "area": "Sepet ve ödeme",
         "files": [
@@ -1920,8 +2105,9 @@
     },
     {
         "key": "Tarih seçin",
-        "area": "Site sayfaları",
+        "area": "Öğrenci paneli",
         "files": [
+            "resources/views/panel/appointments.blade.php",
             "resources/views/site/events/show.blade.php"
         ]
     },
@@ -2120,6 +2306,20 @@
         ]
     },
     {
+        "key": "Yaklaşan randevular",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/appointments.blade.php"
+        ]
+    },
+    {
+        "key": "Yaklaşan randevunuz yok",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/appointments.blade.php"
+        ]
+    },
+    {
         "key": "Yalnızca zorunlu",
         "area": "Üst menü ve alt bilgi",
         "files": [
@@ -2198,6 +2398,13 @@
         "area": "Giriş ve kayıt",
         "files": [
             "resources/views/auth/reset-password.blade.php"
+        ]
+    },
+    {
+        "key": "Yeni randevu",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/appointments.blade.php"
         ]
     },
     {
@@ -2462,6 +2669,13 @@
         ]
     },
     {
+        "key": "Önümüzdeki günlerde müsait saat yok.",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/appointments.blade.php"
+        ]
+    },
+    {
         "key": "Özet",
         "area": "Sepet ve ödeme",
         "files": [
@@ -2567,6 +2781,13 @@
         ]
     },
     {
+        "key": "İptal et",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/appointments.blade.php"
+        ]
+    },
+    {
         "key": "İzin tercihiniz kaydedildi.",
         "area": "Sistem mesajları",
         "files": [
@@ -2599,6 +2820,13 @@
         "area": "Site sayfaları",
         "files": [
             "resources/views/site/membership.blade.php"
+        ]
+    },
+    {
+        "key": "Şu an müsait eğitmen yok",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/appointments.blade.php"
         ]
     },
     {
