@@ -10,7 +10,7 @@ Sürücüler: `TikoGateway`, `BankTransferGateway`, `FakeGateway` (yerel/test, `
 1. Sepet → sipariş (`pending`), tutar kuruş, KDV dahil.
 2. `TikoGateway::start`: [DOĞRULANACAK: ödeme oturumu/iFrame/yönlendirme isteği, gönderilen alanlar, imza].
 3. Kullanıcı ödemeyi tamamlar → `/odeme/sonuc` (sadece bilgi; erişim açmaz).
-4. Tiko callback `/odeme/tiko/bildirim`: [DOĞRULANACAK: imza doğrulama]. İmza hatalıysa reddet. Başarılıysa transaction içinde: `payments` kaydı, sipariş `paid`, `Enrollment`/bilet/kredi oluştur, kupon kullanımı yaz, bildirimleri kuyruğa at.
+4. Tiko callback `/odeme/bildirim`: [DOĞRULANACAK: imza doğrulama]. İmza hatalıysa reddet. Başarılıysa transaction içinde: `payments` kaydı, sipariş `paid`, `Enrollment`/bilet/kredi oluştur, kupon kullanımı yaz, bildirimleri kuyruğa at.
 5. Idempotency: `unique(provider, provider_reference)`; aynı bildirim ikinci kez gelirse sadece başarılı yanıt dön.
 6. Callback yanıt biçimi: [DOĞRULANACAK].
 

@@ -30,16 +30,17 @@ $app = Application::configure(basePath: dirname(__DIR__))
         // Cloudflare/proxy arkasında gerçek istemci IP'si (ops IP izni, ödeme user_ip)
         $middleware->replace(\Illuminate\Http\Middleware\TrustProxies::class, \App\Http\Middleware\TrustConfiguredProxies::class);
 
-        // Çerez onayı tarayıcıda okunur/yazılır (şifrelenmez)
-        $middleware->encryptCookies(except: ['mp_consent']);
+        // Çerez onayı ve sepet kimliği (rastgele UUID) tarayıcıda okunur/yazılır (şifrelenmez)
+        $middleware->encryptCookies(except: ['mp_consent', 'mp_cart']);
 
-        // Ödeme bildirimi sunucudan gelir; imza ile doğrulanır (docs/06). Faz 5'te Tiko rotası eklenince açılır:
-        // $middleware->validateCsrfTokens(except: ['odeme/tiko/bildirim']);
+        // Ödeme bildirimi sağlayıcı sunucusundan gelir; imza ile doğrulanır (docs/06).
+        $middleware->validateCsrfTokens(except: ['odeme/bildirim']);
 
         // Bakım modunda da erişilebilir olmalı: ops (aksi hâlde `down` sonrası `up`
-        // çağrılamaz). Faz 5'te 'odeme/tiko/bildirim' eklenir.
+        // çağrılamaz) ve ödeme bildirimi (bakım sırasında gelen ödeme kaybolmasın).
         $middleware->preventRequestsDuringMaintenance(except: [
             '_ops/*',
+            'odeme/bildirim',
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

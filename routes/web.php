@@ -49,3 +49,22 @@ Route::middleware(['auth', 'verified'])->prefix('panel')->group(function () {
     Route::get('/hesabim', [\App\Http\Controllers\Panel\AccountController::class, 'account'])->name('panel.account');
     Route::post('/hesabim/izinler', [\App\Http\Controllers\Panel\AccountController::class, 'consents'])->name('panel.consents');
 });
+
+// Sepet (misafir de kullanabilir)
+Route::get('/sepet', [\App\Http\Controllers\Checkout\CartController::class, 'show'])->name('cart');
+Route::post('/sepet/ekle', [\App\Http\Controllers\Checkout\CartController::class, 'add'])->middleware('throttle:60,1')->name('cart.add');
+Route::delete('/sepet/{item}', [\App\Http\Controllers\Checkout\CartController::class, 'remove'])->name('cart.remove');
+Route::post('/sepet/kupon', [\App\Http\Controllers\Checkout\CartController::class, 'coupon'])->middleware('throttle:20,1')->name('cart.coupon');
+
+// Ödeme (giriş + doğrulanmış e-posta)
+Route::middleware(['auth', 'verified'])->prefix('odeme')->group(function () {
+    Route::get('/', [\App\Http\Controllers\Checkout\CheckoutController::class, 'show'])->name('checkout');
+    Route::post('/', [\App\Http\Controllers\Checkout\CheckoutController::class, 'store'])->middleware('throttle:10,1')->name('checkout.store');
+    Route::get('/sonuc/{number}', [\App\Http\Controllers\Checkout\CheckoutController::class, 'result'])->name('checkout.result');
+    Route::get('/havale/{number}', [\App\Http\Controllers\Checkout\CheckoutController::class, 'bank'])->name('checkout.bank');
+    Route::post('/havale/{number}/dekont', [\App\Http\Controllers\Checkout\CheckoutController::class, 'receipt'])->middleware('throttle:10,1')->name('checkout.receipt');
+    Route::get('/sahte/{number}', [\App\Http\Controllers\Checkout\CheckoutController::class, 'fake'])->name('checkout.fake');
+});
+
+// Ödeme sağlayıcısı bildirimi: CSRF ve oturum yok, imza doğrulamalı (bootstrap/app.php'de CSRF muafiyeti)
+Route::post('/odeme/bildirim', \App\Http\Controllers\Checkout\PaymentCallbackController::class)->name('payment.callback');

@@ -27,4 +27,4 @@ Tasarım yok; Faz 1'de ekranlar üretilip `design/screens` (PNG) ve `design/html
 `/yonetim` gösterge paneli · `/yonetim/kurslar` (+oluşturucu, müfredat, quiz) · `/yonetim/etkinlikler` (+oturum, yoklama) · `/yonetim/danismanlik` (+müsaitlik, randevular) · `/yonetim/abonelikler` · `/yonetim/siparisler` · `/yonetim/ogrenciler` · `/yonetim/kuponlar` · `/yonetim/sertifikalar` · `/yonetim/yorumlar` · `/yonetim/sorular` · `/yonetim/ana-sayfa` · `/yonetim/sayfalar` · `/yonetim/site-metinleri` · `/yonetim/raporlar` · `/yonetim/ayarlar` (modül anahtarları, banka, bildirim şablonları)
 
 ## Sistem
-`/_ops/*` (token + IP) · `/odeme/tiko/bildirim` (Tiko callback, CSRF dışı, imza doğrulamalı)
+`/_ops/*` (token + IP) · `/odeme/bildirim` (Tiko callback, CSRF dışı, imza doğrulamalı)

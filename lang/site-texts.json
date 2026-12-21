@@ -1,5 +1,12 @@
 [
     {
+        "key": " ve ",
+        "area": "Sepet ve ödeme",
+        "files": [
+            "resources/views/checkout/checkout.blade.php"
+        ]
+    },
+    {
         "key": ":d gün geçerli",
         "area": "Site sayfaları",
         "files": [
@@ -11,6 +18,13 @@
         "area": "Giriş ve kayıt",
         "files": [
             "resources/views/auth/verify-code.blade.php"
+        ]
+    },
+    {
+        "key": ":n dekont gönderildi, onay bekleniyor.",
+        "area": "Sepet ve ödeme",
+        "files": [
+            "resources/views/checkout/bank.blade.php"
         ]
     },
     {
@@ -81,6 +95,20 @@
         ]
     },
     {
+        "key": "Ad soyad / unvan",
+        "area": "Sepet ve ödeme",
+        "files": [
+            "resources/views/checkout/checkout.blade.php"
+        ]
+    },
+    {
+        "key": "Adres",
+        "area": "Sepet ve ödeme",
+        "files": [
+            "resources/views/checkout/checkout.blade.php"
+        ]
+    },
+    {
         "key": "Aktif",
         "area": "Sistem mesajları",
         "files": [
@@ -147,6 +175,13 @@
         ]
     },
     {
+        "key": "Ara toplam",
+        "area": "Sepet ve ödeme",
+        "files": [
+            "resources/views/checkout/cart.blade.php"
+        ]
+    },
+    {
         "key": "Aradığınız sayfa taşınmış ya da hiç var olmamış olabilir.",
         "area": "Hata sayfaları",
         "files": [
@@ -200,6 +235,20 @@
         "area": "Hata sayfaları",
         "files": [
             "resources/views/errors/503.blade.php"
+        ]
+    },
+    {
+        "key": "Banka bilgileri bir sonraki adımda gösterilir; ödemeniz onaylanınca erişiminiz açılır.",
+        "area": "Sepet ve ödeme",
+        "files": [
+            "resources/views/checkout/checkout.blade.php"
+        ]
+    },
+    {
+        "key": "Banka bilgileri henüz tanımlanmadı. Lütfen bizimle iletişime geçin.",
+        "area": "Sepet ve ödeme",
+        "files": [
+            "resources/views/checkout/bank.blade.php"
         ]
     },
     {
@@ -269,10 +318,52 @@
         ]
     },
     {
+        "key": "Bu ekran yalnızca yerel geliştirme içindir (PAYMENT_DRIVER=fake).",
+        "area": "Sepet ve ödeme",
+        "files": [
+            "resources/views/checkout/fake.blade.php"
+        ]
+    },
+    {
+        "key": "Bu etkinlik oturumu satışta değil.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Cart/CartManager.php"
+        ]
+    },
+    {
+        "key": "Bu eğitim şu an satışta değil.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Cart/CartManager.php"
+        ]
+    },
+    {
+        "key": "Bu eğitime zaten sahipsiniz.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Cart/CartManager.php"
+        ]
+    },
+    {
         "key": "Bu koda ait sertifika bulunamadı.",
         "area": "Site sayfaları",
         "files": [
             "resources/views/site/certificate-verify.blade.php"
+        ]
+    },
+    {
+        "key": "Bu kupon henüz geçerli değil.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Coupons/CouponService.php"
+        ]
+    },
+    {
+        "key": "Bu kuponu daha fazla kullanamazsınız.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Coupons/CouponService.php"
         ]
     },
     {
@@ -283,10 +374,45 @@
         ]
     },
     {
+        "key": "Bu oturum için zaten biletiniz var.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Cart/CartManager.php"
+        ]
+    },
+    {
+        "key": "Bu oturumun kontenjanı doldu.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Cart/CartManager.php"
+        ]
+    },
+    {
+        "key": "Bu paket şu an satışta değil.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Cart/CartManager.php"
+        ]
+    },
+    {
+        "key": "Bu plan şu an satışta değil.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Cart/CartManager.php"
+        ]
+    },
+    {
         "key": "Bu sayfaya erişim yetkiniz yok",
         "area": "Hata sayfaları",
         "files": [
             "resources/views/errors/403.blade.php"
+        ]
+    },
+    {
+        "key": "Bu ödeme yöntemi şu an kapalı.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Http/Controllers/Checkout/CheckoutController.php"
         ]
     },
     {
@@ -310,6 +436,20 @@
             "resources/views/site/blocks/hero.blade.php",
             "resources/views/site/consulting.blade.php",
             "app/Support/Navigation.php"
+        ]
+    },
+    {
+        "key": "Dekont yükle",
+        "area": "Sepet ve ödeme",
+        "files": [
+            "resources/views/checkout/bank.blade.php"
+        ]
+    },
+    {
+        "key": "Dekontunuz alındı. Kontrol edilince siparişiniz onaylanacak.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Http/Controllers/Checkout/CheckoutController.php"
         ]
     },
     {
@@ -452,6 +592,20 @@
         ]
     },
     {
+        "key": "Eğitimlere git",
+        "area": "Sepet ve ödeme",
+        "files": [
+            "resources/views/checkout/cart.blade.php"
+        ]
+    },
+    {
+        "key": "Eğitimleri inceleyip sepete ekleyebilirsiniz.",
+        "area": "Sepet ve ödeme",
+        "files": [
+            "resources/views/checkout/cart.blade.php"
+        ]
+    },
+    {
         "key": "Eğitimlerim",
         "area": "Öğrenci paneli",
         "files": [
@@ -464,6 +618,13 @@
         "area": "Sistem mesajları",
         "files": [
             "app/Enums/Role.php"
+        ]
+    },
+    {
+        "key": "Fatura bilgileri",
+        "area": "Sepet ve ödeme",
+        "files": [
+            "resources/views/checkout/checkout.blade.php"
         ]
     },
     {
@@ -510,6 +671,13 @@
         ]
     },
     {
+        "key": "Geçersiz ürün.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Cart/CartManager.php"
+        ]
+    },
+    {
         "key": "Geçmiş",
         "area": "Site sayfaları",
         "files": [
@@ -546,6 +714,13 @@
         ]
     },
     {
+        "key": "Giriş yapıp devam et",
+        "area": "Sepet ve ödeme",
+        "files": [
+            "resources/views/checkout/cart.blade.php"
+        ]
+    },
+    {
         "key": "Girişe dön",
         "area": "Giriş ve kayıt",
         "files": [
@@ -561,8 +736,9 @@
     },
     {
         "key": "Gönder",
-        "area": "Site sayfaları",
+        "area": "Sepet ve ödeme",
         "files": [
+            "resources/views/checkout/bank.blade.php",
             "resources/views/site/contact.blade.php"
         ]
     },
@@ -574,10 +750,39 @@
         ]
     },
     {
+        "key": "Güvenli ödeme sayfasına yönlendirilirsiniz.",
+        "area": "Sepet ve ödeme",
+        "files": [
+            "resources/views/checkout/checkout.blade.php"
+        ]
+    },
+    {
         "key": "Hakkımızda",
         "area": "Sistem mesajları",
         "files": [
             "app/Support/Navigation.php"
+        ]
+    },
+    {
+        "key": "Havale / EFT",
+        "area": "Sepet ve ödeme",
+        "files": [
+            "resources/views/checkout/bank.blade.php",
+            "resources/views/checkout/checkout.blade.php"
+        ]
+    },
+    {
+        "key": "Havale / EFT ile ödeme",
+        "area": "Sepet ve ödeme",
+        "files": [
+            "resources/views/checkout/bank.blade.php"
+        ]
+    },
+    {
+        "key": "Havale açıklamasına sipariş numarasını yazın.",
+        "area": "Sepet ve ödeme",
+        "files": [
+            "resources/views/checkout/bank.blade.php"
         ]
     },
     {
@@ -769,6 +974,13 @@
         ]
     },
     {
+        "key": "Kredi / banka kartı",
+        "area": "Sepet ve ödeme",
+        "files": [
+            "resources/views/checkout/checkout.blade.php"
+        ]
+    },
+    {
         "key": "Kredi/banka kartı",
         "area": "Sistem mesajları",
         "files": [
@@ -783,10 +995,82 @@
         ]
     },
     {
+        "key": "Kupon",
+        "area": "Sepet ve ödeme",
+        "files": [
+            "resources/views/checkout/cart.blade.php",
+            "resources/views/checkout/checkout.blade.php"
+        ]
+    },
+    {
+        "key": "Kupon için minimum sepet tutarı: :t",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Coupons/CouponService.php"
+        ]
+    },
+    {
+        "key": "Kupon kaldırıldı.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Http/Controllers/Checkout/CartController.php"
+        ]
+    },
+    {
+        "key": "Kupon kodu",
+        "area": "Sepet ve ödeme",
+        "files": [
+            "resources/views/checkout/cart.blade.php"
+        ]
+    },
+    {
+        "key": "Kupon kodu geçersiz.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Http/Controllers/Checkout/CartController.php",
+            "app/Services/Coupons/CouponService.php"
+        ]
+    },
+    {
+        "key": "Kupon kullanım limiti dolmuş.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Coupons/CouponService.php"
+        ]
+    },
+    {
+        "key": "Kupon sepetinizdeki ürünlere uygulanamıyor.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Coupons/CouponService.php"
+        ]
+    },
+    {
+        "key": "Kupon uygulandı.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Http/Controllers/Checkout/CartController.php"
+        ]
+    },
+    {
         "key": "Kuponlar",
         "area": "Sistem mesajları",
         "files": [
             "app/Support/Navigation.php"
+        ]
+    },
+    {
+        "key": "Kuponu kaldır",
+        "area": "Sepet ve ödeme",
+        "files": [
+            "resources/views/checkout/cart.blade.php"
+        ]
+    },
+    {
+        "key": "Kuponun süresi dolmuş.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Coupons/CouponService.php"
         ]
     },
     {
@@ -833,8 +1117,9 @@
     },
     {
         "key": "Mesafeli Satış Sözleşmesi",
-        "area": "Sistem mesajları",
+        "area": "Sepet ve ödeme",
         "files": [
+            "resources/views/checkout/checkout.blade.php",
             "app/Support/Navigation.php"
         ]
     },
@@ -888,6 +1173,13 @@
         ]
     },
     {
+        "key": "Not (isteğe bağlı)",
+        "area": "Sepet ve ödeme",
+        "files": [
+            "resources/views/checkout/bank.blade.php"
+        ]
+    },
+    {
         "key": "Okundu",
         "area": "Sistem mesajları",
         "files": [
@@ -906,6 +1198,13 @@
         "area": "Sistem mesajları",
         "files": [
             "app/Enums/ReviewStatus.php"
+        ]
+    },
+    {
+        "key": "Onaylandığında erişiminiz otomatik açılır ve e-posta ile bilgilendirilirsiniz.",
+        "area": "Sepet ve ödeme",
+        "files": [
+            "resources/views/checkout/result.blade.php"
         ]
     },
     {
@@ -978,6 +1277,13 @@
             "resources/views/components/layouts/site.blade.php",
             "resources/views/panel/dashboard.blade.php",
             "app/Support/Navigation.php"
+        ]
+    },
+    {
+        "key": "Panelime git",
+        "area": "Sepet ve ödeme",
+        "files": [
+            "resources/views/checkout/result.blade.php"
         ]
     },
     {
@@ -1084,6 +1390,13 @@
         ]
     },
     {
+        "key": "Sahte ödeme (yerel)",
+        "area": "Sepet ve ödeme",
+        "files": [
+            "resources/views/checkout/fake.blade.php"
+        ]
+    },
+    {
         "key": "Satın aldı",
         "area": "Sistem mesajları",
         "files": [
@@ -1095,6 +1408,22 @@
         "area": "Sistem mesajları",
         "files": [
             "app/Enums/EnrollmentSource.php"
+        ]
+    },
+    {
+        "key": "Satın alma şu an kapalı: yasal metinler henüz yayımlanmadı.",
+        "area": "Sepet ve ödeme",
+        "files": [
+            "resources/views/checkout/cart.blade.php",
+            "app/Actions/Checkout/PlaceOrder.php",
+            "app/Http/Controllers/Checkout/CheckoutController.php"
+        ]
+    },
+    {
+        "key": "Satın almak için e-posta adresinizi doğrulayın.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Actions/Checkout/PlaceOrder.php"
         ]
     },
     {
@@ -1141,10 +1470,18 @@
     },
     {
         "key": "Sepet",
-        "area": "Üst menü ve alt bilgi",
+        "area": "Sepet ve ödeme",
         "files": [
+            "resources/views/checkout/cart.blade.php",
             "resources/views/components/layouts/site.blade.php",
             "app/Support/Navigation.php"
+        ]
+    },
+    {
+        "key": "Sepete dön",
+        "area": "Sepet ve ödeme",
+        "files": [
+            "resources/views/checkout/result.blade.php"
         ]
     },
     {
@@ -1154,6 +1491,34 @@
             "resources/views/components/site/buy-button.blade.php",
             "resources/views/site/courses/show.blade.php",
             "resources/views/site/events/show.blade.php"
+        ]
+    },
+    {
+        "key": "Sepetim",
+        "area": "Sepet ve ödeme",
+        "files": [
+            "resources/views/checkout/cart.blade.php"
+        ]
+    },
+    {
+        "key": "Sepetiniz boş",
+        "area": "Sepet ve ödeme",
+        "files": [
+            "resources/views/checkout/cart.blade.php"
+        ]
+    },
+    {
+        "key": "Sepetiniz boş.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Actions/Checkout/PlaceOrder.php"
+        ]
+    },
+    {
+        "key": "Sepetten çıkar",
+        "area": "Sepet ve ödeme",
+        "files": [
+            "resources/views/checkout/cart.blade.php"
         ]
     },
     {
@@ -1196,6 +1561,42 @@
         "area": "Sistem mesajları",
         "files": [
             "app/Enums/CouponScope.php"
+        ]
+    },
+    {
+        "key": "Sipariş",
+        "area": "Sepet ve ödeme",
+        "files": [
+            "resources/views/checkout/fake.blade.php"
+        ]
+    },
+    {
+        "key": "Sipariş no",
+        "area": "Sepet ve ödeme",
+        "files": [
+            "resources/views/checkout/bank.blade.php",
+            "resources/views/checkout/result.blade.php"
+        ]
+    },
+    {
+        "key": "Sipariş notu (isteğe bağlı)",
+        "area": "Sepet ve ödeme",
+        "files": [
+            "resources/views/checkout/checkout.blade.php"
+        ]
+    },
+    {
+        "key": "Sipariş sonucu",
+        "area": "Sepet ve ödeme",
+        "files": [
+            "resources/views/checkout/result.blade.php"
+        ]
+    },
+    {
+        "key": "Siparişi tamamla",
+        "area": "Sepet ve ödeme",
+        "files": [
+            "resources/views/checkout/checkout.blade.php"
         ]
     },
     {
@@ -1311,8 +1712,9 @@
     },
     {
         "key": "Telefon",
-        "area": "Öğrenci paneli",
+        "area": "Sepet ve ödeme",
         "files": [
+            "resources/views/checkout/checkout.blade.php",
             "resources/views/panel/account.blade.php",
             "resources/views/site/contact.blade.php"
         ]
@@ -1360,10 +1762,25 @@
         ]
     },
     {
+        "key": "Toplam",
+        "area": "Sepet ve ödeme",
+        "files": [
+            "resources/views/checkout/cart.blade.php",
+            "resources/views/checkout/checkout.blade.php"
+        ]
+    },
+    {
         "key": "Topluluk",
         "area": "Sistem mesajları",
         "files": [
             "app/Support/Navigation.php"
+        ]
+    },
+    {
+        "key": "Tutar",
+        "area": "Sepet ve ödeme",
+        "files": [
+            "resources/views/checkout/bank.blade.php"
         ]
     },
     {
@@ -1409,10 +1826,31 @@
         ]
     },
     {
+        "key": "Uygula",
+        "area": "Sepet ve ödeme",
+        "files": [
+            "resources/views/checkout/cart.blade.php"
+        ]
+    },
+    {
         "key": "Vazgeç",
         "area": "Üst menü ve alt bilgi",
         "files": [
             "resources/views/components/site/consent.blade.php"
+        ]
+    },
+    {
+        "key": "Vergi dairesi (kurumsal)",
+        "area": "Sepet ve ödeme",
+        "files": [
+            "resources/views/checkout/checkout.blade.php"
+        ]
+    },
+    {
+        "key": "Vergi no / TCKN (kurumsal)",
+        "area": "Sepet ve ödeme",
+        "files": [
+            "resources/views/checkout/checkout.blade.php"
         ]
     },
     {
@@ -1659,6 +2097,13 @@
         ]
     },
     {
+        "key": "Çıkar",
+        "area": "Sepet ve ödeme",
+        "files": [
+            "resources/views/checkout/cart.blade.php"
+        ]
+    },
+    {
         "key": "Çıkış",
         "area": "Üst menü ve alt bilgi",
         "files": [
@@ -1670,6 +2115,76 @@
         "area": "Giriş ve kayıt",
         "files": [
             "resources/views/auth/verify-code.blade.php"
+        ]
+    },
+    {
+        "key": "Ödeme",
+        "area": "Sepet ve ödeme",
+        "files": [
+            "resources/views/checkout/checkout.blade.php"
+        ]
+    },
+    {
+        "key": "Ödeme :d tarihine kadar bekler.",
+        "area": "Sepet ve ödeme",
+        "files": [
+            "resources/views/checkout/bank.blade.php"
+        ]
+    },
+    {
+        "key": "Ödeme tamamlanamadı.",
+        "area": "Sepet ve ödeme",
+        "files": [
+            "resources/views/checkout/result.blade.php"
+        ]
+    },
+    {
+        "key": "Ödeme yöntemi",
+        "area": "Sepet ve ödeme",
+        "files": [
+            "resources/views/checkout/checkout.blade.php"
+        ]
+    },
+    {
+        "key": "Ödemeniz alındı. Teşekkürler!",
+        "area": "Sepet ve ödeme",
+        "files": [
+            "resources/views/checkout/result.blade.php"
+        ]
+    },
+    {
+        "key": "Ödemeniz kontrol ediliyor.",
+        "area": "Sepet ve ödeme",
+        "files": [
+            "resources/views/checkout/result.blade.php"
+        ]
+    },
+    {
+        "key": "Ödemeniz onaylandı, erişiminiz açıldı.",
+        "area": "Sepet ve ödeme",
+        "files": [
+            "resources/views/checkout/bank.blade.php"
+        ]
+    },
+    {
+        "key": "Ödemeye geç",
+        "area": "Sepet ve ödeme",
+        "files": [
+            "resources/views/checkout/cart.blade.php"
+        ]
+    },
+    {
+        "key": "Ödemeyi başarılı say",
+        "area": "Sepet ve ödeme",
+        "files": [
+            "resources/views/checkout/fake.blade.php"
+        ]
+    },
+    {
+        "key": "Ödemeyi başarısız say",
+        "area": "Sepet ve ödeme",
+        "files": [
+            "resources/views/checkout/fake.blade.php"
         ]
     },
     {
@@ -1687,6 +2202,13 @@
         ]
     },
     {
+        "key": "Ön Bilgilendirme Formu",
+        "area": "Sepet ve ödeme",
+        "files": [
+            "resources/views/checkout/checkout.blade.php"
+        ]
+    },
+    {
         "key": "Önizleme",
         "area": "Site sayfaları",
         "files": [
@@ -1695,8 +2217,9 @@
     },
     {
         "key": "Özet",
-        "area": "Sistem mesajları",
+        "area": "Sepet ve ödeme",
         "files": [
+            "resources/views/checkout/checkout.blade.php",
             "app/Support/Navigation.php"
         ]
     },
@@ -1719,6 +2242,27 @@
         "area": "Sistem mesajları",
         "files": [
             "app/Support/Navigation.php"
+        ]
+    },
+    {
+        "key": "Ürün bulunamadı.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Cart/CartManager.php"
+        ]
+    },
+    {
+        "key": "Ürün sepete eklendi.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Http/Controllers/Checkout/CartController.php"
+        ]
+    },
+    {
+        "key": "Ürün sepetten çıkarıldı.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Http/Controllers/Checkout/CartController.php"
         ]
     },
     {
@@ -1830,6 +2374,13 @@
         "area": "Site sayfaları",
         "files": [
             "resources/views/site/contact.blade.php"
+        ]
+    },
+    {
+        "key": "’nu okudum, kabul ediyorum.",
+        "area": "Sepet ve ödeme",
+        "files": [
+            "resources/views/checkout/checkout.blade.php"
         ]
     }
 ]
