@@ -23,7 +23,7 @@
                     @foreach ($course->sections as $section)
                         <x-ui.accordion :title="$section->title" :open="$loop->first">
                             <ul class="space-y-2">@foreach ($section->lessons as $lesson)
-                                <li class="flex items-center justify-between gap-3 text-sm"><span>{{ $lesson->title }}</span>@if ($lesson->is_preview)<x-ui.badge tone="brand">{{ __('Önizleme') }}</x-ui.badge>@endif</li>
+                                <li class="flex items-center justify-between gap-3 text-sm">@if ($lesson->is_preview)<a href="{{ url('/egitimler/'.$course->slug.'/onizleme/'.$lesson->id) }}" class="text-brand underline">{{ $lesson->title }}</a><x-ui.badge tone="brand">{{ __('Önizleme') }}</x-ui.badge>@else<span>{{ $lesson->title }}</span>@endif</li>
                             @endforeach</ul>
                         </x-ui.accordion>
                     @endforeach

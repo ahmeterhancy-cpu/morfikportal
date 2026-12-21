@@ -47,6 +47,12 @@ Route::middleware('auth')->group(function () {
 Route::middleware(['auth', 'verified'])->prefix('panel')->group(function () {
     Route::get('/', [\App\Http\Controllers\Panel\AccountController::class, 'dashboard'])->name('panel');
     Route::get('/hesabim', [\App\Http\Controllers\Panel\AccountController::class, 'account'])->name('panel.account');
+    Route::get('/egitimlerim', [\App\Http\Controllers\Panel\LearningController::class, 'index'])->name('panel.courses');
+    Route::get('/egitimlerim/{slug}/izle', [\App\Http\Controllers\Panel\LearningController::class, 'watch'])->name('panel.watch');
+    Route::post('/dersler/{lesson}/tamamla', [\App\Http\Controllers\Panel\LearningController::class, 'complete'])->name('panel.lesson.complete');
+    Route::post('/dersler/{lesson}/konum', [\App\Http\Controllers\Panel\LearningController::class, 'position'])->middleware('throttle:120,1')->name('panel.lesson.position');
+    Route::post('/sinavlar/{quiz}', [\App\Http\Controllers\Panel\LearningController::class, 'quiz'])->middleware('throttle:30,1')->name('panel.quiz');
+    Route::get('/siparislerim', [\App\Http\Controllers\Panel\OrderController::class, 'index'])->name('panel.orders');
     Route::post('/hesabim/izinler', [\App\Http\Controllers\Panel\AccountController::class, 'consents'])->name('panel.consents');
 });
 
@@ -68,3 +74,6 @@ Route::middleware(['auth', 'verified'])->prefix('odeme')->group(function () {
 
 // Ödeme sağlayıcısı bildirimi: CSRF ve oturum yok, imza doğrulamalı (bootstrap/app.php'de CSRF muafiyeti)
 Route::post('/odeme/bildirim', \App\Http\Controllers\Checkout\PaymentCallbackController::class)->name('payment.callback');
+
+// Önizleme dersi (herkese açık)
+Route::get('/egitimler/{slug}/onizleme/{lesson}', [\App\Http\Controllers\Panel\LearningController::class, 'preview'])->name('courses.preview');
