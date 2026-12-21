@@ -46,6 +46,17 @@
                     </form>
                 </x-ui.card>
             @endforeach
+
+            <div class="mt-8 grid gap-6 md:grid-cols-2">
+                <x-ui.card><h2 class="text-lg">{{ __('Bu eğitimi puanlayın') }}</h2>
+                    <form method="POST" action="{{ url('/panel/egitimlerim/'.$course->id.'/yorum') }}" class="mt-3 space-y-3">@csrf
+                        <x-ui.select name="rating" :label="__('Puan')" :options="[5 => '★★★★★', 4 => '★★★★', 3 => '★★★', 2 => '★★', 1 => '★']" />
+                        <x-ui.textarea name="body" :label="__('Yorumunuz')" rows="3" /><x-ui.button type="submit" size="sm">{{ __('Gönder') }}</x-ui.button></form></x-ui.card>
+                <x-ui.card><h2 class="text-lg">{{ __('Eğitmene soru sorun') }}</h2>
+                    <form method="POST" action="{{ url('/panel/egitimlerim/'.$course->id.'/soru') }}" class="mt-3 space-y-3">@csrf
+                        @if ($lesson)<input type="hidden" name="lesson_id" value="{{ $lesson->id }}">@endif
+                        <x-ui.textarea name="body" :label="__('Sorunuz')" rows="3" /><x-ui.button type="submit" size="sm">{{ __('Gönder') }}</x-ui.button></form></x-ui.card>
+            </div>
         </div>
         <aside>
             <x-ui.card padding="p-0" class="overflow-hidden">

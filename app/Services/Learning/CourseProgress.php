@@ -40,6 +40,7 @@ class CourseProgress
 
         if ($complete) {
             $user->enrollments()->where('course_id', $course->id)->whereNull('completed_at')->update(['completed_at' => now()]);
+            app(\App\Actions\Certificates\IssueCertificate::class)->handle($user, $course);
         }
 
         return $complete;

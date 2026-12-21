@@ -60,6 +60,16 @@ Route::middleware(['auth', 'verified'])->prefix('panel')->group(function () {
         Route::post('/randevularim', [\App\Http\Controllers\Panel\AppointmentController::class, 'store'])->middleware('throttle:20,1')->name('panel.appointments.store');
         Route::post('/randevularim/{appointment}/iptal', [\App\Http\Controllers\Panel\AppointmentController::class, 'cancel'])->name('panel.appointments.cancel');
     });
+    Route::middleware('feature:certificates')->group(function () {
+        Route::get('/sertifikalarim', [\App\Http\Controllers\Panel\CertificateController::class, 'index'])->name('panel.certificates');
+        Route::get('/sertifikalarim/{certificate}/indir', [\App\Http\Controllers\Panel\CertificateController::class, 'download'])->name('panel.certificates.download');
+    });
+    Route::middleware('feature:membership_page')->group(function () {
+        Route::get('/abonelik', [\App\Http\Controllers\Panel\SubscriptionController::class, 'index'])->name('panel.subscription');
+        Route::post('/abonelik/{subscription}/iptal', [\App\Http\Controllers\Panel\SubscriptionController::class, 'cancel'])->name('panel.subscription.cancel');
+    });
+    Route::post('/egitimlerim/{course}/yorum', [\App\Http\Controllers\Panel\FeedbackController::class, 'review'])->middleware('throttle:10,1')->name('panel.review');
+    Route::post('/egitimlerim/{course}/soru', [\App\Http\Controllers\Panel\FeedbackController::class, 'question'])->middleware('throttle:10,1')->name('panel.question');
     Route::get('/siparislerim', [\App\Http\Controllers\Panel\OrderController::class, 'index'])->name('panel.orders');
     Route::post('/hesabim/izinler', [\App\Http\Controllers\Panel\AccountController::class, 'consents'])->name('panel.consents');
 });

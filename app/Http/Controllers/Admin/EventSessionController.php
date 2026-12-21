@@ -128,6 +128,8 @@ class EventSessionController extends Controller
         abort_if($ticket->status === TicketStatus::Cancelled, 422, __('Bu bilet iptal edilmiş.'));
         Attendance::firstOrCreate(['ticket_id' => $ticket->id], ['checked_in_at' => now(), 'checked_by' => $by]);
         $ticket->update(['status' => TicketStatus::Used]);
+        // Etkinliğe katılan öğrenciye (kurs sertifika veriyorsa) sertifika
+        app(\App\Actions\Certificates\IssueCertificate::class)->handle($ticket->user, $ticket->session->course);
     }
 
     public function lookupCheckIn(Request $request, string $code)

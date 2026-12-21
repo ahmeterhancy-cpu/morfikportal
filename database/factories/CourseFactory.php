@@ -24,6 +24,9 @@ class CourseFactory extends Factory
             'price' => fake()->numberBetween(5, 60) * 100_00, // kuruş
             'status' => CourseStatus::Published,
             'published_at' => now(),
+            'certificate_enabled' => true,
+            'is_featured' => false,
+            'in_subscription' => false,
         ];
     }
 

@@ -54,6 +54,7 @@ class CatalogController extends Controller
             'reviews' => $reviews,
             'rating' => $reviews->count() ? round($reviews->avg('rating'), 1) : null,
             'lessonCount' => $course->sections->sum(fn ($s) => $s->lessons->count()),
+            'questions' => \App\Models\Question::with(['user', 'answers.user'])->where('course_id', $course->id)->where('status', ReviewStatus::Approved->value)->has('answers')->latest()->limit(10)->get(),
         ]);
     }
 

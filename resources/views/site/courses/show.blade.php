@@ -35,6 +35,13 @@
                         <x-ui.card><p class="text-accent">{{ str_repeat('★', $review->rating) }}</p><p class="mt-1">{{ $review->body }}</p><p class="mt-2 text-sm text-muted">{{ $review->user->name }}</p></x-ui.card>
                     @endforeach</div>
                 @endif
+
+                @if ($questions->isNotEmpty())
+                    <h2 class="mt-12 text-2xl">{{ __('Soru-Cevap') }}</h2>
+                    <div class="mt-4 space-y-4">@foreach ($questions as $q)
+                        <x-ui.card><p class="font-medium">{{ $q->body }}</p><p class="text-xs text-muted">{{ $q->user->name }}</p>@foreach ($q->answers as $a)<div class="mt-3 border-l-2 border-brand pl-3 text-[0.95rem]">{{ $a->body }}<p class="text-xs text-muted">{{ $a->user->name }}</p></div>@endforeach</x-ui.card>
+                    @endforeach</div>
+                @endif
             </div>
 
             <aside class="lg:sticky lg:top-24 lg:self-start">

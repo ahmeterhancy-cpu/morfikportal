@@ -29,6 +29,13 @@
         ]
     },
     {
+        "key": ":d tarihine kadar geçerli",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/subscription.blade.php"
+        ]
+    },
+    {
         "key": ":email adresine 6 haneli bir kod gönderdik.",
         "area": "Giriş ve kayıt",
         "files": [
@@ -94,6 +101,13 @@
         ]
     },
     {
+        "key": "Abonelik iptal edilsin mi? Süre sonuna kadar erişiminiz sürer.",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/subscription.blade.php"
+        ]
+    },
+    {
         "key": "Abonelik planları.",
         "area": "Site sayfaları",
         "files": [
@@ -101,10 +115,25 @@
         ]
     },
     {
+        "key": "Aboneliği iptal et",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/subscription.blade.php"
+        ]
+    },
+    {
         "key": "Aboneliğim",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/subscription.blade.php",
+            "app/Support/Navigation.php"
+        ]
+    },
+    {
+        "key": "Aboneliğiniz iptal edildi. :d tarihine kadar erişiminiz sürer.",
         "area": "Sistem mesajları",
         "files": [
-            "app/Support/Navigation.php"
+            "app/Http/Controllers/Panel/SubscriptionController.php"
         ]
     },
     {
@@ -132,10 +161,18 @@
     },
     {
         "key": "Aktif",
-        "area": "Sistem mesajları",
+        "area": "Öğrenci paneli",
         "files": [
+            "resources/views/panel/subscription.blade.php",
             "app/Enums/EnrollmentStatus.php",
             "app/Enums/SubscriptionStatus.php"
+        ]
+    },
+    {
+        "key": "Aktif aboneliğiniz yok",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/subscription.blade.php"
         ]
     },
     {
@@ -281,6 +318,13 @@
         ]
     },
     {
+        "key": "Başarı Sertifikası",
+        "area": "Sertifika ve bilet",
+        "files": [
+            "resources/views/certificates/pdf.blade.php"
+        ]
+    },
+    {
         "key": "Başarılı",
         "area": "Sistem mesajları",
         "files": [
@@ -355,6 +399,13 @@
         ]
     },
     {
+        "key": "Bir eğitimi tamamladığınızda sertifikanız burada görünür.",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/certificates.blade.php"
+        ]
+    },
+    {
         "key": "Bir şeyler ters gitti",
         "area": "Hata sayfaları",
         "files": [
@@ -366,6 +417,13 @@
         "area": "Site sayfaları",
         "files": [
             "resources/views/site/consulting.blade.php"
+        ]
+    },
+    {
+        "key": "Bu belge, aşağıda adı yazılı katılımcının",
+        "area": "Sertifika ve bilet",
+        "files": [
+            "resources/views/certificates/pdf.blade.php"
         ]
     },
     {
@@ -408,6 +466,13 @@
         "area": "Sistem mesajları",
         "files": [
             "app/Services/Cart/CartManager.php"
+        ]
+    },
+    {
+        "key": "Bu eğitimi puanlayın",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/watch.blade.php"
         ]
     },
     {
@@ -597,10 +662,18 @@
         ]
     },
     {
+        "key": "Doğrulama",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/certificates.blade.php"
+        ]
+    },
+    {
         "key": "Doğrulama kodu",
         "area": "Giriş ve kayıt",
         "files": [
             "resources/views/auth/verify-code.blade.php",
+            "resources/views/certificates/pdf.blade.php",
             "resources/views/site/certificate-verify.blade.php"
         ]
     },
@@ -609,6 +682,13 @@
         "area": "Sistem mesajları",
         "files": [
             "app/Notifications/VerificationCodeNotification.php"
+        ]
+    },
+    {
+        "key": "Doğrulamak için okutun",
+        "area": "Sertifika ve bilet",
+        "files": [
+            "resources/views/certificates/pdf.blade.php"
         ]
     },
     {
@@ -774,6 +854,13 @@
         ]
     },
     {
+        "key": "Eğitmene soru sorun",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/watch.blade.php"
+        ]
+    },
+    {
         "key": "Fatura bilgileri",
         "area": "Sepet ve ödeme",
         "files": [
@@ -860,6 +947,13 @@
         ]
     },
     {
+        "key": "Geçmiş abonelikler",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/subscription.blade.php"
+        ]
+    },
+    {
         "key": "Geçmiş etkinlik yok",
         "area": "Site sayfaları",
         "files": [
@@ -914,6 +1008,7 @@
         "area": "Sepet ve ödeme",
         "files": [
             "resources/views/checkout/bank.blade.php",
+            "resources/views/panel/watch.blade.php",
             "resources/views/site/contact.blade.php"
         ]
     },
@@ -1049,6 +1144,13 @@
         "area": "Site sayfaları",
         "files": [
             "resources/views/site/books.blade.php"
+        ]
+    },
+    {
+        "key": "Henüz sertifikanız yok",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/certificates.blade.php"
         ]
     },
     {
@@ -1502,6 +1604,13 @@
         ]
     },
     {
+        "key": "PDF indir",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/certificates.blade.php"
+        ]
+    },
+    {
         "key": "Paket",
         "area": "Öğrenci paneli",
         "files": [
@@ -1614,10 +1723,24 @@
         ]
     },
     {
+        "key": "Planları incele",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/subscription.blade.php"
+        ]
+    },
+    {
         "key": "Profil",
         "area": "Öğrenci paneli",
         "files": [
             "resources/views/panel/account.blade.php"
+        ]
+    },
+    {
+        "key": "Puan",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/watch.blade.php"
         ]
     },
     {
@@ -1880,6 +2003,13 @@
         ]
     },
     {
+        "key": "Sertifika no",
+        "area": "Sertifika ve bilet",
+        "files": [
+            "resources/views/certificates/pdf.blade.php"
+        ]
+    },
+    {
         "key": "Sertifikalar",
         "area": "Sistem mesajları",
         "files": [
@@ -1888,8 +2018,9 @@
     },
     {
         "key": "Sertifikalarım",
-        "area": "Sistem mesajları",
+        "area": "Öğrenci paneli",
         "files": [
+            "resources/views/panel/certificates.blade.php",
             "app/Support/Navigation.php"
         ]
     },
@@ -2010,6 +2141,13 @@
         ]
     },
     {
+        "key": "Soru-Cevap",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/courses/show.blade.php"
+        ]
+    },
+    {
         "key": "Sorular",
         "area": "Sistem mesajları",
         "files": [
@@ -2024,9 +2162,24 @@
         ]
     },
     {
-        "key": "Süresi doldu",
+        "key": "Sorunuz",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/watch.blade.php"
+        ]
+    },
+    {
+        "key": "Sorunuz alındı. Yanıtlanınca kurs sayfasında görünecek.",
         "area": "Sistem mesajları",
         "files": [
+            "app/Http/Controllers/Panel/FeedbackController.php"
+        ]
+    },
+    {
+        "key": "Süresi doldu",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/subscription.blade.php",
             "app/Enums/EnrollmentStatus.php",
             "app/Enums/SubscriptionStatus.php",
             "app/Enums/WaitlistStatus.php"
@@ -2101,6 +2254,13 @@
         "area": "Öğrenci paneli",
         "files": [
             "resources/views/panel/watch.blade.php"
+        ]
+    },
+    {
+        "key": "Tarih",
+        "area": "Sertifika ve bilet",
+        "files": [
+            "resources/views/certificates/pdf.blade.php"
         ]
     },
     {
@@ -2422,6 +2582,13 @@
         ]
     },
     {
+        "key": "Yenilenmeyecek",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/subscription.blade.php"
+        ]
+    },
+    {
         "key": "Yer açıldı! :t'e kadar satın alın",
         "area": "Öğrenci paneli",
         "files": [
@@ -2440,6 +2607,20 @@
         "area": "Sistem mesajları",
         "files": [
             "app/Support/Navigation.php"
+        ]
+    },
+    {
+        "key": "Yorumunuz",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/watch.blade.php"
+        ]
+    },
+    {
+        "key": "Yorumunuz alındı, onaylandıktan sonra yayınlanacak.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Http/Controllers/Panel/FeedbackController.php"
         ]
     },
     {
@@ -2503,6 +2684,13 @@
         "area": "Üst menü ve alt bilgi",
         "files": [
             "resources/views/components/site/consent.blade.php"
+        ]
+    },
+    {
+        "key": "aşağıdaki eğitimi başarıyla tamamladığını belgelemektedir",
+        "area": "Sertifika ve bilet",
+        "files": [
+            "resources/views/certificates/pdf.blade.php"
         ]
     },
     {

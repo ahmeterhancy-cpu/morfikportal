@@ -1,6 +1,10 @@
 <?php
 
+use App\Http\Controllers\Admin\CertificateController;
 use App\Http\Controllers\Admin\ConsultingController;
+use App\Http\Controllers\Admin\CouponController;
+use App\Http\Controllers\Admin\ModerationController;
+use App\Http\Controllers\Admin\PlanController;
 use App\Http\Controllers\Admin\CourseController;
 use App\Http\Controllers\Admin\CurriculumController;
 use App\Http\Controllers\Admin\DashboardController;
@@ -75,6 +79,32 @@ Route::middleware(['web', 'auth', 'verified', 'role:yonetici|egitmen|asistan'])-
         Route::post('/istisnalar', [ConsultingController::class, 'storeException'])->name('exceptions.store');
         Route::delete('/istisnalar/{exception}', [ConsultingController::class, 'destroyException'])->name('exceptions.destroy');
     });
+
+    // Abonelik planları (özellik: membership_page), kuponlar, sertifikalar (özellik: certificates), moderasyon
+    Route::middleware('feature:membership_page')->prefix('abonelikler')->name('plans.')->group(function () {
+        Route::get('/', [PlanController::class, 'index'])->name('index');
+        Route::post('/', [PlanController::class, 'store'])->name('store');
+        Route::put('/{plan}', [PlanController::class, 'update'])->name('update');
+        Route::delete('/{plan}', [PlanController::class, 'destroy'])->name('destroy');
+        Route::post('/aboneler/{subscription}', [PlanController::class, 'adjust'])->name('adjust');
+    });
+    Route::prefix('kuponlar')->name('coupons.')->group(function () {
+        Route::get('/', [CouponController::class, 'index'])->name('index');
+        Route::post('/', [CouponController::class, 'store'])->name('store');
+        Route::put('/{coupon}', [CouponController::class, 'update'])->name('update');
+        Route::delete('/{coupon}', [CouponController::class, 'destroy'])->name('destroy');
+    });
+    Route::middleware('feature:certificates')->prefix('sertifikalar')->name('certificates.')->group(function () {
+        Route::get('/', [CertificateController::class, 'index'])->name('index');
+        Route::post('/', [CertificateController::class, 'store'])->name('store');
+        Route::get('/{certificate}/indir', [CertificateController::class, 'download'])->name('download');
+        Route::delete('/{certificate}', [CertificateController::class, 'destroy'])->name('destroy');
+    });
+    Route::get('yorumlar', [ModerationController::class, 'reviews'])->name('reviews');
+    Route::put('yorumlar/{review}', [ModerationController::class, 'updateReview'])->name('reviews.update');
+    Route::get('sorular', [ModerationController::class, 'questions'])->name('questions');
+    Route::put('sorular/{question}', [ModerationController::class, 'updateQuestion'])->name('questions.update');
+    Route::post('sorular/{question}/yanit', [ModerationController::class, 'answer'])->name('questions.answer');
 
     // Ders eki indirme: private disk, imzalı olmayan ama yetki denetimli
     Route::get('/ekler/{attachment}', [CurriculumController::class, 'download'])->name('attachment.download');
