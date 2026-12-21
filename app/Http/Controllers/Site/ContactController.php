@@ -21,7 +21,8 @@ class ContactController extends Controller
             return back()->with('status', __('Mesajınız alındı. En kısa sürede dönüş yapacağız.'));
         }
 
-        \App\Models\ContactMessage::create($request->safe()->only(['name', 'email', 'phone', 'subject', 'message']) + ['ip' => $request->ip()]);
+        $message = \App\Models\ContactMessage::create($request->safe()->only(['name', 'email', 'phone', 'subject', 'message']) + ['ip' => $request->ip()]);
+        app(\App\Services\Messaging\Notifier::class)->contactMessage($message);
 
         return back()->with('status', __('Mesajınız alındı. En kısa sürede dönüş yapacağız.'));
     }

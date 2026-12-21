@@ -43,6 +43,7 @@ return new class extends Migration
             $table->dateTime('ends_at');
             $table->string('status', 20)->default('active');
             $table->timestamp('cancelled_at')->nullable();
+            $table->timestamp('reminded_at')->nullable();
             $table->timestamps();
         });
 
@@ -64,6 +65,7 @@ return new class extends Migration
             $table->foreignId('order_item_id')->nullable()->constrained()->nullOnDelete();
             $table->string('code', 24)->unique();
             $table->string('status', 20)->default('valid');
+            $table->timestamp('reminded_at')->nullable();
             $table->timestamps();
 
             $table->unique(['user_id', 'course_session_id']);

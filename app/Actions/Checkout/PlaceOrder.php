@@ -39,7 +39,7 @@ class PlaceOrder
             $this->carts->assertPurchasable($line['model']);
         }
 
-        return DB::transaction(function () use ($user, $method, $billing, $note, $summary, $cart) {
+        $order = DB::transaction(function () use ($user, $method, $billing, $note, $summary, $cart) {
             $order = Order::create([
                 'number' => 'T'.Str::upper(Str::random(12)), // geçici; id'den üretilir
                 'user_id' => $user->id,
@@ -72,5 +72,9 @@ class PlaceOrder
 
             return $order->load('items');
         });
+
+        event(new \App\Events\OrderPlaced($order));
+
+        return $order;
     }
 }

@@ -7,6 +7,13 @@
         ]
     },
     {
+        "key": ":c etkinliği :w tarihinde. Yer: :v",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Messaging/Notifier.php"
+        ]
+    },
+    {
         "key": ":d / :t ders · %:p",
         "area": "Öğrenci paneli",
         "files": [
@@ -72,6 +79,20 @@
         ]
     },
     {
+        "key": ":p aboneliğiniz :d tarihinde sona eriyor.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Messaging/Notifier.php"
+        ]
+    },
+    {
+        "key": ":p aboneliğiniz sona erdi. Satın aldığınız eğitimlere erişiminiz devam eder.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Messaging/Notifier.php"
+        ]
+    },
+    {
         "key": ":r / :t hak kaldı",
         "area": "Öğrenci paneli",
         "files": [
@@ -122,6 +143,13 @@
         ]
     },
     {
+        "key": "Aboneliği yenile",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Messaging/Notifier.php"
+        ]
+    },
+    {
         "key": "Aboneliğim",
         "area": "Öğrenci paneli",
         "files": [
@@ -134,6 +162,20 @@
         "area": "Sistem mesajları",
         "files": [
             "app/Http/Controllers/Panel/SubscriptionController.php"
+        ]
+    },
+    {
+        "key": "Aboneliğiniz sona erdi",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Messaging/Notifier.php"
+        ]
+    },
+    {
+        "key": "Aboneliğiniz yakında bitiyor",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Messaging/Notifier.php"
         ]
     },
     {
@@ -340,6 +382,13 @@
         ]
     },
     {
+        "key": "Beklediğiniz oturumda yer açıldı. Yeriniz :u tarihine kadar sizin için ayrıldı.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Messaging/Notifier.php"
+        ]
+    },
+    {
         "key": "Bekleme listem",
         "area": "Öğrenci paneli",
         "files": [
@@ -395,6 +444,7 @@
         "area": "Öğrenci paneli",
         "files": [
             "resources/views/panel/tickets.blade.php",
+            "app/Services/Messaging/Notifier.php",
             "app/Support/Navigation.php"
         ]
     },
@@ -612,6 +662,13 @@
         ]
     },
     {
+        "key": "Danışmanlık görüşmeniz: :w (:i)",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Messaging/Notifier.php"
+        ]
+    },
+    {
         "key": "Danışmanlık görüşmesi",
         "area": "Sistem mesajları",
         "files": [
@@ -769,6 +826,13 @@
         ]
     },
     {
+        "key": "Etkinlik hatırlatma: :c",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Messaging/Notifier.php"
+        ]
+    },
+    {
         "key": "Etkinlikler",
         "area": "Site sayfaları",
         "files": [
@@ -843,6 +907,13 @@
             "resources/views/panel/courses.blade.php",
             "resources/views/panel/dashboard.blade.php",
             "app/Support/Navigation.php"
+        ]
+    },
+    {
+        "key": "Eğitimlerinize, biletlerinize ve randevularınıza panelinizden ulaşabilirsiniz.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Messaging/Notifier.php"
         ]
     },
     {
@@ -997,6 +1068,13 @@
         ]
     },
     {
+        "key": "Girişte biletinizin QR kodunu göstermeniz yeterli.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Messaging/Notifier.php"
+        ]
+    },
+    {
         "key": "Gizlilik Politikası",
         "area": "Sistem mesajları",
         "files": [
@@ -1013,10 +1091,24 @@
         ]
     },
     {
+        "key": "Gönderen: :n <:e> :p",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Messaging/Notifier.php"
+        ]
+    },
+    {
         "key": "Görüşme bağlantısı başlamadan :n dk önce burada görünür.",
         "area": "Öğrenci paneli",
         "files": [
             "resources/views/panel/appointments.blade.php"
+        ]
+    },
+    {
+        "key": "Görüşme bağlantısı başlamadan kısa süre önce panelinizde görünür.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Messaging/Notifier.php"
         ]
     },
     {
@@ -1098,6 +1190,13 @@
         ]
     },
     {
+        "key": "Havale açıklamasına sipariş numaranızı (:n) yazın ve dekontunuzu sipariş sayfasından yükleyin.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Messaging/Notifier.php"
+        ]
+    },
+    {
         "key": "Havale açıklamasına sipariş numarasını yazın.",
         "area": "Sepet ve ödeme",
         "files": [
@@ -1109,6 +1208,20 @@
         "area": "Öğrenci paneli",
         "files": [
             "resources/views/panel/orders.blade.php"
+        ]
+    },
+    {
+        "key": "Havale bilgileri ve dekont",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Messaging/Notifier.php"
+        ]
+    },
+    {
+        "key": "Havale bilgileriniz — :n",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Messaging/Notifier.php"
         ]
     },
     {
@@ -1261,6 +1374,13 @@
         "area": "Giriş ve kayıt",
         "files": [
             "resources/views/auth/register.blade.php"
+        ]
+    },
+    {
+        "key": "Kesintisiz erişim için süre bitmeden yenileyebilirsiniz; kalan süreniz korunur.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Messaging/Notifier.php"
         ]
     },
     {
@@ -1459,6 +1579,7 @@
         "key": "Merhaba :name,",
         "area": "Sistem mesajları",
         "files": [
+            "app/Notifications/Transactional.php",
             "app/Notifications/VerificationCodeNotification.php"
         ]
     },
@@ -1481,6 +1602,7 @@
         "key": "Mesajlar",
         "area": "Sistem mesajları",
         "files": [
+            "app/Services/Messaging/Notifier.php",
             "app/Support/Navigation.php"
         ]
     },
@@ -1665,7 +1787,8 @@
         "key": "Panelime git",
         "area": "Sepet ve ödeme",
         "files": [
-            "resources/views/checkout/result.blade.php"
+            "resources/views/checkout/result.blade.php",
+            "app/Services/Messaging/Notifier.php"
         ]
     },
     {
@@ -1758,6 +1881,13 @@
         ]
     },
     {
+        "key": "Randevu hatırlatma",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Messaging/Notifier.php"
+        ]
+    },
+    {
         "key": "Randevu iptal edildi, görüşme hakkınız iade edildi.",
         "area": "Sistem mesajları",
         "files": [
@@ -1790,7 +1920,15 @@
         "area": "Öğrenci paneli",
         "files": [
             "resources/views/panel/appointments.blade.php",
+            "app/Services/Messaging/Notifier.php",
             "app/Support/Navigation.php"
+        ]
+    },
+    {
+        "key": "Randevunuz oluşturuldu",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Messaging/Notifier.php"
         ]
     },
     {
@@ -1853,7 +1991,8 @@
         "key": "Satın al",
         "area": "Öğrenci paneli",
         "files": [
-            "resources/views/panel/tickets.blade.php"
+            "resources/views/panel/tickets.blade.php",
+            "app/Services/Messaging/Notifier.php"
         ]
     },
     {
@@ -2028,7 +2167,15 @@
         "area": "Öğrenci paneli",
         "files": [
             "resources/views/panel/certificates.blade.php",
+            "app/Services/Messaging/Notifier.php",
             "app/Support/Navigation.php"
+        ]
+    },
+    {
+        "key": "Sertifikanız hazır",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Messaging/Notifier.php"
         ]
     },
     {
@@ -2086,6 +2233,20 @@
         "area": "Sepet ve ödeme",
         "files": [
             "resources/views/checkout/checkout.blade.php"
+        ]
+    },
+    {
+        "key": "Siparişiniz oluşturuldu. Tutar: :t",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Messaging/Notifier.php"
+        ]
+    },
+    {
+        "key": "Siparişinizi aldık, teşekkürler. Sipariş no: :n",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Messaging/Notifier.php"
         ]
     },
     {
@@ -2180,6 +2341,13 @@
         "area": "Sistem mesajları",
         "files": [
             "app/Http/Controllers/Panel/FeedbackController.php"
+        ]
+    },
+    {
+        "key": "Süre dolarsa yer sıradaki kişiye geçer.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Messaging/Notifier.php"
         ]
     },
     {
@@ -2287,6 +2455,13 @@
         ]
     },
     {
+        "key": "Tebrikler! :c eğitimini tamamladınız ve sertifikanız hazır.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Messaging/Notifier.php"
+        ]
+    },
+    {
         "key": "Telefon",
         "area": "Sepet ve ödeme",
         "files": [
@@ -2343,6 +2518,13 @@
         "files": [
             "resources/views/checkout/cart.blade.php",
             "resources/views/checkout/checkout.blade.php"
+        ]
+    },
+    {
+        "key": "Toplam: :t",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Messaging/Notifier.php"
         ]
     },
     {
@@ -2531,6 +2713,13 @@
         ]
     },
     {
+        "key": "Yeni iletişim mesajı: :n",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Messaging/Notifier.php"
+        ]
+    },
+    {
         "key": "Yeni kod gönderildi.",
         "area": "Sistem mesajları",
         "files": [
@@ -2589,6 +2778,13 @@
         ]
     },
     {
+        "key": "Yeniden abone ol",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Messaging/Notifier.php"
+        ]
+    },
+    {
         "key": "Yenilenmeyecek",
         "area": "Öğrenci paneli",
         "files": [
@@ -2600,6 +2796,13 @@
         "area": "Öğrenci paneli",
         "files": [
             "resources/views/panel/tickets.blade.php"
+        ]
+    },
+    {
+        "key": "Yer açıldı: :c",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Messaging/Notifier.php"
         ]
     },
     {
@@ -2772,6 +2975,13 @@
         ]
     },
     {
+        "key": "Ödeme :d tarihine kadar beklenir.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Messaging/Notifier.php"
+        ]
+    },
+    {
         "key": "Ödeme :d tarihine kadar bekler.",
         "area": "Sepet ve ödeme",
         "files": [
@@ -2790,6 +3000,13 @@
         "area": "Sepet ve ödeme",
         "files": [
             "resources/views/checkout/checkout.blade.php"
+        ]
+    },
+    {
+        "key": "Ödemeniz alındı — :n",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Messaging/Notifier.php"
         ]
     },
     {

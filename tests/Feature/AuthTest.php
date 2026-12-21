@@ -35,7 +35,7 @@ it('kayıt öğrenci oluşturur, onayları yazar, kod gönderir ve doğrulamaya 
     $this->post('/kayit', registerPayload(['etk' => '1']))->assertRedirect('/eposta-dogrula');
 
     $user = User::first();
-    expect($user->email)->toBe('ayse@example.com')->and($user->hasRole('ogrenci'))->toBeTrue()->and($user->hasVerifiedEmail())->toBeFalse()
+    expect($user->email)->toBe('ayse@example.com')->and($user->phone)->toBe('0533 111 22 33')->and($user->hasRole('ogrenci'))->toBeTrue()->and($user->hasVerifiedEmail())->toBeFalse()
         ->and(Consent::where('user_id', $user->id)->where('type', ConsentType::Kvkk->value)->where('granted', true)->exists())->toBeTrue()
         ->and(Consent::where('user_id', $user->id)->where('type', ConsentType::Etk->value)->where('granted', true)->exists())->toBeTrue();
     Notification::assertSentTo($user, VerificationCodeNotification::class);
