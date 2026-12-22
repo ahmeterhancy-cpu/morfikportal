@@ -23,3 +23,16 @@ Karar gelene kadar `Varsayılan` ile ilerlenir ve `ilerleme.md`'ye yazılır.
 | 17 | Logo, marka renkleri, görsel yönü | Faz 1 | Faz 1'de iki yön önerilir | |
 | 18 | Saat dilimi: KKTC için `Asia/Famagusta`; hosting sunucu saati | Randevu/hatırlatma | Uygulama Famagusta, DB uygulama saatinde (Famagusta) | Famagusta (kullanıcı) |
 | 19 | Staging yok | Risk | İlk yükleme bakım modunda, kayıt/ödeme kapalı; `docs/08` sırası | Staging yok (kullanıcı) |
+
+## Faz 14 sonrası: sizden beklenenler (kodda iş kalmadı)
+| # | Ne | Neden | Nerede |
+|---|---|---|---|
+| A | **Tiko** geliştirici dokümanı ve anahtarları | Kart ödemesi olmadan yalnız havale çalışır; `TikoGateway` bilerek kapalı | `docs/06`, `docs/13` Adım 9 |
+| B | Yasal metinler (7 adet) | Yayımlanmadan kayıt ve ödeme kapalı | Yönetim › Sayfalar |
+| C | Tam yasal unvan, vergi no, adres, telefon, e-posta, WhatsApp numarası | Footer, fatura, iletişim | Yönetim › Ayarlar |
+| D | Banka hesapları (IBAN) | Havale ekranı | Yönetim › Ayarlar |
+| E | Gerçek kurs/etkinlik/paket/plan/kitap içeriği ve görselleri | Seed yalnız iskelet; stok görseller yer tutucu (atıf/lisans `docs/09`) | Yönetim |
+| F | SMTP bilgileri | E-postalar (kayıt kodu, parola sıfırlama, siparişler) | `docs/13` Adım 8 |
+| G | Zoom (S2S OAuth), WhatsApp (Meta onaylı şablon), Bunny/Vimeo anahtarları | İstenirse açılır; yokken manuel bağlantı / e-posta / YouTube ile çalışır | `docs/13` Adım 10 |
+| H | Logo ve marka onayı | Şimdilik geçici wordmark | `x-ui.logo`, `public/favicon.svg`, `certificates/pdf.blade.php` |
+| I | Turhost'ta cron PHP yolu ve `mod_rewrite` doğrulaması | İlk yüklemede `scripts/kontrol.php` ile | `docs/13` Adım 8 |

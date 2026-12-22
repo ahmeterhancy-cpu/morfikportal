@@ -28,7 +28,7 @@ beforeEach(function () {
     $this->assistant = User::where('email', 'asistan@demo.test')->first();
 });
 
-function paySuccess($test, Order $order, string $ref = null): void
+function paySuccess($test, Order $order, ?string $ref = null): void
 {
     $ref ??= 'ACC-'.$order->number;
     $test->post('/odeme/bildirim', ['order_number' => $order->number, 'reference' => $ref, 'amount' => $order->total, 'status' => 'success',

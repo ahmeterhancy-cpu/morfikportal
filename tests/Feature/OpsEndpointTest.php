@@ -141,3 +141,29 @@ it('make-admin kayıtlı kullanıcıya yönetici rolü verir; kayıtsız e-posta
     expect($user->fresh()->hasRole('yonetici'))->toBeTrue()
         ->and($user->fresh()->hasVerifiedEmail())->toBeTrue();
 });
+
+it('make-admin: kullanıcı yoksa ve geçici parola verilmişse hesabı oluşturur (parola çıktıda yok); kısa parola reddedilir', function () {
+    $this->seed(Database\Seeders\RoleSeeder::class);
+    config(['morfik.ops.admin_email' => 'ilk.yonetici@morfikportal.com', 'morfik.ops.admin_password' => 'kisa']);
+    ops('make-admin')->assertStatus(500);
+    expect(App\Models\User::where('email', 'ilk.yonetici@morfikportal.com')->exists())->toBeFalse();
+
+    config(['morfik.ops.admin_password' => 'GeciciParola-2030']);
+    $response = ops('make-admin')->assertOk();
+    $user = App\Models\User::where('email', 'ilk.yonetici@morfikportal.com')->first();
+
+    expect($user->hasRole('yonetici'))->toBeTrue()->and($user->hasVerifiedEmail())->toBeTrue()
+        ->and(Illuminate\Support\Facades\Hash::check('GeciciParola-2030', $user->password))->toBeTrue()
+        ->and($response->getContent())->not->toContain('GeciciParola-2030');
+
+    $this->post('/giris', ['email' => 'ilk.yonetici@morfikportal.com', 'password' => 'GeciciParola-2030'])->assertRedirect('/yonetim');
+});
+
+it('down: bakım gizli adresi tanımlıysa yönetici o adresle siteye girebilir', function () {
+    config(['morfik.ops.maintenance_secret' => 'gizli-giris-2030']);
+    ops('down')->assertOk();
+
+    $this->get('/')->assertStatus(503);
+    $this->get('/gizli-giris-2030')->assertRedirect('/')->assertCookie('laravel_maintenance');
+    ops('up')->assertOk();
+});

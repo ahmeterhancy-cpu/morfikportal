@@ -36,7 +36,7 @@ enum OpsAction: string
             self::OptimizeClear => ['optimize:clear', []],
             self::QueueRestart => ['queue:restart', []],
             self::SeedRequired => ['db:seed', ['--class' => \Database\Seeders\ProductionSeeder::class, '--force' => true]],
-            self::Down => ['down', ['--retry' => 60]],
+            self::Down => ['down', ['--retry' => 60] + (filled(config('morfik.ops.maintenance_secret')) ? ['--secret' => config('morfik.ops.maintenance_secret')] : [])],
             self::Up => ['up', []],
             self::MakeAdmin => ['morfik:make-admin', []],
             self::Health => null,

@@ -64,6 +64,10 @@ return [
         'decay_seconds' => (int) env('OPS_DECAY_SECONDS', 900),
         // make-admin eylemi bu e-postadaki kayıtlı kullanıcıya yönetici rolü verir (iş bitince boşaltın).
         'admin_email' => env('OPS_ADMIN_EMAIL'),
+        'admin_password' => env('OPS_ADMIN_PASSWORD'),
+        'admin_name' => env('OPS_ADMIN_NAME', 'Yönetici'),
+        // Doluysa `down` bakım modu bu gizli adresle atlanır: https://site/<gizli> (yönetici hazırlık yapabilsin)
+        'maintenance_secret' => env('OPS_MAINTENANCE_SECRET'),
     ],
 
     /*

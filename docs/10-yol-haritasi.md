@@ -1,5 +1,7 @@
 # 10 — Yol haritası
 
+> **Durum (2026-12-22):** Faz 0–14 tamamlandı ve test edildi (ayrıntı `docs/ilerleme.md`). Kalan işler kod değil, kullanıcıdan gelecek girdilerdir: `docs/11-acik-konular.md` ve `docs/13` Adım 9–10.
+
 Her faz `/faz <numara>` ile başlar. Faz sonunda: test yeşil, build hatasız, `ilerleme.md` güncel, commit. Faz 8, 9, 10 modül anahtarlarının arkasındadır ama ilk sürümde açıktır.
 
 | Faz | Kapsam | Kabul |

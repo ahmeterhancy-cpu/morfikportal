@@ -1,5 +1,7 @@
 # 08 — Yayına alma (cPanel, SSH'sız, staging'siz)
 
+> **Güncel ve ayrıntılı rehber: [`13-yayina-alma-adim-adim.md`](13-yayina-alma-adim-adim.md).** Bu sayfa özet ilkelerdir; ilk yönetici hesabı (`OPS_ADMIN_PASSWORD`), bakım modunda gizli giriş adresi (`OPS_MAINTENANCE_SECRET`) ve kurulum sonrası `bootstrap/cache/config.php` silme adımı orada.
+
 Ayrıntılı kullanıcı talimatı Faz 14'te `docs/13`'e yazılır. Burada ilkeler var.
 
 ## Paket oluşturma
