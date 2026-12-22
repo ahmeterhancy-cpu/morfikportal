@@ -187,7 +187,7 @@ class DemoCatalogSeeder extends Seeder
         $packages = json_decode((string) file_get_contents(database_path('seeders/data/consulting_packages.json')), true);
         foreach ($packages as $i => $p) {
             ConsultingPackage::firstOrCreate(['slug' => $p['slug']], [
-                'title' => $p['title'], 'category' => $p['category'] ?? 'danismanlik', 'description' => $p['description'], 'sessions_count' => $p['sessions_count'],
+                'title' => $p['title'], 'category' => $p['category'] ?? 'danismanlik', 'subgroup' => $p['subgroup'] ?? null, 'description' => $p['description'], 'sessions_count' => $p['sessions_count'],
                 'duration_minutes' => $p['duration_minutes'], 'price' => $p['price'] * 100, 'validity_days' => $p['validity_days'],
                 'delivery' => $p['delivery'], 'locations' => $p['locations'] ?: null, 'session_plan' => $p['session_plan'] ?? null,
                 'image_path' => $p['image_path'], 'sort_order' => 10 + $i,

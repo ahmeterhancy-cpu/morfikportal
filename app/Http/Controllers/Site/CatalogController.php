@@ -101,7 +101,7 @@ class CatalogController extends Controller
     {
         return view('site.consulting', [
             'category' => $category,
-            'packages' => ConsultingPackage::where('is_active', true)->where('category', $category->value)->orderBy('sort_order')->orderBy('price')->get(),
+            'packages' => ConsultingPackage::where('is_active', true)->where('category', $category->value)->orderByRaw('subgroup is not null')->orderBy('subgroup')->orderBy('sort_order')->orderBy('price')->get(),
         ]);
     }
 

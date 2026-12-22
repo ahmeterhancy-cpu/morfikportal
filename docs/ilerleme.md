@@ -153,3 +153,8 @@ Kullanıcı kararları (tek tek soruldu):
 - Etkinliklere `courses.is_live_online` bayrağı + oturuma `meeting_url`. Satış, bilet, kontenjan ve bekleme listesi yüz yüze etkinlikle aynı. Etkinlikler sayfasında "Canlı online eğitimler / Yüz yüze" filtresi.
 - Bilet sahibi bağlantıyı Panelim › Biletlerim'de başlamadan `appointments.link_visible_minutes` (15) dk önce görür; online bilette QR yok. Hatırlatma e-postası ve takvim dosyası online metinle.
 - 4 eğitim `database/seeders/data/live_trainings.json`: Evrensel Kuantum Yasaları, Duygu Düğümleri Çözme, Beden İnanç Tekniği, Bilinçaltı Sembol Dili. **Fiyatlar (₺1.500–1.750), tarihler (akşam 19:00–22:00), kontenjan (40) geçici demo**; toplantı bağlantısı oturum düzenlemeden girilir. Zoom otomatik toplantı oluşturma bu akışta yok (bağlantı elle).
+
+## Fitness Danışmanlık (22.12.2026)
+- Danışmanlık paketlerine isteğe bağlı `subgroup` (alt başlık) alanı. Alt başlıklı paketler kategori sayfasının sonunda kendi başlığı altında listelenir; sayfa başında başlığa atlama bağlantısı. Yönetimde paket formunda "Alt başlık".
+- `/danismanlik` altında "Fitness Danışmanlık": Fitness Seans (online veya yüz yüze, birebir, 60 dk), Holistik Egzersiz Programı, Yoga Seansı (online, birebir, 60 dk). **Fiyatlar geçici demo** (₺1.000 / ₺2.500 / ₺900).
+- Varsayımlar: Fitness Seans yüz yüze şehri **Kıbrıs**. Holistik Egzersiz Programı için biçim verilmediğinden **online, tek ön görüşme (60 dk) + kişiye özel program** olarak tanımlandı. Panelden değiştirilebilir.

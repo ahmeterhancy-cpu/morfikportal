@@ -302,3 +302,16 @@ it('şifa ve enerji paketleri ayrı sayfada; danışmanlık sayfasında görünm
     app(App\Support\Settings::class)->set('features.appointments', false);
     $this->get('/sifa-ve-enerji')->assertNotFound();
 });
+
+it('alt başlıklı paketler danışmanlık sayfasında kendi başlığı altında, sonda listelenir; yönetimden alt başlık girilir', function () {
+    ConsultingPackage::factory()->create(['title' => 'Yoga Seansı', 'category' => 'danismanlik', 'subgroup' => 'Fitness Danışmanlık', 'is_active' => true, 'sort_order' => 1]);
+    ConsultingPackage::factory()->create(['title' => 'Bireysel Danışmanlık', 'category' => 'danismanlik', 'is_active' => true, 'sort_order' => 50]);
+
+    $this->get('/danismanlik')->assertOk()
+        ->assertSee('id="fitness-danismanlik"', false)
+        ->assertSeeInOrder(['Bireysel Danışmanlık', 'Fitness Danışmanlık</h2>', 'Yoga Seansı'], false);
+
+    $admin = User::factory()->create()->assignRole('yonetici');
+    $this->actingAs($admin)->post('/yonetim/danismanlik/paketler', ['title' => 'Fitness Seans', 'category' => 'danismanlik', 'subgroup' => ' Fitness Danışmanlık ', 'delivery' => 'online', 'sessions_count' => 1, 'duration_minutes' => 60, 'price' => '1.000', 'validity_days' => 90, 'is_active' => 1])->assertSessionHasNoErrors();
+    expect(ConsultingPackage::where('slug', 'fitness-seans')->first()->subgroup)->toBe('Fitness Danışmanlık');
+});

@@ -72,6 +72,9 @@ Freepik ücretsiz lisans, kaynak gösterimi gerekir. Paketler `database/seeders/
 | `egitim-duygu.jpg` | Duygu Düğümleri Çözme Eğitimi | Image of calm and relaxed woman meditating doing breathing practices holding hands on chest |
 | `egitim-beden.jpg` | Beden İnanç Tekniği Eğitimi | Portrait of young mindful woman opens her chakra doing yoga on rubber mat at home |
 | `egitim-sembol.jpg` | Bilinçaltı Sembol Dili Eğitimi | Full shot woman meditating at home with laptop |
+| `fitness-seans.jpg` | Fitness Seans | Woman doing workout at the gym with trainer |
+| `fitness-program.jpg` | Holistik Egzersiz Programı | Top view dumbbells with notebook |
+| `fitness-yoga.jpg` | Yoga Seansı | Pretty lady in sporty top and leggings practicing yoga on yoga mat at home |
 
 ## Demo eğitmen fotoğrafları (yalnız yerel demo; yayında gerçek eğitmen fotoğrafıyla değiştirilir)
 Freepik ücretsiz lisans, kaynak gösterimi gerekir: `egitmen-1.jpg` (Portrait of smiley business woman), `egitmen-2.jpg` (Confident middle aged woman portrait), `egitmen-3.jpg` (Man in black suit smiling), `egitmen-4.jpg` (Young handsome man in grey shirt smiling broadly). Gerçek kişilerin stok fotoğraflarıdır; demo eğitmen adları kurgusaldır. Canlıda eğitmen profilleri Yönetim › Eğitmenler'den eklenir, bu dosyalar kullanılmaz.

@@ -174,6 +174,7 @@ class ConsultingController extends Controller
             'price' => ['required', 'string', 'max:20'], 'validity_days' => ['required', 'integer', 'between:1,1000'],
             'delivery' => ['nullable', \Illuminate\Validation\Rule::enum(\App\Enums\ConsultingDelivery::class)],
             'category' => ['nullable', \Illuminate\Validation\Rule::enum(\App\Enums\ConsultingCategory::class)],
+            'subgroup' => ['nullable', 'string', 'max:80'],
             'locations' => ['nullable', 'string', 'max:300'], 'session_plan' => ['nullable', 'string', 'max:3000'],
             'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:4096'],
         ], [], ['title' => 'paket adı', 'sessions_count' => 'görüşme sayısı', 'price' => 'fiyat', 'locations' => 'şehirler', 'image' => 'görsel']);
@@ -193,6 +194,7 @@ class ConsultingController extends Controller
 
         return $image + [
             'category' => $data['category'] ?? ($package?->category?->value ?? 'danismanlik'),
+            'subgroup' => trim((string) ($data['subgroup'] ?? '')) ?: null,
             'delivery' => $delivery, 'locations' => $delivery->allowsInPerson() ? $locations : null, 'session_plan' => $plan ?: null,
             'title' => $data['title'], 'description' => $data['description'] ?? null,
             'sessions_count' => $data['sessions_count'], 'duration_minutes' => $data['duration_minutes'],

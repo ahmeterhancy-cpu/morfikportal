@@ -116,6 +116,50 @@
     "category": "danismanlik"
   },
   {
+    "slug": "fitness-seans",
+    "category": "danismanlik",
+    "subgroup": "Fitness Danışmanlık",
+    "title": "Fitness Seans",
+    "description": "Birebir, bir saatlik antrenman seansı. Hedefinize ve seviyenize göre online ya da yüz yüze çalışırız.",
+    "sessions_count": 1,
+    "duration_minutes": 60,
+    "price": 1000,
+    "validity_days": 90,
+    "delivery": "both",
+    "locations": [
+      "Kıbrıs"
+    ],
+    "image_path": "seed/fitness-seans.jpg"
+  },
+  {
+    "slug": "holistik-egzersiz-programi",
+    "category": "danismanlik",
+    "subgroup": "Fitness Danışmanlık",
+    "title": "Holistik Egzersiz Programı",
+    "description": "Ön görüşmede hedefinizi, düzeninizi ve beden durumunuzu konuşur; size özel fitness programını hazırlarız.",
+    "sessions_count": 1,
+    "duration_minutes": 60,
+    "price": 2500,
+    "validity_days": 90,
+    "delivery": "online",
+    "locations": [],
+    "image_path": "seed/fitness-program.jpg"
+  },
+  {
+    "slug": "yoga-seansi",
+    "category": "danismanlik",
+    "subgroup": "Fitness Danışmanlık",
+    "title": "Yoga Seansı",
+    "description": "Birebir, bir saatlik online yoga seansı. Nefes, duruş ve esneklik çalışmalarını seviyenize göre ayarlarız.",
+    "sessions_count": 1,
+    "duration_minutes": 60,
+    "price": 900,
+    "validity_days": 90,
+    "delivery": "online",
+    "locations": [],
+    "image_path": "seed/fitness-yoga.jpg"
+  },
+  {
     "slug": "mekan-temizligi",
     "category": "sifa",
     "title": "Mekan Temizliği",
