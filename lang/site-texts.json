@@ -375,6 +375,13 @@
         ]
     },
     {
+        "key": "Başa dön",
+        "area": "Üst menü ve alt bilgi",
+        "files": [
+            "resources/views/components/layouts/site.blade.php"
+        ]
+    },
+    {
         "key": "Başarı Sertifikası",
         "area": "Sertifika ve bilet",
         "files": [
@@ -489,6 +496,13 @@
         "area": "Site sayfaları",
         "files": [
             "resources/views/site/instructors/show.blade.php"
+        ]
+    },
+    {
+        "key": "Bize ulaşın",
+        "area": "Üst menü ve alt bilgi",
+        "files": [
+            "resources/views/components/layouts/site.blade.php"
         ]
     },
     {
@@ -917,15 +931,17 @@
     },
     {
         "key": "Eğitimleri keşfet",
-        "area": "Öğrenci paneli",
+        "area": "Üst menü ve alt bilgi",
         "files": [
+            "resources/views/components/layouts/site.blade.php",
             "resources/views/panel/courses.blade.php"
         ]
     },
     {
         "key": "Eğitimlerim",
-        "area": "Öğrenci paneli",
+        "area": "Üst menü ve alt bilgi",
         "files": [
+            "resources/views/components/layouts/site.blade.php",
             "resources/views/panel/courses.blade.php",
             "resources/views/panel/dashboard.blade.php",
             "app/Support/Navigation.php"
@@ -1003,6 +1019,13 @@
         "area": "Site sayfaları",
         "files": [
             "resources/views/site/courses/index.blade.php"
+        ]
+    },
+    {
+        "key": "Fiyatlara KDV dahildir.",
+        "area": "Üst menü ve alt bilgi",
+        "files": [
+            "resources/views/components/layouts/site.blade.php"
         ]
     },
     {
@@ -1221,6 +1244,13 @@
         ]
     },
     {
+        "key": "Güvenli ödeme: :methods.",
+        "area": "Üst menü ve alt bilgi",
+        "files": [
+            "resources/views/components/layouts/site.blade.php"
+        ]
+    },
+    {
         "key": "Hakedişler",
         "area": "Sistem mesajları",
         "files": [
@@ -1342,8 +1372,9 @@
     },
     {
         "key": "Hesabım",
-        "area": "Öğrenci paneli",
+        "area": "Üst menü ve alt bilgi",
         "files": [
+            "resources/views/components/layouts/site.blade.php",
             "resources/views/panel/account.blade.php",
             "app/Support/Navigation.php"
         ]
@@ -1462,6 +1493,7 @@
         "area": "Üst menü ve alt bilgi",
         "files": [
             "resources/views/components/layouts/auth.blade.php",
+            "resources/views/components/layouts/site.blade.php",
             "resources/views/components/site/intro.blade.php"
         ]
     },
@@ -1815,7 +1847,7 @@
         ]
     },
     {
-        "key": "Online kurslar, yüz yüze etkinlikler ve bireysel danışmanlık.",
+        "key": "Online kurslar, yüz yüze etkinlikler ve bireysel danışmanlıkla kendi yolunu bul.",
         "area": "Üst menü ve alt bilgi",
         "files": [
             "resources/views/components/layouts/site.blade.php"
@@ -2403,8 +2435,9 @@
     },
     {
         "key": "Siparişlerim",
-        "area": "Öğrenci paneli",
+        "area": "Üst menü ve alt bilgi",
         "files": [
+            "resources/views/components/layouts/site.blade.php",
             "resources/views/panel/dashboard.blade.php",
             "resources/views/panel/orders.blade.php",
             "app/Support/Navigation.php"
@@ -2412,9 +2445,8 @@
     },
     {
         "key": "Site",
-        "area": "Üst menü ve alt bilgi",
+        "area": "Sistem mesajları",
         "files": [
-            "resources/views/components/layouts/site.blade.php",
             "app/Support/Navigation.php"
         ]
     },
@@ -2507,6 +2539,13 @@
         "area": "Sistem mesajları",
         "files": [
             "app/Http/Controllers/Panel/FeedbackController.php"
+        ]
+    },
+    {
+        "key": "Sosyal medya",
+        "area": "Üst menü ve alt bilgi",
+        "files": [
+            "resources/views/components/layouts/site.blade.php"
         ]
     },
     {
@@ -3119,10 +3158,31 @@
         ]
     },
     {
+        "key": "havale/EFT",
+        "area": "Üst menü ve alt bilgi",
+        "files": [
+            "resources/views/components/layouts/site.blade.php"
+        ]
+    },
+    {
+        "key": "kart",
+        "area": "Üst menü ve alt bilgi",
+        "files": [
+            "resources/views/components/layouts/site.blade.php"
+        ]
+    },
+    {
         "key": "ortalama puan",
         "area": "Site sayfaları",
         "files": [
             "resources/views/site/instructors/show.blade.php"
+        ]
+    },
+    {
+        "key": "veya",
+        "area": "Üst menü ve alt bilgi",
+        "files": [
+            "resources/views/components/layouts/site.blade.php"
         ]
     },
     {

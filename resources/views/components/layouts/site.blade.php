@@ -53,31 +53,86 @@
 
     <main id="icerik" class="flex-1">{{ $slot }}</main>
 
-    <footer class="mt-16 border-t border-line bg-surface">
-        <div class="container-page grid gap-10 py-12 md:grid-cols-4">
-            <div class="md:col-span-2">
-                <x-ui.logo size="lg" />
-                <p class="mt-4 max-w-sm text-sm text-muted">{{ __('Online kurslar, yüz yüze etkinlikler ve bireysel danışmanlık.') }}</p>
+    @php
+        // "[Telefon]" gibi doldurulmamış yer tutucular gösterilmez; panelden girilince görünür.
+        $real = fn (string $k) => preg_match('/^\[.*\]$/s', $v = trim((string) setting($k))) ? '' : $v;
+        $phone = $real('contact.phone');
+        $email = $real('contact.email');
+        $address = $real('contact.address');
+        $socials = collect(['instagram' => 'Instagram', 'youtube' => 'YouTube', 'x' => 'X', 'facebook' => 'Facebook'])
+            ->map(fn ($label, $k) => ['label' => $label, 'icon' => $k === 'x' ? 'xlogo' : $k, 'url' => $real('social.'.$k)])
+            ->filter(fn ($s) => $s['url'] !== '');
+        $account = auth()->check()
+            ? [['label' => __('Panelim'), 'url' => '/panel'], ['label' => __('Eğitimlerim'), 'url' => '/panel/egitimlerim'], ['label' => __('Siparişlerim'), 'url' => '/panel/siparislerim'], ['label' => __('Sepet'), 'url' => '/sepet']]
+            : array_values(array_filter([['label' => __('Giriş yap'), 'url' => '/giris'], \Illuminate\Support\Facades\Route::has('register') ? ['label' => __('Kayıt ol'), 'url' => '/kayit'] : null, ['label' => __('Sepet'), 'url' => '/sepet']]));
+    @endphp
+    <footer class="mt-16 bg-surface">
+        {{-- Çağrı şeridi --}}
+        <div class="border-y border-brand-100 bg-brand-50">
+            <div class="container-page flex flex-col gap-5 py-8 md:flex-row md:items-center md:justify-between">
+                <div>
+                    <p class="text-2xl font-semibold text-ink">{{ setting('site.tagline', __('Kendine yeni bir kapı aç.')) }}</p>
+                    <p class="mt-1 text-muted">{{ __('Online kurslar, yüz yüze etkinlikler ve bireysel danışmanlıkla kendi yolunu bul.') }}</p>
+                </div>
+                <div class="flex flex-wrap gap-3">
+                    <a href="{{ url('/egitimler') }}" class="inline-flex h-11 items-center rounded-md bg-brand px-5 font-medium text-white transition-colors hover:bg-brand-700">{{ __('Eğitimleri keşfet') }}</a>
+                    <a href="{{ url('/iletisim') }}" class="inline-flex h-11 items-center rounded-md border border-brand px-5 font-medium text-brand transition-colors hover:bg-white">{{ __('Bize ulaşın') }}</a>
+                </div>
             </div>
-            <nav aria-label="{{ __('Site') }}">
-                <p class="mb-3 text-sm font-semibold">{{ __('Keşfet') }}</p>
-                <ul class="space-y-2 text-sm text-muted">
+        </div>
+
+        <div class="container-page grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-12">
+            <div class="sm:col-span-2 lg:col-span-4">
+                <a href="{{ url('/') }}" class="inline-block"><x-ui.logo size="lg" /></a>
+                @if ($phone || $email || $address)
+                    <ul class="mt-6 space-y-3 text-sm text-muted">
+                        @if ($phone)<li><a href="tel:{{ preg_replace('/[^\d+]/', '', $phone) }}" class="inline-flex items-center gap-2.5 hover:text-brand"><x-layouts.icon name="phone" class="size-4 shrink-0 text-brand" />{{ $phone }}</a></li>@endif
+                        @if ($email)<li><a href="mailto:{{ $email }}" class="inline-flex items-center gap-2.5 break-all hover:text-brand"><x-layouts.icon name="mail" class="size-4 shrink-0 text-brand" />{{ $email }}</a></li>@endif
+                        @if ($address)<li class="flex items-start gap-2.5"><x-layouts.icon name="pin" class="mt-0.5 size-4 shrink-0 text-brand" /><span>{{ $address }}</span></li>@endif
+                    </ul>
+                @endif
+                @if ($socials->isNotEmpty())
+                    <ul class="mt-6 flex gap-2" aria-label="{{ __('Sosyal medya') }}">
+                        @foreach ($socials as $s)
+                            <li><a href="{{ $s['url'] }}" target="_blank" rel="noopener" class="grid size-10 place-items-center rounded-md border border-line text-muted transition-colors hover:border-brand hover:text-brand" aria-label="{{ $s['label'] }}"><x-layouts.icon :name="$s['icon']" class="size-5" /></a></li>
+                        @endforeach
+                    </ul>
+                @endif
+            </div>
+
+            <nav class="lg:col-span-3" aria-label="{{ __('Keşfet') }}">
+                <p class="mb-4 text-sm font-semibold text-ink">{{ __('Keşfet') }}</p>
+                <ul class="grid grid-cols-2 gap-x-4 gap-y-2.5 text-sm text-muted lg:grid-cols-1">
                     @foreach (\App\Support\Navigation::site() as $item)
-                        <li><a class="hover:text-ink" href="{{ url($item['url']) }}">{{ $item['label'] }}</a></li>
+                        <li><a class="hover:text-brand" href="{{ url($item['url']) }}">{{ $item['label'] }}</a></li>
                     @endforeach
                 </ul>
             </nav>
-            <nav aria-label="{{ __('Yasal') }}">
-                <p class="mb-3 text-sm font-semibold">{{ __('Yasal') }}</p>
-                <ul class="space-y-2 text-sm text-muted">
-                    @foreach (\App\Support\Navigation::footerLegal() as $item)
-                        <li><a class="hover:text-ink" href="{{ url($item['url']) }}">{{ $item['label'] }}</a></li>
+            <nav class="lg:col-span-2" aria-label="{{ __('Hesabım') }}">
+                <p class="mb-4 text-sm font-semibold text-ink">{{ __('Hesabım') }}</p>
+                <ul class="space-y-2.5 text-sm text-muted">
+                    @foreach ($account as $item)
+                        <li><a class="hover:text-brand" href="{{ url($item['url']) }}">{{ $item['label'] }}</a></li>
                     @endforeach
                 </ul>
+            </nav>
+            <nav class="lg:col-span-3" aria-label="{{ __('Yasal') }}">
+                <p class="mb-4 text-sm font-semibold text-ink">{{ __('Yasal') }}</p>
+                <ul class="space-y-2.5 text-sm text-muted">
+                    @foreach (\App\Support\Navigation::footerLegal() as $item)
+                        <li><a class="hover:text-brand" href="{{ url($item['url']) }}">{{ $item['label'] }}</a></li>
+                    @endforeach
+                </ul>
+                @php($methods = array_filter([setting('payment.card_enabled', true) ? __('kart') : null, setting('payment.bank_transfer_enabled', true) ? __('havale/EFT') : null]))
+                <p class="mt-6 flex items-start gap-2 text-sm text-muted"><x-layouts.icon name="shield" class="mt-0.5 size-4 shrink-0 text-brand" /><span>@if ($methods){{ __('Güvenli ödeme: :methods.', ['methods' => implode(' '.__('veya').' ', $methods)]) }} @endif{{ __('Fiyatlara KDV dahildir.') }}</span></p>
             </nav>
         </div>
+
         <div class="border-t border-line">
-            <p class="container-page py-5 text-xs text-muted">© {{ now()->year }} {{ setting('company.title', 'Morfik Portal') }}. {{ __('Tüm hakları saklıdır.') }}</p>
+            <div class="container-page flex flex-col gap-3 py-5 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
+                <p>© {{ now()->year }} {{ setting('company.title', 'Morfik Portal') }}. {{ __('Tüm hakları saklıdır.') }}</p>
+                <a href="#icerik" class="inline-flex items-center gap-1.5 hover:text-brand">{{ __('Başa dön') }}<x-layouts.icon name="arrow-up" class="size-3.5" /></a>
+            </div>
         </div>
     </footer>
 
