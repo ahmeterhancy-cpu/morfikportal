@@ -116,3 +116,18 @@ it('robots ve sitemap ortama göre davranır', function () {
     App\Models\Page::where('slug', 'kvkk')->update(['status' => 'draft']);
     $this->get('/sitemap.xml')->assertSee('/egitimler/demo-online-kurs')->assertSee('/etkinlikler/demo-atolye')->assertDontSee('/yasal/kvkk')->assertSee('/yasal/gizlilik');
 });
+
+it('ana sayfa hero slider: görselli slaytlar, tek h1, erişilebilir kontroller', function () {
+    $html = $this->get('/')->assertOk()->getContent();
+
+    expect($html)->toContain('aria-roledescription="carousel"')->toContain('Önceki slayt')->toContain('Sonraki slayt')->toContain('/uploads/seed/atolye.jpg');
+    expect(substr_count($html, 'aria-roledescription="slide"'))->toBe(4);
+    expect(substr_count($html, '<h1'))->toBe(1);
+});
+
+it('ana sayfa yeni bölümleri: avantajlar modül anahtarına uyar, kategori ve adımlar görünür', function () {
+    $this->get('/')->assertSee('Neden Morfik Portal?')->assertSee('Ömür boyu erişim')->assertSee('Birebir danışmanlık')->assertSee('Kategoriler')->assertSee('Nasıl çalışır?');
+
+    config(['morfik.features.appointments' => false, 'morfik.features.certificates' => false]);
+    $this->get('/')->assertDontSee('Birebir danışmanlık')->assertDontSee('Tamamlama sertifikası')->assertSee('Ömür boyu erişim');
+});

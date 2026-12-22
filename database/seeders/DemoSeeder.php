@@ -62,6 +62,8 @@ class DemoSeeder extends Seeder
         Coupon::firstOrCreate(['code' => 'HOSGELDIN10'], ['type' => 'percent', 'value' => 10, 'scope' => 'all', 'is_active' => true]);
 
         $this->sales($users['ogrenci'], $users['egitmen'], $online, $workshop, $package, $plan);
+
+        $this->call(DemoCatalogSeeder::class);
     }
 
     /** @return array<string, User> */

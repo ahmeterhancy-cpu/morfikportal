@@ -19,7 +19,7 @@ it('production seeder idempotent ve iskeleti oluşturur', function () {
 
     expect(App\Models\Page::where('kind', 'legal')->count())->toBe(7)
         ->and(App\Models\Page::where('kind', 'legal')->where('status', 'draft')->count())->toBe(7)
-        ->and(App\Models\HomeBlock::count())->toBe(9)
+        ->and(App\Models\HomeBlock::count())->toBe(12)
         ->and(App\Models\Faq::count())->toBe(6)
         ->and(Spatie\Permission\Models\Role::count())->toBe(4)
         ->and(Course::count())->toBe(0);

@@ -1,11 +1,153 @@
 [
-  {"type": "hero", "title": "[Ana başlık]", "settings": {"subtitle": "[Alt başlık]", "cta_label": "Eğitimleri keşfet", "cta_url": "/egitimler"}},
-  {"type": "featured_courses", "title": "Öne çıkan eğitimler", "settings": {"limit": 6}},
-  {"type": "upcoming_events", "title": "Yaklaşan etkinlikler", "settings": {"limit": 3}},
-  {"type": "consulting", "title": "Bireysel danışmanlık", "settings": {"text": "[Danışmanlık tanıtım metni]"}},
-  {"type": "plans", "title": "Üyelik planları", "settings": {}},
-  {"type": "reviews", "title": "Öğrenci yorumları", "settings": {"limit": 6}},
-  {"type": "books", "title": "Kitaplar", "settings": {}},
-  {"type": "faq", "title": "Sık sorulan sorular", "settings": {"limit": 6}},
-  {"type": "newsletter", "title": "Haberdar olun", "settings": {}}
+  {
+    "type": "hero",
+    "title": "[Ana başlık]",
+    "settings": {
+      "slides": [
+        {
+          "eyebrow": "Online eğitimler",
+          "title": "[Ana başlık]",
+          "text": "[Alt başlık]",
+          "cta_label": "Eğitimleri keşfet",
+          "cta_url": "/egitimler",
+          "image": "seed/kurs-online.jpg",
+          "image_alt": "Dizüstü bilgisayarla ders çalışan öğrenci"
+        },
+        {
+          "eyebrow": "Yüz yüze etkinlikler",
+          "title": "[Atölye ve seminer başlığı]",
+          "text": "[Kısa açıklama]",
+          "cta_label": "Etkinlikleri gör",
+          "cta_url": "/etkinlikler",
+          "image": "seed/atolye.jpg",
+          "image_alt": "Seminerde bir arada öğrenen katılımcılar"
+        },
+        {
+          "eyebrow": "Bireysel danışmanlık",
+          "title": "[Danışmanlık başlığı]",
+          "text": "[Kısa açıklama]",
+          "cta_label": "Paketleri incele",
+          "cta_url": "/danismanlik",
+          "image": "seed/danismanlik.jpg",
+          "image_alt": "Birebir danışmanlık görüşmesi",
+          "feature": "appointments"
+        },
+        {
+          "eyebrow": "Etkinlik takvimi",
+          "title": "[Etkinlik başlığı]",
+          "text": "[Kısa açıklama]",
+          "cta_label": "Yaklaşan tarihler",
+          "cta_url": "/etkinlikler",
+          "image": "seed/etkinlik.jpg",
+          "image_alt": "Eğitim etkinliği"
+        }
+      ]
+    }
+  },
+  {
+    "type": "features",
+    "title": "Neden Morfik Portal?",
+    "settings": {
+      "items": [
+        {
+          "icon": "book",
+          "title": "Ömür boyu erişim",
+          "text": "Satın aldığınız online eğitimlere istediğiniz zaman, istediğiniz cihazdan dönün."
+        },
+        {
+          "icon": "award",
+          "title": "Tamamlama sertifikası",
+          "text": "Eğitimi bitirince doğrulanabilir sertifikanızı panelinizden indirin.",
+          "feature": "certificates"
+        },
+        {
+          "icon": "ticket",
+          "title": "Yüz yüze etkinlikler",
+          "text": "QR kodlu biletinizle kolay giriş; yer açılırsa bekleme listesinden haber alırsınız.",
+          "feature": "event_capacity"
+        },
+        {
+          "icon": "calendar",
+          "title": "Birebir danışmanlık",
+          "text": "Müsait saatlerden size uygun olanı seçip online görüşün.",
+          "feature": "appointments"
+        }
+      ]
+    }
+  },
+  {
+    "type": "categories",
+    "title": "Kategoriler",
+    "settings": {}
+  },
+  {
+    "type": "featured_courses",
+    "title": "Öne çıkan eğitimler",
+    "settings": {
+      "limit": 6
+    }
+  },
+  {
+    "type": "upcoming_events",
+    "title": "Yaklaşan etkinlikler",
+    "settings": {
+      "limit": 3
+    }
+  },
+  {
+    "type": "steps",
+    "title": "Nasıl çalışır?",
+    "settings": {
+      "items": [
+        {
+          "title": "Seçin",
+          "text": "Eğitim, etkinlik veya danışmanlığı inceleyip sepete ekleyin."
+        },
+        {
+          "title": "Ödeyin",
+          "text": "Kartla veya havale/EFT ile güvenle ödeyin."
+        },
+        {
+          "title": "Başlayın",
+          "text": "Erişiminiz, biletiniz ve randevunuz panelinizde sizi bekler."
+        }
+      ]
+    }
+  },
+  {
+    "type": "consulting",
+    "title": "Bireysel danışmanlık",
+    "settings": {
+      "text": "[Danışmanlık tanıtım metni]"
+    }
+  },
+  {
+    "type": "plans",
+    "title": "Üyelik planları",
+    "settings": {}
+  },
+  {
+    "type": "reviews",
+    "title": "Öğrenci yorumları",
+    "settings": {
+      "limit": 6
+    }
+  },
+  {
+    "type": "books",
+    "title": "Kitaplar",
+    "settings": {}
+  },
+  {
+    "type": "faq",
+    "title": "Sık sorulan sorular",
+    "settings": {
+      "limit": 6
+    }
+  },
+  {
+    "type": "newsletter",
+    "title": "Haberdar olun",
+    "settings": {}
+  }
 ]

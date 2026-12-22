@@ -2302,6 +2302,20 @@
         ]
     },
     {
+        "key": "Slayt :n",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/blocks/hero.blade.php"
+        ]
+    },
+    {
+        "key": "Slayt seç",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/blocks/hero.blade.php"
+        ]
+    },
+    {
         "key": "Son sonuç: %:s",
         "area": "Öğrenci paneli",
         "files": [
@@ -2313,6 +2327,13 @@
         "area": "Öğrenci paneli",
         "files": [
             "resources/views/panel/watch.blade.php"
+        ]
+    },
+    {
+        "key": "Sonraki slayt",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/blocks/hero.blade.php"
         ]
     },
     {
@@ -3091,6 +3112,20 @@
         "area": "Sepet ve ödeme",
         "files": [
             "resources/views/checkout/checkout.blade.php"
+        ]
+    },
+    {
+        "key": "Önceki slayt",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/blocks/hero.blade.php"
+        ]
+    },
+    {
+        "key": "Öne çıkanlar",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/blocks/hero.blade.php"
         ]
     },
     {
