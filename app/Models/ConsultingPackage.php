@@ -29,7 +29,7 @@ class ConsultingPackage extends Model
         return $this->delivery?->allowsInPerson() ? array_values(array_filter($this->locations ?? [])) : [];
     }
 
-    /** "Online veya yüz yüze · Kıbrıs, İzmir, Ankara" */
+    /** "Online veya yüz yüze · Kıbrıs, Aydın, Ankara" */
     public function deliveryText(): string
     {
         $cities = $this->cities();

@@ -244,7 +244,7 @@ it('yüz yüze randevu: şehir zorunlu ve pakette olmalı; toplantı bağlantıs
     $this->package->update(['delivery' => 'both', 'locations' => ['Kıbrıs', 'Ankara']]);
     $book = app(BookAppointment::class);
 
-    expect(fn () => $book->handle($this->student, $this->credit->fresh(), $this->teacher, $tuesday()->setTime(10, 0), 'in_person', 'İzmir'))
+    expect(fn () => $book->handle($this->student, $this->credit->fresh(), $this->teacher, $tuesday()->setTime(10, 0), 'in_person', 'Aydın'))
         ->toThrow(InvalidArgumentException::class, 'şehri seçin');
 
     $a = $book->handle($this->student, $this->credit->fresh(), $this->teacher, $tuesday()->setTime(10, 0), 'in_person', 'Ankara');
@@ -280,11 +280,11 @@ it('yönetim: görüşme şekli, şehirler ve plan kaydedilir; yüz yüzede şeh
 
     $this->actingAs($admin)->post('/yonetim/danismanlik/paketler', $base + ['delivery' => 'both', 'locations' => ''])->assertSessionHasErrors('locations');
 
-    $this->post('/yonetim/danismanlik/paketler', $base + ['delivery' => 'both', 'locations' => 'Kıbrıs, İzmir ,', 'session_plan' => "Çakra analizi\n\nHipnoz"])->assertSessionHasNoErrors();
+    $this->post('/yonetim/danismanlik/paketler', $base + ['delivery' => 'both', 'locations' => 'Kıbrıs, Aydın ,', 'session_plan' => "Çakra analizi\n\nHipnoz"])->assertSessionHasNoErrors();
     $p = ConsultingPackage::where('slug', 'sistem')->first();
-    expect($p->locations)->toBe(['Kıbrıs', 'İzmir'])->and($p->session_plan)->toBe(['Çakra analizi', 'Hipnoz']);
+    expect($p->locations)->toBe(['Kıbrıs', 'Aydın'])->and($p->session_plan)->toBe(['Çakra analizi', 'Hipnoz']);
 
-    $this->get('/danismanlik')->assertOk()->assertSee('Online veya yüz yüze · Kıbrıs, İzmir')->assertSee('2. görüşme');
+    $this->get('/danismanlik')->assertOk()->assertSee('Online veya yüz yüze · Kıbrıs, Aydın')->assertSee('2. görüşme');
 });
 
 it('şifa ve enerji paketleri ayrı sayfada; danışmanlık sayfasında görünmez; yönetimden kategori seçilir', function () {

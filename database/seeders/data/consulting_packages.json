@@ -10,7 +10,7 @@
     "delivery": "both",
     "locations": [
       "Kıbrıs",
-      "İzmir",
+      "Aydın",
       "Ankara"
     ],
     "image_path": "seed/danismanlik-kuantum.jpg",
@@ -27,7 +27,7 @@
     "delivery": "both",
     "locations": [
       "Kıbrıs",
-      "İzmir",
+      "Aydın",
       "Ankara"
     ],
     "image_path": "seed/danismanlik-bireysel-4.jpg",
@@ -44,7 +44,7 @@
     "delivery": "both",
     "locations": [
       "Kıbrıs",
-      "İzmir",
+      "Aydın",
       "Ankara"
     ],
     "image_path": "seed/danismanlik-bireysel-6.jpg",
@@ -200,7 +200,7 @@
     "validity_days": 90,
     "delivery": "both",
     "locations": [
-      "İzmir"
+      "Aydın"
     ],
     "image_path": "seed/sifa-theta.jpg"
   },
@@ -216,7 +216,7 @@
     "delivery": "both",
     "locations": [
       "Kıbrıs",
-      "İzmir",
+      "Aydın",
       "Ankara"
     ],
     "image_path": "seed/sifa-cakra.jpg"

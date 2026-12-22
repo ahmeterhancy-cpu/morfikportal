@@ -5,7 +5,7 @@
     <div class="sm:col-span-2"><x-ui.select name="category" :label="__('Kategori (sitede hangi sayfada görünür)')" :value="$p?->category?->value ?? 'danismanlik'" :options="\App\Enums\ConsultingCategory::options()" /></div>
     <div class="sm:col-span-2"><x-ui.input name="subgroup" :label="__('Alt başlık (isteğe bağlı)')" :value="$p?->subgroup" :placeholder="__('Fitness Danışmanlık')" /></div>
     <div class="sm:col-span-2"><x-ui.select name="delivery" :label="__('Görüşme şekli')" :value="$p?->delivery?->value ?? 'online'" :options="\App\Enums\ConsultingDelivery::options()" /></div>
-    <div class="sm:col-span-2"><x-ui.input name="locations" :label="__('Yüz yüze şehirler (virgülle)')" :value="implode(', ', $p?->locations ?? [])" :placeholder="__('Kıbrıs, İzmir, Ankara')" /></div>
+    <div class="sm:col-span-2"><x-ui.input name="locations" :label="__('Yüz yüze şehirler (virgülle)')" :value="implode(', ', $p?->locations ?? [])" :placeholder="__('Kıbrıs, Aydın, Ankara')" /></div>
     <div class="sm:col-span-4"><x-ui.textarea name="session_plan" :label="__('Görüşme planı (her satıra bir görüşme, isteğe bağlı)')" rows="3">{{ implode("\n", $p?->session_plan ?? []) }}</x-ui.textarea></div>
     <div class="sm:col-span-4 flex items-end gap-3">
         @if ($p?->image_path)<img src="{{ upload_url($p->image_path) }}" alt="" class="h-16 w-24 rounded object-cover">@endif
