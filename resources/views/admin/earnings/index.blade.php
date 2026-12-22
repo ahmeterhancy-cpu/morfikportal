@@ -34,6 +34,13 @@
         @endforelse
     </div>
 
+    <x-ui.card class="mt-8 max-w-5xl space-y-4"><h2 class="text-lg">{{ __('Benim ödeme bilgilerim (yönetici payı için)') }}</h2>
+        <form method="POST" action="{{ route('admin.earnings.iban') }}" class="grid gap-4 sm:grid-cols-2">@csrf @method('PUT')
+            <x-ui.input name="payout_iban" :label="__('IBAN')" :value="old('payout_iban', $me->payout_iban)" placeholder="TR00 0000 0000 0000 0000 0000 00" autocomplete="off" />
+            <x-ui.input name="payout_holder" :label="__('Hesap sahibi')" :value="old('payout_holder', $me->payout_holder)" />
+            <div class="sm:col-span-2"><x-ui.button type="submit" size="sm">{{ __('Kaydet') }}</x-ui.button></div>
+        </form></x-ui.card>
+
     <h2 class="mt-8 text-lg">{{ __('Son ödemeler') }}</h2>
     <div class="mt-3 max-w-5xl overflow-x-auto rounded-lg border border-line bg-surface"><table class="w-full text-sm">
         <thead class="bg-line/40 text-left"><tr><th class="p-3">{{ __('Tarih') }}</th><th class="p-3">{{ __('Kişi') }}</th><th class="p-3">{{ __('IBAN') }}</th><th class="p-3">{{ __('Açıklama') }}</th><th class="p-3 text-right">{{ __('Tutar') }}</th></tr></thead>

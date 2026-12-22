@@ -171,6 +171,14 @@ it('hakediş ekranlarına yalnız yetkili erişir', function () {
     $this->actingAs($this->boss)->get('/yonetim/kazanclarim')->assertForbidden(); // yönetici eğitmen değil
 });
 
+it('yönetici kendi IBAN bilgisini kaydeder; eğitmen bu uç noktayı kullanamaz', function () {
+    $this->actingAs($this->boss)->put('/yonetim/hakedisler/iban', ['payout_iban' => 'TR12 3456', 'payout_holder' => 'Patron'])->assertSessionHasErrors('payout_iban');
+    $this->actingAs($this->boss)->put('/yonetim/hakedisler/iban', ['payout_iban' => 'TR33 0006 1005 1978 6457 8413 26', 'payout_holder' => 'Patron'])->assertSessionDoesntHaveErrors();
+    expect($this->boss->refresh()->payout_iban)->toBe('TR330006100519786457841326');
+    $this->actingAs($this->boss)->get('/yonetim/hakedisler')->assertOk()->assertSee('Benim ödeme bilgilerim');
+    $this->actingAs($this->teacher)->put('/yonetim/hakedisler/iban', ['payout_iban' => 'TR330006100519786457841326', 'payout_holder' => 'X'])->assertForbidden();
+});
+
 it('eğitmen yalnız kendi kazancını görür ve IBAN kaydeder', function () {
     $other = User::factory()->create(['name' => 'Başka Eğitmen']);
     $other->assignRole('egitmen');

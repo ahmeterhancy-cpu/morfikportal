@@ -132,6 +132,7 @@ Route::middleware(['web', 'auth', 'verified', 'role:yonetici|egitmen|asistan'])-
     // Satış payları: yönetici hakedişleri öder, eğitmen kendi kazancını görür
     Route::get('hakedisler', [EarningController::class, 'index'])->name('earnings.index');
     Route::post('hakedisler/{user}/ode', [EarningController::class, 'pay'])->name('earnings.pay');
+    Route::put('hakedisler/iban', [EarningController::class, 'updateAdminIban'])->name('earnings.iban');
     Route::get('kazanclarim', [EarningController::class, 'mine'])->name('earnings.mine');
     Route::put('kazanclarim', [EarningController::class, 'updateMine'])->name('earnings.mine.update');
 

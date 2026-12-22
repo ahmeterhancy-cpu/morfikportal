@@ -38,6 +38,7 @@ class EarningController extends Controller
             'poolWaiting' => (int) Earning::where('party', 'pool')->where('status', 'open')->sum('amount'),
             'paidTotal' => (int) Payout::sum('amount'),
             'managerMissing' => ! $managerId,
+            'me' => $request->user(),
             'payouts' => Payout::with('user')->latest('paid_at')->limit(30)->get(),
             'recent' => Earning::with(['user', 'course', 'orderItem'])->whereIn('party', ['instructor', 'manager'])->latest('id')->limit(30)->get(),
         ]);
@@ -73,7 +74,19 @@ class EarningController extends Controller
 
     public function updateMine(Request $request)
     {
-        $user = $this->instructor($request);
+        return $this->saveIban($request, $this->instructor($request));
+    }
+
+    /** Yönetici kendi (yönetici payı için) IBAN bilgisini girer. */
+    public function updateAdminIban(Request $request)
+    {
+        $this->adminOnly($request);
+
+        return $this->saveIban($request, $request->user());
+    }
+
+    private function saveIban(Request $request, User $user)
+    {
         $request->merge(['payout_iban' => strtoupper(preg_replace('/\s+/', '', (string) $request->input('payout_iban')))]);
         $v = $request->validate([
             'payout_iban' => ['nullable', 'regex:/^TR\d{24}$/'],
