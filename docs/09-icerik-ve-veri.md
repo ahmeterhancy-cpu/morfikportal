@@ -76,6 +76,9 @@ Freepik ücretsiz lisans, kaynak gösterimi gerekir. Paketler `database/seeders/
 | `fitness-program.jpg` | Holistik Egzersiz Programı | Top view dumbbells with notebook |
 | `fitness-yoga.jpg` | Yoga Seansı | Pretty lady in sporty top and leggings practicing yoga on yoga mat at home |
 | `pandul.jpg` | Mağaza: Ametist Pandül (3:4) | Person conducting reiki therapy |
+| `pandul-akik.jpg` | Mağaza: Akik Pandül (3:4) | Numerology concept still life (2150171500) |
+| `pandul-obsidyen.jpg` | Mağaza: Obsidyen Pandül (3:4) | Numerology concept still life (2150171550) |
+| `pandul-dumanli-kuvars.jpg` | Mağaza: Dumanlı Kuvars Pandül (3:4) | Numerology concept still life (2150171512) |
 
 ## Demo eğitmen fotoğrafları (yalnız yerel demo; yayında gerçek eğitmen fotoğrafıyla değiştirilir)
 Freepik ücretsiz lisans, kaynak gösterimi gerekir: `egitmen-1.jpg` (Portrait of smiley business woman), `egitmen-2.jpg` (Confident middle aged woman portrait), `egitmen-3.jpg` (Man in black suit smiling), `egitmen-4.jpg` (Young handsome man in grey shirt smiling broadly). Gerçek kişilerin stok fotoğraflarıdır; demo eğitmen adları kurgusaldır. Canlıda eğitmen profilleri Yönetim › Eğitmenler'den eklenir, bu dosyalar kullanılmaz.

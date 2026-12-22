@@ -162,3 +162,9 @@ Kullanıcı kararları (tek tek soruldu):
 ## Mağaza fiziksel ürün: pandül (22.12.2026)
 - Kullanıcı kararı: fiziksel ürün **pandül**. Demo "Ametist Kristal" yerine **Ametist Pandül** (`ametist-pandul`), görsel `seed/pandul.jpg`. Fiyat ₺650 (üstü çizili ₺750), stok 12: **geçici demo**.
 - Varsayım: ölçüler (uç ~3 cm, zincir ~20 cm) ve açıklama metni örnektir; gerçek ürün bilgisi Yönetim › Ürünler'den girilir. Yerel veritabanındaki eski kayıt silinmeden yeniden adlandırıldı.
+- Farklı taşlardan 3 pandül daha: **Akik** (₺550), **Obsidyen** (₺600), **Dumanlı Kuvars** (₺550); fiyat, stok ve ölçüler **geçici demo**. Taş adları stok fotoğraftaki görünüme göre verildi; gerçek ürün fotoğrafı ve taş bilgisi panelden girilmeli.
+
+## Ana sayfa: Bütünsel şifa çalışmaları (22.12.2026)
+- "Neden Morfik Portal?" bölümüne 5. kart: **Bütünsel şifa çalışmaları** — Kuantum düşünce teknikleri, enerji çalışmaları, meditasyon, farkındalık, holistik beslenme, yoga ve fitness. Yeni `leaf` simgesi.
+- Bölüm ızgarası kart sayısına uyar (4 → 4 sütun, 5 → geniş ekranda 5 sütun, 1024'te 3+2).
+- `home_blocks.json` yalnız boş veritabanında yüklenir; yerel veritabanına kart elle eklendi.

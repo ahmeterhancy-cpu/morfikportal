@@ -195,7 +195,7 @@ class DemoCatalogSeeder extends Seeder
         }
     }
 
-    /** Mağaza: e-kitaplar (demo PDF'li, satın alınabilir), bir dijital kitapçık, bir fiziksel ürün (pandül). */
+    /** Mağaza: e-kitaplar (demo PDF'li, satın alınabilir), bir dijital kitapçık, fiziksel ürün olarak farklı taşlardan pandüller. */
     private function books(): void
     {
         $pdf = $this->demoPdf();
@@ -216,6 +216,18 @@ class DemoCatalogSeeder extends Seeder
             'description' => "Altıgen kesim doğal ametist uç, yaklaşık 3 cm; gümüş renkli zincir yaklaşık 20 cm.\nHer taş doğaldır; renk ve damar fotoğraftan farklı olabilir.\nKese ve koruyucu kutusunda gönderilir.",
             'price' => 65000, 'compare_price' => 75000, 'stock' => 12, 'cover_path' => 'seed/pandul.jpg', 'sort_order' => 40,
         ]);
+
+        foreach ([
+            ['akik', 'Akik Pandül', 'Doğal akik (karneol) taşlı, zincirli pandül.', 'Damla biçimli doğal akik taş, yaklaşık 3 cm; altın renkli zincir yaklaşık 20 cm.', 55000, 10],
+            ['obsidyen', 'Obsidyen Pandül', 'Doğal obsidyen uçlu, ince zincirli pandül.', 'Altıgen kesim doğal obsidyen uç, yaklaşık 2 cm; ince zincir yaklaşık 20 cm.', 60000, 8],
+            ['dumanli-kuvars', 'Dumanlı Kuvars Pandül', 'Doğal dumanlı kuvars uçlu, ipli pandül.', 'Konik kesim doğal dumanlı kuvars uç, yaklaşık 2,5 cm; ip yaklaşık 25 cm.', 55000, 10],
+        ] as $i => [$key, $title, $summary, $size, $price, $stock]) {
+            Product::firstOrCreate(['slug' => $key.'-pandul'], [
+                'title' => $title, 'type' => 'physical', 'summary' => $summary,
+                'description' => $size."\nHer taş doğaldır; renk ve damar fotoğraftan farklı olabilir.\nKese ve koruyucu kutusunda gönderilir.",
+                'price' => $price, 'stock' => $stock, 'cover_path' => 'seed/pandul-'.$key.'.jpg', 'sort_order' => 41 + $i,
+            ]);
+        }
     }
 
     /** Yerel demo için özel diske küçük bir PDF yazar (yoksa). */
