@@ -6,12 +6,12 @@
     <x-slot:head>{{ $head ?? '' }}</x-slot:head>
 
     <header class="sticky top-0 z-40 border-b border-line bg-paper/95 backdrop-blur" x-data="{ open: false }" x-on:keydown.escape.window="open = false">
-        <div class="container-page flex h-[4.5rem] items-center justify-between gap-6 sm:h-20">
-            <a href="{{ url('/') }}"><x-ui.logo /></a>
+        <div class="container-page flex h-[4.5rem] items-center justify-between gap-6 sm:h-20 xl:gap-4">
+            <a href="{{ url('/') }}" class="shrink-0"><x-ui.logo class="xl:h-14" /></a>
 
-            <nav class="hidden xl:flex items-center gap-1" aria-label="{{ __('Ana menü') }}">
+            <nav class="hidden xl:flex items-center" aria-label="{{ __('Ana menü') }}">
                 @foreach (\App\Support\Navigation::site() as $item)
-                    <a href="{{ url($item['url']) }}" @class(['rounded-md px-3 py-2 text-[0.95rem] whitespace-nowrap hover:bg-brand-50', 'text-brand font-medium' => \App\Support\Navigation::isActive($item['match'])])>{{ $item['label'] }}</a>
+                    <a href="{{ url($item['url']) }}" @class(['rounded-md px-2 py-2 text-[0.9rem] whitespace-nowrap hover:bg-brand-50', 'text-brand font-medium' => \App\Support\Navigation::isActive($item['match'])])>{{ $item['label'] }}</a>
                 @endforeach
             </nav>
 
@@ -24,7 +24,7 @@
                     @auth
                         <x-ui.button :href="url('/panel')" variant="secondary" size="sm">{{ __('Panelim') }}</x-ui.button>
                     @else
-                        <a href="{{ url('/giris') }}" class="whitespace-nowrap px-3 py-2 text-[0.95rem] hover:text-brand">{{ __('Giriş yap') }}</a>
+                        <a href="{{ url('/giris') }}" class="whitespace-nowrap px-2 py-2 text-[0.9rem] hover:text-brand">{{ __('Giriş yap') }}</a>
                         <x-ui.button :href="url('/kayit')" size="sm">{{ __('Kayıt ol') }}</x-ui.button>
                     @endauth
                 </div>
