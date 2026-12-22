@@ -2,7 +2,7 @@
 @props(['size' => 'md'])
 @php
     $full = $size === 'lg';
-    [$file, $w, $h] = $full ? ['logo-full', 1067, 240] : ['logo-compact', 625, 140];
+    [$file, $w, $h] = $full ? ['logo-full', 900, 260] : ['logo-compact', 696, 140];
 @endphp
 <img src="{{ asset('img/'.$file.'.png') }}" width="{{ $w }}" height="{{ $h }}" alt="{{ setting('site.name', config('app.name')) }}"
     {{ $attributes->merge(['class' => ($full ? 'h-16 sm:h-20' : 'h-9 sm:h-10').' w-auto']) }}>
