@@ -8,7 +8,7 @@
             <x-ui.checkbox name="remember">{{ __('Beni hatırla') }}</x-ui.checkbox>
             <a href="{{ route('password.request') }}" class="text-sm text-brand hover:underline">{{ __('Parolamı unuttum') }}</a>
         </div>
-        <x-ui.button type="submit" class="w-full">{{ __('Giriş yap') }}</x-ui.button>
+        <x-ui.button type="submit" size="lg" class="w-full">{{ __('Giriş yap') }}</x-ui.button>
     </form>
     <p class="mt-6 text-center text-sm text-muted">{{ __('Hesabınız yok mu?') }} <a href="{{ route('register') }}" class="text-brand underline">{{ __('Kayıt olun') }}</a></p>
 </x-layouts.auth>

@@ -1447,6 +1447,7 @@
         "key": "Kendine yeni bir kapı aç.",
         "area": "Üst menü ve alt bilgi",
         "files": [
+            "resources/views/components/layouts/auth.blade.php",
             "resources/views/components/site/intro.blade.php"
         ]
     },
@@ -1716,6 +1717,13 @@
         ]
     },
     {
+        "key": "Morfik Portal",
+        "area": "Üst menü ve alt bilgi",
+        "files": [
+            "resources/views/components/layouts/auth.blade.php"
+        ]
+    },
+    {
         "key": "Morfik Portal eğitmenleri: uzmanlıkları, biyografileri ve verdikleri eğitimler.",
         "area": "Site sayfaları",
         "files": [
@@ -1909,6 +1917,20 @@
         "files": [
             "resources/views/auth/reset-password.blade.php",
             "resources/views/panel/account.blade.php"
+        ]
+    },
+    {
+        "key": "Parolayı gizle",
+        "area": "Ortak öğeler",
+        "files": [
+            "resources/views/components/ui/input.blade.php"
+        ]
+    },
+    {
+        "key": "Parolayı göster",
+        "area": "Ortak öğeler",
+        "files": [
+            "resources/views/components/ui/input.blade.php"
         ]
     },
     {
@@ -2255,6 +2277,13 @@
         "area": "Sistem mesajları",
         "files": [
             "app/Support/Navigation.php"
+        ]
+    },
+    {
+        "key": "Sertifikalar, biletler ve ilerlemeniz tek panelde",
+        "area": "Üst menü ve alt bilgi",
+        "files": [
+            "resources/views/components/layouts/auth.blade.php"
         ]
     },
     {
@@ -2714,6 +2743,13 @@
         ]
     },
     {
+        "key": "Uzman eğitmenlerden online kurslar",
+        "area": "Üst menü ve alt bilgi",
+        "files": [
+            "resources/views/components/layouts/auth.blade.php"
+        ]
+    },
+    {
         "key": "Vazgeç",
         "area": "Üst menü ve alt bilgi",
         "files": [
@@ -2989,6 +3025,13 @@
         "area": "Sistem mesajları",
         "files": [
             "app/Enums/CourseType.php"
+        ]
+    },
+    {
+        "key": "Yüz yüze etkinlikler ve birebir danışmanlık",
+        "area": "Üst menü ve alt bilgi",
+        "files": [
+            "resources/views/components/layouts/auth.blade.php"
         ]
     },
     {

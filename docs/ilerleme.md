@@ -102,3 +102,12 @@ Basit slider yerine logodaki kapıdan çıkan portal sahnesi: koyu taş kemer + 
 **Düzeltme:** Portal efekti slider'a istenmemişti; hero tekrar sade, profesyonel tam genişlik fotoğraf slider'ına çevrildi (portal.css kaldırıldı). Portal fikri ayrı öneri olarak kullanıcıya sunuldu, onay bekliyor.
 
 **Açılış animasyonu:** Ana sayfada ilk ziyarette (tarayıcı oturumu başına bir kez) logodaki kapının açılıp içeri geçildiği ~2,5 sn'lik kısa giriş (`components/site/intro.blade.php`). "Girişi geç" düğmesi ve Esc ile atlanır; hareketi azalt tercihinde ve JS yokken hiç gösterilmez. Her ziyarette değil, yalnız ana sayfada.
+
+## Eğitmenler
+Eğitmen profili (`instructor_profiles`: unvan, biyografi, fotoğraf, uzmanlıklar, bağlantılar, yayın/öne çıkarma/sıra), herkese açık `/egitmenler` listesi ve `/egitmenler/{slug}` profil sayfası (biyografi, online ve yüz yüze eğitimleri, ortalama puan, JSON-LD Person), kurs sayfasında eğitmen kartı ve bağlantısı, ana sayfada "Eğitmenlerimiz" bloğu, site haritası. Eğitmen paneli: mevcut Yönetim paneli rolüne göre daralır (yalnız kendi kursları); yeni "Profilim" ekranından kendi profilini düzenler, yayınlayamaz. Yönetici: Yönetim › Eğitmenler (ekle: hesap + parola belirleme bağlantısı kuyruğa; düzenle, yayınla, öne çıkar, sırala; kursu olan eğitmenin yetkisi kaldırılamaz). 8 test.
+Varsayım: eğitmen gelir paylaşımı/ödeme (hakediş) bu sürümde yok; istenirse ayrı iş.
+
+## Giriş ve kayıt ekranları
+İki bölmeli düzen (geniş ekranda fotoğraflı marka paneli + değer önerisi, sağda form), büyük alanlar, parola göster/gizle, kayıt formunda ad-e-posta yan yana. Mobilde tek sütun; 375 px'te taşma yok.
+
+**Logo düzeltmesi:** önceki kırpma kemerin tepe taşını ve figürün ayaklarını kesiyordu; tüm logo varyantları (compact/full/icon, favicon, apple-touch) kaynaktan yeniden üretildi.

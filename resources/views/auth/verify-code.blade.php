@@ -3,7 +3,7 @@
     <form method="POST" action="{{ route('verification.verify') }}" class="space-y-4">
         @csrf
         <x-ui.input name="code" :label="__('Doğrulama kodu')" inputmode="numeric" autocomplete="one-time-code" maxlength="6" class="tracking-[0.4em] text-center text-xl" required autofocus />
-        <x-ui.button type="submit" class="w-full">{{ __('Doğrula') }}</x-ui.button>
+        <x-ui.button type="submit" size="lg" class="w-full">{{ __('Doğrula') }}</x-ui.button>
     </form>
     <form method="POST" action="{{ route('verification.send') }}" class="mt-4 text-center">
         @csrf
