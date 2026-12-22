@@ -7,7 +7,7 @@
 
     <header class="sticky top-0 z-40 border-b border-line bg-paper/95 backdrop-blur" x-data="{ open: false }" x-on:keydown.escape.window="open = false">
         <div class="container-page flex h-16 items-center justify-between gap-6">
-            <a href="{{ url('/') }}" aria-label="{{ setting('site.name') }}"><x-ui.logo /></a>
+            <a href="{{ url('/') }}"><x-ui.logo /></a>
 
             <nav class="hidden xl:flex items-center gap-1" aria-label="{{ __('Ana menü') }}">
                 @foreach (\App\Support\Navigation::site() as $item)
@@ -56,7 +56,7 @@
     <footer class="mt-16 border-t border-line bg-surface">
         <div class="container-page grid gap-10 py-12 md:grid-cols-4">
             <div class="md:col-span-2">
-                <x-ui.logo />
+                <x-ui.logo size="lg" />
                 <p class="mt-4 max-w-sm text-sm text-muted">{{ __('Online kurslar, yüz yüze etkinlikler ve bireysel danışmanlık.') }}</p>
             </div>
             <nav aria-label="{{ __('Site') }}">

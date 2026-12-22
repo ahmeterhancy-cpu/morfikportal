@@ -7,7 +7,7 @@
     body { margin: 0; font-family: 'DejaVu Sans', sans-serif; color: #14181f; }
     .frame { margin: 28px; border: 3px solid #1f4d43; padding: 6px; height: 520px; }
     .inner { border: 1px solid #1f4d43; height: 508px; text-align: center; position: relative; }
-    .brand { margin-top: 42px; font-size: 15px; letter-spacing: 3px; color: #1f4d43; text-transform: uppercase; }
+    .brand { margin-top: 0; font-size: 15px; letter-spacing: 3px; color: #1f4d43; text-transform: uppercase; }
     h1 { margin: 26px 0 0; font-size: 34px; font-weight: bold; color: #1f4d43; }
     .lead { margin-top: 28px; font-size: 13px; color: #596270; }
     .name { margin-top: 10px; font-size: 30px; font-weight: bold; }
@@ -19,7 +19,8 @@
 </head>
 <body>
 <div class="frame"><div class="inner">
-    <div class="brand">{{ $company }}</div>
+    <div style="margin-top:30px"><img src="{{ $logo }}" alt="{{ $company }}" style="height:62px"></div>
+    <div class="brand" style="margin-top:6px;font-size:11px">{{ $company }}</div>
     <h1>{{ __('Başarı Sertifikası') }}</h1>
     <div class="lead">{{ __('Bu belge, aşağıda adı yazılı katılımcının') }}</div>
     <div class="name">{{ $certificate->user->name }}</div>

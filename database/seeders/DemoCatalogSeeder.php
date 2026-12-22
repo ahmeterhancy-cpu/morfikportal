@@ -48,7 +48,7 @@ class DemoCatalogSeeder extends Seeder
     {
         $out = [];
         foreach ([['kisisel-gelisim', 'Kişisel Gelişim'], ['mesleki-beceriler', 'Mesleki Beceriler'], ['saglik-yasam', 'Sağlık ve Yaşam'], ['sanat-yaraticilik', 'Sanat ve Yaratıcılık']] as $i => [$slug, $name]) {
-            $out[$slug] = Category::firstOrCreate(['slug' => $slug], ['name' => $name, 'description' => $name.' alanındaki eğitimler.', 'sort_order' => 10 + $i]);
+            $out[$slug] = Category::firstOrCreate(['slug' => $slug], ['name' => $name, 'description' => $name.' alanındaki eğitimler.', 'image_path' => 'seed/kategori-'.$slug.'.jpg', 'sort_order' => 10 + $i]);
         }
 
         return $out;

@@ -234,3 +234,37 @@ it('mesajlar: iletişim formu mesajları yönetici ve asistanda; durum güncelle
     expect($this->actingAs($this->admin)->get('/yonetim/mesajlar/aboneler.csv')->streamedContent())->toContain('abone@example.com');
     $this->actingAs($this->teacher)->get('/yonetim/mesajlar')->assertForbidden();
 });
+
+it('kategoriler: ekle, görsel yükle/kaldır, sırala; kursu olan kategori silinmez; yalnız yönetici', function () {
+    Storage::fake('public_uploads');
+    $this->actingAs($this->admin);
+
+    $this->post('/yonetim/kategoriler', ['name' => 'Dil Öğrenimi', 'sort_order' => 5, 'image' => UploadedFile::fake()->image('k.jpg', 2000, 1200)])->assertSessionHasNoErrors();
+    $c = App\Models\Category::where('slug', 'dil-ogrenimi')->first();
+    expect($c->image_path)->not->toBeNull();
+    Storage::disk('public_uploads')->assertExists($c->image_path);
+    expect(getimagesizefromstring(Storage::disk('public_uploads')->get($c->image_path))[0])->toBe(1000);
+
+    $this->post('/yonetim/kategoriler', ['name' => 'Dil Öğrenimi']);
+    expect(App\Models\Category::where('slug', 'dil-ogrenimi-2')->exists())->toBeTrue();
+    $this->post('/yonetim/kategoriler', ['name' => 'Bozuk', 'image' => UploadedFile::fake()->create('x.php', 5)])->assertSessionHasErrors('image');
+
+    $old = $c->image_path;
+    $this->put('/yonetim/kategoriler/'.$c->id, ['name' => 'Diller', 'remove_image' => '1'])->assertSessionHasNoErrors();
+    expect($c->fresh()->image_path)->toBeNull()->and($c->fresh()->name)->toBe('Diller');
+    Storage::disk('public_uploads')->assertMissing($old);
+
+    Course::factory()->create(['category_id' => $c->id]);
+    $this->delete('/yonetim/kategoriler/'.$c->id)->assertSessionHas('error');
+    expect(App\Models\Category::find($c->id))->not->toBeNull();
+    $empty = App\Models\Category::where('slug', 'dil-ogrenimi-2')->first();
+    $this->delete('/yonetim/kategoriler/'.$empty->id)->assertSessionHas('status');
+
+    $this->actingAs($this->teacher)->get('/yonetim/kategoriler')->assertForbidden();
+});
+
+it('ana sayfa kategori kartları görselli ve eğitim sayısını gösterir', function () {
+    $html = $this->get('/')->getContent();
+
+    expect($html)->toContain('Kişisel Gelişim')->toContain('/uploads/seed/kategori-sanat-yaraticilik.jpg')->toContain('/egitimler?kategori=saglik-yasam');
+});

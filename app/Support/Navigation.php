@@ -78,6 +78,7 @@ final class Navigation
         $items = [
             ['label' => __('Gösterge Paneli'), 'url' => '/yonetim', 'match' => 'yonetim', 'group' => __('Genel'), 'roles' => $all],
             ['label' => __('Kurslar'), 'url' => '/yonetim/kurslar', 'match' => 'yonetim/kurslar*', 'group' => __('İçerik'), 'roles' => $manage],
+            ['label' => __('Kategoriler'), 'url' => '/yonetim/kategoriler', 'match' => 'yonetim/kategoriler*', 'group' => __('İçerik'), 'roles' => $admin],
             ['label' => __('Etkinlikler'), 'url' => '/yonetim/etkinlikler', 'match' => 'yonetim/etkinlikler*', 'group' => __('İçerik'), 'roles' => $all],
             ['label' => __('Danışmanlık'), 'url' => '/yonetim/danismanlik', 'match' => 'yonetim/danismanlik*', 'group' => __('İçerik'), 'roles' => $manage, 'feature' => 'appointments'],
             ['label' => __('Abonelik Planları'), 'url' => '/yonetim/abonelikler', 'match' => 'yonetim/abonelikler*', 'group' => __('İçerik'), 'roles' => $admin, 'feature' => 'membership_page'],

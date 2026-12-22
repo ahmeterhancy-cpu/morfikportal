@@ -29,6 +29,7 @@ class CertificatePdf
             'certificate' => $certificate->loadMissing(['user', 'course']),
             'qr' => 'data:image/svg+xml;base64,'.base64_encode($qr),
             'company' => setting('company.title', config('app.name')),
+            'logo' => 'data:image/png;base64,'.base64_encode((string) @file_get_contents(public_path('img/logo-compact.png'))),
         ])->setPaper('a4', 'landscape');
 
         $path = 'certificates/'.$certificate->number.'.pdf';

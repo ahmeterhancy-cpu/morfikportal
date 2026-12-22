@@ -78,7 +78,7 @@ return [
     'defaults' => [
         'site' => [
             'name' => 'Morfik Portal',
-            'tagline' => '[Slogan]',
+            'tagline' => 'Kendine yeni bir kapı aç.',
         ],
         'company' => [
             'title' => 'Morfik Portal', // tam yasal unvan sonra girilecek (docs/11 #6)

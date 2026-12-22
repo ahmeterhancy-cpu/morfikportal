@@ -5,7 +5,8 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{ $title ? $title.' · ' : '' }}{{ setting('site.name', config('app.name')) }}</title>
-    @if ($description)<meta name="description" content="{{ $description }}">@endif
+    @php($metaDescription = $description ?: setting('site.tagline'))
+    @if ($metaDescription)<meta name="description" content="{{ $metaDescription }}">@endif
     @if ($noindex || ! app()->isProduction())<meta name="robots" content="noindex, nofollow">@endif
     <meta name="theme-color" content="#1f4d43">
     <link rel="canonical" href="{{ url()->current() }}">
@@ -14,9 +15,10 @@
     <meta property="og:locale" content="tr_TR">
     <meta property="og:title" content="{{ $title ?? setting('site.name', config('app.name')) }}">
     <meta property="og:url" content="{{ url()->current() }}">
-    @if ($description)<meta property="og:description" content="{{ $description }}">@endif
-    @if ($image ?? null)<meta property="og:image" content="{{ $image }}">@endif
-    <link rel="icon" href="{{ asset('favicon.svg') }}" type="image/svg+xml">
+    @if ($metaDescription)<meta property="og:description" content="{{ $metaDescription }}">@endif
+    <meta property="og:image" content="{{ $image ?: asset('img/logo-full.png') }}">
+    <link rel="icon" href="{{ asset('favicon.png') }}" type="image/png">
+    <link rel="apple-touch-icon" href="{{ asset('apple-touch-icon.png') }}">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @livewireStyles
     @if (consent('analytics') && setting('analytics.ga4_id'))<script async src="https://www.googletagmanager.com/gtag/js?id={{ setting('analytics.ga4_id') }}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','{{ setting('analytics.ga4_id') }}');</script>@endif

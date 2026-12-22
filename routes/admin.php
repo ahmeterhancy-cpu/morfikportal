@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\CertificateController;
 use App\Http\Controllers\Admin\ConsultingController;
 use App\Http\Controllers\Admin\CouponController;
@@ -113,6 +114,14 @@ Route::middleware(['web', 'auth', 'verified', 'role:yonetici|egitmen|asistan'])-
     Route::get('sorular', [ModerationController::class, 'questions'])->name('questions');
     Route::put('sorular/{question}', [ModerationController::class, 'updateQuestion'])->name('questions.update');
     Route::post('sorular/{question}/yanit', [ModerationController::class, 'answer'])->name('questions.answer');
+
+    // Kategoriler (yönetici)
+    Route::prefix('kategoriler')->name('categories.')->group(function () {
+        Route::get('/', [CategoryController::class, 'index'])->name('index');
+        Route::post('/', [CategoryController::class, 'store'])->name('store');
+        Route::put('/{category}', [CategoryController::class, 'update'])->name('update');
+        Route::delete('/{category}', [CategoryController::class, 'destroy'])->name('destroy');
+    });
 
     // Siparişler, öğrenciler, site yönetimi (yalnız yönetici; denetleyicilerde de kontrol edilir)
     Route::prefix('siparisler')->name('orders.')->group(function () {

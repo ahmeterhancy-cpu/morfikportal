@@ -64,6 +64,13 @@
         ]
     },
     {
+        "key": ":n eğitim",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/blocks/categories.blade.php"
+        ]
+    },
+    {
         "key": ":n görüşme · :m dk",
         "area": "Site sayfaları",
         "files": [
@@ -1344,6 +1351,13 @@
         "area": "Site sayfaları",
         "files": [
             "resources/views/site/courses/index.blade.php"
+        ]
+    },
+    {
+        "key": "Kategoriler",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Support/Navigation.php"
         ]
     },
     {
