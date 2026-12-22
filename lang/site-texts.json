@@ -50,6 +50,13 @@
         ]
     },
     {
+        "key": ":m dk",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/consulting.blade.php"
+        ]
+    },
+    {
         "key": ":n dekont gönderildi, onay bekleniyor.",
         "area": "Sepet ve ödeme",
         "files": [
@@ -72,7 +79,7 @@
         ]
     },
     {
-        "key": ":n görüşme · :m dk",
+        "key": ":n görüşme",
         "area": "Site sayfaları",
         "files": [
             "resources/views/site/consulting.blade.php"
@@ -84,6 +91,13 @@
         "files": [
             "resources/views/components/site/session-card.blade.php",
             "resources/views/site/events/show.blade.php"
+        ]
+    },
+    {
+        "key": ":n. görüşme",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/consulting.blade.php"
         ]
     },
     {
@@ -633,6 +647,20 @@
         ]
     },
     {
+        "key": "Bu paket yalnızca online görüşme içindir.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Actions/Booking/BookAppointment.php"
+        ]
+    },
+    {
+        "key": "Bu paket yalnızca yüz yüze görüşme içindir.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Actions/Booking/BookAppointment.php"
+        ]
+    },
+    {
         "key": "Bu paket şu an satışta değil.",
         "area": "Sistem mesajları",
         "files": [
@@ -1174,6 +1202,13 @@
         ]
     },
     {
+        "key": "Görüşme adresi size ayrıca bildirilecek.",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/appointments.blade.php"
+        ]
+    },
+    {
         "key": "Görüşme bağlantısı başlamadan :n dk önce burada görünür.",
         "area": "Öğrenci paneli",
         "files": [
@@ -1217,6 +1252,13 @@
     },
     {
         "key": "Görüşme haklarım",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/appointments.blade.php"
+        ]
+    },
+    {
+        "key": "Görüşme şekli",
         "area": "Öğrenci paneli",
         "files": [
             "resources/views/panel/appointments.blade.php"
@@ -1690,6 +1732,13 @@
         ]
     },
     {
+        "key": "Lütfen görüşme yapılacak şehri seçin.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Actions/Booking/BookAppointment.php"
+        ]
+    },
+    {
         "key": "Menü",
         "area": "Üst menü ve alt bilgi",
         "files": [
@@ -1826,6 +1875,14 @@
         ]
     },
     {
+        "key": "Online",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/appointments.blade.php",
+            "app/Enums/ConsultingDelivery.php"
+        ]
+    },
+    {
         "key": "Online eğitimleri",
         "area": "Site sayfaları",
         "files": [
@@ -1851,6 +1908,13 @@
         "area": "Üst menü ve alt bilgi",
         "files": [
             "resources/views/components/layouts/site.blade.php"
+        ]
+    },
+    {
+        "key": "Online veya yüz yüze",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Enums/ConsultingDelivery.php"
         ]
     },
     {
@@ -2674,6 +2738,13 @@
         ]
     },
     {
+        "key": "Tek seans",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/consulting.blade.php"
+        ]
+    },
+    {
         "key": "Telefon",
         "area": "Sepet ve ödeme",
         "files": [
@@ -3082,8 +3153,10 @@
     },
     {
         "key": "Yüz yüze",
-        "area": "Sistem mesajları",
+        "area": "Öğrenci paneli",
         "files": [
+            "resources/views/panel/appointments.blade.php",
+            "app/Enums/ConsultingDelivery.php",
             "app/Enums/CourseType.php"
         ]
     },
@@ -3528,6 +3601,20 @@
         "area": "Üst menü ve alt bilgi",
         "files": [
             "resources/views/components/layouts/base.blade.php"
+        ]
+    },
+    {
+        "key": "Şehir",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/appointments.blade.php"
+        ]
+    },
+    {
+        "key": "Şehir seçin",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/appointments.blade.php"
         ]
     },
     {

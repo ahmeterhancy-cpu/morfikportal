@@ -164,11 +164,15 @@ class DemoCatalogSeeder extends Seeder
 
     private function consulting(): void
     {
-        foreach ([
-            ['tek-gorusme', 'Tanışma Görüşmesi', 'Hedefinizi netleştirmek için tek seferlik birebir görüşme.', 1, 45, 650, 60],
-            ['bes-gorusmelik-paket', '5 Görüşmelik Gelişim Paketi', 'Haftalık görüşmelerle hedef belirleme, uygulama ve takip.', 5, 60, 5200, 150],
-        ] as $i => [$slug, $title, $desc, $count, $minutes, $price, $days]) {
-            ConsultingPackage::firstOrCreate(['slug' => $slug], ['title' => $title, 'description' => $desc, 'sessions_count' => $count, 'duration_minutes' => $minutes, 'price' => $price * 100, 'validity_days' => $days, 'sort_order' => 10 + $i]);
+        // Gerçek paket listesi; fiyatlar geçici demo fiyat (₺, panelden değiştirilir). Var olan paket ezilmez.
+        $packages = json_decode((string) file_get_contents(database_path('seeders/data/consulting_packages.json')), true);
+        foreach ($packages as $i => $p) {
+            ConsultingPackage::firstOrCreate(['slug' => $p['slug']], [
+                'title' => $p['title'], 'description' => $p['description'], 'sessions_count' => $p['sessions_count'],
+                'duration_minutes' => $p['duration_minutes'], 'price' => $p['price'] * 100, 'validity_days' => $p['validity_days'],
+                'delivery' => $p['delivery'], 'locations' => $p['locations'] ?: null, 'session_plan' => $p['session_plan'] ?? null,
+                'image_path' => $p['image_path'], 'sort_order' => 10 + $i,
+            ]);
         }
     }
 

@@ -52,5 +52,18 @@ Gerçek kurs/etkinlik/kitap kapakları panelden yüklenir (`public/uploads`). St
 
 Bu dört görsel demo kategorilerine bağlıdır. Kendi kategorilerinizin görselini Yönetim › Kategoriler'den yükleyin; atıf notu yukarıdaki lisans uyarısı gibidir.
 
+### Danışmanlık paketi görselleri
+Freepik ücretsiz lisans, kaynak gösterimi gerekir. Paketler `database/seeders/data/consulting_packages.json`'da; görsel Yönetim › Danışmanlık › Paketler'den değiştirilebilir.
+
+| Dosya | Paket | Kaynak başlık (Freepik) |
+|---|---|---|
+| `danismanlik-kuantum.jpg` | Kuantum Alan Çalışması | Side view adult meditating with light |
+| `danismanlik-bireysel-4.jpg` | Bireysel Danışmanlık · 4 Görüşme | Mid adult woman talking during appointment with psychotherapist |
+| `danismanlik-bireysel-6.jpg` | Bireysel Danışmanlık · 6 Görüşme | Mid shot woman talking to man counselor |
+| `danismanlik-sistem.jpg` | Sistem Çalışması | Hands holding purple crystal |
+| `danismanlik-kocluk.jpg` | Yaşam Koçluğu Danışmanlık | Woman at home with notepad notebook thinking about plans |
+| `danismanlik-sembol.jpg` | Bilinçaltı Sembol Dili | High angle woman relaxing with diary |
+| `danismanlik-hipnoz.jpg` | Hipnoz Çalışması | Young woman meditating at home laid on floor |
+
 ## Demo eğitmen fotoğrafları (yalnız yerel demo; yayında gerçek eğitmen fotoğrafıyla değiştirilir)
 Freepik ücretsiz lisans, kaynak gösterimi gerekir: `egitmen-1.jpg` (Portrait of smiley business woman), `egitmen-2.jpg` (Confident middle aged woman portrait), `egitmen-3.jpg` (Man in black suit smiling), `egitmen-4.jpg` (Young handsome man in grey shirt smiling broadly). Gerçek kişilerin stok fotoğraflarıdır; demo eğitmen adları kurgusaldır. Canlıda eğitmen profilleri Yönetim › Eğitmenler'den eklenir, bu dosyalar kullanılmaz.

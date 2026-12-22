@@ -75,7 +75,7 @@ class ConsultingController extends Controller
     public function updatePackage(Request $request, ConsultingPackage $package)
     {
         abort_unless($request->user()->hasRole('yonetici'), 403);
-        $package->update($this->packageData($request));
+        $package->update($this->packageData($request, $package));
 
         return back()->with('status', __('Kaydedildi.'));
     }
@@ -166,15 +166,32 @@ class ConsultingController extends Controller
         abort_unless($user->hasRole('yonetici') || ($user->hasRole('egitmen') && $appointment->instructor_id === $user->id), 403);
     }
 
-    private function packageData(Request $request): array
+    private function packageData(Request $request, ?ConsultingPackage $package = null): array
     {
         $data = $request->validate([
             'title' => ['required', 'string', 'max:200'], 'description' => ['nullable', 'string', 'max:2000'],
             'sessions_count' => ['required', 'integer', 'between:1,100'], 'duration_minutes' => ['required', 'integer', 'between:15,480'],
             'price' => ['required', 'string', 'max:20'], 'validity_days' => ['required', 'integer', 'between:1,1000'],
-        ], [], ['title' => 'paket adı', 'sessions_count' => 'görüşme sayısı', 'price' => 'fiyat']);
+            'delivery' => ['nullable', \Illuminate\Validation\Rule::enum(\App\Enums\ConsultingDelivery::class)],
+            'locations' => ['nullable', 'string', 'max:300'], 'session_plan' => ['nullable', 'string', 'max:3000'],
+            'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:4096'],
+        ], [], ['title' => 'paket adı', 'sessions_count' => 'görüşme sayısı', 'price' => 'fiyat', 'locations' => 'şehirler', 'image' => 'görsel']);
 
-        return [
+        $delivery = \App\Enums\ConsultingDelivery::from($data['delivery'] ?? 'online');
+        $locations = array_values(array_filter(array_map('trim', explode(',', (string) ($data['locations'] ?? '')))));
+        if ($delivery->allowsInPerson() && ! $locations) {
+            throw \Illuminate\Validation\ValidationException::withMessages(['locations' => __('Yüz yüze görüşme için en az bir şehir yazın.')]);
+        }
+        $plan = array_values(array_filter(array_map('trim', preg_split('/\R/', (string) ($data['session_plan'] ?? '')))));
+
+        $image = [];
+        if ($request->hasFile('image')) {
+            \App\Support\ImageUpload::delete($package?->image_path);
+            $image = ['image_path' => \App\Support\ImageUpload::store($request->file('image'), 'danismanlik', 1200)];
+        }
+
+        return $image + [
+            'delivery' => $delivery, 'locations' => $delivery->allowsInPerson() ? $locations : null, 'session_plan' => $plan ?: null,
             'title' => $data['title'], 'description' => $data['description'] ?? null,
             'sessions_count' => $data['sessions_count'], 'duration_minutes' => $data['duration_minutes'],
             'price' => Money::parse($data['price']), 'validity_days' => $data['validity_days'],

@@ -4,7 +4,7 @@
     <div class="space-y-3">
         @forelse ($appointments as $a)
             <x-ui.card padding="p-4" class="space-y-3">
-                <div class="flex flex-wrap items-center justify-between gap-2"><div><p class="font-medium">{{ tr_date($a->starts_at) }} {{ $a->starts_at->format('H:i') }}–{{ $a->ends_at->format('H:i') }}</p><p class="text-sm text-muted">{{ $a->user->name }} · {{ $a->user->phone }} · {{ __('Eğitmen') }}: {{ $a->instructor->name }}</p></div><x-ui.badge :tone="match($a->status->value) { 'completed' => 'success', 'cancelled' => 'danger', 'no_show' => 'warning', default => 'brand' }">{{ $a->status->label() }}</x-ui.badge></div>
+                <div class="flex flex-wrap items-center justify-between gap-2"><div><p class="font-medium">{{ tr_date($a->starts_at) }} {{ $a->starts_at->format('H:i') }}–{{ $a->ends_at->format('H:i') }}</p><p class="text-sm text-muted">{{ $a->user->name }} · {{ $a->user->phone }} · {{ __('Eğitmen') }}: {{ $a->instructor->name }} · <strong class="font-medium text-ink">{{ $a->mode === 'in_person' ? __('Yüz yüze').($a->location ? ' – '.$a->location : '') : __('Online') }}</strong></p></div><x-ui.badge :tone="match($a->status->value) { 'completed' => 'success', 'cancelled' => 'danger', 'no_show' => 'warning', default => 'brand' }">{{ $a->status->label() }}</x-ui.badge></div>
                 @if ($a->status !== \App\Enums\AppointmentStatus::Cancelled)
                     <details class="rounded-md border border-line"><summary class="cursor-pointer px-3 py-2 text-sm text-brand">{{ __('Düzenle') }}</summary>
                         <div class="space-y-3 border-t border-line p-3">

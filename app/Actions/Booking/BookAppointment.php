@@ -18,8 +18,9 @@ class BookAppointment
 {
     public function __construct(private AvailabilityService $availability) {}
 
-    public function handle(User $user, ConsultingCredit $credit, User $instructor, Carbon $start): Appointment
+    public function handle(User $user, ConsultingCredit $credit, User $instructor, Carbon $start, string $mode = 'online', ?string $location = null): Appointment
     {
+        [$mode, $location] = $this->place($credit, $mode, $location);
         if (! feature('appointments')) {
             throw new InvalidArgumentException(__('Randevu alma şu an kapalı.'));
         }
@@ -36,7 +37,7 @@ class BookAppointment
         }
 
         try {
-            $appointment = DB::transaction(function () use ($user, $credit, $instructor, $start, $duration) {
+            $appointment = DB::transaction(function () use ($user, $credit, $instructor, $start, $duration, $mode, $location) {
                 $locked = ConsultingCredit::whereKey($credit->id)->lockForUpdate()->firstOrFail();
                 if ($locked->remaining < 1) {
                     throw new InvalidArgumentException(__('Görüşme hakkınız kalmadı.'));
@@ -50,18 +51,44 @@ class BookAppointment
                 return Appointment::create([
                     'user_id' => $user->id, 'instructor_id' => $instructor->id, 'consulting_credit_id' => $locked->id,
                     'starts_at' => $start, 'ends_at' => $start->copy()->addMinutes($duration), 'status' => AppointmentStatus::Scheduled,
+                    'mode' => $mode, 'location' => $location,
                 ]);
             });
         } catch (QueryException) {
             throw new InvalidArgumentException(__('Bu saat az önce başkası tarafından alındı. Lütfen başka bir saat seçin.'));
         }
 
-        // Toplantı bağlantısı (Zoom yapılandırılmışsa otomatik; hata randevuyu bozmaz)
-        $meeting = MeetingManager::provider()->create($appointment);
-        $appointment->update(['meeting_provider' => MeetingManager::name(), 'meeting_url' => $meeting['url'], 'meeting_external_id' => $meeting['external_id']]);
+        // Toplantı bağlantısı yalnız online görüşmede (Zoom yapılandırılmışsa otomatik; hata randevuyu bozmaz)
+        if ($mode === 'online') {
+            $meeting = MeetingManager::provider()->create($appointment);
+            $appointment->update(['meeting_provider' => MeetingManager::name(), 'meeting_url' => $meeting['url'], 'meeting_external_id' => $meeting['external_id']]);
+        }
 
         event(new \App\Events\AppointmentBooked($appointment));
 
         return $appointment;
+    }
+
+    /** Paketin izin verdiği görüşme şeklini ve şehri doğrular. @return array{0: string, 1: ?string} */
+    private function place(ConsultingCredit $credit, string $mode, ?string $location): array
+    {
+        $package = $credit->package;
+        $delivery = $package->delivery ?? \App\Enums\ConsultingDelivery::Online;
+
+        if ($mode === 'in_person') {
+            if (! $delivery->allowsInPerson()) {
+                throw new InvalidArgumentException(__('Bu paket yalnızca online görüşme içindir.'));
+            }
+            if (! in_array($location, $package->cities(), true)) {
+                throw new InvalidArgumentException(__('Lütfen görüşme yapılacak şehri seçin.'));
+            }
+
+            return ['in_person', $location];
+        }
+        if (! $delivery->allowsOnline()) {
+            throw new InvalidArgumentException(__('Bu paket yalnızca yüz yüze görüşme içindir.'));
+        }
+
+        return ['online', null];
     }
 }

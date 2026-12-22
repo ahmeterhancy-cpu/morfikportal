@@ -239,3 +239,50 @@ it('yönetim: randevu durumu/bağlantısı güncellenir, iptalde hak iade edilir
     $this->post('/yonetim/danismanlik/randevular/'.$appointment->id.'/iptal', ['iade' => '1'])->assertSessionHas('status');
     expect($this->credit->fresh()->remaining)->toBe(3)->and($appointment->fresh()->status)->toBe(AppointmentStatus::Cancelled);
 });
+
+it('yüz yüze randevu: şehir zorunlu ve pakette olmalı; toplantı bağlantısı oluşmaz', function () use ($tuesday) {
+    $this->package->update(['delivery' => 'both', 'locations' => ['Kıbrıs', 'Ankara']]);
+    $book = app(BookAppointment::class);
+
+    expect(fn () => $book->handle($this->student, $this->credit->fresh(), $this->teacher, $tuesday()->setTime(10, 0), 'in_person', 'İzmir'))
+        ->toThrow(InvalidArgumentException::class, 'şehri seçin');
+
+    $a = $book->handle($this->student, $this->credit->fresh(), $this->teacher, $tuesday()->setTime(10, 0), 'in_person', 'Ankara');
+    expect($a->mode)->toBe('in_person')->and($a->location)->toBe('Ankara')->and($a->meeting_url)->toBeNull();
+
+    $b = $book->handle($this->student, $this->credit->fresh(), $this->teacher, $tuesday()->setTime(11, 0));
+    expect($b->mode)->toBe('online')->and($b->location)->toBeNull();
+});
+
+it('yalnız online paket yüz yüze, yalnız yüz yüze paket online alınamaz', function () use ($tuesday) {
+    $book = app(BookAppointment::class);
+    expect(fn () => $book->handle($this->student, $this->credit->fresh(), $this->teacher, $tuesday()->setTime(10, 0), 'in_person', 'Kıbrıs'))
+        ->toThrow(InvalidArgumentException::class, 'yalnızca online');
+
+    $this->package->update(['delivery' => 'in_person', 'locations' => ['Kıbrıs']]);
+    expect(fn () => $book->handle($this->student, $this->credit->fresh(), $this->teacher, $tuesday()->setTime(10, 0)))
+        ->toThrow(InvalidArgumentException::class, 'yalnızca yüz yüze');
+});
+
+it('panel: yüz yüze paketi şekil seçimi gösterir; şekil gönderilmezse tek izinli şekil kullanılır', function () {
+    $this->package->update(['delivery' => 'in_person', 'locations' => ['Kıbrıs']]);
+    $this->actingAs($this->student)->get('/panel/randevularim?tarih=2030-01-08')->assertOk()->assertSee('Görüşme şekli');
+
+    $this->post('/panel/randevularim', ['credit' => $this->credit->id, 'instructor' => $this->teacher->id, 'start' => '2030-01-08 10:00', 'location' => 'Kıbrıs'])
+        ->assertRedirect('/panel/randevularim');
+    expect(Appointment::first())->mode->toBe('in_person')->location->toBe('Kıbrıs');
+    $this->get('/panel/randevularim')->assertSee('Yüz yüze (Kıbrıs)');
+});
+
+it('yönetim: görüşme şekli, şehirler ve plan kaydedilir; yüz yüzede şehir zorunlu', function () {
+    $admin = User::factory()->create()->assignRole('yonetici');
+    $base = ['title' => 'Sistem', 'sessions_count' => 2, 'duration_minutes' => 60, 'price' => '1.000', 'validity_days' => 60, 'is_active' => 1];
+
+    $this->actingAs($admin)->post('/yonetim/danismanlik/paketler', $base + ['delivery' => 'both', 'locations' => ''])->assertSessionHasErrors('locations');
+
+    $this->post('/yonetim/danismanlik/paketler', $base + ['delivery' => 'both', 'locations' => 'Kıbrıs, İzmir ,', 'session_plan' => "Çakra analizi\n\nHipnoz"])->assertSessionHasNoErrors();
+    $p = ConsultingPackage::where('slug', 'sistem')->first();
+    expect($p->locations)->toBe(['Kıbrıs', 'İzmir'])->and($p->session_plan)->toBe(['Çakra analizi', 'Hipnoz']);
+
+    $this->get('/danismanlik')->assertOk()->assertSee('Online veya yüz yüze · Kıbrıs, İzmir')->assertSee('2. görüşme');
+});

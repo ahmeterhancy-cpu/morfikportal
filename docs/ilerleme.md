@@ -121,3 +121,9 @@ Varsayımlar: asgari ödeme tutarı yok; yönetici kendi IBAN'ını Yönetim ›
 - Yeni logo kaynağı: `design/logo/morfikportal-mor-logo.jpeg`; şeffaf PNG, ikon ve favicon buradan üretildi.
 - Marka rengi yeşilden mora geçti (`brand #7027b5`, docs/07). Turuncu vurgu aynı kaldı.
 - Üst menü, panel ve giriş ekranında sloganlı tam logo; kısa logo `size="sm"` ile kullanılabilir.
+
+## Danışmanlık paketleri (22.12.2026)
+- 7 gerçek paket `database/seeders/data/consulting_packages.json` (DemoCatalogSeeder). **Fiyatlar geçici demo fiyat**, panelden değiştirilecek.
+- Paket alanları: görüşme şekli (online / yüz yüze / ikisi), yüz yüze şehirler, görüşme planı, görsel. Görseller Freepik/Magnific stoktan (`public/uploads/seed/danismanlik-*.jpg`).
+- Randevuda öğrenci online/yüz yüze ve şehir seçer; yüz yüzede toplantı bağlantısı oluşmaz, adres ayrıca bildirilir (varsayım).
+- Varsayım: süre bilgisi verilmedi, tüm seanslar 60 dk; geçerlilik 90–180 gün.

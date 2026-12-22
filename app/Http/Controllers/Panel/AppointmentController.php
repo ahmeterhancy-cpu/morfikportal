@@ -42,12 +42,17 @@ class AppointmentController extends Controller
 
     public function store(Request $request, BookAppointment $book)
     {
-        $data = $request->validate(['credit' => ['required', 'integer'], 'instructor' => ['required', 'integer'], 'start' => ['required', 'date']]);
+        $data = $request->validate([
+            'credit' => ['required', 'integer'], 'instructor' => ['required', 'integer'], 'start' => ['required', 'date'],
+            'mode' => ['nullable', 'in:online,in_person'], 'location' => ['nullable', 'string', 'max:60'],
+        ]);
         $credit = ConsultingCredit::with('package')->where('user_id', $request->user()->id)->findOrFail($data['credit']);
         $instructor = User::findOrFail($data['instructor']);
+        // Şekil seçilmediyse paketin izin verdiği tek şekil kullanılır
+        $mode = $data['mode'] ?? ($credit->package->delivery?->allowsOnline() === false ? 'in_person' : 'online');
 
         try {
-            $book->handle($request->user(), $credit, $instructor, Carbon::parse($data['start']));
+            $book->handle($request->user(), $credit, $instructor, Carbon::parse($data['start']), $mode, $data['location'] ?? null);
         } catch (InvalidArgumentException $e) {
             return back()->with('booking_error', $e->getMessage());
         }
