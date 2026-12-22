@@ -32,6 +32,7 @@ class SeoController extends Controller
         }
         if (feature('appointments')) {
             $urls[] = ['/danismanlik', null];
+            $urls[] = ['/sifa-ve-enerji', null];
         }
         if (feature('membership_page')) {
             $urls[] = ['/uyelik', null];

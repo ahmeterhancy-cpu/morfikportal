@@ -1,9 +1,15 @@
-<x-layouts.site :title="__('Danışmanlık')" :description="__('Bireysel danışmanlık paketleri.')">
+@php($healing = $category === \App\Enums\ConsultingCategory::Healing)
+<x-layouts.site :title="$category->label()" :description="$healing ? __('Mekan temizliği, prana, Theta Healing ve çakra analizi seansları.') : __('Bireysel danışmanlık paketleri.')">
     <div class="container-page py-10">
-        <x-ui.breadcrumb :items="[__('Danışmanlık') => null]" />
-        <h1 class="mt-4 text-3xl md:text-4xl">{{ __('Danışmanlık') }}</h1>
-        @if ($img = seed_image('danismanlik'))<img src="{{ $img }}" alt="" loading="lazy" class="mt-6 h-48 w-full rounded-lg object-cover md:h-64">@endif
-        <p class="mt-3 max-w-2xl text-muted">{{ __('Paketi satın alın, ardından panelinizden müsait bir saat seçerek randevunuzu oluşturun.') }}</p>
+        <x-ui.breadcrumb :items="[$category->label() => null]" />
+        <h1 class="mt-4 text-3xl md:text-4xl">{{ $category->label() }}</h1>
+        @if (! $healing && ($img = seed_image('danismanlik')))<img src="{{ $img }}" alt="" loading="lazy" class="mt-6 h-48 w-full rounded-lg object-cover md:h-64">@endif
+        <p class="mt-3 max-w-2xl text-muted">{{ $category->intro() }}</p>
+        <nav class="mt-6 flex flex-wrap gap-2" aria-label="{{ __('Hizmet türü') }}">
+            @foreach (\App\Enums\ConsultingCategory::cases() as $c)
+                <a href="{{ url($c->url()) }}" @class(['rounded-md border px-4 py-2 text-sm', 'border-brand bg-brand text-white' => $c === $category, 'border-line-strong hover:border-brand hover:text-brand' => $c !== $category]) @if ($c === $category) aria-current="page" @endif>{{ $c->label() }}</a>
+            @endforeach
+        </nav>
         <div class="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             @forelse ($packages as $package)
                 <x-ui.card padding="p-0" class="flex flex-col overflow-hidden">

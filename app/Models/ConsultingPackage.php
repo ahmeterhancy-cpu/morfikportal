@@ -17,6 +17,7 @@ class ConsultingPackage extends Model
         return [
             'is_active' => 'boolean',
             'delivery' => ConsultingDelivery::class,
+            'category' => \App\Enums\ConsultingCategory::class,
             'locations' => 'array',
             'session_plan' => 'array',
         ];

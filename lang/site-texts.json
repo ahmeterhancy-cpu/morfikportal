@@ -854,7 +854,6 @@
         "area": "Site sayfaları",
         "files": [
             "resources/views/site/blocks/hero.blade.php",
-            "resources/views/site/consulting.blade.php",
             "app/Support/Navigation.php"
         ]
     },
@@ -870,6 +869,13 @@
         "area": "Sistem mesajları",
         "files": [
             "app/Services/Meeting/ZoomMeetingProvider.php"
+        ]
+    },
+    {
+        "key": "Danışmanlıklar",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Enums/ConsultingCategory.php"
         ]
     },
     {
@@ -1101,6 +1107,13 @@
         "area": "Site sayfaları",
         "files": [
             "resources/views/site/courses/index.blade.php"
+        ]
+    },
+    {
+        "key": "Enerji ve şifa seansları. Seansı satın alın, ardından panelinizden müsait bir saat seçerek randevunuzu oluşturun.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Enums/ConsultingCategory.php"
         ]
     },
     {
@@ -1685,6 +1698,13 @@
         ]
     },
     {
+        "key": "Hizmet türü",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/consulting.blade.php"
+        ]
+    },
+    {
         "key": "KKTC",
         "area": "Sistem mesajları",
         "files": [
@@ -2068,6 +2088,13 @@
         ]
     },
     {
+        "key": "Mekan temizliği, prana, Theta Healing ve çakra analizi seansları.",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/consulting.blade.php"
+        ]
+    },
+    {
         "key": "Menü",
         "area": "Üst menü ve alt bilgi",
         "files": [
@@ -2283,9 +2310,9 @@
     },
     {
         "key": "Paketi satın alın, ardından panelinizden müsait bir saat seçerek randevunuzu oluşturun.",
-        "area": "Site sayfaları",
+        "area": "Sistem mesajları",
         "files": [
-            "resources/views/site/consulting.blade.php"
+            "app/Enums/ConsultingCategory.php"
         ]
     },
     {
@@ -4120,6 +4147,20 @@
         "area": "Öğrenci paneli",
         "files": [
             "resources/views/panel/appointments.blade.php"
+        ]
+    },
+    {
+        "key": "Şifa ve Enerji",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Support/Navigation.php"
+        ]
+    },
+    {
+        "key": "Şifa ve Enerji Çalışmaları",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Enums/ConsultingCategory.php"
         ]
     },
     {

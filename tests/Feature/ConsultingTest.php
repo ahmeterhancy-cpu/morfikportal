@@ -286,3 +286,19 @@ it('yönetim: görüşme şekli, şehirler ve plan kaydedilir; yüz yüzede şeh
 
     $this->get('/danismanlik')->assertOk()->assertSee('Online veya yüz yüze · Kıbrıs, İzmir')->assertSee('2. görüşme');
 });
+
+it('şifa ve enerji paketleri ayrı sayfada; danışmanlık sayfasında görünmez; yönetimden kategori seçilir', function () {
+    ConsultingPackage::factory()->create(['title' => 'Prana Enerji Seansı', 'category' => 'sifa', 'is_active' => true]);
+    ConsultingPackage::factory()->create(['title' => 'Bireysel Danışmanlık', 'category' => 'danismanlik', 'is_active' => true]);
+
+    $this->get('/sifa-ve-enerji')->assertOk()->assertSee('Şifa ve Enerji Çalışmaları')->assertSee('Prana Enerji Seansı')->assertDontSee('Bireysel Danışmanlık');
+    $this->get('/danismanlik')->assertOk()->assertSee('Bireysel Danışmanlık')->assertDontSee('Prana Enerji Seansı');
+    $this->get('/')->assertSee('href="'.url('/sifa-ve-enerji').'"', false);
+
+    $admin = User::factory()->create()->assignRole('yonetici');
+    $this->actingAs($admin)->post('/yonetim/danismanlik/paketler', ['title' => 'Mekan Temizliği', 'category' => 'sifa', 'delivery' => 'online', 'sessions_count' => 1, 'duration_minutes' => 60, 'price' => '2.000', 'validity_days' => 90, 'is_active' => 1])->assertSessionHasNoErrors();
+    expect(ConsultingPackage::where('slug', 'mekan-temizligi')->first()->category)->toBe(App\Enums\ConsultingCategory::Healing);
+
+    app(App\Support\Settings::class)->set('features.appointments', false);
+    $this->get('/sifa-ve-enerji')->assertNotFound();
+});

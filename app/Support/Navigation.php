@@ -19,6 +19,7 @@ final class Navigation
             ['label' => __('Etkinlikler'), 'url' => '/etkinlikler', 'match' => 'etkinlikler*'],
             ['label' => __('Eğitmenler'), 'url' => '/egitmenler', 'match' => 'egitmenler*'],
             ['label' => __('Danışmanlık'), 'url' => '/danismanlik', 'match' => 'danismanlik*', 'feature' => 'appointments'],
+            ['label' => __('Şifa ve Enerji'), 'url' => '/sifa-ve-enerji', 'match' => 'sifa-ve-enerji*', 'feature' => 'appointments'],
             ['label' => __('Üyelik'), 'url' => '/uyelik', 'match' => 'uyelik*', 'feature' => 'membership_page'],
             ['label' => __('Mağaza'), 'url' => '/magaza', 'match' => 'magaza*', 'feature' => 'shop'],
             ['label' => __('Hakkımızda'), 'url' => '/hakkimizda', 'match' => 'hakkimizda'],

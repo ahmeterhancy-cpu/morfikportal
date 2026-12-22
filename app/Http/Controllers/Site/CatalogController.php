@@ -87,7 +87,20 @@ class CatalogController extends Controller
 
     public function consulting()
     {
-        return view('site.consulting', ['packages' => ConsultingPackage::where('is_active', true)->orderBy('sort_order')->orderBy('price')->get()]);
+        return $this->packages(\App\Enums\ConsultingCategory::Consulting);
+    }
+
+    public function healing()
+    {
+        return $this->packages(\App\Enums\ConsultingCategory::Healing);
+    }
+
+    private function packages(\App\Enums\ConsultingCategory $category)
+    {
+        return view('site.consulting', [
+            'category' => $category,
+            'packages' => ConsultingPackage::where('is_active', true)->where('category', $category->value)->orderBy('sort_order')->orderBy('price')->get(),
+        ]);
     }
 
     public function membership()

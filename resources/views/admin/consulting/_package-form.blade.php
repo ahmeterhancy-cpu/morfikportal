@@ -2,6 +2,7 @@
     @csrf @if ($method !== 'POST') @method($method) @endif
     <div class="sm:col-span-4"><x-ui.input name="title" :label="__('Paket adı')" :value="$p?->title" required /></div>
     <div class="sm:col-span-4"><x-ui.textarea name="description" :label="__('Açıklama')" rows="2">{{ $p?->description }}</x-ui.textarea></div>
+    <div class="sm:col-span-4"><x-ui.select name="category" :label="__('Kategori (sitede hangi sayfada görünür)')" :value="$p?->category?->value ?? 'danismanlik'" :options="\App\Enums\ConsultingCategory::options()" /></div>
     <div class="sm:col-span-2"><x-ui.select name="delivery" :label="__('Görüşme şekli')" :value="$p?->delivery?->value ?? 'online'" :options="\App\Enums\ConsultingDelivery::options()" /></div>
     <div class="sm:col-span-2"><x-ui.input name="locations" :label="__('Yüz yüze şehirler (virgülle)')" :value="implode(', ', $p?->locations ?? [])" :placeholder="__('Kıbrıs, İzmir, Ankara')" /></div>
     <div class="sm:col-span-4"><x-ui.textarea name="session_plan" :label="__('Görüşme planı (her satıra bir görüşme, isteğe bağlı)')" rows="3">{{ implode("\n", $p?->session_plan ?? []) }}</x-ui.textarea></div>

@@ -51,7 +51,7 @@ it('herkese açık sayfalar erişilebilirlik temel kurallarını sağlar ve tek 
 
     expect(a11yViolations($html))->toBe([]);
     expect(substr_count($html, '<h1'))->toBe(1, "{$url} tek h1 içermeli");
-})->with(['/', '/egitimler', '/egitimler/demo-online-kurs', '/etkinlikler', '/etkinlikler/demo-atolye', '/danismanlik', '/uyelik', '/magaza', '/hakkimizda', '/sss', '/iletisim', '/sertifika-dogrula', '/giris', '/kayit', '/sifremi-unuttum', '/sepet', '/yasal/kvkk']);
+})->with(['/', '/egitimler', '/egitimler/demo-online-kurs', '/etkinlikler', '/etkinlikler/demo-atolye', '/danismanlik', '/sifa-ve-enerji', '/uyelik', '/magaza', '/hakkimizda', '/sss', '/iletisim', '/sertifika-dogrula', '/giris', '/kayit', '/sifremi-unuttum', '/sepet', '/yasal/kvkk']);
 
 it('panel ve yönetim sayfaları erişilebilirlik temel kurallarını sağlar', function (string $url, string $email) {
     $html = $this->actingAs(User::where('email', $email)->first())->get($url)->assertOk()->getContent();

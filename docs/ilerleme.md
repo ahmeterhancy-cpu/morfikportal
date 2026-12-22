@@ -142,3 +142,8 @@ Kullanıcı kararları (tek tek soruldu):
 - Modül anahtarı `shop` (Ayarlar › Modüller). Kapalıyken mağaza/dosyalarım/ürün yönetimi 404, menüden kalkar, kitaplar tanıtım listesi olarak kalır.
 - Migration mevcut `books` kayıtlarını e-kitap ürünü olarak `products`'a taşır (fiyat/dosya girilene kadar "Yakında"). `books` tablosu geri alma için duruyor, kullanılmıyor.
 - `league/commonmark` güvenlik açığı için 2.11.1'e güncellendi (composer audit temiz).
+
+## Şifa ve Enerji Çalışmaları (22.12.2026)
+- Danışmanlık paketlerine `category` alanı: `danismanlik` | `sifa`. Şifa paketleri `/sifa-ve-enerji` sayfasında, menüde "Şifa ve Enerji". Satın alma/randevu danışmanlıkla aynı (modül anahtarı `appointments`).
+- 4 paket: Mekan Temizliği (Kıbrıs, 60 dk), Prana Enerji Seansı (Kıbrıs, 60 dk), Theta Healing Seansı (İzmir, 45 dk, tek konu), Çakra Analizi (Kıbrıs/İzmir/Ankara, 60 dk). **Fiyatlar geçici demo** (₺2.000 / ₺1.750 / ₺1.500 / ₺1.750).
+- Listedeki "Tetha" yazımı "Theta Healing" olarak düzeltildi (varsayım).

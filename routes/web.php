@@ -16,6 +16,7 @@ Route::get('/etkinlikler', [CatalogController::class, 'events'])->name('events.i
 Route::get('/etkinlikler/{slug}', [CatalogController::class, 'event'])->name('events.show');
 
 Route::get('/danismanlik', [CatalogController::class, 'consulting'])->middleware('feature:appointments')->name('consulting');
+Route::get('/sifa-ve-enerji', [CatalogController::class, 'healing'])->middleware('feature:appointments')->name('healing');
 Route::get('/uyelik', [CatalogController::class, 'membership'])->middleware('feature:membership_page')->name('membership');
 Route::get('/egitmenler', [\App\Http\Controllers\Site\InstructorController::class, 'index'])->name('instructors');
 Route::get('/egitmenler/{slug}', [\App\Http\Controllers\Site\InstructorController::class, 'show'])->name('instructors.show');

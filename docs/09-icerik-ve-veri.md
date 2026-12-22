@@ -64,6 +64,10 @@ Freepik ücretsiz lisans, kaynak gösterimi gerekir. Paketler `database/seeders/
 | `danismanlik-kocluk.jpg` | Yaşam Koçluğu Danışmanlık | Woman at home with notepad notebook thinking about plans |
 | `danismanlik-sembol.jpg` | Bilinçaltı Sembol Dili | High angle woman relaxing with diary |
 | `danismanlik-hipnoz.jpg` | Hipnoz Çalışması | Young woman meditating at home laid on floor |
+| `sifa-mekan.jpg` | Mekan Temizliği | Aromatherapy lavender and incense wooden sticks flat lay |
+| `sifa-prana.jpg` | Prana Enerji Seansı | Woman in energy therapy close up |
+| `sifa-theta.jpg` | Theta Healing Seansı | Side view therapist helping woman heal |
+| `sifa-cakra.jpg` | Çakra Analizi | Young woman meditating with chakras on her body |
 
 ## Demo eğitmen fotoğrafları (yalnız yerel demo; yayında gerçek eğitmen fotoğrafıyla değiştirilir)
 Freepik ücretsiz lisans, kaynak gösterimi gerekir: `egitmen-1.jpg` (Portrait of smiley business woman), `egitmen-2.jpg` (Confident middle aged woman portrait), `egitmen-3.jpg` (Man in black suit smiling), `egitmen-4.jpg` (Young handsome man in grey shirt smiling broadly). Gerçek kişilerin stok fotoğraflarıdır; demo eğitmen adları kurgusaldır. Canlıda eğitmen profilleri Yönetim › Eğitmenler'den eklenir, bu dosyalar kullanılmaz.

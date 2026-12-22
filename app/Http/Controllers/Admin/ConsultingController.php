@@ -60,7 +60,7 @@ class ConsultingController extends Controller
     {
         abort_unless($request->user()->hasRole('yonetici'), 403);
 
-        return view('admin.consulting.packages', ['packages' => ConsultingPackage::orderBy('sort_order')->orderBy('id')->get(), 'instructors' => \App\Models\User::role(['egitmen', 'yonetici'])->orderBy('name')->pluck('name', 'id')->all()]);
+        return view('admin.consulting.packages', ['packages' => ConsultingPackage::orderBy('category')->orderBy('sort_order')->orderBy('id')->get(), 'instructors' => \App\Models\User::role(['egitmen', 'yonetici'])->orderBy('name')->pluck('name', 'id')->all()]);
     }
 
     public function storePackage(Request $request)
@@ -173,6 +173,7 @@ class ConsultingController extends Controller
             'sessions_count' => ['required', 'integer', 'between:1,100'], 'duration_minutes' => ['required', 'integer', 'between:15,480'],
             'price' => ['required', 'string', 'max:20'], 'validity_days' => ['required', 'integer', 'between:1,1000'],
             'delivery' => ['nullable', \Illuminate\Validation\Rule::enum(\App\Enums\ConsultingDelivery::class)],
+            'category' => ['nullable', \Illuminate\Validation\Rule::enum(\App\Enums\ConsultingCategory::class)],
             'locations' => ['nullable', 'string', 'max:300'], 'session_plan' => ['nullable', 'string', 'max:3000'],
             'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:4096'],
         ], [], ['title' => 'paket adı', 'sessions_count' => 'görüşme sayısı', 'price' => 'fiyat', 'locations' => 'şehirler', 'image' => 'görsel']);
@@ -191,6 +192,7 @@ class ConsultingController extends Controller
         }
 
         return $image + [
+            'category' => $data['category'] ?? ($package?->category?->value ?? 'danismanlik'),
             'delivery' => $delivery, 'locations' => $delivery->allowsInPerson() ? $locations : null, 'session_plan' => $plan ?: null,
             'title' => $data['title'], 'description' => $data['description'] ?? null,
             'sessions_count' => $data['sessions_count'], 'duration_minutes' => $data['duration_minutes'],
