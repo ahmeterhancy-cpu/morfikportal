@@ -117,12 +117,20 @@ it('robots ve sitemap ortama göre davranır', function () {
     $this->get('/sitemap.xml')->assertSee('/egitimler/demo-online-kurs')->assertSee('/etkinlikler/demo-atolye')->assertDontSee('/yasal/kvkk')->assertSee('/yasal/gizlilik');
 });
 
-it('ana sayfa hero slider: görselli slaytlar, tek h1, erişilebilir kontroller', function () {
+it('ana sayfa portal girişi: kapı sahnesi, görselli slaytlar, tek h1, erişilebilir kontroller', function () {
     $html = $this->get('/')->assertOk()->getContent();
 
-    expect($html)->toContain('aria-roledescription="carousel"')->toContain('Önceki slayt')->toContain('Sonraki slayt')->toContain('/uploads/seed/atolye.jpg');
+    expect($html)->toContain('aria-roledescription="carousel"')->toContain('portal-stage')->toContain('portal-swirl')->toContain('Kapıdan geç')
+        ->toContain('Önceki slayt')->toContain('Sonraki slayt')->toContain('/uploads/seed/atolye.jpg');
     expect(substr_count($html, 'aria-roledescription="slide"'))->toBe(4);
     expect(substr_count($html, '<h1'))->toBe(1);
+    expect(substr_count($html, 'role="tab"'))->toBe(4);
+});
+
+it('portal stilleri hareketi azalt tercihine saygı duyar', function () {
+    $css = collect(glob(public_path('build/assets/*.css')))->map(fn ($f) => file_get_contents($f))->implode('');
+
+    expect($css)->toContain('prefers-reduced-motion')->toContain('portal-swirl');
 });
 
 it('ana sayfa yeni bölümleri: avantajlar modül anahtarına uyar, kategori ve adımlar görünür', function () {
