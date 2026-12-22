@@ -5,7 +5,7 @@
 Ayrıntılı kullanıcı talimatı Faz 14'te `docs/13`'e yazılır. Burada ilkeler var.
 
 ## Paket oluşturma
-`/paket b` → `scripts/build-package.ps1` (`DEPLOY_LAYOUT=a|b`). Paket: `vendor/` (dev hariç), `public/build`, `database/seeders/{data,images}`; hariç: `.env`, `tests`, `docs`, `design`, `node_modules`, `.git`. Çıktı `deploy/` altında `.tar.gz`; veritabanı dökümü ayrı `.sql.gz` (public_html altına konmaz).
+`/paket b` → `scripts/build-package.ps1` (`DEPLOY_LAYOUT=a|b`). Paket: `vendor/` (dev hariç), `public/build`, `database/seeders/{data,images}`; hariç: `.env`, `tests`, `docs`, `design`, `node_modules`, `.git`. Çıktı `deploy/` altında `.zip` (cPanel File Manager "Extract" ile açılır); veritabanı dökümü gerekirse ayrı `.sql.gz` (public_html altına konmaz).
 
 ## Staging olmadığı için ilk yükleme sırası
 1. `scripts/kontrol.php`'yi hosting'de bir kez çalıştır: PHP 8.3, eklentiler, `exec/proc_open/symlink` durumu, `mod_rewrite`.
