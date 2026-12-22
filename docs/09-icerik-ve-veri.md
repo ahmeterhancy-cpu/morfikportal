@@ -49,6 +49,5 @@ Gerçek kurs/etkinlik/kitap kapakları panelden yüklenir (`public/uploads`). St
 | `kategori-kisisel-gelisim.jpg` | Kişisel Gelişim | Side view woman doing creative journaling |
 | `kategori-mesleki-beceriler.jpg` | Mesleki Beceriler | Group of people working out business plan in an office |
 | `kategori-saglik-yasam.jpg` | Sağlık ve Yaşam | Pretty woman concentrating and meditating on field |
-| `kategori-sanat-yaraticilik.jpg` | Sanat ve Yaratıcılık | Watercolor and brushes with sketch on desk at art workspace |
 
 Bu dört görsel demo kategorilerine bağlıdır. Kendi kategorilerinizin görselini Yönetim › Kategoriler'den yükleyin; atıf notu yukarıdaki lisans uyarısı gibidir.

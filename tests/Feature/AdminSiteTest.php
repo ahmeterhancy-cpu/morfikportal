@@ -266,5 +266,5 @@ it('kategoriler: ekle, görsel yükle/kaldır, sırala; kursu olan kategori sili
 it('ana sayfa kategori kartları görselli ve eğitim sayısını gösterir', function () {
     $html = $this->get('/')->getContent();
 
-    expect($html)->toContain('Kişisel Gelişim')->toContain('/uploads/seed/kategori-sanat-yaraticilik.jpg')->toContain('/egitimler?kategori=saglik-yasam');
+    expect($html)->toContain('Kişisel Gelişim')->toContain('/uploads/seed/kategori-kisisel-gelisim.jpg')->toContain('/egitimler?kategori=saglik-yasam');
 });

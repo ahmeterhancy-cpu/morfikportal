@@ -47,7 +47,7 @@ class DemoCatalogSeeder extends Seeder
     private function categories(): array
     {
         $out = [];
-        foreach ([['kisisel-gelisim', 'Kişisel Gelişim'], ['mesleki-beceriler', 'Mesleki Beceriler'], ['saglik-yasam', 'Sağlık ve Yaşam'], ['sanat-yaraticilik', 'Sanat ve Yaratıcılık']] as $i => [$slug, $name]) {
+        foreach ([['kisisel-gelisim', 'Kişisel Gelişim'], ['mesleki-beceriler', 'Mesleki Beceriler'], ['saglik-yasam', 'Sağlık ve Yaşam']] as $i => [$slug, $name]) {
             $out[$slug] = Category::firstOrCreate(['slug' => $slug], ['name' => $name, 'description' => $name.' alanındaki eğitimler.', 'image_path' => 'seed/kategori-'.$slug.'.jpg', 'sort_order' => 10 + $i]);
         }
 
@@ -77,8 +77,7 @@ class DemoCatalogSeeder extends Seeder
             ['proje-yonetimine-giris', 'Proje Yönetimine Giriş', 'mesleki-beceriler', 2100, null, 'Kapsam, takvim ve ekip yönetimi için uygulamalı temel bilgiler.', false],
             ['stres-yonetimi-ve-nefes', 'Stres Yönetimi ve Nefes Teknikleri', 'saglik-yasam', 890, null, 'Gündelik stresi azaltan basit nefes ve gevşeme çalışmaları.', true],
             ['saglikli-beslenme-temelleri', 'Sağlıklı Beslenme Temelleri', 'saglik-yasam', 1200, 1500, 'Dengeli tabak, etiket okuma ve haftalık menü planlama.', false],
-            ['yaratici-yazarlik-atolyesi', 'Yaratıcı Yazarlık: İlk Sayfadan Hikâyeye', 'sanat-yaraticilik', 1350, null, 'Karakter, sahne ve kurgu kurmaya adım adım giriş.', false],
-            ['sulu-boya-baslangic', 'Sulu Boya ile Resme Başlangıç', 'sanat-yaraticilik', 1100, null, 'Temel teknikler, renk karışımları ve ilk manzara resminiz.', false],
+            ['yaratici-yazarlik-atolyesi', 'Yaratıcı Yazarlık: İlk Sayfadan Hikâyeye', 'kisisel-gelisim', 1350, null, 'Karakter, sahne ve kurgu kurmaya adım adım giriş.', false],
         ];
 
         $out = [];
@@ -110,7 +109,7 @@ class DemoCatalogSeeder extends Seeder
         $defs = [
             ['farkindalik-ve-meditasyon-atolyesi', 'Farkındalık ve Meditasyon Atölyesi', 'saglik-yasam', 900, 'Tam gün: nefes, beden taraması ve kısa meditasyon pratikleri.', 'seed/atolye.jpg', [[9, 12], [23, 12], [51, 12]]],
             ['etkili-sunum-yuz-yuze-egitim', 'Etkili Sunum — Yüz Yüze Eğitim', 'mesleki-beceriler', 2400, 'Küçük grupla canlı sunum provası ve birebir geri bildirim.', 'seed/etkinlik.jpg', [[16, 8], [44, 8]]],
-            ['yaratici-dusunce-hafta-sonu-kampi', 'Yaratıcı Düşünce Hafta Sonu Kampı', 'sanat-yaraticilik', 3600, 'İki gün süren yoğun atölye: fikir üretme, prototipleme ve paylaşım.', 'seed/atolye.jpg', [[30, 20], [65, 20]]],
+            ['yaratici-dusunce-hafta-sonu-kampi', 'Yaratıcı Düşünce Hafta Sonu Kampı', 'kisisel-gelisim', 3600, 'İki gün süren yoğun atölye: fikir üretme, prototipleme ve paylaşım.', 'seed/atolye.jpg', [[30, 20], [65, 20]]],
         ];
 
         $out = [];
