@@ -1347,20 +1347,6 @@
         ]
     },
     {
-        "key": "Kapı seç",
-        "area": "Site sayfaları",
-        "files": [
-            "resources/views/site/blocks/hero.blade.php"
-        ]
-    },
-    {
-        "key": "Kapıdan geç",
-        "area": "Site sayfaları",
-        "files": [
-            "resources/views/site/blocks/hero.blade.php"
-        ]
-    },
-    {
         "key": "Kategori",
         "area": "Site sayfaları",
         "files": [
@@ -2331,6 +2317,13 @@
     },
     {
         "key": "Slayt :n",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/blocks/hero.blade.php"
+        ]
+    },
+    {
+        "key": "Slayt seç",
         "area": "Site sayfaları",
         "files": [
             "resources/views/site/blocks/hero.blade.php"
