@@ -26,8 +26,9 @@ class InstructorController extends Controller
 
         $courses = (clone $base)->where('type', CourseType::Online->value)->orderByDesc('is_featured')->orderByDesc('published_at')->get();
         $events = (clone $base)->where('type', CourseType::InPerson->value)->orderByDesc('published_at')->get();
-        $rating = Review::where('status', 'approved')->whereIn('course_id', $courses->pluck('id')->merge($events->pluck('id')))->avg('rating');
+        [$live, $events] = $events->partition(fn ($c) => (bool) $c->is_live_online); // canlı online eğitimler ayrı başlıkta
+        $rating = Review::where('status', 'approved')->whereIn('course_id', $courses->pluck('id')->merge($events->pluck('id'))->merge($live->pluck('id')))->avg('rating');
 
-        return view('site.instructors.show', ['profile' => $profile, 'courses' => $courses, 'events' => $events, 'rating' => $rating]);
+        return view('site.instructors.show', ['profile' => $profile, 'courses' => $courses, 'live' => $live->values(), 'events' => $events->values(), 'rating' => $rating]);
     }
 }

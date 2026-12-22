@@ -178,3 +178,12 @@ Kullanıcı kararları (tek tek soruldu):
 - Planlara `features` (madde listesi) ve `member_discount` (%) alanları. Yönetim › Abonelikler formundan girilir. Planlar artık `data/plans.json` ile ProductionSeeder'dan gelir (canlıya da gider, var olan kayıt ezilmez).
 - Üye indirimi: aktif aboneliği olan kullanıcının sepetinde **mağaza ürünleri ve online eğitimler** plan yüzdesi kadar indirimli fiyatlanır; yüz yüze etkinlik, danışmanlık ve abonelik indirimsiz. Kupon üye indiriminden sonraki tutara uygulanır. Sepette "Üye indirimi %10" ve liste fiyatı gösterilir.
 - Planlar artık eğitim erişimi vermiyor (tüm kursları kapsar = kapalı). Zoom toplantısı ve pandül çalışması yalnız madde olarak listelenir; otomatik toplantı/randevu oluşturulmaz.
+
+## Eğitmen: Ömer Oklu (23.12.2026)
+- Gerçek eğitmen profili `data/instructors.json` ile ProductionSeeder'dan (canlıya da gider): unvan "Kuantum Düşünce Teknikleri Uygulayıcısı", uzmanlık "İçsel Farkındalık, Bilinçaltı, Kişisel Dönüşüm", kullanıcının verdiği biyografi. Listede ilk sırada, öne çıkan.
+- **Yer tutucu e-posta** `omer.oklu@egitmen.invalid` (gerçek e-posta verilmedi). Yayından önce Yönetim › Eğitmenler'den gerçek adres girilmeli; ardından "Şifremi unuttum" ile parola belirlenir. Fotoğraf yok (baş harfler gösterilir), panelden yüklenir.
+- Biyografide sade Markdown: `## ` ara başlık (sayfada h3), `**kalın**`, numaralı/madde liste, `> ` alıntı. Ham HTML kaçışlanır, `javascript:` bağlantıları atılır. Biyografi sınırı 10.000 karakter. Kurs sayfasındaki eğitmen özeti işaretlerden arındırılır.
+- Canlı online eğitimler (Evrensel Kuantum Yasaları, Duygu Düğümleri Çözme, Beden İnanç Tekniği) demo veride Ömer Oklu'ya atandı (`live_trainings.json` "instructor"). Profil sayfasında "Canlı online eğitimleri" ayrı başlık (önceden "Yüz yüze etkinlikleri" altında görünüyordu).
+- Danışmanlık paketlerine eğitmen atanmadı: paket eğitmeni yalnız hakediş payını belirliyor, randevu herhangi bir müsait eğitmenle alınabiliyor. Pay kararı kullanıcıda.
+- Metin olduğu gibi alındı; yalnız "…Kuantum alan eğitimleri" cümlesine nokta eklendi. "Reiki insiyeleri" ifadesi kaynakta böyle (muhtemelen "inisiyasyonları").
+- Ayrıca düzeltildi: JSON-LD'deki `'@context'` Blade'in `@context` direktifi sanılıp PHP koduna dönüşüyordu (ana sayfa, SSS, kurs, etkinlik, eğitmen). Artık geçerli; testli.

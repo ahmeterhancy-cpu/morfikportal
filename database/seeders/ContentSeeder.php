@@ -24,6 +24,19 @@ class ContentSeeder extends Seeder
             \App\Models\SubscriptionPlan::firstOrCreate(['slug' => $row['slug']], $row);
         }
 
+        // Gerçek eğitmenler (data/instructors.json). Hesap yoksa açılır; e-posta yer tutucu (.invalid) — yönetimden gerçeğiyle değiştirilir.
+        // Profil bir kez oluşturulur; yönetimden yapılan düzenleme ezilmez.
+        foreach ($this->json('instructors') as $row) {
+            $user = \App\Models\User::firstOrCreate(['email' => $row['email']], [
+                'name' => $row['name'], 'password' => \Illuminate\Support\Facades\Hash::make(\Illuminate\Support\Str::random(40)), 'email_verified_at' => now(),
+            ]);
+            $user->assignRole('egitmen');
+            \App\Models\InstructorProfile::firstOrCreate(['user_id' => $user->id], [
+                'slug' => $row['slug'], 'headline' => $row['headline'], 'specialties' => $row['specialties'], 'bio' => $row['bio'],
+                'is_public' => true, 'is_featured' => $row['is_featured'] ?? false, 'sort_order' => $row['sort_order'] ?? 0,
+            ]);
+        }
+
         foreach ($this->json('categories') as $i => $row) {
             Category::firstOrCreate(['slug' => $row['slug']], $row + ['sort_order' => $i]);
         }

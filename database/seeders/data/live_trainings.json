@@ -5,7 +5,8 @@
     "summary": "Evrensel yasaları ve kuantum bakış açısını günlük yaşama uyarlamayı anlatan canlı online eğitim.",
     "price": 1500,
     "image": "seed/egitim-kuantum.jpg",
-    "days": 10
+    "days": 10,
+    "instructor": "omer-oklu"
   },
   {
     "slug": "duygu-dugumleri-cozme-egitimi",
@@ -13,7 +14,8 @@
     "summary": "Takılı kalmış duyguları fark etme ve çözme üzerine uygulamalı, canlı online eğitim.",
     "price": 1750,
     "image": "seed/egitim-duygu.jpg",
-    "days": 17
+    "days": 17,
+    "instructor": "omer-oklu"
   },
   {
     "slug": "beden-inanc-teknigi-egitimi",
@@ -21,7 +23,8 @@
     "summary": "Bedendeki inanç kalıplarını tanıma ve dönüştürme tekniğini öğreten canlı online eğitim.",
     "price": 1750,
     "image": "seed/egitim-beden.jpg",
-    "days": 24
+    "days": 24,
+    "instructor": "omer-oklu"
   },
   {
     "slug": "bilincalti-sembol-dili-egitimi",

@@ -18,7 +18,7 @@
                 @endif
                 <div class="sm:col-span-2"><x-ui.input name="headline" :label="__('Unvan / kısa tanıtım')" :value="old('headline', $profile?->headline)" placeholder="Klinik psikolog, yazar" /></div>
                 <div class="sm:col-span-2"><x-ui.input name="specialties" :label="__('Uzmanlık alanları (virgülle ayırın)')" :value="old('specialties', $profile?->specialties)" placeholder="Stres yönetimi, Mindfulness, Zaman yönetimi" /></div>
-                <div class="sm:col-span-2"><x-ui.textarea name="bio" :label="__('Biyografi (paragraflar arasında boş satır bırakın)')" rows="9">{{ old('bio', $profile?->bio) }}</x-ui.textarea></div>
+                <div class="sm:col-span-2"><x-ui.textarea name="bio" :label="__('Biyografi (paragraflar arasında boş satır; ara başlık için satır başına ## , kalın için **metin**)')" rows="9">{{ old('bio', $profile?->bio) }}</x-ui.textarea></div>
             </div>
         </x-ui.card>
         <x-ui.card>

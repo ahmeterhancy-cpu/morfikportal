@@ -94,3 +94,52 @@ it('kursu olan eğitmenin yetkisi kaldırılamaz', function () {
     $this->actingAs($admin)->delete('/yonetim/egitmenler/'.$p->id)->assertSessionHas('error');
     expect($p->user->fresh()->hasRole('egitmen'))->toBeTrue();
 });
+
+it('Ömer Oklu profili başlangıç verisiyle yayında; biyografi ara başlık, liste ve alıntıyla biçimlenir', function () {
+    $p = InstructorProfile::where('slug', 'omer-oklu')->firstOrFail();
+    expect($p->name)->toBe('Ömer Oklu')->and($p->user->hasRole('egitmen'))->toBeTrue()->and($p->is_public)->toBeTrue();
+
+    $this->get('/egitmenler')->assertOk()->assertSee('Ömer Oklu')->assertSee('Kuantum Düşünce Teknikleri Uygulayıcısı');
+    $this->get('/egitmenler/omer-oklu')->assertOk()
+        ->assertSee('<h3>Ben Kimim?</h3>', false)
+        ->assertSee('<strong>Duygu Düğümlerini Çözme Yöntemi</strong>', false)
+        ->assertSee('<li>Pandül Eğitimi</li>', false)
+        ->assertSee('<blockquote>', false)
+        ->assertDontSee('## ', false);
+
+    // Kısa özet: Markdown işareti ve ara başlık içermez
+    expect($p->bioExcerpt(60))->toStartWith('10 yılı aşkın')->not->toContain('#')->not->toContain('**');
+
+    // Yeniden çalıştırmak çoğaltmaz, yönetimden yapılan düzenlemeyi ezmez
+    $p->update(['headline' => 'Düzenlendi']);
+    $this->seed(ProductionSeeder::class);
+    expect(InstructorProfile::where('slug', 'omer-oklu')->count())->toBe(1)->and($p->fresh()->headline)->toBe('Düzenlendi');
+});
+
+it('biyografideki ham HTML kaçışlanır', function () {
+    $p = instructor('Ece Demir');
+    $p->update(['bio' => "Merhaba <script>alert(1)</script>\n\n[bağlantı](javascript:alert(1))"]);
+    $this->get('/egitmenler/ece-demir')->assertOk()->assertDontSee('<script>alert(1)</script>', false)->assertDontSee('href="javascript:', false);
+});
+
+it('canlı online eğitimler profilde kendi başlığında, yüz yüze etkinliklerden ayrı listelenir', function () {
+    $p = instructor('Ece Demir');
+    Course::factory()->inPerson()->create(['instructor_id' => $p->user_id, 'title' => 'Canlı Kuantum', 'is_live_online' => true, 'status' => 'published', 'published_at' => now()->subDay()]);
+    Course::factory()->inPerson()->create(['instructor_id' => $p->user_id, 'title' => 'Salon Atölyesi', 'status' => 'published', 'published_at' => now()->subDay()]);
+
+    $html = $this->get('/egitmenler/ece-demir')->assertOk()->assertSee('Canlı online eğitimleri')->assertSee('Yüz yüze etkinlikleri')->getContent();
+    expect(strpos($html, 'Canlı Kuantum'))->toBeLessThan(strpos($html, 'Yüz yüze etkinlikleri'))
+        ->and(strpos($html, 'Salon Atölyesi'))->toBeGreaterThan(strpos($html, 'Yüz yüze etkinlikleri'));
+});
+
+it('yapılandırılmış veri (JSON-LD) geçerli @context içerir; Blade direktifine dönüşmez', function () {
+    $p = instructor('Ece Demir');
+    foreach (['/', '/sss', '/egitmenler/ece-demir'] as $url) {
+        $html = $this->get($url)->assertOk()->getContent();
+        preg_match_all('#<script type="application/ld\+json">(.*?)</script>#s', $html, $m);
+        expect($m[1])->not->toBeEmpty();
+        foreach ($m[1] as $json) {
+            expect(json_decode($json, true))->toBeArray()->toHaveKey('@context', 'https://schema.org');
+        }
+    }
+});

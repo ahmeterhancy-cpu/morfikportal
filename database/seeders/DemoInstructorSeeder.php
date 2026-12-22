@@ -33,13 +33,22 @@ class DemoInstructorSeeder extends Seeder
             $user->syncRoles(['egitmen']);
             InstructorProfile::updateOrCreate(['user_id' => $user->id], [
                 'slug' => $slug, 'headline' => $headline, 'specialties' => $spec, 'bio' => $bio, 'photo_path' => 'seed/'.$photo,
-                'linkedin' => 'https://www.linkedin.com/', 'website' => 'https://example.com/', 'is_public' => true, 'is_featured' => $featured, 'sort_order' => $i,
+                'linkedin' => 'https://www.linkedin.com/', 'website' => 'https://example.com/', 'is_public' => true, 'is_featured' => $featured, 'sort_order' => 1 + $i,
             ]);
             foreach ($cats as $cat) {
                 Course::whereHas('category', fn ($q) => $q->where('slug', $cat))->update(['instructor_id' => $user->id]);
             }
             if ($slug === 'burak-tunc') {
                 Course::whereIn('slug', ['yaratici-yazarlik-atolyesi', 'yaratici-dusunce-hafta-sonu-kampi'])->update(['instructor_id' => $user->id]);
+            }
+        }
+
+        // Canlı eğitimlerin gerçek eğitmeni (data/live_trainings.json "instructor" = profil slug'ı); kategori atamasından sonra
+        $rows = json_decode((string) file_get_contents(database_path('seeders/data/live_trainings.json')), true);
+        foreach ($rows as $r) {
+            $profile = isset($r['instructor']) ? InstructorProfile::where('slug', $r['instructor'])->first() : null;
+            if ($profile) {
+                Course::where('slug', $r['slug'])->update(['instructor_id' => $profile->user_id]);
             }
         }
     }

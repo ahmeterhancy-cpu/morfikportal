@@ -25,7 +25,7 @@ beforeEach(fn () => $this->seed(ProductionSeeder::class));
 it('yasal metinler yayımlanmadıkça kayıt kapalıdır', function () {
     $this->get('/kayit')->assertOk()->assertSee('Kayıt şu an kapalı');
     $this->post('/kayit', registerPayload())->assertSessionHasErrors('email');
-    expect(User::count())->toBe(0);
+    expect(User::where('email', 'ayse@example.com')->exists())->toBeFalse();
 });
 
 it('kayıt öğrenci oluşturur, onayları yazar, kod gönderir ve doğrulamaya yönlendirir', function () {
@@ -34,7 +34,7 @@ it('kayıt öğrenci oluşturur, onayları yazar, kod gönderir ve doğrulamaya 
 
     $this->post('/kayit', registerPayload(['etk' => '1']))->assertRedirect('/eposta-dogrula');
 
-    $user = User::first();
+    $user = User::where('email', 'ayse@example.com')->firstOrFail();
     expect($user->email)->toBe('ayse@example.com')->and($user->phone)->toBe('0533 111 22 33')->and($user->hasRole('ogrenci'))->toBeTrue()->and($user->hasVerifiedEmail())->toBeFalse()
         ->and(Consent::where('user_id', $user->id)->where('type', ConsentType::Kvkk->value)->where('granted', true)->exists())->toBeTrue()
         ->and(Consent::where('user_id', $user->id)->where('type', ConsentType::Etk->value)->where('granted', true)->exists())->toBeTrue();

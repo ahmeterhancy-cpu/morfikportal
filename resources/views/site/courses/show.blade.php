@@ -1,6 +1,6 @@
 <x-layouts.site :title="$course->seo_title ?: $course->title" :description="$course->seo_description ?: $course->summary" :image="upload_url($course->cover_path)">
     <x-slot:head>
-        <script type="application/ld+json">{!! json_encode(array_filter(['@context' => 'https://schema.org', '@type' => 'Course', 'name' => $course->title, 'description' => $course->summary, 'provider' => ['@type' => 'Organization', 'name' => setting('company.title', config('app.name'))], 'offers' => ['@type' => 'Offer', 'price' => number_format($course->price / 100, 2, '.', ''), 'priceCurrency' => 'TRY', 'availability' => 'https://schema.org/InStock'], 'aggregateRating' => $rating ? ['@type' => 'AggregateRating', 'ratingValue' => $rating, 'reviewCount' => $reviews->count()] : null]), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) !!}</script>
+        <script type="application/ld+json">{!! json_encode(array_filter(['@'.'context' => 'https://schema.org', '@type' => 'Course', 'name' => $course->title, 'description' => $course->summary, 'provider' => ['@type' => 'Organization', 'name' => setting('company.title', config('app.name'))], 'offers' => ['@type' => 'Offer', 'price' => number_format($course->price / 100, 2, '.', ''), 'priceCurrency' => 'TRY', 'availability' => 'https://schema.org/InStock'], 'aggregateRating' => $rating ? ['@type' => 'AggregateRating', 'ratingValue' => $rating, 'reviewCount' => $reviews->count()] : null]), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) !!}</script>
     </x-slot:head>
     <div class="container-page py-10">
         <x-ui.breadcrumb :items="[__('Eğitimler') => url('/egitimler'), $course->title => null]" />
@@ -33,7 +33,7 @@
                     <h2 class="mt-12 text-2xl">{{ __('Eğitmen') }}</h2>
                     <a href="{{ url('/egitmenler/'.$ip->slug) }}" class="mt-4 flex items-start gap-4 rounded-lg border border-line bg-surface p-4 hover:border-ink">
                         <x-site.avatar :profile="$ip" class="size-16 shrink-0 rounded-full" />
-                        <span><b class="block text-lg">{{ $ip->name }}</b>@if ($ip->headline)<span class="block text-sm text-muted">{{ $ip->headline }}</span>@endif @if ($ip->bio)<span class="mt-2 block text-sm">{{ \Illuminate\Support\Str::limit($ip->bio, 180) }}</span>@endif</span>
+                        <span><b class="block text-lg">{{ $ip->name }}</b>@if ($ip->headline)<span class="block text-sm text-muted">{{ $ip->headline }}</span>@endif @if ($ip->bio)<span class="mt-2 block text-sm">{{ $ip->bioExcerpt(180) }}</span>@endif</span>
                     </a>
                 @endif
 

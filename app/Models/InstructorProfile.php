@@ -41,6 +41,29 @@ class InstructorProfile extends Model
         return mb_strtoupper(mb_substr($parts[0] ?? '', 0, 1).mb_substr(end($parts) ?: '', 0, 1));
     }
 
+    /**
+     * Biyografi HTML'i. Sade Markdown desteklenir (## ara başlık, **kalın**, numaralı/madde liste, > alıntı);
+     * ham HTML kaçışlanır, tehlikeli bağlantılar atılır. Düz metin biyografiler eskisi gibi paragraflara bölünür.
+     */
+    public function bioHtml(): string
+    {
+        $html = \Illuminate\Support\Str::markdown(trim((string) $this->bio), [
+            'html_input' => 'escape', 'allow_unsafe_links' => false, 'renderer' => ['soft_break' => "<br>\n"],
+        ]);
+
+        // Sayfada "Biyografi" h2; biyografi içi başlıklar bir alt seviyeye (## → h3, ### → h4)
+        return (string) preg_replace_callback('#<(/?)h([1-5])>#', fn ($m) => '<'.$m[1].'h'.min(6, max(3, (int) $m[2] + 1)).'>', $html);
+    }
+
+    /** Kısa düz metin özet (kurs sayfası kartı, meta açıklama): Markdown işaretleri temizlenir. */
+    public function bioExcerpt(int $limit = 180): string
+    {
+        $html = (string) preg_replace('#<h[1-6][^>]*>.*?</h[1-6]>#su', ' ', $this->bioHtml()); // ara başlıklar özete girmez
+        $text = html_entity_decode(strip_tags(str_replace(['</p>', '</li>', '<br>'], ' ', $html)), ENT_QUOTES);
+
+        return \Illuminate\Support\Str::limit(trim((string) preg_replace('/\s+/u', ' ', $text)), $limit);
+    }
+
     /** @return list<string> */
     public function specialtyList(): array
     {

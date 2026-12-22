@@ -888,6 +888,13 @@
         ]
     },
     {
+        "key": "Canlı online eğitimleri",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/instructors/show.blade.php"
+        ]
+    },
+    {
         "key": "Danışmanlık",
         "area": "Site sayfaları",
         "files": [

@@ -136,7 +136,7 @@ class InstructorController extends Controller
         $url = ['nullable', 'url:http,https', 'max:300'];
 
         return [
-            'headline' => ['nullable', 'string', 'max:160'], 'bio' => ['nullable', 'string', 'max:6000'], 'specialties' => ['nullable', 'string', 'max:300'],
+            'headline' => ['nullable', 'string', 'max:160'], 'bio' => ['nullable', 'string', 'max:10000'], 'specialties' => ['nullable', 'string', 'max:300'],
             'website' => $url, 'linkedin' => $url, 'instagram' => $url, 'youtube' => $url,
             'photo' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
         ];
