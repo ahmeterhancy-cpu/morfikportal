@@ -67,7 +67,8 @@
         "key": ":n eğitim",
         "area": "Site sayfaları",
         "files": [
-            "resources/views/site/blocks/categories.blade.php"
+            "resources/views/site/blocks/categories.blade.php",
+            "resources/views/site/instructors/index.blade.php"
         ]
     },
     {
@@ -83,6 +84,13 @@
         "files": [
             "resources/views/components/site/session-card.blade.php",
             "resources/views/site/events/show.blade.php"
+        ]
+    },
+    {
+        "key": ":name eğitmen profili",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/instructors/show.blade.php"
         ]
     },
     {
@@ -474,6 +482,13 @@
         "area": "Site sayfaları",
         "files": [
             "resources/views/site/consulting.blade.php"
+        ]
+    },
+    {
+        "key": "Biyografi",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/instructors/show.blade.php"
         ]
     },
     {
@@ -917,6 +932,13 @@
         ]
     },
     {
+        "key": "Eğitimlerimizi alanında deneyimli uzmanlar veriyor. Tanışın, verdikleri eğitimlere göz atın.",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/instructors/index.blade.php"
+        ]
+    },
+    {
         "key": "Eğitimlerinize, biletlerinize ve randevularınıza panelinizden ulaşabilirsiniz.",
         "area": "Sistem mesajları",
         "files": [
@@ -928,6 +950,7 @@
         "area": "Öğrenci paneli",
         "files": [
             "resources/views/panel/appointments.blade.php",
+            "resources/views/site/courses/show.blade.php",
             "app/Enums/Role.php"
         ]
     },
@@ -936,6 +959,22 @@
         "area": "Öğrenci paneli",
         "files": [
             "resources/views/panel/watch.blade.php"
+        ]
+    },
+    {
+        "key": "Eğitmenler",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/instructors/index.blade.php",
+            "resources/views/site/instructors/show.blade.php",
+            "app/Support/Navigation.php"
+        ]
+    },
+    {
+        "key": "Eğitmenler yakında burada",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/instructors/index.blade.php"
         ]
     },
     {
@@ -1677,6 +1716,13 @@
         ]
     },
     {
+        "key": "Morfik Portal eğitmenleri: uzmanlıkları, biyografileri ve verdikleri eğitimler.",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/instructors/index.blade.php"
+        ]
+    },
+    {
         "key": "Müfredat",
         "area": "Site sayfaları",
         "files": [
@@ -1723,6 +1769,13 @@
         "area": "Sepet ve ödeme",
         "files": [
             "resources/views/checkout/result.blade.php"
+        ]
+    },
+    {
+        "key": "Online eğitimleri",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/instructors/show.blade.php"
         ]
     },
     {
@@ -1899,6 +1952,13 @@
         "area": "Öğrenci paneli",
         "files": [
             "resources/views/panel/account.blade.php"
+        ]
+    },
+    {
+        "key": "Profilim",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Support/Navigation.php"
         ]
     },
     {
@@ -2697,6 +2757,13 @@
         ]
     },
     {
+        "key": "Web sitesi",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Models/InstructorProfile.php"
+        ]
+    },
+    {
         "key": "WhatsApp ile yazın",
         "area": "Üst menü ve alt bilgi",
         "files": [
@@ -2759,6 +2826,13 @@
         "files": [
             "app/Enums/CourseStatus.php",
             "app/Enums/PageStatus.php"
+        ]
+    },
+    {
+        "key": "Yayında eğitim yok.",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/instructors/show.blade.php"
         ]
     },
     {
@@ -2918,6 +2992,13 @@
         ]
     },
     {
+        "key": "Yüz yüze etkinlikleri",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/instructors/show.blade.php"
+        ]
+    },
+    {
         "key": "Yüz yüze eğitim ve atölyeler.",
         "area": "Site sayfaları",
         "files": [
@@ -2964,6 +3045,20 @@
         "area": "Sertifika ve bilet",
         "files": [
             "resources/views/certificates/pdf.blade.php"
+        ]
+    },
+    {
+        "key": "eğitim",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/instructors/show.blade.php"
+        ]
+    },
+    {
+        "key": "ortalama puan",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/instructors/show.blade.php"
         ]
     },
     {

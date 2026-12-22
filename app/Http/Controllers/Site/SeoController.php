@@ -21,7 +21,7 @@ class SeoController extends Controller
 
     public function sitemap()
     {
-        $urls = [['/', null], ['/egitimler', null], ['/etkinlikler', null], ['/kitaplar', null], ['/hakkimizda', null], ['/iletisim', null], ['/sss', null]];
+        $urls = [['/', null], ['/egitimler', null], ['/etkinlikler', null], ['/kitaplar', null], ['/egitmenler', null], ['/hakkimizda', null], ['/iletisim', null], ['/sss', null]];
         if (feature('appointments')) {
             $urls[] = ['/danismanlik', null];
         }
@@ -35,6 +35,9 @@ class SeoController extends Controller
         foreach (Course::published()->get(['slug', 'type', 'updated_at']) as $course) {
             $prefix = $course->type === CourseType::Online ? '/egitimler/' : '/etkinlikler/';
             $urls[] = [$prefix.$course->slug, $course->updated_at];
+        }
+        foreach (\App\Models\InstructorProfile::public()->get(['slug', 'updated_at']) as $p) {
+            $urls[] = ['/egitmenler/'.$p->slug, $p->updated_at];
         }
         foreach (Page::where('kind', 'legal')->where('status', PageStatus::Published->value)->get(['slug', 'updated_at']) as $page) {
             $urls[] = ['/yasal/'.$page->slug, $page->updated_at];

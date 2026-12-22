@@ -64,6 +64,7 @@ class DemoSeeder extends Seeder
         $this->sales($users['ogrenci'], $users['egitmen'], $online, $workshop, $package, $plan);
 
         $this->call(DemoCatalogSeeder::class);
+        $this->call(DemoInstructorSeeder::class);
     }
 
     /** @return array<string, User> */

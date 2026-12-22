@@ -95,6 +95,13 @@
     }
   },
   {
+    "type": "instructors",
+    "title": "Eğitmenlerimiz",
+    "settings": {
+      "limit": 4
+    }
+  },
+  {
     "type": "steps",
     "title": "Nasıl çalışır?",
     "settings": {

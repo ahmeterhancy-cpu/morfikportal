@@ -111,7 +111,7 @@ it('herkese açık sayfalar makul sayıda sorgu çalıştırır (N+1 bütçesi)'
     $count = count(DB::getQueryLog());
 
     expect($count)->toBeLessThanOrEqual($budget, "{$url}: {$count} sorgu");
-})->with([['/', 30], ['/egitimler', 20], ['/egitimler/demo-online-kurs', 25], ['/etkinlikler', 20], ['/etkinlikler/demo-atolye', 25], ['/sss', 15]]);
+})->with([['/', 34], ['/egitimler', 20], ['/egitimler/demo-online-kurs', 25], ['/etkinlikler', 20], ['/etkinlikler/demo-atolye', 25], ['/sss', 15]]);
 
 it('sayfa başlığı ve açıklaması sayfaya özgü (SEO)', function () {
     $html = $this->get('/egitimler/demo-online-kurs')->getContent();

@@ -17,6 +17,7 @@ final class Navigation
         return self::filter([
             ['label' => __('Eğitimler'), 'url' => '/egitimler', 'match' => 'egitimler*'],
             ['label' => __('Etkinlikler'), 'url' => '/etkinlikler', 'match' => 'etkinlikler*'],
+            ['label' => __('Eğitmenler'), 'url' => '/egitmenler', 'match' => 'egitmenler*'],
             ['label' => __('Danışmanlık'), 'url' => '/danismanlik', 'match' => 'danismanlik*', 'feature' => 'appointments'],
             ['label' => __('Üyelik'), 'url' => '/uyelik', 'match' => 'uyelik*', 'feature' => 'membership_page'],
             ['label' => __('Kitaplar'), 'url' => '/kitaplar', 'match' => 'kitaplar*'],
@@ -77,7 +78,9 @@ final class Navigation
 
         $items = [
             ['label' => __('Gösterge Paneli'), 'url' => '/yonetim', 'match' => 'yonetim', 'group' => __('Genel'), 'roles' => $all],
+            ['label' => __('Profilim'), 'url' => '/yonetim/profilim', 'match' => 'yonetim/profilim', 'group' => __('Genel'), 'roles' => [Role::Instructor]],
             ['label' => __('Kurslar'), 'url' => '/yonetim/kurslar', 'match' => 'yonetim/kurslar*', 'group' => __('İçerik'), 'roles' => $manage],
+            ['label' => __('Eğitmenler'), 'url' => '/yonetim/egitmenler', 'match' => 'yonetim/egitmenler*', 'group' => __('İçerik'), 'roles' => $admin],
             ['label' => __('Kategoriler'), 'url' => '/yonetim/kategoriler', 'match' => 'yonetim/kategoriler*', 'group' => __('İçerik'), 'roles' => $admin],
             ['label' => __('Etkinlikler'), 'url' => '/yonetim/etkinlikler', 'match' => 'yonetim/etkinlikler*', 'group' => __('İçerik'), 'roles' => $all],
             ['label' => __('Danışmanlık'), 'url' => '/yonetim/danismanlik', 'match' => 'yonetim/danismanlik*', 'group' => __('İçerik'), 'roles' => $manage, 'feature' => 'appointments'],

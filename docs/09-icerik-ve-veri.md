@@ -51,3 +51,6 @@ Gerçek kurs/etkinlik/kitap kapakları panelden yüklenir (`public/uploads`). St
 | `kategori-saglik-yasam.jpg` | Sağlık ve Yaşam | Pretty woman concentrating and meditating on field |
 
 Bu dört görsel demo kategorilerine bağlıdır. Kendi kategorilerinizin görselini Yönetim › Kategoriler'den yükleyin; atıf notu yukarıdaki lisans uyarısı gibidir.
+
+## Demo eğitmen fotoğrafları (yalnız yerel demo; yayında gerçek eğitmen fotoğrafıyla değiştirilir)
+Freepik ücretsiz lisans, kaynak gösterimi gerekir: `egitmen-1.jpg` (Portrait of smiley business woman), `egitmen-2.jpg` (Confident middle aged woman portrait), `egitmen-3.jpg` (Man in black suit smiling), `egitmen-4.jpg` (Young handsome man in grey shirt smiling broadly). Gerçek kişilerin stok fotoğraflarıdır; demo eğitmen adları kurgusaldır. Canlıda eğitmen profilleri Yönetim › Eğitmenler'den eklenir, bu dosyalar kullanılmaz.

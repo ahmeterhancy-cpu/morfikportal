@@ -6,7 +6,7 @@
         @foreach (range(1, 18) as $k)<span class="mp-ember" style="--x: {{ 6 + (($k * 41) % 88) }}%; --s: {{ 3 + ($k % 4) }}px; --d: {{ 3.2 + ($k % 5) * 0.6 }}s; --w: {{ ($k * 0.31) % 2.4 }}s; --dx: {{ (($k * 57) % 100) - 50 }}px"></span>@endforeach
     </div>
     <div class="mp-intro-stage" aria-hidden="true">
-        <img src="{{ asset('img/logo-icon.png') }}" alt="" class="mp-icon" width="280" height="270">
+        <img src="{{ asset('img/logo-icon.png') }}" alt="" class="mp-icon" width="250" height="273">
         <p class="mp-word"><span class="mp-w">morfik</span><span class="mp-dot">.</span><span class="mp-w">portal</span></p>
         <p class="mp-tag">{{ setting('site.tagline', __('Kendine yeni bir kapı aç.')) }}</p>
     </div>

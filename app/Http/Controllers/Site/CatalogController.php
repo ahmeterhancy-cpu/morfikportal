@@ -44,7 +44,7 @@ class CatalogController extends Controller
     public function course(string $slug)
     {
         $course = Course::published()->where('slug', $slug)->where('type', CourseType::Online->value)
-            ->with(['category', 'instructor', 'sections.lessons' => fn ($l) => $l->orderBy('sort_order')])
+            ->with(['category', 'instructor.instructorProfile', 'sections.lessons' => fn ($l) => $l->orderBy('sort_order')])
             ->firstOrFail();
 
         $reviews = $course->reviews()->with('user')->where('status', ReviewStatus::Approved->value)->latest()->limit(10)->get();
@@ -76,7 +76,7 @@ class CatalogController extends Controller
     public function event(string $slug)
     {
         $course = Course::published()->where('slug', $slug)->where('type', CourseType::InPerson->value)
-            ->with(['category', 'instructor'])->firstOrFail();
+            ->with(['category', 'instructor.instructorProfile'])->firstOrFail();
 
         $sessions = $course->sessions()->where('status', '!=', EventSessionStatus::Cancelled->value)
             ->where('starts_at', '>=', now())->orderBy('starts_at')->get();

@@ -1,0 +1,33 @@
+<?php
+
+namespace App\Http\Controllers\Site;
+
+use App\Enums\CourseType;
+use App\Http\Controllers\Controller;
+use App\Models\Course;
+use App\Models\InstructorProfile;
+use App\Models\Review;
+
+class InstructorController extends Controller
+{
+    public function index()
+    {
+        $profiles = InstructorProfile::public()->with('user')->orderByDesc('is_featured')->orderBy('sort_order')->orderBy('id')->get();
+        $counts = Course::published()->whereIn('instructor_id', $profiles->pluck('user_id'))->selectRaw('instructor_id, count(*) as n')->groupBy('instructor_id')->pluck('n', 'instructor_id');
+        $profiles->each(fn ($p) => $p->courses_count = (int) ($counts[$p->user_id] ?? 0));
+
+        return view('site.instructors.index', ['profiles' => $profiles]);
+    }
+
+    public function show(string $slug)
+    {
+        $profile = InstructorProfile::public()->with('user')->where('slug', $slug)->firstOrFail();
+        $base = Course::published()->with('category')->where('instructor_id', $profile->user_id);
+
+        $courses = (clone $base)->where('type', CourseType::Online->value)->orderByDesc('is_featured')->orderByDesc('published_at')->get();
+        $events = (clone $base)->where('type', CourseType::InPerson->value)->orderByDesc('published_at')->get();
+        $rating = Review::where('status', 'approved')->whereIn('course_id', $courses->pluck('id')->merge($events->pluck('id')))->avg('rating');
+
+        return view('site.instructors.show', ['profile' => $profile, 'courses' => $courses, 'events' => $events, 'rating' => $rating]);
+    }
+}

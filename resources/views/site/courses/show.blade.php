@@ -11,7 +11,7 @@
                 <p class="mt-3 text-lg text-muted">{{ $course->summary }}</p>
                 <p class="mt-4 flex flex-wrap items-center gap-x-5 gap-y-1 text-sm text-muted">
                     @if ($rating)<span>★ {{ number_format($rating, 1, ',', '') }} ({{ $reviews->count() }})</span>@endif
-                    @if ($course->instructor)<span>{{ $course->instructor->name }}</span>@endif
+                    @if ($course->instructor)@php($ip = $course->instructor->instructorProfile)@if ($ip?->is_public)<a href="{{ url('/egitmenler/'.$ip->slug) }}" class="underline hover:text-brand">{{ $course->instructor->name }}</a>@else<span>{{ $course->instructor->name }}</span>@endif @endif
                     <span>{{ __(':n ders', ['n' => $lessonCount]) }}</span>
                 </p>
                 <x-site.cover :course="$course" class="mt-6 rounded-lg" />
@@ -28,6 +28,14 @@
                         </x-ui.accordion>
                     @endforeach
                 </div>
+
+                @if (($ip ?? null)?->is_public)
+                    <h2 class="mt-12 text-2xl">{{ __('Eğitmen') }}</h2>
+                    <a href="{{ url('/egitmenler/'.$ip->slug) }}" class="mt-4 flex items-start gap-4 rounded-lg border border-line bg-surface p-4 hover:border-ink">
+                        <x-site.avatar :profile="$ip" class="size-16 shrink-0 rounded-full" />
+                        <span><b class="block text-lg">{{ $ip->name }}</b>@if ($ip->headline)<span class="block text-sm text-muted">{{ $ip->headline }}</span>@endif @if ($ip->bio)<span class="mt-2 block text-sm">{{ \Illuminate\Support\Str::limit($ip->bio, 180) }}</span>@endif</span>
+                    </a>
+                @endif
 
                 @if ($reviews->isNotEmpty())
                     <h2 class="mt-12 text-2xl">{{ __('Öğrenci yorumları') }}</h2>

@@ -5,6 +5,7 @@ use App\Http\Controllers\Admin\CertificateController;
 use App\Http\Controllers\Admin\ConsultingController;
 use App\Http\Controllers\Admin\CouponController;
 use App\Http\Controllers\Admin\HomeBlockController;
+use App\Http\Controllers\Admin\InstructorController;
 use App\Http\Controllers\Admin\MessageController;
 use App\Http\Controllers\Admin\OrderController;
 use App\Http\Controllers\Admin\PageController;
@@ -116,6 +117,17 @@ Route::middleware(['web', 'auth', 'verified', 'role:yonetici|egitmen|asistan'])-
     Route::post('sorular/{question}/yanit', [ModerationController::class, 'answer'])->name('questions.answer');
 
     // Kategoriler (yönetici)
+    Route::get('/profilim', [InstructorController::class, 'mine'])->name('instructors.mine');
+    Route::put('/profilim', [InstructorController::class, 'updateMine'])->name('instructors.mine.update');
+    Route::prefix('egitmenler')->name('instructors.')->group(function () {
+        Route::get('/', [InstructorController::class, 'index'])->name('index');
+        Route::get('/yeni', [InstructorController::class, 'create'])->name('create');
+        Route::post('/', [InstructorController::class, 'store'])->name('store');
+        Route::get('/{profile}', [InstructorController::class, 'edit'])->name('edit');
+        Route::put('/{profile}', [InstructorController::class, 'update'])->name('update');
+        Route::delete('/{profile}', [InstructorController::class, 'destroy'])->name('destroy');
+    });
+
     Route::prefix('kategoriler')->name('categories.')->group(function () {
         Route::get('/', [CategoryController::class, 'index'])->name('index');
         Route::post('/', [CategoryController::class, 'store'])->name('store');

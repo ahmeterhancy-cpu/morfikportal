@@ -65,6 +65,7 @@ class PageController extends Controller
             'upcoming_events' => ['sessions' => CourseSession::with('course')->whereHas('course', fn ($c) => $c->published())->where('status', 'scheduled')->where('starts_at', '>=', now())->orderBy('starts_at')->limit($limit)->get()],
             'plans' => ['plans' => \App\Models\SubscriptionPlan::where('is_active', true)->orderBy('sort_order')->get()],
             'reviews' => ['reviews' => Review::with(['user', 'course'])->where('status', ReviewStatus::Approved->value)->latest()->limit($limit)->get()],
+            'instructors' => ['profiles' => \App\Models\InstructorProfile::public()->with('user')->orderByDesc('is_featured')->orderBy('sort_order')->limit($limit)->get()],
             'books' => ['books' => \App\Models\Book::where('is_published', true)->orderBy('sort_order')->limit(4)->get()],
             'faq' => ['faqs' => Faq::where('is_published', true)->orderBy('sort_order')->limit($limit)->get()],
             default => [],
