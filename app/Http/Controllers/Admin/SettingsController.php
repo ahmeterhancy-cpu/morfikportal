@@ -13,7 +13,7 @@ class SettingsController extends Controller
     {
         abort_unless($request->user()->hasRole('yonetici'), 403);
 
-        return view('admin.settings', ['accounts' => array_pad(array_values((array) setting('payment.bank_accounts', [])), 3, ['bank' => '', 'holder' => '', 'iban' => ''])]);
+        return view('admin.settings', ['managers' => \App\Models\User::role('yonetici')->orderBy('name')->pluck('name', 'id')->all(), 'accounts' => array_pad(array_values((array) setting('payment.bank_accounts', [])), 3, ['bank' => '', 'holder' => '', 'iban' => ''])]);
     }
 
     public function update(Request $request, Settings $settings)
@@ -31,8 +31,14 @@ class SettingsController extends Controller
             'appointments.link_visible_minutes' => ['required', 'integer', 'between:0,120'], 'appointments.min_lead_hours' => ['required', 'integer', 'between:0,168'],
             'appointments.default_meeting_url' => ['nullable', 'url'],
             'whatsapp.templates' => ['nullable', 'array'], 'whatsapp.templates.*' => ['nullable', 'string', 'regex:/^[a-z0-9_]{1,512}$/'],
+            'commission.system_pct' => ['sometimes', 'required', 'integer', 'between:0,100'], 'commission.manager_pct' => ['sometimes', 'required', 'integer', 'between:0,100'], 'commission.instructor_pct' => ['sometimes', 'required', 'integer', 'between:0,100'],
+            'commission.hold_days' => ['sometimes', 'required', 'integer', 'between:0,90'], 'commission.manager_user_id' => ['nullable', 'integer', 'exists:users,id'],
             'analytics.ga4_id' => ['nullable', 'regex:/^G-[A-Z0-9]+$/'], 'analytics.meta_pixel_id' => ['nullable', 'regex:/^\d{5,20}$/'],
         ], [], ['site.name' => 'site adı', 'company.title' => 'şirket unvanı', 'analytics.ga4_id' => 'GA4 kimliği', 'analytics.meta_pixel_id' => 'Meta Pixel kimliği']);
+
+        if (isset($v['commission']['system_pct'], $v['commission']['manager_pct'], $v['commission']['instructor_pct']) && $v['commission']['system_pct'] + $v['commission']['manager_pct'] + $v['commission']['instructor_pct'] !== 100) {
+            throw \Illuminate\Validation\ValidationException::withMessages(['commission.instructor_pct' => __('Sistem, yönetici ve eğitmen paylarının toplamı 100 olmalı.')]);
+        }
 
         foreach ($v as $group => $values) {
             if (! is_array($values) || in_array($group, ['bank', 'whatsapp'], true)) {

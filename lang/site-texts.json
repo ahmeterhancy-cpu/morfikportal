@@ -1221,6 +1221,13 @@
         ]
     },
     {
+        "key": "Hakedişler",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Support/Navigation.php"
+        ]
+    },
+    {
         "key": "Hakkımızda",
         "area": "Sistem mesajları",
         "files": [
@@ -1441,6 +1448,13 @@
         "area": "Giriş ve kayıt",
         "files": [
             "resources/views/auth/register.blade.php"
+        ]
+    },
+    {
+        "key": "Kazançlarım",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Support/Navigation.php"
         ]
     },
     {
@@ -1931,6 +1945,13 @@
         "area": "Ortak öğeler",
         "files": [
             "resources/views/components/ui/input.blade.php"
+        ]
+    },
+    {
+        "key": "Pay oranlarının üçünü de doldurun ve toplamı 100 olsun (ya da üçünü de boş bırakıp varsayılanı kullanın).",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Support/Shares.php"
         ]
     },
     {

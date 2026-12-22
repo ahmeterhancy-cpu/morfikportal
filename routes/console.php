@@ -16,3 +16,4 @@ Schedule::call(fn () => $tasks()->sendAppointmentReminders())->everyFifteenMinut
 Schedule::call(fn () => $tasks()->sendEventReminders())->hourly()->name('etkinlik-hatirlatma')->withoutOverlapping();
 Schedule::call(fn () => $tasks()->processSubscriptions())->hourly()->name('abonelikler')->withoutOverlapping();
 Schedule::call(fn () => $tasks()->backup())->weeklyOn(0, '03:30')->name('veritabani-yedegi')->withoutOverlapping();
+Schedule::call(fn () => app(\App\Actions\Earnings\DistributePool::class)->handle())->dailyAt('04:10')->name('abonelik-havuzu')->withoutOverlapping();

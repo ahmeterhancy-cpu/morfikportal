@@ -86,6 +86,8 @@ final class Navigation
             ['label' => __('Danışmanlık'), 'url' => '/yonetim/danismanlik', 'match' => 'yonetim/danismanlik*', 'group' => __('İçerik'), 'roles' => $manage, 'feature' => 'appointments'],
             ['label' => __('Abonelik Planları'), 'url' => '/yonetim/abonelikler', 'match' => 'yonetim/abonelikler*', 'group' => __('İçerik'), 'roles' => $admin, 'feature' => 'membership_page'],
             ['label' => __('Siparişler'), 'url' => '/yonetim/siparisler', 'match' => 'yonetim/siparisler*', 'group' => __('Satış'), 'roles' => $admin],
+            ['label' => __('Hakedişler'), 'url' => '/yonetim/hakedisler', 'match' => 'yonetim/hakedisler*', 'group' => __('Satış'), 'roles' => $admin],
+            ['label' => __('Kazançlarım'), 'url' => '/yonetim/kazanclarim', 'match' => 'yonetim/kazanclarim*', 'group' => __('Genel'), 'roles' => [Role::Instructor]],
             ['label' => __('Kuponlar'), 'url' => '/yonetim/kuponlar', 'match' => 'yonetim/kuponlar*', 'group' => __('Satış'), 'roles' => $admin],
             ['label' => __('Öğrenciler'), 'url' => '/yonetim/ogrenciler', 'match' => 'yonetim/ogrenciler*', 'group' => __('Satış'), 'roles' => $admin],
             ['label' => __('Sertifikalar'), 'url' => '/yonetim/sertifikalar', 'match' => 'yonetim/sertifikalar*', 'group' => __('Topluluk'), 'roles' => $manage, 'feature' => 'certificates'],

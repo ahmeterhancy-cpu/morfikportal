@@ -76,6 +76,14 @@ return [
     | [Köşeli] değerler yer tutucudur; yayından önce değiştirilir.
     */
     'defaults' => [
+        // Satış payları (yüzde, toplam 100). Kurs bazında ezilebilir. hold_days: iade süresi; dolunca pay ödenebilir olur.
+        'commission' => [
+            'system_pct' => 15,
+            'manager_pct' => 15,
+            'instructor_pct' => 70,
+            'hold_days' => 14,
+            'manager_user_id' => null,
+        ],
         'site' => [
             'name' => 'Morfik Portal',
             'tagline' => 'Kendine yeni bir kapı aç.',

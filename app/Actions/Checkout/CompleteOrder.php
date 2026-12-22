@@ -64,6 +64,8 @@ class CompleteOrder
                 $order->coupon?->redemptions()->firstOrCreate(['order_id' => $order->id], ['user_id' => $order->user_id, 'amount' => $order->discount_total]);
             }
 
+            app(\App\Services\Earnings\EarningsService::class)->record($order->refresh());
+
             event(new \App\Events\OrderPaid($order));
 
             return 'completed';

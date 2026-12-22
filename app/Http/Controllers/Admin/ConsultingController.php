@@ -60,7 +60,7 @@ class ConsultingController extends Controller
     {
         abort_unless($request->user()->hasRole('yonetici'), 403);
 
-        return view('admin.consulting.packages', ['packages' => ConsultingPackage::orderBy('sort_order')->orderBy('id')->get()]);
+        return view('admin.consulting.packages', ['packages' => ConsultingPackage::orderBy('sort_order')->orderBy('id')->get(), 'instructors' => \App\Models\User::role(['egitmen', 'yonetici'])->orderBy('name')->pluck('name', 'id')->all()]);
     }
 
     public function storePackage(Request $request)
@@ -179,7 +179,8 @@ class ConsultingController extends Controller
             'sessions_count' => $data['sessions_count'], 'duration_minutes' => $data['duration_minutes'],
             'price' => Money::parse($data['price']), 'validity_days' => $data['validity_days'],
             'is_active' => $request->boolean('is_active'),
-        ];
+            'instructor_id' => $request->filled('instructor_id') ? (int) $request->validate(['instructor_id' => ['exists:users,id']])['instructor_id'] : null,
+        ] + \App\Support\Shares::fromRequest($request);
     }
 
     private function slug(string $title): string

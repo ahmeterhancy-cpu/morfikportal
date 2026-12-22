@@ -18,6 +18,7 @@ use App\Http\Controllers\Admin\PlanController;
 use App\Http\Controllers\Admin\CourseController;
 use App\Http\Controllers\Admin\CurriculumController;
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\EarningController;
 use App\Http\Controllers\Admin\EventSessionController;
 use App\Http\Controllers\Admin\QuizController;
 use Illuminate\Support\Facades\Route;
@@ -127,6 +128,12 @@ Route::middleware(['web', 'auth', 'verified', 'role:yonetici|egitmen|asistan'])-
         Route::put('/{profile}', [InstructorController::class, 'update'])->name('update');
         Route::delete('/{profile}', [InstructorController::class, 'destroy'])->name('destroy');
     });
+
+    // Satış payları: yönetici hakedişleri öder, eğitmen kendi kazancını görür
+    Route::get('hakedisler', [EarningController::class, 'index'])->name('earnings.index');
+    Route::post('hakedisler/{user}/ode', [EarningController::class, 'pay'])->name('earnings.pay');
+    Route::get('kazanclarim', [EarningController::class, 'mine'])->name('earnings.mine');
+    Route::put('kazanclarim', [EarningController::class, 'updateMine'])->name('earnings.mine.update');
 
     Route::prefix('kategoriler')->name('categories.')->group(function () {
         Route::get('/', [CategoryController::class, 'index'])->name('index');

@@ -43,6 +43,7 @@
                 <input type="file" name="cover" accept="image/jpeg,image/png,image/webp" class="block w-full text-sm">
                 @error('cover')<p class="text-sm text-danger">{{ $message }}</p>@enderror
             </x-ui.card>
+            @if (auth()->user()->hasRole('yonetici'))<x-ui.card class="space-y-3">@include('admin._shares', ['model' => $course])</x-ui.card>@endif
             <x-ui.card class="space-y-3">
                 <x-ui.checkbox name="is_featured" :checked="$course->is_featured">{{ __('Ana sayfada öne çıkar') }}</x-ui.checkbox>
                 @if ($isOnline && feature('certificates'))<x-ui.checkbox name="certificate_enabled" :checked="$course->certificate_enabled">{{ __('Tamamlama sertifikası ver') }}</x-ui.checkbox>@endif

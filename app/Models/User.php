@@ -86,6 +86,7 @@ class User extends Authenticatable implements MustVerifyEmail
             'email_verification_expires_at' => 'datetime',
             'last_login_at' => 'datetime',
             'password' => 'hashed',
+            'payout_iban' => 'encrypted',
         ];
     }
 }

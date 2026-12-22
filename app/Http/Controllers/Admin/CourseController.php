@@ -112,6 +112,9 @@ class CourseController extends Controller
             'seo_title' => $data['seo_title'] ?? null,
             'seo_description' => $data['seo_description'] ?? null,
         ]);
+        if ($user->hasRole('yonetici')) {
+            $course->fill(\App\Support\Shares::fromRequest($request));
+        }
 
         if ($course->status === CourseStatus::Published && ! $course->published_at) {
             $course->published_at = now();

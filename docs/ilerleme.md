@@ -105,9 +105,14 @@ Basit slider yerine logodaki kapıdan çıkan portal sahnesi: koyu taş kemer + 
 
 ## Eğitmenler
 Eğitmen profili (`instructor_profiles`: unvan, biyografi, fotoğraf, uzmanlıklar, bağlantılar, yayın/öne çıkarma/sıra), herkese açık `/egitmenler` listesi ve `/egitmenler/{slug}` profil sayfası (biyografi, online ve yüz yüze eğitimleri, ortalama puan, JSON-LD Person), kurs sayfasında eğitmen kartı ve bağlantısı, ana sayfada "Eğitmenlerimiz" bloğu, site haritası. Eğitmen paneli: mevcut Yönetim paneli rolüne göre daralır (yalnız kendi kursları); yeni "Profilim" ekranından kendi profilini düzenler, yayınlayamaz. Yönetici: Yönetim › Eğitmenler (ekle: hesap + parola belirleme bağlantısı kuyruğa; düzenle, yayınla, öne çıkar, sırala; kursu olan eğitmenin yetkisi kaldırılamaz). 8 test.
-Varsayım: eğitmen gelir paylaşımı/ödeme (hakediş) bu sürümde yok; istenirse ayrı iş.
+Gelir paylaşımı aşağıdaki "Satış payları ve hakediş" bölümünde yapıldı.
 
 ## Giriş ve kayıt ekranları
 İki bölmeli düzen (geniş ekranda fotoğraflı marka paneli + değer önerisi, sağda form), büyük alanlar, parola göster/gizle, kayıt formunda ad-e-posta yan yana. Mobilde tek sütun; 375 px'te taşma yok.
 
 **Logo düzeltmesi:** önceki kırpma kemerin tepe taşını ve figürün ayaklarını kesiyordu; tüm logo varyantları (compact/full/icon, favicon, apple-touch) kaynaktan yeniden üretildi.
+
+## Satış payları ve hakediş
+Kurallar (kullanıcı kararı): her satış **sistem / yönetici / eğitmen** arasında bölünür (varsayılan 15 / 15 / 70, Yönetim › Ayarlar › Satış payları; kurs, etkinlik ve danışmanlık paketi başına ezilebilir, üçü birlikte girilir ve toplam 100 olmalı). Taban: müşterinin ödediği tutar (kupon indirimi düşülmüş, KDV dahil); kuponlu siparişte indirim kalemlere orantılı dağıtılır. Yönetici payı tek hesaba gider (Ayarlar'da seçilir). Eğitmeni olmayan üründe pay oluşmaz. Pay, iade süresi (varsayılan 14 gün, Ayarlar) dolunca ödenebilir olur; ödeme havale/EFT ile elle yapılır, yönetici Yönetim › Hakedişler'de "Ödendi" işaretler (site para göndermez). İade olunca paylar otomatik geri alınır: ödenmemiş pay iptal, ödenmiş pay için eksi düzeltme satırı açılır ve bir sonraki hakedişten düşer. **Abonelik:** satış tutarının eğitmen payı havuza girer; günlük görev (`abonelik-havuzu`, 04:10) iade süresi dolmuş havuzu, son 30 günde abonelik kapsamındaki kurslarda tamamlanan ders sayısına göre eğitmenlere böler; tamamlanan ders yoksa havuz bekler.
+Ekranlar: Yönetim › Hakedişler (alacaklılar, ödeme, son hareketler), eğitmen için Kazançlarım (ödenebilir/bekleyen/ödenen, IBAN ve hesap sahibi; IBAN şifreli saklanır, TR+24 hane doğrulanır). Tablolar: `earnings`, `payouts`; `users.payout_iban/payout_holder`; `courses` ve `consulting_packages` pay sütunları; `consulting_packages.instructor_id`.
+Varsayımlar: asgari ödeme tutarı yok; yönetici payının IBAN'ı kullanıcıya girilmediyse ödeme ekranında "IBAN girilmemiş" görünür (yönetici hesabı için IBAN giriş ekranı yok, gerekirse eklenir); eğitmenin tek ürün payı sipariş kalemi başınadır; canlıya çıkmadan önce hukuki/vergisel yönü (eğitmen stopajı/fatura) muhasebeciyle netleştirilmeli.

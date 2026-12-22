@@ -46,6 +46,7 @@ class RefundOrder
             Enrollment::whereIn('order_item_id', $itemIds)->update(['status' => 'revoked']);
             ConsultingCredit::whereIn('order_item_id', $itemIds)->update(['remaining' => 0]);
             Subscription::where('order_id', $order->id)->update(['status' => 'cancelled', 'cancelled_at' => now(), 'ends_at' => now()]);
+            app(\App\Services\Earnings\EarningsService::class)->reverse($order);
         });
 
         Ticket::whereIn('order_item_id', $itemIds)->get()->each(fn ($t) => $this->cancelTicket->handle($t));

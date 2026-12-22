@@ -251,7 +251,7 @@ it('heartbeat health ucunda cron_ok yapar', function () {
 
 it('zamanlama listesinde tüm görevler tanımlı ve alt süreç (command) kullanılmıyor', function () {
     $events = collect(app(Illuminate\Console\Scheduling\Schedule::class)->events());
-    expect($events->map->description->filter()->sort()->values()->all())->toBe(['abonelikler', 'bekleme-teklifleri', 'etkinlik-hatirlatma', 'heartbeat', 'randevu-hatirlatma', 'siparis-sureleri', 'veritabani-yedegi']);
+    expect($events->map->description->filter()->sort()->values()->all())->toBe(['abonelik-havuzu', 'abonelikler', 'bekleme-teklifleri', 'etkinlik-hatirlatma', 'heartbeat', 'randevu-hatirlatma', 'siparis-sureleri', 'veritabani-yedegi']);
     expect($events->contains(fn ($e) => str_contains((string) $e->command, 'artisan')))->toBeFalse();
 });
 

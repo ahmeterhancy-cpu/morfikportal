@@ -42,6 +42,7 @@ class CourseRequest extends FormRequest
             'is_featured' => ['boolean'],
             'certificate_enabled' => ['boolean'],
             'in_subscription' => ['boolean'],
+        ] + \App\Support\Shares::RULES + [
             'seo_title' => ['nullable', 'string', 'max:200'],
             'seo_description' => ['nullable', 'string', 'max:300'],
             'cover' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
