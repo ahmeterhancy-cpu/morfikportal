@@ -158,3 +158,7 @@ Kullanıcı kararları (tek tek soruldu):
 - Danışmanlık paketlerine isteğe bağlı `subgroup` (alt başlık) alanı. Alt başlıklı paketler kategori sayfasının sonunda kendi başlığı altında listelenir; sayfa başında başlığa atlama bağlantısı. Yönetimde paket formunda "Alt başlık".
 - `/danismanlik` altında "Fitness Danışmanlık": Fitness Seans (online veya yüz yüze, birebir, 60 dk), Holistik Egzersiz Programı, Yoga Seansı (online, birebir, 60 dk). **Fiyatlar geçici demo** (₺1.000 / ₺2.500 / ₺900).
 - Varsayımlar: Fitness Seans yüz yüze şehri **Kıbrıs**. Holistik Egzersiz Programı için biçim verilmediğinden **online, tek ön görüşme (60 dk) + kişiye özel program** olarak tanımlandı. Panelden değiştirilebilir.
+
+## Mağaza fiziksel ürün: pandül (22.12.2026)
+- Kullanıcı kararı: fiziksel ürün **pandül**. Demo "Ametist Kristal" yerine **Ametist Pandül** (`ametist-pandul`), görsel `seed/pandul.jpg`. Fiyat ₺650 (üstü çizili ₺750), stok 12: **geçici demo**.
+- Varsayım: ölçüler (uç ~3 cm, zincir ~20 cm) ve açıklama metni örnektir; gerçek ürün bilgisi Yönetim › Ürünler'den girilir. Yerel veritabanındaki eski kayıt silinmeden yeniden adlandırıldı.

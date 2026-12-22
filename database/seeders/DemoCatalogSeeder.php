@@ -195,7 +195,7 @@ class DemoCatalogSeeder extends Seeder
         }
     }
 
-    /** Mağaza: e-kitaplar (demo PDF'li, satın alınabilir), bir dijital kitapçık, bir fiziksel ürün. */
+    /** Mağaza: e-kitaplar (demo PDF'li, satın alınabilir), bir dijital kitapçık, bir fiziksel ürün (pandül). */
     private function books(): void
     {
         $pdf = $this->demoPdf();
@@ -211,10 +211,10 @@ class DemoCatalogSeeder extends Seeder
             'description' => "Her gün için kısa bir soru ve uygulama.\nYazdırıp kullanabilirsiniz.", 'price' => 15000, 'cover_path' => 'seed/kategori-kisisel-gelisim.jpg', 'sort_order' => 30,
         ] + $pdf);
 
-        Product::firstOrCreate(['slug' => 'ametist-kristal'], [
-            'title' => 'Ametist Kristal', 'type' => 'physical', 'summary' => 'Doğal ametist kümesi, yaklaşık 5–7 cm.',
-            'description' => "Her parça doğaldır; renk ve biçim fotoğraftan farklı olabilir.\nKoruyucu kutusunda gönderilir.",
-            'price' => 65000, 'compare_price' => 75000, 'stock' => 12, 'cover_path' => 'seed/danismanlik-sistem.jpg', 'sort_order' => 40,
+        Product::firstOrCreate(['slug' => 'ametist-pandul'], [
+            'title' => 'Ametist Pandül', 'type' => 'physical', 'summary' => 'Doğal ametist uçlu, zincirli pandül.',
+            'description' => "Altıgen kesim doğal ametist uç, yaklaşık 3 cm; gümüş renkli zincir yaklaşık 20 cm.\nHer taş doğaldır; renk ve damar fotoğraftan farklı olabilir.\nKese ve koruyucu kutusunda gönderilir.",
+            'price' => 65000, 'compare_price' => 75000, 'stock' => 12, 'cover_path' => 'seed/pandul.jpg', 'sort_order' => 40,
         ]);
     }
 
