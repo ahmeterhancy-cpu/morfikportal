@@ -1,0 +1,30 @@
+[
+  {
+    "slug": "aylik",
+    "name": "Aylık plan",
+    "period": "monthly",
+    "price": 300000,
+    "features": [
+      "Ayda bir Zoom toplantısı (soru-cevap)",
+      "Pandül çalışması",
+      "Ürünlerde ve online eğitimlerde %10 indirim"
+    ],
+    "member_discount": 10,
+    "includes_all_courses": false,
+    "sort_order": 1
+  },
+  {
+    "slug": "yillik",
+    "name": "Yıllık plan",
+    "period": "yearly",
+    "price": 2400000,
+    "features": [
+      "Her ay bir Zoom toplantısı (soru-cevap)",
+      "Pandül çalışması",
+      "Ürünlerde ve online eğitimlerde %10 indirim"
+    ],
+    "member_discount": 10,
+    "includes_all_courses": false,
+    "sort_order": 2
+  }
+]

@@ -12,6 +12,7 @@
                     @foreach ($summary->lines as $line)
                         <x-ui.card class="flex items-center justify-between gap-4">
                             <div class="min-w-0"><p class="font-medium">{{ $line['title'] }}</p>
+                                @if ($line['member_discount'] ?? 0)<p class="text-sm font-medium text-brand">{{ __('Üye indirimi %:n', ['n' => $line['member_discount']]) }} · <s class="font-normal text-muted">{{ money($line['list_unit'] * $line['quantity']) }}</s></p>@endif
                                 @if ($line['model'] instanceof \App\Models\Product)<p class="text-sm text-muted">{{ $line['model']->isPhysical() ? __('Kargoyla gönderilir') : __('Ödemeden sonra panelden indirilir') }}@if ($line['quantity'] > 1) · {{ money($line['unit']) }} × {{ $line['quantity'] }}@endif</p>@endif
                             </div>
                             <div class="flex shrink-0 items-center gap-4">

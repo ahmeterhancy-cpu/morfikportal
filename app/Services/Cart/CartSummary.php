@@ -31,19 +31,26 @@ final class CartSummary
         $items = $cart->items()->get();
         $items->load(['purchasable' => fn ($q) => $q->morphWith([CourseSession::class => ['course']])]);
 
-        $lines = $items->map(function ($item) {
+        // Üye indirimi: aktif aboneliğin planındaki %, yalnız mağaza ürünleri ve online eğitimlerde; kupon bunun üstüne uygulanır
+        $memberPct = \App\Models\SubscriptionPlan::memberDiscountFor($user ?? $cart->user);
+
+        $lines = $items->map(function ($item) use ($memberPct) {
             $model = $item->purchasable;
             if (! $model) {
                 return null;
             }
 
-            $unit = $model instanceof CourseSession ? $model->effectivePrice() : (int) $model->price;
+            $list = $model instanceof CourseSession ? $model->effectivePrice() : (int) $model->price;
             $qty = $model instanceof Product && $model->isPhysical() ? max(1, (int) $item->quantity) : 1;
+            $eligible = $memberPct > 0 && ($model instanceof Product || ($model instanceof \App\Models\Course && $model->isOnline()));
+            $unit = $eligible ? $list - intdiv($list * $memberPct, 100) : $list;
 
             return [
                 'item' => $item,
                 'model' => $model,
                 'title' => $model instanceof CourseSession ? $model->course->title.' — '.tr_date_long($model->starts_at) : ($model->title ?? $model->name),
+                'list_unit' => $list,
+                'member_discount' => $eligible ? $memberPct : 0,
                 'unit' => $unit,
                 'quantity' => $qty,
                 'price' => $unit * $qty, // satır toplamı

@@ -102,7 +102,7 @@ it('yönetim: plan oluştur, kapsanan kurs seç, güncelle; aboneli plan silinme
     $this->actingAs($this->admin);
     $this->post('/yonetim/abonelikler', ['name' => 'Gümüş Plan', 'period' => 'yearly', 'price' => '3.000', 'is_active' => '1', 'courses' => [$this->course->id]])->assertSessionHasNoErrors();
 
-    $plan = SubscriptionPlan::first();
+    $plan = SubscriptionPlan::where('name', 'Gümüş Plan')->firstOrFail();
     expect($plan->price)->toBe(300000)->and($plan->slug)->toBe('gumus-plan')->and($plan->courses)->toHaveCount(1)->and($plan->is_active)->toBeTrue();
 
     $this->put('/yonetim/abonelikler/'.$plan->id, ['name' => 'Gümüş', 'period' => 'monthly', 'price' => '250', 'includes_all_courses' => '1', 'is_active' => '0'])->assertSessionHasNoErrors();

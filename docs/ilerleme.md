@@ -168,3 +168,13 @@ Kullanıcı kararları (tek tek soruldu):
 - "Neden Morfik Portal?" bölümüne 5. kart: **Bütünsel şifa çalışmaları** — Kuantum düşünce teknikleri, enerji çalışmaları, meditasyon, farkındalık, holistik beslenme, yoga ve fitness. Yeni `leaf` simgesi.
 - Bölüm ızgarası kart sayısına uyar (4 → 4 sütun, 5 → geniş ekranda 5 sütun, 1024'te 3+2).
 - `home_blocks.json` yalnız boş veritabanında yüklenir; yerel veritabanına kart elle eklendi.
+
+## Üst menü logosu (23.12.2026)
+- Menü öğeleri arttıkça masaüstünde logo 16 px'e eziliyordu. Logo artık daralmaz (`shrink-0`, xl'de h-14); menü aralıkları ve yazı boyu biraz küçültüldü. 1280 ve 1440 px'te sığıyor.
+
+## Üyelik planları (23.12.2026)
+- Kullanıcı kararı: **Aylık plan ₺3.000**, **Yıllık plan ₺24.000**. Maddeler: aylık "Ayda bir Zoom toplantısı (soru-cevap)", yıllık "Her ay bir Zoom toplantısı (soru-cevap)"; ikisinde "Pandül çalışması" ve "Ürünlerde ve online eğitimlerde %10 indirim".
+- Varsayım: mesajda ikinci plan da "Aylık" yazıyordu; ekran görüntüsü ve fiyat (12 × 2.000) nedeniyle **yıllık** kabul edildi.
+- Planlara `features` (madde listesi) ve `member_discount` (%) alanları. Yönetim › Abonelikler formundan girilir. Planlar artık `data/plans.json` ile ProductionSeeder'dan gelir (canlıya da gider, var olan kayıt ezilmez).
+- Üye indirimi: aktif aboneliği olan kullanıcının sepetinde **mağaza ürünleri ve online eğitimler** plan yüzdesi kadar indirimli fiyatlanır; yüz yüze etkinlik, danışmanlık ve abonelik indirimsiz. Kupon üye indiriminden sonraki tutara uygulanır. Sepette "Üye indirimi %10" ve liste fiyatı gösterilir.
+- Planlar artık eğitim erişimi vermiyor (tüm kursları kapsar = kapalı). Zoom toplantısı ve pandül çalışması yalnız madde olarak listelenir; otomatik toplantı/randevu oluşturulmaz.

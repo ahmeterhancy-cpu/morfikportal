@@ -17,6 +17,8 @@ class SubscriptionPlan extends Model
         return [
             'period' => SubscriptionPeriod::class,
             'includes_all_courses' => 'boolean',
+            'features' => 'array',
+            'member_discount' => 'integer',
             'is_active' => 'boolean',
         ];
     }
@@ -24,5 +26,19 @@ class SubscriptionPlan extends Model
     public function courses()
     {
         return $this->belongsToMany(Course::class, 'subscription_plan_course');
+    }
+
+    /** Kullanıcının aktif aboneliklerinden en yüksek üye indirimi (%), yoksa 0. */
+    public static function memberDiscountFor(?User $user): int
+    {
+        if (! $user) {
+            return 0;
+        }
+
+        return (int) $user->subscriptions()
+            ->where('status', \App\Enums\SubscriptionStatus::Active)
+            ->where('ends_at', '>', now())
+            ->join('subscription_plans', 'subscription_plans.id', '=', 'subscriptions.subscription_plan_id')
+            ->max('subscription_plans.member_discount');
     }
 }

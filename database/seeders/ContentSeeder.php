@@ -19,6 +19,11 @@ class ContentSeeder extends Seeder
     {
         $this->copyImages();
 
+        // Üyelik planları (fiyat ve maddeler kullanıcı kararı, 23.12.2026); yönetimden değiştirilirse ezilmez
+        foreach ($this->json('plans') as $row) {
+            \App\Models\SubscriptionPlan::firstOrCreate(['slug' => $row['slug']], $row);
+        }
+
         foreach ($this->json('categories') as $i => $row) {
             Category::firstOrCreate(['slug' => $row['slug']], $row + ['sort_order' => $i]);
         }

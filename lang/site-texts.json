@@ -4100,6 +4100,14 @@
         ]
     },
     {
+        "key": "Üye indirimi %:n",
+        "area": "Sepet ve ödeme",
+        "files": [
+            "resources/views/checkout/cart.blade.php",
+            "resources/views/checkout/checkout.blade.php"
+        ]
+    },
+    {
         "key": "Üyelik",
         "area": "Site sayfaları",
         "files": [

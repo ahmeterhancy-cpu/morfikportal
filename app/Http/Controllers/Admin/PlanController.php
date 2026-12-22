@@ -85,11 +85,13 @@ class PlanController extends Controller
         $v = $request->validate([
             'name' => ['required', 'string', 'max:150'], 'description' => ['nullable', 'string', 'max:2000'],
             'period' => ['required', Rule::enum(SubscriptionPeriod::class)], 'price' => ['required', 'string', 'max:20'],
-            'sort_order' => ['nullable', 'integer', 'min:0'], 'courses' => ['nullable', 'array'], 'courses.*' => ['integer', 'exists:courses,id'],
+            'sort_order' => ['nullable', 'integer', 'min:0'], 'features' => ['nullable', 'string', 'max:2000'], 'member_discount' => ['nullable', 'integer', 'between:0,90'], 'courses' => ['nullable', 'array'], 'courses.*' => ['integer', 'exists:courses,id'],
         ], [], ['name' => 'plan adı', 'price' => 'fiyat']);
 
         return ['plan' => [
             'name' => $v['name'], 'description' => $v['description'] ?? null, 'period' => $v['period'], 'price' => Money::parse($v['price']),
+            'features' => array_values(array_filter(array_map('trim', preg_split('/\R/', (string) ($v['features'] ?? ''))))) ?: null,
+            'member_discount' => (int) ($v['member_discount'] ?? 0),
             'includes_all_courses' => $request->boolean('includes_all_courses'), 'is_active' => $request->boolean('is_active'), 'sort_order' => (int) ($v['sort_order'] ?? 0),
         ], 'courses' => $v['courses'] ?? []];
     }

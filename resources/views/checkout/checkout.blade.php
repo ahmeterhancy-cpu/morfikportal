@@ -55,7 +55,7 @@
             <aside class="lg:sticky lg:top-24 lg:self-start">
                 <x-ui.card class="space-y-3">
                     <h2 class="text-xl">{{ __('Özet') }}</h2>
-                    <ul class="space-y-2 text-sm">@foreach ($summary->lines as $line)<li class="flex justify-between gap-3"><span>{{ $line['title'] }}@if ($line['quantity'] > 1) <span class="text-muted">× {{ $line['quantity'] }}</span>@endif</span><span class="shrink-0">{{ money($line['price']) }}</span></li>@endforeach</ul>
+                    <ul class="space-y-2 text-sm">@foreach ($summary->lines as $line)<li class="flex justify-between gap-3"><span>{{ $line['title'] }}@if ($line['quantity'] > 1) <span class="text-muted">× {{ $line['quantity'] }}</span>@endif @if ($line['member_discount'] ?? 0)<span class="text-brand">· {{ __('Üye indirimi %:n', ['n' => $line['member_discount']]) }}</span>@endif</span><span class="shrink-0">{{ money($line['price']) }}</span></li>@endforeach</ul>
                     @if ($summary->discount > 0)<p class="flex justify-between text-sm text-success"><span>{{ __('Kupon') }}</span><span>−{{ money($summary->discount) }}</span></p>@endif
                     @if ($shippingTable)<p class="flex justify-between text-sm"><span>{{ __('Kargo') }}</span><span x-text="region ? (fee() ? tl(fee()) : '{{ __('Ücretsiz') }}') : '{{ __('Bölge seçin') }}'"></span></p>@endif
                     <p class="flex justify-between border-t border-line pt-3 text-lg font-semibold"><span>{{ __('Toplam') }}</span><span x-text="tl(goods + fee())">{{ money($summary->total) }}</span></p>

@@ -170,7 +170,7 @@ it('YOLCULUK 4: havale → dekont → yönetici onayı → erişim; abonelik ile
     // Abonelik: tüm kursları kapsayan plan başka bir kursu da açar
     $other = Course::factory()->create();
     $this->get('/panel/egitimlerim/'.$other->slug.'/izle')->assertForbidden();
-    $plan = App\Models\SubscriptionPlan::where('slug', 'yillik')->first();
+    $plan = App\Models\SubscriptionPlan::factory()->create(['period' => 'yearly', 'price' => 6000_00, 'includes_all_courses' => true]);
     $this->post('/sepet/ekle', ['type' => 'subscription_plan', 'id' => $plan->id]);
     $this->post('/odeme', ['method' => 'card', 'billing_name' => 'B', 'billing_phone' => '1', 'terms' => '1']);
     paySuccess($this, Order::latest('id')->first());

@@ -180,11 +180,8 @@ class DemoSeeder extends Seeder
 
     private function plans(Course $course): SubscriptionPlan
     {
-        $monthly = SubscriptionPlan::firstOrCreate(['slug' => 'aylik'], ['name' => 'Aylık plan', 'period' => 'monthly', 'price' => 600_00, 'includes_all_courses' => false, 'sort_order' => 1]);
-        $monthly->courses()->syncWithoutDetaching([$course->id]);
-        SubscriptionPlan::firstOrCreate(['slug' => 'yillik'], ['name' => 'Yıllık plan', 'period' => 'yearly', 'price' => 6000_00, 'includes_all_courses' => true, 'sort_order' => 2]);
-
-        return $monthly;
+        // Planlar ContentSeeder'dan (data/plans.json) gelir; demo öğrenci aylık plana abone yapılır
+        return SubscriptionPlan::where('slug', 'aylik')->firstOrFail();
     }
 
     private function sales(User $student, User $instructor, Course $online, Course $workshop, ConsultingPackage $package, SubscriptionPlan $plan): void
