@@ -1075,6 +1075,13 @@
         ]
     },
     {
+        "key": "Girişi geç",
+        "area": "Üst menü ve alt bilgi",
+        "files": [
+            "resources/views/components/site/intro.blade.php"
+        ]
+    },
+    {
         "key": "Girişte biletinizin QR kodunu göstermeniz yeterli.",
         "area": "Sistem mesajları",
         "files": [
