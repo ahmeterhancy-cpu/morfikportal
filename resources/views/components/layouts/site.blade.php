@@ -6,7 +6,7 @@
     <x-slot:head>{{ $head ?? '' }}</x-slot:head>
 
     <header class="sticky top-0 z-40 border-b border-line bg-paper/95 backdrop-blur" x-data="{ open: false }" x-on:keydown.escape.window="open = false">
-        <div class="container-page flex h-16 items-center justify-between gap-6">
+        <div class="container-page flex h-[4.5rem] items-center justify-between gap-6 sm:h-20">
             <a href="{{ url('/') }}"><x-ui.logo /></a>
 
             <nav class="hidden xl:flex items-center gap-1" aria-label="{{ __('Ana menü') }}">

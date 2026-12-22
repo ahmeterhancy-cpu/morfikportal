@@ -1,7 +1,7 @@
 @props(['title' => null])
 <x-layouts.base :title="$title" :noindex="true" class="pb-16 lg:pb-0">
     <header class="border-b border-line bg-surface">
-        <div class="container-page flex h-14 items-center justify-between">
+        <div class="container-page flex h-[4.5rem] items-center justify-between sm:h-20">
             <a href="{{ url('/') }}"><x-ui.logo /></a>
             <div class="flex items-center gap-3 text-sm">
                 <span class="hidden sm:inline text-muted">{{ auth()->user()?->name }}</span>

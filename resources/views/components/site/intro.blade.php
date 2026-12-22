@@ -26,7 +26,7 @@
 .mp-halo{width:min(80vmin,620px);height:min(80vmin,620px);background:radial-gradient(circle,rgb(255 214 150/.85) 0,rgb(245 154 44/.35) 38%,rgb(245 154 44/0) 68%);opacity:0;animation:mp-halo 3.4s ease .1s forwards}
 .mp-intro-stage{position:relative;display:grid;justify-items:center;gap:.5rem}
 .mp-icon{width:min(54vw,250px);height:auto;opacity:0;transform:scale(.78) translateY(14px);transform-origin:50% 47%;filter:drop-shadow(0 0 0 rgb(245 154 44/0));animation:mp-icon-in 1s cubic-bezier(.2,.8,.2,1) .15s forwards,mp-glow 2s ease-in-out .9s 1,mp-dive 1s cubic-bezier(.75,0,.25,1) 2.9s forwards}
-.mp-word{display:flex;align-items:baseline;font-size:clamp(2rem,9vw,3.4rem);font-weight:800;letter-spacing:-.02em;color:var(--color-ink);line-height:1;margin-top:.4rem;animation:mp-fadeout .35s ease 3.05s forwards}
+.mp-word{display:flex;align-items:baseline;font-size:clamp(2rem,9vw,3.4rem);font-weight:800;letter-spacing:-.02em;color:var(--color-brand);line-height:1;margin-top:.4rem;animation:mp-fadeout .35s ease 3.05s forwards}
 .mp-w,.mp-dot{opacity:0;transform:translateY(.4em);display:inline-block;animation:mp-letter .6s cubic-bezier(.2,.8,.2,1) forwards}
 .mp-w:first-child{animation-delay:1.1s}.mp-dot{color:var(--color-accent);animation-delay:1.35s}.mp-dot+.mp-w{animation-delay:1.5s}
 .mp-tag{color:var(--color-muted);font-size:clamp(1rem,3.6vw,1.2rem);opacity:0;animation:mp-letter .7s ease 1.9s forwards,mp-fadeout .35s ease 3.05s forwards}

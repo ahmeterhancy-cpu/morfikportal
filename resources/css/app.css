@@ -5,7 +5,7 @@
 
 /*
 | Morfik Portal tasarım token'ları (docs/07). Renk/yazı/boşluk yalnız buradan gelir.
-| Yön: nötr açık gri zemin, koyu antrasit metin, derin yeşil marka, tek sıcak vurgu; başlıklar sans.
+| Yön: nötr açık gri zemin, koyu antrasit metin, logodan mor marka, tek sıcak vurgu; başlıklar sans.
 */
 @theme {
     --font-sans: ui-sans-serif, system-ui, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
@@ -18,10 +18,10 @@
     --color-line: #e1e4e9;
     --color-line-strong: #c7ccd4;
 
-    --color-brand: #1f4d43;
-    --color-brand-700: #173b33;
-    --color-brand-100: #d5e4df;
-    --color-brand-50: #eaf1ee;
+    --color-brand: #7027b5;
+    --color-brand-700: #571c8f;
+    --color-brand-100: #e8dcf6;
+    --color-brand-50: #f5effc;
 
     --color-accent: #a4501a;
     --color-accent-700: #853f12;

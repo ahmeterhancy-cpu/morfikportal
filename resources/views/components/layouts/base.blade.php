@@ -8,7 +8,7 @@
     @php($metaDescription = $description ?: setting('site.tagline'))
     @if ($metaDescription)<meta name="description" content="{{ $metaDescription }}">@endif
     @if ($noindex || ! app()->isProduction())<meta name="robots" content="noindex, nofollow">@endif
-    <meta name="theme-color" content="#1f4d43">
+    <meta name="theme-color" content="#7027b5">
     <link rel="canonical" href="{{ url()->current() }}">
     <meta property="og:site_name" content="{{ setting('site.name', config('app.name')) }}">
     <meta property="og:type" content="website">

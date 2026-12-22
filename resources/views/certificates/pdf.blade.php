@@ -5,10 +5,10 @@
 <style>
     @page { margin: 0; }
     body { margin: 0; font-family: 'DejaVu Sans', sans-serif; color: #14181f; }
-    .frame { margin: 28px; border: 3px solid #1f4d43; padding: 6px; height: 520px; }
-    .inner { border: 1px solid #1f4d43; height: 508px; text-align: center; position: relative; }
-    .brand { margin-top: 0; font-size: 15px; letter-spacing: 3px; color: #1f4d43; text-transform: uppercase; }
-    h1 { margin: 26px 0 0; font-size: 34px; font-weight: bold; color: #1f4d43; }
+    .frame { margin: 28px; border: 3px solid #7027b5; padding: 6px; height: 520px; }
+    .inner { border: 1px solid #7027b5; height: 508px; text-align: center; position: relative; }
+    .brand { margin-top: 0; font-size: 15px; letter-spacing: 3px; color: #7027b5; text-transform: uppercase; }
+    h1 { margin: 26px 0 0; font-size: 34px; font-weight: bold; color: #7027b5; }
     .lead { margin-top: 28px; font-size: 13px; color: #596270; }
     .name { margin-top: 10px; font-size: 30px; font-weight: bold; }
     .course { margin: 14px 60px 0; font-size: 17px; line-height: 1.4; }
