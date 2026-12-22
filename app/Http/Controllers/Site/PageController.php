@@ -66,7 +66,7 @@ class PageController extends Controller
             'plans' => ['plans' => \App\Models\SubscriptionPlan::where('is_active', true)->orderBy('sort_order')->get()],
             'reviews' => ['reviews' => Review::with(['user', 'course'])->where('status', ReviewStatus::Approved->value)->latest()->limit($limit)->get()],
             'instructors' => ['profiles' => \App\Models\InstructorProfile::public()->with('user')->orderByDesc('is_featured')->orderBy('sort_order')->limit($limit)->get()],
-            'books' => ['books' => \App\Models\Book::where('is_published', true)->orderBy('sort_order')->limit(4)->get()],
+            'books' => ['books' => \App\Models\Product::published()->where('is_book', true)->orderBy('sort_order')->limit(4)->get()],
             'faq' => ['faqs' => Faq::where('is_published', true)->orderBy('sort_order')->limit($limit)->get()],
             default => [],
         };

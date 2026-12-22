@@ -5,7 +5,6 @@ namespace Database\Seeders;
 use App\Enums\CourseStatus;
 use App\Enums\CourseType;
 use App\Enums\ReviewStatus;
-use App\Models\Book;
 use App\Models\Category;
 use App\Models\ConsultingPackage;
 use App\Models\Course;
@@ -14,6 +13,7 @@ use App\Models\CourseSession;
 use App\Models\Enrollment;
 use App\Models\Faq;
 use App\Models\Lesson;
+use App\Models\Product;
 use App\Models\Review;
 use App\Models\Ticket;
 use App\Models\User;
@@ -176,11 +176,39 @@ class DemoCatalogSeeder extends Seeder
         }
     }
 
+    /** Mağaza: e-kitaplar (demo PDF'li, satın alınabilir), bir dijital kitapçık, bir fiziksel ürün. */
     private function books(): void
     {
-        foreach (['Zihin ve Alışkanlıklar', 'Küçük Adımlarla Büyük Değişim', 'Sakin Kalmanın Sanatı', 'Odaklı Çalışma Rehberi'] as $i => $title) {
-            Book::firstOrCreate(['slug' => Str::slug($title, '-', 'tr')], ['title' => $title, 'author' => 'Morfik Portal Yayınları', 'summary' => 'Örnek kitap tanıtım metni; gerçek açıklama panelden girilir.', 'cover_path' => 'seed/kitap.jpg', 'sort_order' => 10 + $i]);
+        $pdf = $this->demoPdf();
+        foreach ([['Zihin ve Alışkanlıklar', 290], ['Küçük Adımlarla Büyük Değişim', 240], ['Sakin Kalmanın Sanatı', 260], ['Odaklı Çalışma Rehberi', 220]] as $i => [$title, $price]) {
+            Product::firstOrCreate(['slug' => Str::slug($title, '-', 'tr')], [
+                'title' => $title, 'type' => 'digital', 'is_book' => true, 'author' => 'Morfik Portal Yayınları',
+                'summary' => 'Örnek e-kitap; gerçek açıklama ve dosya panelden girilir.', 'description' => "Demo e-kitap açıklaması.\nGerçek içerik Yönetim › Ürünler'den yüklenir.",
+                'price' => $price * 100, 'cover_path' => 'seed/kitap.jpg', 'sort_order' => 10 + $i] + $pdf);
         }
+
+        Product::firstOrCreate(['slug' => 'farkindalik-calisma-kitapcigi'], [
+            'title' => 'Farkındalık Çalışma Kitapçığı', 'type' => 'digital', 'summary' => '30 günlük yazılı egzersizler (PDF).',
+            'description' => "Her gün için kısa bir soru ve uygulama.\nYazdırıp kullanabilirsiniz.", 'price' => 15000, 'cover_path' => 'seed/kategori-kisisel-gelisim.jpg', 'sort_order' => 30,
+        ] + $pdf);
+
+        Product::firstOrCreate(['slug' => 'ametist-kristal'], [
+            'title' => 'Ametist Kristal', 'type' => 'physical', 'summary' => 'Doğal ametist kümesi, yaklaşık 5–7 cm.',
+            'description' => "Her parça doğaldır; renk ve biçim fotoğraftan farklı olabilir.\nKoruyucu kutusunda gönderilir.",
+            'price' => 65000, 'compare_price' => 75000, 'stock' => 12, 'cover_path' => 'seed/danismanlik-sistem.jpg', 'sort_order' => 40,
+        ]);
+    }
+
+    /** Yerel demo için özel diske küçük bir PDF yazar (yoksa). */
+    private function demoPdf(): array
+    {
+        $path = 'products/demo-e-kitap.pdf';
+        $disk = \Illuminate\Support\Facades\Storage::disk('local');
+        if (! $disk->exists($path)) {
+            $disk->put($path, \Barryvdh\DomPDF\Facade\Pdf::loadHTML('<h1 style="font-family:DejaVu Sans">Morfik Portal — Demo e-kitap</h1><p style="font-family:DejaVu Sans">Bu dosya yerel deneme içindir.</p>')->output());
+        }
+
+        return ['file_path' => $path, 'file_name' => 'demo-e-kitap.pdf', 'file_size' => $disk->size($path)];
     }
 
     private function faqs(): void

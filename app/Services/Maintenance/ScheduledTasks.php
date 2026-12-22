@@ -24,11 +24,21 @@ class ScheduledTasks
         Cache::put('scheduler.last_run', now()->toIso8601String(), now()->addDay());
     }
 
-    /** Süresi geçen bekleyen siparişleri iptal eder (kart 30 dk, havale 3 gün). @return int iptal sayısı */
+    /**
+     * Süresi geçen bekleyen/başarısız siparişleri iptal eder (kart 30 dk, havale 3 gün). Tek tek güncellenir ki
+     * iptal olayı ayrılan fiziksel ürün stoğunu geri versin. @return int iptal sayısı
+     */
     public function cancelExpiredOrders(): int
     {
-        return Order::where('status', OrderStatus::Pending->value)->whereNotNull('expires_at')->where('expires_at', '<', now())
-            ->update(['status' => OrderStatus::Cancelled->value, 'cancelled_at' => now()]);
+        $n = 0;
+        // Başarısız kart ödemesi de süre dolunca iptal edilir (yoksa ayrılan stok bekler)
+        Order::whereIn('status', [OrderStatus::Pending->value, OrderStatus::Failed->value])->whereNotNull('expires_at')->where('expires_at', '<', now())
+            ->each(function (Order $order) use (&$n) {
+                $order->update(['status' => OrderStatus::Cancelled, 'cancelled_at' => now()]);
+                $n++;
+            });
+
+        return $n;
     }
 
     public function expireWaitlistOffers(): int

@@ -5,6 +5,7 @@ namespace App\Services\Cart;
 use App\Models\Cart;
 use App\Models\Coupon;
 use App\Models\CourseSession;
+use App\Models\Product;
 use App\Services\Coupons\CouponService;
 use Illuminate\Support\Collection;
 
@@ -36,11 +37,16 @@ final class CartSummary
                 return null;
             }
 
+            $unit = $model instanceof CourseSession ? $model->effectivePrice() : (int) $model->price;
+            $qty = $model instanceof Product && $model->isPhysical() ? max(1, (int) $item->quantity) : 1;
+
             return [
                 'item' => $item,
                 'model' => $model,
                 'title' => $model instanceof CourseSession ? $model->course->title.' — '.tr_date_long($model->starts_at) : ($model->title ?? $model->name),
-                'price' => $model instanceof CourseSession ? $model->effectivePrice() : (int) $model->price,
+                'unit' => $unit,
+                'quantity' => $qty,
+                'price' => $unit * $qty, // satır toplamı
             ];
         })->filter()->values();
 
@@ -57,5 +63,17 @@ final class CartSummary
         }
 
         return new self($lines, $subtotal, $discount, max(0, $subtotal - $discount), $discount > 0 ? $coupon : null, $error);
+    }
+
+    /** Sepette kargolanacak ürün var mı (teslimat adresi + kargo ücreti gerekir)? */
+    public function hasPhysical(): bool
+    {
+        return $this->lines->contains(fn ($l) => $l['model'] instanceof Product && $l['model']->isPhysical());
+    }
+
+    /** Sepette indirilebilir ürün var mı (cayma hakkı onayı gerekir)? */
+    public function hasDigital(): bool
+    {
+        return $this->lines->contains(fn ($l) => $l['model'] instanceof Product && $l['model']->isDigital());
     }
 }

@@ -95,8 +95,13 @@ class CatalogController extends Controller
         return view('site.membership', ['plans' => SubscriptionPlan::where('is_active', true)->with('courses')->orderBy('sort_order')->get()]);
     }
 
+    /** Kitaplar mağazada e-kitap olarak satılır; mağaza kapalıysa yalnız tanıtım listesi. */
     public function books()
     {
-        return view('site.books', ['books' => Book::where('is_published', true)->orderBy('sort_order')->get()]);
+        if (feature('shop')) {
+            return redirect('/magaza?tur=kitap', 301);
+        }
+
+        return view('site.books', ['books' => \App\Models\Product::published()->where('is_book', true)->orderBy('sort_order')->get()]);
     }
 }

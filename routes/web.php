@@ -19,6 +19,11 @@ Route::get('/danismanlik', [CatalogController::class, 'consulting'])->middleware
 Route::get('/uyelik', [CatalogController::class, 'membership'])->middleware('feature:membership_page')->name('membership');
 Route::get('/egitmenler', [\App\Http\Controllers\Site\InstructorController::class, 'index'])->name('instructors');
 Route::get('/egitmenler/{slug}', [\App\Http\Controllers\Site\InstructorController::class, 'show'])->name('instructors.show');
+// Mağaza (dijital + fiziksel ürünler; kitaplar e-kitap olarak burada)
+Route::middleware('feature:shop')->group(function () {
+    Route::get('/magaza', [\App\Http\Controllers\Site\ShopController::class, 'index'])->name('shop');
+    Route::get('/magaza/{slug}', [\App\Http\Controllers\Site\ShopController::class, 'show'])->name('shop.show');
+});
 Route::get('/kitaplar', [CatalogController::class, 'books'])->name('books');
 
 Route::get('/hakkimizda', [PageController::class, 'about'])->name('about');
@@ -73,6 +78,11 @@ Route::middleware(['auth', 'verified'])->prefix('panel')->group(function () {
     Route::post('/egitimlerim/{course}/yorum', [\App\Http\Controllers\Panel\FeedbackController::class, 'review'])->middleware('throttle:10,1')->name('panel.review');
     Route::post('/egitimlerim/{course}/soru', [\App\Http\Controllers\Panel\FeedbackController::class, 'question'])->middleware('throttle:10,1')->name('panel.question');
     Route::get('/siparislerim', [\App\Http\Controllers\Panel\OrderController::class, 'index'])->name('panel.orders');
+    Route::middleware('feature:shop')->group(function () {
+        Route::get('/dosyalarim', [\App\Http\Controllers\Panel\DownloadController::class, 'index'])->name('panel.downloads');
+        // Kişiye özel ve kısa süreli imzalı bağlantı; başkası açarsa (oturum/sahiplik yok) 404
+        Route::get('/dosyalarim/{product}/indir', [\App\Http\Controllers\Panel\DownloadController::class, 'download'])->middleware(['signed', 'throttle:30,1'])->name('panel.downloads.file');
+    });
     Route::post('/hesabim/izinler', [\App\Http\Controllers\Panel\AccountController::class, 'consents'])->name('panel.consents');
 });
 
@@ -86,6 +96,7 @@ Route::middleware(['auth', 'verified', 'feature:event_capacity'])->group(functio
 Route::get('/sepet', [\App\Http\Controllers\Checkout\CartController::class, 'show'])->name('cart');
 Route::post('/sepet/ekle', [\App\Http\Controllers\Checkout\CartController::class, 'add'])->middleware('throttle:60,1')->name('cart.add');
 Route::delete('/sepet/{item}', [\App\Http\Controllers\Checkout\CartController::class, 'remove'])->name('cart.remove');
+Route::patch('/sepet/{item}', [\App\Http\Controllers\Checkout\CartController::class, 'quantity'])->middleware('throttle:60,1')->name('cart.quantity');
 Route::post('/sepet/kupon', [\App\Http\Controllers\Checkout\CartController::class, 'coupon'])->middleware('throttle:20,1')->name('cart.coupon');
 
 // Ödeme (giriş + doğrulanmış e-posta)

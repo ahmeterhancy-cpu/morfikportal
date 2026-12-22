@@ -9,10 +9,13 @@ enum ConsentType: string
     case Etk = 'etk';
     case CerezAnalitik = 'cerez_analitik';
     case CerezPazarlama = 'cerez_pazarlama';
+    // Sipariş anında: dijital içeriğin hemen teslimi ve cayma hakkının sona ermesi onayı
+    case DigitalContent = 'digital_content';
 
     public function label(): string
     {
         return match ($this) {
+            self::DigitalContent => __('Dijital içerik teslimi (cayma hakkı)'),
             self::Kvkk => __('KVKK aydınlatma'),
             self::AcikRiza => __('Açık rıza'),
             self::Etk => __('Ticari elektronik ileti'),

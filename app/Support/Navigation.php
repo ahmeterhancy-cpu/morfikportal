@@ -20,7 +20,7 @@ final class Navigation
             ['label' => __('Eğitmenler'), 'url' => '/egitmenler', 'match' => 'egitmenler*'],
             ['label' => __('Danışmanlık'), 'url' => '/danismanlik', 'match' => 'danismanlik*', 'feature' => 'appointments'],
             ['label' => __('Üyelik'), 'url' => '/uyelik', 'match' => 'uyelik*', 'feature' => 'membership_page'],
-            ['label' => __('Kitaplar'), 'url' => '/kitaplar', 'match' => 'kitaplar*'],
+            ['label' => __('Mağaza'), 'url' => '/magaza', 'match' => 'magaza*', 'feature' => 'shop'],
             ['label' => __('Hakkımızda'), 'url' => '/hakkimizda', 'match' => 'hakkimizda'],
             ['label' => __('İletişim'), 'url' => '/iletisim', 'match' => 'iletisim'],
         ]);
@@ -59,6 +59,7 @@ final class Navigation
             ['label' => __('Randevularım'), 'url' => '/panel/randevularim', 'match' => 'panel/randevularim*', 'icon' => 'calendar', 'feature' => 'appointments'],
             ['label' => __('Sertifikalarım'), 'url' => '/panel/sertifikalarim', 'match' => 'panel/sertifikalarim*', 'icon' => 'award', 'feature' => 'certificates'],
             ['label' => __('Siparişlerim'), 'url' => '/panel/siparislerim', 'match' => 'panel/siparislerim*', 'icon' => 'receipt'],
+            ['label' => __('Dosyalarım'), 'url' => '/panel/dosyalarim', 'match' => 'panel/dosyalarim*', 'icon' => 'download', 'feature' => 'shop'],
             ['label' => __('Aboneliğim'), 'url' => '/panel/abonelik', 'match' => 'panel/abonelik*', 'icon' => 'repeat', 'feature' => 'membership_page'],
             ['label' => __('Hesabım'), 'url' => '/panel/hesabim', 'match' => 'panel/hesabim*', 'icon' => 'user'],
         ]);
@@ -86,6 +87,7 @@ final class Navigation
             ['label' => __('Danışmanlık'), 'url' => '/yonetim/danismanlik', 'match' => 'yonetim/danismanlik*', 'group' => __('İçerik'), 'roles' => $manage, 'feature' => 'appointments'],
             ['label' => __('Abonelik Planları'), 'url' => '/yonetim/abonelikler', 'match' => 'yonetim/abonelikler*', 'group' => __('İçerik'), 'roles' => $admin, 'feature' => 'membership_page'],
             ['label' => __('Siparişler'), 'url' => '/yonetim/siparisler', 'match' => 'yonetim/siparisler*', 'group' => __('Satış'), 'roles' => $admin],
+            ['label' => __('Ürünler'), 'url' => '/yonetim/urunler', 'match' => 'yonetim/urunler*', 'group' => __('Satış'), 'roles' => $admin, 'feature' => 'shop'],
             ['label' => __('Hakedişler'), 'url' => '/yonetim/hakedisler', 'match' => 'yonetim/hakedisler*', 'group' => __('Satış'), 'roles' => $admin],
             ['label' => __('Kazançlarım'), 'url' => '/yonetim/kazanclarim', 'match' => 'yonetim/kazanclarim*', 'group' => __('Genel'), 'roles' => [Role::Instructor]],
             ['label' => __('Kuponlar'), 'url' => '/yonetim/kuponlar', 'match' => 'yonetim/kuponlar*', 'group' => __('Satış'), 'roles' => $admin],

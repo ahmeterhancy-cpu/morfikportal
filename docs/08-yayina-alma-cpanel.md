@@ -21,7 +21,7 @@ Ayrıntılı kullanıcı talimatı Faz 14'te `docs/13`'e yazılır. Burada ilkel
 11. `OPS_TOKEN` boşalt.
 
 ## Güncelleme yayını
-Önce mevcut `~/morfikportal` yedeğini al (geri alma için), yeni paketi üzerine aç (`.env` ve `public/uploads` korunur), yeni migration varsa `/_ops/migrate`, `/_ops/optimize-clear` + `/_ops/optimize`, `/_ops/queue-restart`. Geri alma: yedeği geri koy; migration geri alma gerekiyorsa önce DB yedeği.
+Önce mevcut `~/morfikportal` yedeğini al (geri alma için), yeni paketi üzerine aç (`.env`, `public/uploads` ve `storage/app/private` korunur; sonuncusunda havale dekontları, sertifika PDF'leri ve satılan dijital ürün dosyaları vardır, klasörü asla silme/boşaltma), yeni migration varsa `/_ops/migrate`, `/_ops/optimize-clear` + `/_ops/optimize`, `/_ops/queue-restart`. Geri alma: yedeği geri koy; migration geri alma gerekiyorsa önce DB yedeği.
 
 ## Notlar
 - Alt klasöre kurulum yok (kök dizin).

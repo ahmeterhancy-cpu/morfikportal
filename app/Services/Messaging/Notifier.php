@@ -25,6 +25,16 @@ class Notifier
         ), [__('Panelime git'), url('/panel')]));
     }
 
+    public function orderShipped(Order $order): void
+    {
+        $order->loadMissing('user');
+        $order->user->notify(new Transactional('order_shipped', __('Siparişiniz kargoya verildi — :n', ['n' => $order->number]), [
+            __(':n numaralı siparişiniz kargoya verildi.', ['n' => $order->number]),
+            __('Kargo firması: :c · Takip no: :t', ['c' => $order->carrier, 't' => $order->tracking_number]),
+            __('Teslimat adresi: :a', ['a' => $order->shippingAddressText()]),
+        ], [__('Siparişlerim'), url('/panel/siparislerim')], [$order->user->name, $order->number, (string) $order->tracking_number]));
+    }
+
     public function bankInstructions(Order $order): void
     {
         $order->loadMissing('user');

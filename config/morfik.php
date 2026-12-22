@@ -32,6 +32,7 @@ return [
         'appointments' => (bool) env('APPOINTMENTS', true),      // danışmanlık randevuları
         'event_capacity' => (bool) env('EVENT_CAPACITY', true),  // yüz yüze kontenjan + bekleme listesi
         'membership_page' => (bool) env('MEMBERSHIP_PAGE', true), // /uyelik sayfası
+        'shop' => (bool) env('SHOP', true),                       // mağaza: dijital + fiziksel ürün satışı
     ],
 
     // İçerik güvenliği politikası (SecurityHeaders). Tiko alan adları docs/06 doğrulanınca eklenir.
@@ -117,6 +118,11 @@ return [
             'bank_accounts' => [],
         ],
         'orders' => ['number_start' => 1001],
+        // Kargo (kuruş): bölge başına sabit ücret; free_over tutarı ve üzeri ücretsiz (0 = ücretsiz kargo yok)
+        'shipping' => [
+            'kktc' => ['fee' => 9000, 'free_over' => 150000],
+            'tr' => ['fee' => 15000, 'free_over' => 250000],
+        ],
         'legal' => [
             // Yasal metinler yayımlanana kadar kayıt ve ödeme kapalı (docs/05 › Yasal)
             'published' => false,

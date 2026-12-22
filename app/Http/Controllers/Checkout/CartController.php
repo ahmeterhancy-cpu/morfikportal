@@ -37,6 +37,19 @@ class CartController extends Controller
         return back()->with('status', __('Ürün sepetten çıkarıldı.'));
     }
 
+    public function quantity(Request $request, int $item)
+    {
+        $qty = (int) $request->validate(['quantity' => ['required', 'integer', 'between:1,'.CartManager::MAX_QUANTITY]])['quantity'];
+
+        try {
+            $this->carts->setQuantity($item, $qty);
+        } catch (InvalidArgumentException $e) {
+            return back()->with('cart_error', $e->getMessage());
+        }
+
+        return back()->with('status', __('Adet güncellendi.'));
+    }
+
     public function coupon(Request $request)
     {
         $cart = $this->carts->current(create: true);

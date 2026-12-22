@@ -21,7 +21,15 @@ class SeoController extends Controller
 
     public function sitemap()
     {
-        $urls = [['/', null], ['/egitimler', null], ['/etkinlikler', null], ['/kitaplar', null], ['/egitmenler', null], ['/hakkimizda', null], ['/iletisim', null], ['/sss', null]];
+        $urls = [['/', null], ['/egitimler', null], ['/etkinlikler', null], ['/egitmenler', null], ['/hakkimizda', null], ['/iletisim', null], ['/sss', null]];
+        if (feature('shop')) {
+            $urls[] = ['/magaza', null];
+            foreach (\App\Models\Product::published()->get(['slug', 'updated_at']) as $p) {
+                $urls[] = ['/magaza/'.$p->slug, $p->updated_at];
+            }
+        } else {
+            $urls[] = ['/kitaplar', null];
+        }
         if (feature('appointments')) {
             $urls[] = ['/danismanlik', null];
         }

@@ -55,8 +55,9 @@ class DemoSeeder extends Seeder
         $package = $this->consulting($users['egitmen']);
         $plan = $this->plans($online);
 
+        // Fiyatsız/dosyasız e-kitap: mağazada "Yakında" görünür
         foreach ([['demo-kitap-1', 'Demo Kitap 1'], ['demo-kitap-2', 'Demo Kitap 2']] as $i => [$slug, $title]) {
-            \App\Models\Book::firstOrCreate(['slug' => $slug], ['title' => $title, 'author' => '[Yazar]', 'summary' => 'Demo kitap tanıtımı.', 'cover_path' => 'seed/kitap.jpg', 'sort_order' => $i]);
+            \App\Models\Product::firstOrCreate(['slug' => $slug], ['title' => $title, 'type' => 'digital', 'is_book' => true, 'author' => '[Yazar]', 'summary' => 'Demo kitap tanıtımı.', 'cover_path' => 'seed/kitap.jpg', 'sort_order' => 90 + $i]);
         }
 
         Coupon::firstOrCreate(['code' => 'HOSGELDIN10'], ['type' => 'percent', 'value' => 10, 'scope' => 'all', 'is_active' => true]);

@@ -53,7 +53,7 @@ class CompleteOrder
                 return 'already_paid'; // aynı (provider, reference) daha önce işlendi
             }
 
-            $order->update(['status' => OrderStatus::Paid, 'paid_at' => now(), 'expires_at' => null]);
+            $order->update(['status' => OrderStatus::Paid, 'paid_at' => now(), 'expires_at' => null, 'shipping_status' => $order->needsShipping() ? 'pending' : null]);
 
             foreach ($order->items()->with('purchasable')->get() as $item) {
                 $this->deliver($order, $item);

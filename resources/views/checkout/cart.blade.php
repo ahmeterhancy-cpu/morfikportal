@@ -11,8 +11,18 @@
                 <div class="space-y-3 lg:col-span-2">
                     @foreach ($summary->lines as $line)
                         <x-ui.card class="flex items-center justify-between gap-4">
-                            <div class="min-w-0"><p class="font-medium">{{ $line['title'] }}</p></div>
+                            <div class="min-w-0"><p class="font-medium">{{ $line['title'] }}</p>
+                                @if ($line['model'] instanceof \App\Models\Product)<p class="text-sm text-muted">{{ $line['model']->isPhysical() ? __('Kargoyla gönderilir') : __('Ödemeden sonra panelden indirilir') }}@if ($line['quantity'] > 1) · {{ money($line['unit']) }} × {{ $line['quantity'] }}@endif</p>@endif
+                            </div>
                             <div class="flex shrink-0 items-center gap-4">
+                                @if ($line['model'] instanceof \App\Models\Product && $line['model']->isPhysical())
+                                    <form method="POST" action="{{ url('/sepet/'.$line['item']->id) }}">@csrf @method('PATCH')
+                                        <label class="sr-only" for="qty-{{ $line['item']->id }}">{{ __('Adet') }}</label>
+                                        <select id="qty-{{ $line['item']->id }}" name="quantity" onchange="this.form.submit()" class="h-9 rounded-md border border-line-strong bg-surface px-2 text-sm">
+                                            @foreach (range(1, max(1, min(\App\Services\Cart\CartManager::MAX_QUANTITY, max($line['quantity'], (int) $line['model']->stock)))) as $n)<option value="{{ $n }}" @selected($n === $line['quantity'])>{{ $n }}</option>@endforeach
+                                        </select>
+                                    </form>
+                                @endif
                                 <span class="font-semibold">{{ money($line['price']) }}</span>
                                 <form method="POST" action="{{ url('/sepet/'.$line['item']->id) }}">@csrf @method('DELETE')<button class="text-sm text-muted hover:text-danger" aria-label="{{ __('Sepetten çıkar') }}">{{ __('Çıkar') }}</button></form>
                             </div>
@@ -33,6 +43,7 @@
                             @endif
                             <div class="flex justify-between border-t border-line pt-3 text-lg font-semibold"><dt>{{ __('Toplam') }}</dt><dd>{{ money($summary->total) }}</dd></div>
                         </dl>
+                        @if ($summary->hasPhysical())<p class="text-sm text-muted">{{ __('Kargo ücreti ödeme adımında teslimat bölgesine göre eklenir.') }}</p>@endif
                         @if ($summary->discount > 0)
                             <form method="POST" action="{{ url('/sepet/kupon') }}">@csrf<input type="hidden" name="remove" value="1"><button class="text-sm text-muted underline">{{ __('Kuponu kaldır') }}</button></form>
                         @endif

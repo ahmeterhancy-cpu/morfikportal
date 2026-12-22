@@ -33,6 +33,7 @@ class SettingsController extends Controller
             'whatsapp.templates' => ['nullable', 'array'], 'whatsapp.templates.*' => ['nullable', 'string', 'regex:/^[a-z0-9_]{1,512}$/'],
             'commission.system_pct' => ['sometimes', 'required', 'integer', 'between:0,100'], 'commission.manager_pct' => ['sometimes', 'required', 'integer', 'between:0,100'], 'commission.instructor_pct' => ['sometimes', 'required', 'integer', 'between:0,100'],
             'commission.hold_days' => ['sometimes', 'required', 'integer', 'between:0,90'], 'commission.manager_user_id' => ['nullable', 'integer', 'exists:users,id'],
+            'shipping' => ['sometimes', 'array'], 'shipping.*.fee' => ['nullable', 'string', 'max:20'], 'shipping.*.free_over' => ['nullable', 'string', 'max:20'],
             'analytics.ga4_id' => ['nullable', 'regex:/^G-[A-Z0-9]+$/'], 'analytics.meta_pixel_id' => ['nullable', 'regex:/^\d{5,20}$/'],
         ], [], ['site.name' => 'site adı', 'company.title' => 'şirket unvanı', 'analytics.ga4_id' => 'GA4 kimliği', 'analytics.meta_pixel_id' => 'Meta Pixel kimliği']);
 
@@ -41,7 +42,7 @@ class SettingsController extends Controller
         }
 
         foreach ($v as $group => $values) {
-            if (! is_array($values) || in_array($group, ['bank', 'whatsapp'], true)) {
+            if (! is_array($values) || in_array($group, ['bank', 'whatsapp', 'shipping'], true)) {
                 continue;
             }
             foreach ($values as $key => $value) {
@@ -53,8 +54,19 @@ class SettingsController extends Controller
         $settings->set('whatsapp.templates', array_filter($v['whatsapp']['templates'] ?? [], fn ($t) => filled($t)));
         $settings->set('payment.card_enabled', $request->boolean('payment_card_enabled'));
         $settings->set('payment.bank_transfer_enabled', $request->boolean('payment_bank_transfer_enabled'));
-        foreach (['certificates', 'appointments', 'event_capacity', 'membership_page'] as $feature) {
-            $settings->set("features.{$feature}", $request->boolean("features_{$feature}"));
+        foreach (['certificates', 'appointments', 'event_capacity', 'membership_page', 'shop'] as $feature) {
+            // Formda olmayan anahtar (eski form) değiştirilmez
+            if ($request->has("features_{$feature}")) {
+                $settings->set("features.{$feature}", $request->boolean("features_{$feature}"));
+            }
+        }
+        if (isset($v['shipping'])) {
+            foreach (\App\Services\Shop\Shipping::REGIONS as $r) {
+                $settings->set("shipping.{$r}", [
+                    'fee' => \App\Support\Money::parse((string) ($v['shipping'][$r]['fee'] ?? '0')),
+                    'free_over' => filled($v['shipping'][$r]['free_over'] ?? null) ? \App\Support\Money::parse((string) $v['shipping'][$r]['free_over']) : 0,
+                ]);
+            }
         }
 
         return back()->with('status', __('Ayarlar kaydedildi.'));

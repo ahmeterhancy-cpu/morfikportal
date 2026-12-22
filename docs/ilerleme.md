@@ -127,3 +127,18 @@ Varsayımlar: asgari ödeme tutarı yok; yönetici kendi IBAN'ını Yönetim ›
 - Paket alanları: görüşme şekli (online / yüz yüze / ikisi), yüz yüze şehirler, görüşme planı, görsel. Görseller Freepik/Magnific stoktan (`public/uploads/seed/danismanlik-*.jpg`).
 - Randevuda öğrenci online/yüz yüze ve şehir seçer; yüz yüzede toplantı bağlantısı oluşmaz, adres ayrıca bildirilir (varsayım).
 - Varsayım: süre bilgisi verilmedi, tüm seanslar 60 dk; geçerlilik 90–180 gün.
+
+## Mağaza: ürün satışı (22.12.2026)
+Kullanıcı kararları (tek tek soruldu):
+- **Dijital ürün:** e-kitap (PDF/EPUB), ses vb. Kitaplar yalnız **e-kitap** olarak satılır. `/kitaplar` → `/magaza?tur=kitap`.
+- **İndirme:** sınırsız, Panelim › Dosyalarım'dan; bağlantı kişiye özel, 15 dk imzalı + oturum/sahiplik kontrolü. Dosyalar `storage/app/private/products` (herkese açık değil).
+- **Filigran:** PDF'lerin her sayfasına "Ad · e-posta · tarih" (FPDI + FPDF, saf PHP). İşlenemeyen PDF (yeni sıkıştırma/korumalı) filigransız iner ve loglanır. Türkçe harfler ASCII'ye çevrilir (FPDF çekirdek font).
+- **Fiziksel ürün:** kargoyla, tek stok adedi (seçenek/varyant yok), sepette adet 1–10 (stok sınırı). Stok sipariş oluşurken ayrılır; iptal/süre dolumunda bir kez geri verilir. Ödenip iade edilen siparişte stok geri dönmez.
+- **Kargo:** KKTC ve Türkiye ayrı sabit ücret + ayrı ücretsiz kargo eşiği (Yönetim › Ayarlar › Kargo). Eşik kupon sonrası ürün tutarına bakar; kupon kargoya uygulanmaz. Varsayılan demo: KKTC ₺90 / ₺1.500 üzeri ücretsiz, TR ₺150 / ₺2.500 üzeri ücretsiz (**gerçek ücretler girilecek**).
+- **Kargo takip:** yönetici sipariş ekranında firma + takip no girer → müşteriye bir kez bildirim (`order_shipped`, WhatsApp şablonu Ayarlar'da).
+- **Eğitmen payı:** ürüne eğitmen seçilirse üçlü pay; kargo ücreti paya girmez.
+- **İade:** kullanıcı kararı "iade yok" — müşteri tarafında iade talebi yok; gerekirse yönetici mevcut "İade et" işlemini kullanır. Dijital üründe ödemede "indirme ile cayma hakkı sona erer" onayı alınır (`consents.type = digital_content`).
+- **⚠ Hukuki not:** Fiziksel ürünlerde tüketicinin 14 günlük cayma hakkı mevzuatla tanınır ve sözleşmeyle kaldırılamayabilir (TR: Mesafeli Sözleşmeler Yönetmeliği; KKTC mevzuatı da kontrol edilmeli). İade ve İptal Koşulları ile Mesafeli Satış Sözleşmesi metni **hukukçu tarafından** ürün satışına göre güncellenmeli.
+- Modül anahtarı `shop` (Ayarlar › Modüller). Kapalıyken mağaza/dosyalarım/ürün yönetimi 404, menüden kalkar, kitaplar tanıtım listesi olarak kalır.
+- Migration mevcut `books` kayıtlarını e-kitap ürünü olarak `products`'a taşır (fiyat/dosya girilene kadar "Yakında"). `books` tablosu geri alma için duruyor, kullanılmıyor.
+- `league/commonmark` güvenlik açığı için 2.11.1'e güncellendi (composer audit temiz).

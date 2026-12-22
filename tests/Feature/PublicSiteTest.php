@@ -11,7 +11,7 @@ beforeEach(fn () => $this->seed(DatabaseSeeder::class));
 
 it('tüm herkese açık sayfalar açılır', function (string $url) {
     $this->get($url)->assertOk();
-})->with(['/', '/egitimler', '/etkinlikler', '/danismanlik', '/uyelik', '/kitaplar', '/hakkimizda', '/sss', '/iletisim', '/sertifika-dogrula', '/yasal/kvkk', '/sitemap.xml', '/robots.txt']);
+})->with(['/', '/egitimler', '/etkinlikler', '/danismanlik', '/uyelik', '/magaza', '/hakkimizda', '/sss', '/iletisim', '/sertifika-dogrula', '/yasal/kvkk', '/sitemap.xml', '/robots.txt']);
 
 it('ana sayfa başlığı site adını yalnız bir kez içerir', function () {
     expect($this->get('/')->getContent())->toContain('<title>Morfik Portal</title>');

@@ -99,6 +99,14 @@ Route::middleware(['web', 'auth', 'verified', 'role:yonetici|egitmen|asistan'])-
         Route::delete('/{plan}', [PlanController::class, 'destroy'])->name('destroy');
         Route::post('/aboneler/{subscription}', [PlanController::class, 'adjust'])->name('adjust');
     });
+    Route::middleware('feature:shop')->prefix('urunler')->name('products.')->group(function () {
+        Route::get('/', [\App\Http\Controllers\Admin\ProductController::class, 'index'])->name('index');
+        Route::get('/yeni', [\App\Http\Controllers\Admin\ProductController::class, 'create'])->name('create');
+        Route::post('/', [\App\Http\Controllers\Admin\ProductController::class, 'store'])->name('store');
+        Route::get('/{product}/duzenle', [\App\Http\Controllers\Admin\ProductController::class, 'edit'])->name('edit');
+        Route::put('/{product}', [\App\Http\Controllers\Admin\ProductController::class, 'update'])->name('update');
+        Route::delete('/{product}', [\App\Http\Controllers\Admin\ProductController::class, 'destroy'])->name('destroy');
+    });
     Route::prefix('kuponlar')->name('coupons.')->group(function () {
         Route::get('/', [CouponController::class, 'index'])->name('index');
         Route::post('/', [CouponController::class, 'store'])->name('store');
@@ -153,6 +161,7 @@ Route::middleware(['web', 'auth', 'verified', 'role:yonetici|egitmen|asistan'])-
         Route::post('/{order}/reddet', [OrderController::class, 'reject'])->name('reject');
         Route::post('/{order}/iptal', [OrderController::class, 'cancel'])->name('cancel');
         Route::post('/{order}/iade', [OrderController::class, 'refund'])->name('refund');
+        Route::post('/{order}/kargo', [OrderController::class, 'ship'])->name('ship');
     });
     Route::prefix('ogrenciler')->name('students.')->group(function () {
         Route::get('/', [StudentController::class, 'index'])->name('index');

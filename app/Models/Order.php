@@ -19,6 +19,8 @@ class Order extends Model
             'status' => OrderStatus::class,
             'payment_method' => PaymentMethod::class,
             'billing' => 'array',
+            'shipping' => 'array',
+            'shipped_at' => 'datetime',
             'paid_at' => 'datetime',
             'expires_at' => 'datetime',
             'cancelled_at' => 'datetime',
@@ -53,5 +55,30 @@ class Order extends Model
     public function invoices()
     {
         return $this->hasMany(Invoice::class);
+    }
+
+    /** Kargolanacak ürünü olan sipariş (teslimat adresi girilmiş). */
+    public function needsShipping(): bool
+    {
+        return ! empty($this->shipping);
+    }
+
+    public function shippingStatusLabel(): ?string
+    {
+        return match ($this->shipping_status) {
+            'pending' => __('Kargoya hazırlanıyor'),
+            'shipped' => __('Kargoya verildi'),
+            default => null,
+        };
+    }
+
+    /** "Ad Soyad · Tel · Adres, İlçe / İl · KKTC" */
+    public function shippingAddressText(): string
+    {
+        $s = $this->shipping ?? [];
+        $region = \App\Services\Shop\Shipping::regions()[$s['region'] ?? ''] ?? '';
+
+        return collect([$s['name'] ?? null, $s['phone'] ?? null, trim(($s['address'] ?? '').', '.($s['district'] ?? '').' / '.($s['city'] ?? ''), ', /'), $s['postcode'] ?? null, $region])
+            ->filter()->implode(' · ');
     }
 }

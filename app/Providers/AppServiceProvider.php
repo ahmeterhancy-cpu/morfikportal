@@ -47,7 +47,15 @@ class AppServiceProvider extends ServiceProvider
             'consulting_package' => \App\Models\ConsultingPackage::class,
             'subscription_plan' => \App\Models\SubscriptionPlan::class,
             'course' => \App\Models\Course::class,
+            'product' => \App\Models\Product::class,
         ]);
+
+        // Fiziksel ürün stoğu: sipariş iptal edilince ayrılan stok geri döner
+        \App\Models\Order::updated(function (\App\Models\Order $order) {
+            if ($order->wasChanged('status') && $order->status === \App\Enums\OrderStatus::Cancelled) {
+                app(\App\Services\Shop\Stock::class)->release($order);
+            }
+        });
 
         // Olay → bildirim (hepsi kuyruğa alınır)
         $notify = fn (string $method) => fn ($event) => app(\App\Services\Messaging\Notifier::class)->{$method}(...array_values(get_object_vars($event)));

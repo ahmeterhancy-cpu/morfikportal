@@ -67,6 +67,7 @@ class EarningsService
                     $product instanceof Course => [$product->instructor_id, $product, $this->percentsFor($product)],
                     $product instanceof CourseSession => [$product->course?->instructor_id, $product->course, $this->percentsFor($product->course)],
                     $product instanceof ConsultingPackage => [$product->instructor_id, null, $this->percentsFor($product)],
+                    $product instanceof \App\Models\Product => [$product->instructor_id, null, $this->percentsFor($product)],
                     default => [null, null, null],
                 };
                 if (! $instructorId || ! $percents || $base <= 0) {

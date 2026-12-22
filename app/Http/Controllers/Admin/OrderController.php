@@ -73,6 +73,22 @@ class OrderController extends Controller
         });
     }
 
+    /** Kargo firması ve takip numarası girilir; müşteriye bildirim gider (yeniden kayıtta tekrar gitmez). */
+    public function ship(Request $request, Order $order)
+    {
+        $this->adminOnly($request);
+        abort_unless($order->status === OrderStatus::Paid && $order->needsShipping(), 404);
+        $data = $request->validate(['carrier' => ['required', 'string', 'max:60'], 'tracking_number' => ['required', 'string', 'max:80']], [], ['carrier' => 'kargo firması', 'tracking_number' => 'takip numarası']);
+
+        $first = $order->shipping_status !== 'shipped';
+        $order->update($data + ['shipping_status' => 'shipped', 'shipped_at' => $order->shipped_at ?? now()]);
+        if ($first) {
+            app(\App\Services\Messaging\Notifier::class)->orderShipped($order);
+        }
+
+        return back()->with('status', $first ? __('Kargo bilgisi kaydedildi, müşteriye bildirildi.') : __('Kargo bilgisi güncellendi.'));
+    }
+
     public function receipt(Request $request, BankTransfer $transfer)
     {
         $this->adminOnly($request);

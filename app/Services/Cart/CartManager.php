@@ -11,6 +11,7 @@ use App\Models\CartItem;
 use App\Models\ConsultingPackage;
 use App\Models\Course;
 use App\Models\CourseSession;
+use App\Models\Product;
 use App\Models\SubscriptionPlan;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Model;
@@ -19,7 +20,7 @@ use InvalidArgumentException;
 
 /**
  * Sepet: oturum açmamış ziyaretçi için `mp_cart` çerezindeki token, üye için user_id ile.
- * Her ürün adedi 1'dir (kurs, bilet, paket, plan).
+ * Her ürün adedi 1'dir (kurs, bilet, paket, plan, dijital ürün); yalnız fiziksel ürün adetli satılır.
  */
 class CartManager
 {
@@ -31,7 +32,10 @@ class CartManager
         'course_session' => CourseSession::class,
         'consulting_package' => ConsultingPackage::class,
         'subscription_plan' => SubscriptionPlan::class,
+        'product' => Product::class,
     ];
+
+    public const MAX_QUANTITY = 10;
 
     public function current(bool $create = false): ?Cart
     {
@@ -65,7 +69,27 @@ class CartManager
 
         $cart = $this->current(create: true);
 
-        return CartItem::firstOrCreate(['cart_id' => $cart->id, 'purchasable_type' => $type, 'purchasable_id' => $id], ['quantity' => 1]);
+        $line = CartItem::firstOrCreate(['cart_id' => $cart->id, 'purchasable_type' => $type, 'purchasable_id' => $id], ['quantity' => 1]);
+        // Fiziksel ürün yeniden eklenirse adet artar (stok sınırına kadar)
+        if (! $line->wasRecentlyCreated && $item instanceof Product && $item->isPhysical()) {
+            $this->setQuantity($line->id, $line->quantity + 1);
+        }
+
+        return $line;
+    }
+
+    /** Yalnız fiziksel ürün satırının adedi değişir. @throws InvalidArgumentException */
+    public function setQuantity(int $itemId, int $quantity): void
+    {
+        $line = $this->current()?->items()->whereKey($itemId)->with('purchasable')->first();
+        if (! $line || ! ($line->purchasable instanceof Product) || ! $line->purchasable->isPhysical()) {
+            throw new InvalidArgumentException(__('Bu ürünün adedi değiştirilemez.'));
+        }
+        $quantity = max(1, min(self::MAX_QUANTITY, $quantity));
+        if ($quantity > (int) $line->purchasable->stock) {
+            throw new InvalidArgumentException(__('Stokta en fazla :n adet var.', ['n' => (int) $line->purchasable->stock]));
+        }
+        $line->update(['quantity' => $quantity]);
     }
 
     public function remove(int $itemId): void
@@ -88,7 +112,7 @@ class CartManager
 
         $mine = Cart::firstOrCreate(['user_id' => $user->id], ['token' => (string) Str::uuid()]);
         foreach ($guest->items as $item) {
-            CartItem::firstOrCreate(['cart_id' => $mine->id, 'purchasable_type' => $item->purchasable_type, 'purchasable_id' => $item->purchasable_id], ['quantity' => 1]);
+            CartItem::firstOrCreate(['cart_id' => $mine->id, 'purchasable_type' => $item->purchasable_type, 'purchasable_id' => $item->purchasable_id], ['quantity' => max(1, (int) $item->quantity)]);
         }
         if ($guest->coupon_code && ! $mine->coupon_code) {
             $mine->update(['coupon_code' => $guest->coupon_code]);
@@ -104,17 +128,40 @@ class CartManager
     }
 
     /** Satın alınabilirlik kuralları; ödeme anında da yeniden çağrılır. */
-    public function assertPurchasable(Model $item): void
+    public function assertPurchasable(Model $item, int $quantity = 1): void
     {
         $user = auth()->user();
 
         match (true) {
+            $item instanceof Product => $this->checkProduct($item, $user, $quantity),
             $item instanceof Course => $this->checkCourse($item, $user),
             $item instanceof CourseSession => $this->checkSession($item),
             $item instanceof ConsultingPackage => ($item->is_active && feature('appointments')) || throw new InvalidArgumentException(__('Bu paket şu an satışta değil.')),
             $item instanceof SubscriptionPlan => ($item->is_active && feature('membership_page')) || throw new InvalidArgumentException(__('Bu plan şu an satışta değil.')),
             default => throw new InvalidArgumentException(__('Geçersiz ürün.')),
         };
+    }
+
+    private function checkProduct(Product $product, ?User $user, int $quantity): void
+    {
+        if (! feature('shop') || ! $product->is_published || $product->price <= 0) {
+            throw new InvalidArgumentException(__('Bu ürün şu an satışta değil.'));
+        }
+        if ($product->isDigital()) {
+            if (blank($product->file_path)) {
+                throw new InvalidArgumentException(__('Bu ürün şu an satışta değil.'));
+            }
+            if ($product->ownedBy($user)) {
+                throw new InvalidArgumentException(__('Bu ürüne zaten sahipsiniz; panelinizden indirebilirsiniz.'));
+            }
+
+            return;
+        }
+        if ((int) $product->stock < max(1, $quantity)) {
+            throw new InvalidArgumentException((int) $product->stock > 0
+                ? __(':t için stokta :n adet kaldı.', ['t' => $product->title, 'n' => (int) $product->stock])
+                : __(':t tükendi.', ['t' => $product->title]));
+        }
     }
 
     private function checkCourse(Course $course, ?User $user): void

@@ -29,6 +29,13 @@
         ]
     },
     {
+        "key": ":d tarihinde alındı",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/downloads.blade.php"
+        ]
+    },
+    {
         "key": ":d tarihine kadar",
         "area": "Öğrenci paneli",
         "files": [
@@ -86,11 +93,25 @@
         ]
     },
     {
+        "key": ":n numaralı siparişiniz kargoya verildi.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Messaging/Notifier.php"
+        ]
+    },
+    {
         "key": ":n yer kaldı",
         "area": "Üst menü ve alt bilgi",
         "files": [
             "resources/views/components/site/session-card.blade.php",
             "resources/views/site/events/show.blade.php"
+        ]
+    },
+    {
+        "key": ":n · :e · :d tarihinde indirildi · Kişisel kullanım içindir, paylaşılamaz.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Http/Controllers/Panel/DownloadController.php"
         ]
     },
     {
@@ -126,6 +147,27 @@
         "area": "Öğrenci paneli",
         "files": [
             "resources/views/panel/appointments.blade.php"
+        ]
+    },
+    {
+        "key": ":t için stokta :n adet kaldı.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Cart/CartManager.php"
+        ]
+    },
+    {
+        "key": ":t için yeterli stok kalmadı.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Shop/Stock.php"
+        ]
+    },
+    {
+        "key": ":t tükendi.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Cart/CartManager.php"
         ]
     },
     {
@@ -224,6 +266,20 @@
         ]
     },
     {
+        "key": "Adet",
+        "area": "Sepet ve ödeme",
+        "files": [
+            "resources/views/checkout/cart.blade.php"
+        ]
+    },
+    {
+        "key": "Adet güncellendi.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Http/Controllers/Checkout/CartController.php"
+        ]
+    },
+    {
         "key": "Adres",
         "area": "Sepet ve ödeme",
         "files": [
@@ -252,6 +308,20 @@
         "files": [
             "resources/views/components/layouts/panel.blade.php",
             "resources/views/components/layouts/site.blade.php"
+        ]
+    },
+    {
+        "key": "Alıcı ad soyad",
+        "area": "Sepet ve ödeme",
+        "files": [
+            "resources/views/checkout/checkout.blade.php"
+        ]
+    },
+    {
+        "key": "Alıcı telefonu",
+        "area": "Sepet ve ödeme",
+        "files": [
+            "resources/views/checkout/checkout.blade.php"
         ]
     },
     {
@@ -351,6 +421,13 @@
         "area": "Sistem mesajları",
         "files": [
             "app/Enums/SubscriptionPeriod.php"
+        ]
+    },
+    {
+        "key": "Açık adres",
+        "area": "Sepet ve ödeme",
+        "files": [
+            "resources/views/checkout/checkout.blade.php"
         ]
     },
     {
@@ -469,6 +546,13 @@
         ]
     },
     {
+        "key": "Benzer ürünler",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/shop/show.blade.php"
+        ]
+    },
+    {
         "key": "Bilet QR kodu",
         "area": "Öğrenci paneli",
         "files": [
@@ -524,6 +608,20 @@
         "area": "Sertifika ve bilet",
         "files": [
             "resources/views/certificates/pdf.blade.php"
+        ]
+    },
+    {
+        "key": "Bu bölgede",
+        "area": "Sepet ve ödeme",
+        "files": [
+            "resources/views/checkout/checkout.blade.php"
+        ]
+    },
+    {
+        "key": "Bu bölümde henüz ürün yok",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/shop/index.blade.php"
         ]
     },
     {
@@ -703,10 +801,45 @@
         ]
     },
     {
+        "key": "Bu ürün şu an satışta değil.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Cart/CartManager.php"
+        ]
+    },
+    {
+        "key": "Bu ürüne sahipsiniz.",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/shop/show.blade.php"
+        ]
+    },
+    {
+        "key": "Bu ürüne zaten sahipsiniz; panelinizden indirebilirsiniz.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Cart/CartManager.php"
+        ]
+    },
+    {
+        "key": "Bu ürünün adedi değiştirilemez.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Cart/CartManager.php"
+        ]
+    },
+    {
         "key": "Bunny Stream",
         "area": "Sistem mesajları",
         "files": [
             "app/Enums/VideoProviderType.php"
+        ]
+    },
+    {
+        "key": "Bölge seçin",
+        "area": "Sepet ve ödeme",
+        "files": [
+            "resources/views/checkout/checkout.blade.php"
         ]
     },
     {
@@ -768,10 +901,76 @@
         ]
     },
     {
+        "key": "Dijital (indirilebilir)",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Enums/ProductType.php"
+        ]
+    },
+    {
+        "key": "Dijital içerik teslimi (cayma hakkı)",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Enums/ConsentType.php"
+        ]
+    },
+    {
+        "key": "Dijital içeriğin (indirilebilir dosya) ödemeden hemen sonra teslim edilmesini istiyorum; indirme ile cayma hakkımın sona ereceğini kabul ediyorum.",
+        "area": "Sepet ve ödeme",
+        "files": [
+            "resources/views/checkout/checkout.blade.php"
+        ]
+    },
+    {
+        "key": "Dijital ürün",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/shop/show.blade.php",
+            "resources/views/site/shop/_card.blade.php"
+        ]
+    },
+    {
+        "key": "Dijital ürünler",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/shop/index.blade.php"
+        ]
+    },
+    {
+        "key": "Dijital ürünler ödemeden hemen sonra panelinizden indirilir; fiziksel ürünler KKTC ve Türkiye'ye kargoyla gönderilir.",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/shop/index.blade.php"
+        ]
+    },
+    {
         "key": "Dolu",
         "area": "Üst menü ve alt bilgi",
         "files": [
             "resources/views/components/site/session-card.blade.php"
+        ]
+    },
+    {
+        "key": "Dosya hazırlanıyor",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/downloads.blade.php"
+        ]
+    },
+    {
+        "key": "Dosyalarım",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/downloads.blade.php",
+            "resources/views/panel/orders.blade.php",
+            "app/Support/Navigation.php"
+        ]
+    },
+    {
+        "key": "Dosyalarım'dan indirin",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/shop/show.blade.php"
         ]
     },
     {
@@ -810,6 +1009,21 @@
         "area": "Sertifika ve bilet",
         "files": [
             "resources/views/certificates/pdf.blade.php"
+        ]
+    },
+    {
+        "key": "E-kitap",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/shop/show.blade.php",
+            "resources/views/site/shop/_card.blade.php"
+        ]
+    },
+    {
+        "key": "E-kitaplar, dijital ürünler ve kargoyla gönderilen ürünler.",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/shop/index.blade.php"
         ]
     },
     {
@@ -1057,6 +1271,27 @@
         ]
     },
     {
+        "key": "Fiziksel (kargoyla)",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Enums/ProductType.php"
+        ]
+    },
+    {
+        "key": "Fiziksel ürün",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/shop/show.blade.php"
+        ]
+    },
+    {
+        "key": "Fiziksel ürünler",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/shop/index.blade.php"
+        ]
+    },
+    {
         "key": "Gelmedi",
         "area": "Sistem mesajları",
         "files": [
@@ -1083,6 +1318,13 @@
         "area": "Sistem mesajları",
         "files": [
             "app/Actions/Booking/BookAppointment.php"
+        ]
+    },
+    {
+        "key": "Geçersiz teslimat bölgesi.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Shop/Shipping.php"
         ]
     },
     {
@@ -1378,6 +1620,13 @@
         ]
     },
     {
+        "key": "Henüz dijital ürününüz yok",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/downloads.blade.php"
+        ]
+    },
+    {
         "key": "Henüz eğitiminiz yok",
         "area": "Öğrenci paneli",
         "files": [
@@ -1436,6 +1685,20 @@
         ]
     },
     {
+        "key": "KKTC",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Shop/Shipping.php"
+        ]
+    },
+    {
+        "key": "KKTC ve Türkiye'ye kargoyla gönderilir. Kargo ücreti ödemede bölgeye göre eklenir.",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/shop/show.blade.php"
+        ]
+    },
+    {
         "key": "KVKK Aydınlatma Metni",
         "area": "Giriş ve kayıt",
         "files": [
@@ -1470,6 +1733,49 @@
         "area": "Ortak öğeler",
         "files": [
             "resources/views/components/ui/modal.blade.php"
+        ]
+    },
+    {
+        "key": "Kargo",
+        "area": "Sepet ve ödeme",
+        "files": [
+            "resources/views/checkout/checkout.blade.php"
+        ]
+    },
+    {
+        "key": "Kargo firması: :c · Takip no: :t",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Messaging/Notifier.php"
+        ]
+    },
+    {
+        "key": "Kargo ücreti ödeme adımında teslimat bölgesine göre eklenir.",
+        "area": "Sepet ve ödeme",
+        "files": [
+            "resources/views/checkout/cart.blade.php"
+        ]
+    },
+    {
+        "key": "Kargoya hazırlanıyor",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Models/Order.php"
+        ]
+    },
+    {
+        "key": "Kargoya verildi",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Models/Order.php"
+        ]
+    },
+    {
+        "key": "Kargoyla gönderilir",
+        "area": "Sepet ve ödeme",
+        "files": [
+            "resources/views/checkout/cart.blade.php",
+            "resources/views/site/shop/_card.blade.php"
         ]
     },
     {
@@ -1565,7 +1871,14 @@
         "area": "Site sayfaları",
         "files": [
             "resources/views/site/books.blade.php",
-            "app/Support/Navigation.php"
+            "resources/views/site/shop/index.blade.php"
+        ]
+    },
+    {
+        "key": "Kişisel kullanım içindir; PDF dosyalara alıcının adı işlenir.",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/shop/show.blade.php"
         ]
     },
     {
@@ -1736,6 +2049,22 @@
         "area": "Sistem mesajları",
         "files": [
             "app/Actions/Booking/BookAppointment.php"
+        ]
+    },
+    {
+        "key": "Mağaza",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/shop/index.blade.php",
+            "resources/views/site/shop/show.blade.php",
+            "app/Support/Navigation.php"
+        ]
+    },
+    {
+        "key": "Mağazaya göz at",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/downloads.blade.php"
         ]
     },
     {
@@ -2087,6 +2416,13 @@
         ]
     },
     {
+        "key": "Posta kodu",
+        "area": "Sepet ve ödeme",
+        "files": [
+            "resources/views/checkout/checkout.blade.php"
+        ]
+    },
+    {
         "key": "Profil",
         "area": "Öğrenci paneli",
         "files": [
@@ -2234,6 +2570,13 @@
         "area": "Sistem mesajları",
         "files": [
             "app/Enums/WaitlistStatus.php"
+        ]
+    },
+    {
+        "key": "Satın aldığınız dijital ürünleri istediğiniz zaman tekrar indirebilirsiniz. Bağlantılar size özeldir ve kısa süre geçerlidir; sayfayı yenileyince yenilenir. PDF dosyalarına adınız ve e-postanız işlenir.",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/downloads.blade.php"
         ]
     },
     {
@@ -2477,6 +2820,13 @@
         ]
     },
     {
+        "key": "Siparişiniz kargoya verildi — :n",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Messaging/Notifier.php"
+        ]
+    },
+    {
         "key": "Siparişiniz oluşturuldu. Tutar: :t",
         "area": "Sistem mesajları",
         "files": [
@@ -2504,6 +2854,7 @@
             "resources/views/components/layouts/site.blade.php",
             "resources/views/panel/dashboard.blade.php",
             "resources/views/panel/orders.blade.php",
+            "app/Services/Messaging/Notifier.php",
             "app/Support/Navigation.php"
         ]
     },
@@ -2613,6 +2964,20 @@
         ]
     },
     {
+        "key": "Stokta en fazla :n adet var.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Cart/CartManager.php"
+        ]
+    },
+    {
+        "key": "Stokta son :n adet",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/shop/show.blade.php"
+        ]
+    },
+    {
         "key": "Süre dolarsa yer sıradaki kişiye geçer.",
         "area": "Sistem mesajları",
         "files": [
@@ -2676,6 +3041,13 @@
         "area": "Site sayfaları",
         "files": [
             "resources/views/site/courses/index.blade.php"
+        ]
+    },
+    {
+        "key": "Takip no",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/orders.blade.php"
         ]
     },
     {
@@ -2782,6 +3154,34 @@
         ]
     },
     {
+        "key": "Teslimat adresi",
+        "area": "Sepet ve ödeme",
+        "files": [
+            "resources/views/checkout/checkout.blade.php"
+        ]
+    },
+    {
+        "key": "Teslimat adresi: :a",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Messaging/Notifier.php"
+        ]
+    },
+    {
+        "key": "Teslimat adresini girin.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Actions/Checkout/PlaceOrder.php"
+        ]
+    },
+    {
+        "key": "Teslimat bölgesi",
+        "area": "Sepet ve ödeme",
+        "files": [
+            "resources/views/checkout/checkout.blade.php"
+        ]
+    },
+    {
         "key": "The provided password does not match your current password.",
         "area": "Sistem mesajları",
         "files": [
@@ -2825,6 +3225,13 @@
         ]
     },
     {
+        "key": "Tükendi",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Models/Product.php"
+        ]
+    },
+    {
         "key": "Tüm hakları saklıdır.",
         "area": "Üst menü ve alt bilgi",
         "files": [
@@ -2853,6 +3260,13 @@
         ]
     },
     {
+        "key": "Tümü",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/shop/index.blade.php"
+        ]
+    },
+    {
         "key": "Tümünü gör",
         "area": "Üst menü ve alt bilgi",
         "files": [
@@ -2864,6 +3278,13 @@
         "area": "Üst menü ve alt bilgi",
         "files": [
             "resources/views/components/site/consent.blade.php"
+        ]
+    },
+    {
+        "key": "Türkiye",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Shop/Shipping.php"
         ]
     },
     {
@@ -2963,6 +3384,13 @@
         "area": "Öğrenci paneli",
         "files": [
             "resources/views/panel/appointments.blade.php"
+        ]
+    },
+    {
+        "key": "Yakında",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Models/Product.php"
         ]
     },
     {
@@ -3238,6 +3666,13 @@
         ]
     },
     {
+        "key": "kargo dahil",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/orders.blade.php"
+        ]
+    },
+    {
         "key": "kart",
         "area": "Üst menü ve alt bilgi",
         "files": [
@@ -3249,6 +3684,13 @@
         "area": "Site sayfaları",
         "files": [
             "resources/views/site/instructors/show.blade.php"
+        ]
+    },
+    {
+        "key": "ve üzeri alışverişte kargo ücretsiz.",
+        "area": "Sepet ve ödeme",
+        "files": [
+            "resources/views/checkout/checkout.blade.php"
         ]
     },
     {
@@ -3351,6 +3793,13 @@
         ]
     },
     {
+        "key": "Ödeme onaylanınca Panelim › Dosyalarım'dan istediğiniz zaman indirebilirsiniz.",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/shop/show.blade.php"
+        ]
+    },
+    {
         "key": "Ödeme tamamlanamadı.",
         "area": "Sepet ve ödeme",
         "files": [
@@ -3362,6 +3811,13 @@
         "area": "Sepet ve ödeme",
         "files": [
             "resources/views/checkout/checkout.blade.php"
+        ]
+    },
+    {
+        "key": "Ödemeden sonra panelden indirilir",
+        "area": "Sepet ve ödeme",
+        "files": [
+            "resources/views/checkout/cart.blade.php"
         ]
     },
     {
@@ -3493,10 +3949,24 @@
         ]
     },
     {
+        "key": "Ücretsiz",
+        "area": "Sepet ve ödeme",
+        "files": [
+            "resources/views/checkout/checkout.blade.php"
+        ]
+    },
+    {
         "key": "Ürün bulunamadı.",
         "area": "Sistem mesajları",
         "files": [
             "app/Services/Cart/CartManager.php"
+        ]
+    },
+    {
+        "key": "Ürün hakkında",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/shop/show.blade.php"
         ]
     },
     {
@@ -3511,6 +3981,20 @@
         "area": "Sistem mesajları",
         "files": [
             "app/Http/Controllers/Checkout/CartController.php"
+        ]
+    },
+    {
+        "key": "Ürün türü",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/shop/index.blade.php"
+        ]
+    },
+    {
+        "key": "Ürünler",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Support/Navigation.php"
         ]
     },
     {
@@ -3543,11 +4027,32 @@
         ]
     },
     {
+        "key": "İl",
+        "area": "Sepet ve ödeme",
+        "files": [
+            "resources/views/checkout/checkout.blade.php"
+        ]
+    },
+    {
         "key": "İletişim",
         "area": "Site sayfaları",
         "files": [
             "resources/views/site/contact.blade.php",
             "app/Support/Navigation.php"
+        ]
+    },
+    {
+        "key": "İlçe",
+        "area": "Sepet ve ödeme",
+        "files": [
+            "resources/views/checkout/checkout.blade.php"
+        ]
+    },
+    {
+        "key": "İndir",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/downloads.blade.php"
         ]
     },
     {

@@ -3,7 +3,7 @@
 Bu dosya Claude Code'un bu repoda her oturumda okuduğu proje kurallarıdır. Ayrıntılar `docs/` altındadır; bir işe başlamadan önce ilgili dokümanı oku.
 
 ## Proje tek cümlede
-Morfik Portal, online kurs, yüz yüze etkinlik, danışmanlık ve abonelik satan; öğrenci paneli ve yönetim paneli olan Türkçe bir eğitim platformudur. Kitaplar sadece tanıtılır, satılmaz (varsayım, bkz. `docs/11`).
+Morfik Portal, online kurs, yüz yüze etkinlik, danışmanlık ve abonelik satan; öğrenci paneli ve yönetim paneli olan Türkçe bir eğitim platformudur. Mağazada dijital ürün (kitaplar yalnız e-kitap) ve kargolu fiziksel ürün de satılır (22.12.2026 kararı, kurallar `docs/ilerleme.md` › Mağaza).
 
 ## Değişmez kararlar
 - **Altyapı:** Laravel 13 (PHP 8.3) + MySQL/MariaDB. Hosting Turhost, PHP 8.3. Hosting PHP 8.2'ye düşerse Laravel 12.
