@@ -227,3 +227,28 @@ it('oturum listesi dolu/yer kalan bilgisi ve sekme görünür', function () {
     $this->actingAs($this->admin)->get("/yonetim/etkinlikler/{$this->event->id}/oturumlar")->assertOk()->assertSee('2 / 2')->assertSee('Oturumlar');
     $this->get("/yonetim/etkinlikler/{$this->event->id}")->assertOk()->assertSee('Oturumlar');
 });
+
+it('canlı online etkinlik: listede ayrı filtre, mekân yerine "Canlı online"; bağlantı yalnız bilet sahibine ve başlamadan kısa süre önce', function () {
+    $this->event->update(['title' => 'Yüz Yüze Atölye', 'status' => 'published', 'published_at' => now()]);
+    $online = Course::factory()->inPerson()->create(['title' => 'Evrensel Kuantum Yasaları', 'is_live_online' => true, 'status' => 'published', 'published_at' => now()]);
+    $start = now()->addDays(3)->setTime(19, 0);
+    $s = CourseSession::factory()->create(['course_id' => $online->id, 'starts_at' => $start, 'ends_at' => $start->copy()->addHours(3), 'venue' => null, 'meeting_url' => 'https://zoom.us/j/123']);
+
+    $this->get('/etkinlikler?bicim=online')->assertOk()->assertSee('Evrensel Kuantum Yasaları')->assertSee('Canlı online')->assertDontSee('Yüz Yüze Atölye');
+    $this->get('/etkinlikler?bicim=yuz-yuze')->assertOk()->assertDontSee('Evrensel Kuantum Yasaları');
+    $this->get('/etkinlikler/'.$online->slug)->assertOk()->assertSee('Canlı online eğitim')->assertSee('OnlineEventAttendanceMode', false)->assertDontSee('zoom.us/j/123');
+
+    $student = User::factory()->create()->assignRole('ogrenci');
+    ticketFor($s, $student);
+    $this->actingAs($student)->get('/panel/biletlerim')->assertOk()->assertSee('Katılım bağlantısı başlamadan')->assertDontSee('zoom.us/j/123')->assertDontSee('Bilet QR kodu');
+
+    $this->travelTo($start->copy()->subMinutes(10));
+    $this->get('/panel/biletlerim')->assertSee('Eğitime katıl')->assertSee('https://zoom.us/j/123');
+    expect($this->get('/panel/biletlerim/'.$student->tickets()->first()->id.'/takvim.ics')->getContent())->toContain('Canlı online');
+});
+
+it('yönetim: etkinlik canlı online işaretlenir, oturuma toplantı bağlantısı girilir', function () {
+    $this->actingAs($this->admin);
+    $this->get('/yonetim/etkinlikler/'.$this->event->id)->assertOk()->assertSee('Canlı online eğitim');
+    $this->get('/yonetim/etkinlikler/'.$this->event->id.'/oturumlar')->assertOk()->assertSee('Online toplantı bağlantısı');
+});

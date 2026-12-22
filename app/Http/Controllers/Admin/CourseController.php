@@ -106,6 +106,8 @@ class CourseController extends Controller
             'level' => $data['level'] ?? null,
             'duration_minutes' => $data['duration_minutes'] ?? null,
             'location' => $data['location'] ?? null,
+            // Yalnız etkinliklerde: canlı online (Zoom) etkinlik
+            'is_live_online' => $this->type($request) === 'in_person' && $request->boolean('is_live_online'),
             'is_featured' => $request->boolean('is_featured'),
             'certificate_enabled' => $request->boolean('certificate_enabled'),
             'in_subscription' => $request->boolean('in_subscription'),

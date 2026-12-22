@@ -61,16 +61,18 @@ class CatalogController extends Controller
     public function events(Request $request)
     {
         $past = $request->boolean('gecmis');
+        $format = in_array($request->query('bicim'), ['online', 'yuz-yuze'], true) ? $request->query('bicim') : null;
 
         $sessions = CourseSession::query()
             ->with('course')
-            ->whereHas('course', fn ($c) => $c->published()->where('type', CourseType::InPerson->value))
+            ->whereHas('course', fn ($c) => $c->published()->where('type', CourseType::InPerson->value)
+                ->when($format, fn ($q) => $q->where('is_live_online', $format === 'online')))
             ->where('status', '!=', EventSessionStatus::Cancelled->value)
             ->when($past, fn ($q) => $q->where('starts_at', '<', now())->orderByDesc('starts_at'), fn ($q) => $q->where('starts_at', '>=', now())->orderBy('starts_at'))
             ->paginate(12)
             ->withQueryString();
 
-        return view('site.events.index', ['sessions' => $sessions, 'past' => $past]);
+        return view('site.events.index', ['sessions' => $sessions, 'past' => $past, 'format' => $format]);
     }
 
     public function event(string $slug)

@@ -69,10 +69,15 @@ class Notifier
     {
         $t->loadMissing(['user', 'session.course']);
         $when = tr_date_long($t->session->starts_at).' '.$t->session->starts_at->format('H:i');
+        $online = $t->session->isOnline();
         $t->user->notify(new Transactional('event_reminder', __('Etkinlik hatırlatma: :c', ['c' => $t->session->course->title]), [
-            __(':c etkinliği :w tarihinde. Yer: :v', ['c' => $t->session->course->title, 'w' => $when, 'v' => $t->session->venue ?: $t->session->course->location]),
-            __('Girişte biletinizin QR kodunu göstermeniz yeterli.'),
-        ], [__('Biletlerim'), url('/panel/biletlerim')], [$t->user->name, $t->session->course->title, $when]));
+            $online
+                ? __(':c canlı online eğitimi :w tarihinde.', ['c' => $t->session->course->title, 'w' => $when])
+                : __(':c etkinliği :w tarihinde. Yer: :v', ['c' => $t->session->course->title, 'w' => $when, 'v' => $t->session->venue ?: $t->session->course->location]),
+            $online
+                ? __('Katılım bağlantısı başlamadan kısa süre önce Panelim › Biletlerim\'de görünür.')
+                : __('Girişte biletinizin QR kodunu göstermeniz yeterli.'),
+        ],[__('Biletlerim'), url('/panel/biletlerim')], [$t->user->name, $t->session->course->title, $when]));
     }
 
     public function waitlistOffer(Waitlist $w): void

@@ -147,3 +147,9 @@ Kullanıcı kararları (tek tek soruldu):
 - Danışmanlık paketlerine `category` alanı: `danismanlik` | `sifa`. Şifa paketleri `/sifa-ve-enerji` sayfasında, menüde "Şifa ve Enerji". Satın alma/randevu danışmanlıkla aynı (modül anahtarı `appointments`).
 - 4 paket: Mekan Temizliği (Kıbrıs, 60 dk), Prana Enerji Seansı (Kıbrıs, 60 dk), Theta Healing Seansı (İzmir, 45 dk, tek konu), Çakra Analizi (Kıbrıs/İzmir/Ankara, 60 dk). **Fiyatlar geçici demo** (₺2.000 / ₺1.750 / ₺1.500 / ₺1.750).
 - Listedeki "Tetha" yazımı "Theta Healing" olarak düzeltildi (varsayım).
+
+## Canlı online eğitimler (22.12.2026)
+- Kullanıcı kararı: "Online Eğitimler" listesindeki "tek sefer" = **canlı online, tek oturum** (Zoom vb.).
+- Etkinliklere `courses.is_live_online` bayrağı + oturuma `meeting_url`. Satış, bilet, kontenjan ve bekleme listesi yüz yüze etkinlikle aynı. Etkinlikler sayfasında "Canlı online eğitimler / Yüz yüze" filtresi.
+- Bilet sahibi bağlantıyı Panelim › Biletlerim'de başlamadan `appointments.link_visible_minutes` (15) dk önce görür; online bilette QR yok. Hatırlatma e-postası ve takvim dosyası online metinle.
+- 4 eğitim `database/seeders/data/live_trainings.json`: Evrensel Kuantum Yasaları, Duygu Düğümleri Çözme, Beden İnanç Tekniği, Bilinçaltı Sembol Dili. **Fiyatlar (₺1.500–1.750), tarihler (akşam 19:00–22:00), kontenjan (40) geçici demo**; toplantı bağlantısı oturum düzenlemeden girilir. Zoom otomatik toplantı oluşturma bu akışta yok (bağlantı elle).

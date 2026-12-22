@@ -150,13 +150,15 @@ class EventSessionController extends Controller
             'venue' => ['nullable', 'string', 'max:200'],
             'capacity' => ['nullable', 'integer', 'min:1', 'max:100000'],
             'price' => ['nullable', 'string', 'max:20'],
-        ], [], ['starts_at' => 'başlangıç', 'ends_at' => 'bitiş', 'capacity' => 'kontenjan']);
+            'meeting_url' => ['nullable', 'url:https,http', 'max:255'],
+        ], [], ['starts_at' => 'başlangıç', 'ends_at' => 'bitiş', 'capacity' => 'kontenjan', 'meeting_url' => 'toplantı bağlantısı']);
 
         return [
             'title' => $data['title'] ?? null,
             'starts_at' => $data['starts_at'],
             'ends_at' => $data['ends_at'],
             'venue' => $data['venue'] ?? null,
+            'meeting_url' => $data['meeting_url'] ?? null,
             'capacity' => $data['capacity'] ?? null,
             'price' => filled($data['price'] ?? null) ? Money::parse($data['price']) : null,
             'waitlist_enabled' => $request->boolean('waitlist_enabled'),

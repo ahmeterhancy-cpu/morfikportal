@@ -51,4 +51,23 @@ class CourseSession extends Model
     {
         return $this->price ?? (int) $this->course->price;
     }
+
+    /** Canlı online oturum (mekân yerine toplantı bağlantısı). */
+    public function isOnline(): bool
+    {
+        return (bool) $this->course->is_live_online;
+    }
+
+    /** Liste ve biletlerde gösterilen yer: "Canlı online" ya da mekân. */
+    public function placeLabel(): ?string
+    {
+        return $this->isOnline() ? __('Canlı online') : ($this->venue ?: $this->course->location);
+    }
+
+    /** Toplantı bağlantısı başlamadan `appointments.link_visible_minutes` dk önce, bitene kadar görünür. */
+    public function linkVisible(): bool
+    {
+        return $this->isOnline() && $this->meeting_url
+            && now()->between($this->starts_at->copy()->subMinutes((int) setting('appointments.link_visible_minutes', 15)), $this->ends_at);
+    }
 }

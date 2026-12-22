@@ -21,6 +21,7 @@ class Course extends Model
             'status' => CourseStatus::class,
             'published_at' => 'datetime',
             'is_featured' => 'boolean',
+            'is_live_online' => 'boolean',
             'certificate_enabled' => 'boolean',
             'in_subscription' => 'boolean',
         ];

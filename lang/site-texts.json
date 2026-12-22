@@ -7,6 +7,13 @@
         ]
     },
     {
+        "key": ":c canlı online eğitimi :w tarihinde.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Messaging/Notifier.php"
+        ]
+    },
+    {
         "key": ":c etkinliği :w tarihinde. Yer: :v",
         "area": "Sistem mesajları",
         "files": [
@@ -850,6 +857,37 @@
         ]
     },
     {
+        "key": "Canlı online",
+        "area": "Üst menü ve alt bilgi",
+        "files": [
+            "resources/views/components/site/session-card.blade.php",
+            "resources/views/panel/tickets.blade.php",
+            "resources/views/site/events/show.blade.php",
+            "app/Models/CourseSession.php"
+        ]
+    },
+    {
+        "key": "Canlı online (bağlantı Panelim › Biletlerim'de)",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Http/Controllers/Panel/TicketController.php"
+        ]
+    },
+    {
+        "key": "Canlı online eğitim",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/events/show.blade.php"
+        ]
+    },
+    {
+        "key": "Canlı online eğitimler",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/events/index.blade.php"
+        ]
+    },
+    {
         "key": "Danışmanlık",
         "area": "Site sayfaları",
         "files": [
@@ -1117,6 +1155,13 @@
         ]
     },
     {
+        "key": "Etkinlik biçimi",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/events/index.blade.php"
+        ]
+    },
+    {
         "key": "Etkinlik hatırlatma: :c",
         "area": "Sistem mesajları",
         "files": [
@@ -1151,6 +1196,20 @@
         "area": "Site sayfaları",
         "files": [
             "resources/views/site/courses/index.blade.php"
+        ]
+    },
+    {
+        "key": "Eğitim canlı olarak online yapılır. Katılım bağlantısı, başlamadan kısa süre önce Panelim › Biletlerim'de görünür.",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/events/show.blade.php"
+        ]
+    },
+    {
+        "key": "Eğitime katıl",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/tickets.blade.php"
         ]
     },
     {
@@ -1810,6 +1869,20 @@
         "area": "Sistem mesajları",
         "files": [
             "app/Support/Navigation.php"
+        ]
+    },
+    {
+        "key": "Katılım bağlantısı başlamadan :n dk önce burada görünür.",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/tickets.blade.php"
+        ]
+    },
+    {
+        "key": "Katılım bağlantısı başlamadan kısa süre önce Panelim › Biletlerim'de görünür.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Messaging/Notifier.php"
         ]
     },
     {
@@ -3290,6 +3363,7 @@
         "key": "Tümü",
         "area": "Site sayfaları",
         "files": [
+            "resources/views/site/events/index.blade.php",
             "resources/views/site/shop/index.blade.php"
         ]
     },
@@ -3611,8 +3685,16 @@
         "area": "Öğrenci paneli",
         "files": [
             "resources/views/panel/appointments.blade.php",
+            "resources/views/site/events/index.blade.php",
             "app/Enums/ConsultingDelivery.php",
             "app/Enums/CourseType.php"
+        ]
+    },
+    {
+        "key": "Yüz yüze atölyeler ve canlı online eğitimler.",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/events/index.blade.php"
         ]
     },
     {
@@ -3627,13 +3709,6 @@
         "area": "Site sayfaları",
         "files": [
             "resources/views/site/instructors/show.blade.php"
-        ]
-    },
-    {
-        "key": "Yüz yüze eğitim ve atölyeler.",
-        "area": "Site sayfaları",
-        "files": [
-            "resources/views/site/events/index.blade.php"
         ]
     },
     {

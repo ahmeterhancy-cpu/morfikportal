@@ -36,6 +36,7 @@ class DemoCatalogSeeder extends Seeder
         $courses = $this->onlineCourses($cats, $teacher);
         $events = $this->events($cats, $teacher);
         $this->events_tickets($events, $students);
+        $this->liveTrainings($cats, $teacher);
         $this->reviews($courses, $students);
         $this->consulting();
         $this->books();
@@ -130,6 +131,24 @@ class DemoCatalogSeeder extends Seeder
         }
 
         return $out;
+    }
+
+    /** Canlı online eğitimler (tek oturum, akşam 19:00–22:00). Fiyatlar geçici demo; toplantı bağlantısı panelden girilir. */
+    private function liveTrainings(array $cats, User $teacher): void
+    {
+        $rows = json_decode((string) file_get_contents(database_path('seeders/data/live_trainings.json')), true);
+        foreach ($rows as $i => $r) {
+            $course = Course::firstOrCreate(['slug' => $r['slug']], [
+                'type' => CourseType::InPerson, 'is_live_online' => true, 'title' => $r['title'], 'summary' => $r['summary'],
+                'description' => '<p>'.e($r['summary']).'</p><p>Eğitim tek oturumda, canlı ve online yapılır. Katılım bağlantısı başlamadan kısa süre önce Panelim › Biletlerim\'de görünür.</p>',
+                'category_id' => $cats['kisisel-gelisim']->id, 'instructor_id' => $teacher->id, 'price' => $r['price'] * 100,
+                'cover_path' => $r['image'], 'status' => CourseStatus::Published, 'is_featured' => true, 'published_at' => now()->subDays(5), 'sort_order' => 20 + $i,
+            ]);
+            if ($course->sessions()->count() === 0) {
+                $start = now()->addDays($r['days'])->setTime(19, 0);
+                CourseSession::create(['course_id' => $course->id, 'starts_at' => $start, 'ends_at' => $start->copy()->addHours(3), 'capacity' => 40]);
+            }
+        }
     }
 
     /** Doluluk görünümü: bir oturum dolu (bekleme listesi), biri "az yer kaldı". */

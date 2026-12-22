@@ -1,13 +1,14 @@
 <x-layouts.site :title="$course->seo_title ?: $course->title" :description="$course->seo_description ?: $course->summary" :image="upload_url($course->cover_path)">
     <x-slot:head>
         @foreach ($sessions->take(3) as $s)
-            <script type="application/ld+json">{!! json_encode(['@context' => 'https://schema.org', '@type' => 'Event', 'name' => $course->title, 'startDate' => $s->starts_at->toIso8601String(), 'endDate' => $s->ends_at->toIso8601String(), 'eventAttendanceMode' => 'https://schema.org/OfflineEventAttendanceMode', 'location' => ['@type' => 'Place', 'name' => $s->venue ?: ($course->location ?: 'KKTC'), 'address' => $s->venue ?: ($course->location ?: 'KKTC')], 'offers' => ['@type' => 'Offer', 'price' => number_format($s->effectivePrice() / 100, 2, '.', ''), 'priceCurrency' => 'TRY']], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) !!}</script>
+            <script type="application/ld+json">{!! json_encode(['@context' => 'https://schema.org', '@type' => 'Event', 'name' => $course->title, 'startDate' => $s->starts_at->toIso8601String(), 'endDate' => $s->ends_at->toIso8601String(), 'eventAttendanceMode' => $course->is_live_online ? 'https://schema.org/OnlineEventAttendanceMode' : 'https://schema.org/OfflineEventAttendanceMode', 'location' => $course->is_live_online ? ['@type' => 'VirtualLocation', 'url' => url('/etkinlikler/'.$course->slug)] : ['@type' => 'Place', 'name' => $s->venue ?: ($course->location ?: 'KKTC'), 'address' => $s->venue ?: ($course->location ?: 'KKTC')], 'offers' => ['@type' => 'Offer', 'price' => number_format($s->effectivePrice() / 100, 2, '.', ''), 'priceCurrency' => 'TRY']], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) !!}</script>
         @endforeach
     </x-slot:head>
     <div class="container-page py-10">
         <x-ui.breadcrumb :items="[__('Etkinlikler') => url('/etkinlikler'), $course->title => null]" />
         <div class="mt-6 grid gap-10 lg:grid-cols-3">
             <div class="lg:col-span-2">
+                @if ($course->is_live_online)<p class="mb-2 text-sm font-semibold uppercase tracking-wide text-brand">{{ __('Canlı online eğitim') }}</p>@endif
                 <h1 class="text-3xl md:text-4xl">{{ $course->title }}</h1>
                 <p class="mt-3 text-lg text-muted">{{ $course->summary }}</p>
                 <x-site.cover :course="$course" class="mt-6 rounded-lg" />
@@ -15,10 +16,11 @@
             </div>
             <aside class="lg:sticky lg:top-24 lg:self-start space-y-4">
                 <h2 class="text-xl">{{ __('Tarih seçin') }}</h2>
+                @if ($course->is_live_online)<p class="text-sm text-muted">{{ __('Eğitim canlı olarak online yapılır. Katılım bağlantısı, başlamadan kısa süre önce Panelim › Biletlerim\'de görünür.') }}</p>@endif
                 @forelse ($sessions as $s)
                     @php($left = feature('event_capacity') ? $s->remainingCapacity() : null)
                     <x-ui.card class="space-y-3">
-                        <div><p class="font-medium">{{ tr_date_long($s->starts_at, $s->ends_at) }}</p><p class="text-sm text-muted">{{ $s->starts_at->format('H:i') }}–{{ $s->ends_at->format('H:i') }}@if ($s->venue) · {{ $s->venue }}@endif</p></div>
+                        <div><p class="font-medium">{{ tr_date_long($s->starts_at, $s->ends_at) }}</p><p class="text-sm text-muted">{{ $s->starts_at->format('H:i') }}–{{ $s->ends_at->format('H:i') }}@if ($course->is_live_online) · {{ __('Canlı online') }}@elseif ($s->venue) · {{ $s->venue }}@endif</p></div>
                         <x-ui.price :amount="$s->effectivePrice()" />
                         @if ($left === 0)
                             <x-ui.badge tone="warning">{{ __('Kontenjan doldu') }}</x-ui.badge>

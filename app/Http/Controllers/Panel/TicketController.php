@@ -36,7 +36,7 @@ class TicketController extends Controller
             'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Morfik Portal//TR', 'BEGIN:VEVENT',
             'UID:ticket-'.$ticket->code.'@'.parse_url(config('app.url'), PHP_URL_HOST),
             'DTSTAMP:'.$fmt(now()), 'DTSTART:'.$fmt($s->starts_at), 'DTEND:'.$fmt($s->ends_at),
-            'SUMMARY:'.$esc($s->course->title), 'LOCATION:'.$esc($s->venue ?: $s->course->location), 'END:VEVENT', 'END:VCALENDAR',
+            'SUMMARY:'.$esc($s->course->title), 'LOCATION:'.$esc($s->isOnline() ? __('Canlı online (bağlantı Panelim › Biletlerim\'de)') : ($s->venue ?: $s->course->location)), 'END:VEVENT', 'END:VCALENDAR',
         ])."\r\n";
 
         return response($ics, 200, ['Content-Type' => 'text/calendar; charset=UTF-8', 'Content-Disposition' => 'attachment; filename="etkinlik.ics"']);

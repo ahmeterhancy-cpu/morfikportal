@@ -40,6 +40,7 @@ class CourseRequest extends FormRequest
             'duration_minutes' => ['nullable', 'integer', 'min:0', 'max:100000'],
             'location' => ['nullable', 'string', 'max:200'],
             'is_featured' => ['boolean'],
+            'is_live_online' => ['nullable', 'boolean'],
             'certificate_enabled' => ['boolean'],
             'in_subscription' => ['boolean'],
         ] + \App\Support\Shares::RULES + [

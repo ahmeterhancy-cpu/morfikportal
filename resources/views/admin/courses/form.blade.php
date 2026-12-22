@@ -34,7 +34,8 @@
                     <x-ui.select name="level" :label="__('Seviye')" :value="$course->level" :options="['baslangic' => __('Başlangıç'), 'orta' => __('Orta'), 'ileri' => __('İleri')]" :placeholder="__('Belirtilmemiş')" />
                     <x-ui.input name="duration_minutes" type="number" :label="__('Toplam süre (dk)')" :value="$course->duration_minutes" />
                 @else
-                    <x-ui.input name="location" :label="__('Genel mekân')" :value="$course->location" />
+                    <input type="hidden" name="is_live_online" value="0"><x-ui.checkbox name="is_live_online" :checked="old('is_live_online', $course->is_live_online)">{{ __('Canlı online eğitim (mekân yerine Zoom vb. bağlantı)') }}</x-ui.checkbox>
+                    <x-ui.input name="location" :label="__('Genel mekân (yüz yüze etkinlikte)')" :value="$course->location" />
                 @endif
             </x-ui.card>
             <x-ui.card class="space-y-3">

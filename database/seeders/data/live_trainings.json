@@ -1,0 +1,34 @@
+[
+  {
+    "slug": "evrensel-kuantum-yasalari",
+    "title": "Evrensel Kuantum Yasaları",
+    "summary": "Evrensel yasaları ve kuantum bakış açısını günlük yaşama uyarlamayı anlatan canlı online eğitim.",
+    "price": 1500,
+    "image": "seed/egitim-kuantum.jpg",
+    "days": 10
+  },
+  {
+    "slug": "duygu-dugumleri-cozme-egitimi",
+    "title": "Duygu Düğümleri Çözme Eğitimi",
+    "summary": "Takılı kalmış duyguları fark etme ve çözme üzerine uygulamalı, canlı online eğitim.",
+    "price": 1750,
+    "image": "seed/egitim-duygu.jpg",
+    "days": 17
+  },
+  {
+    "slug": "beden-inanc-teknigi-egitimi",
+    "title": "Beden İnanç Tekniği Eğitimi",
+    "summary": "Bedendeki inanç kalıplarını tanıma ve dönüştürme tekniğini öğreten canlı online eğitim.",
+    "price": 1750,
+    "image": "seed/egitim-beden.jpg",
+    "days": 24
+  },
+  {
+    "slug": "bilincalti-sembol-dili-egitimi",
+    "title": "Bilinçaltı Sembol Dili Eğitimi",
+    "summary": "Rüya ve sembollerin dilini okumayı öğreten, tek oturumluk canlı online eğitim.",
+    "price": 1500,
+    "image": "seed/egitim-sembol.jpg",
+    "days": 31
+  }
+]

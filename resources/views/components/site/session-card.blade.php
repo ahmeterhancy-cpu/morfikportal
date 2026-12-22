@@ -7,8 +7,9 @@
         <p class="mt-1 text-xs uppercase">{{ $session->starts_at->translatedFormat('M') }}</p>
     </div>
     <div class="min-w-0 flex-1">
+        @if ($course->is_live_online)<p class="text-xs font-semibold uppercase tracking-wide text-brand">{{ __('Canlı online') }}</p>@endif
         <h3 class="text-lg leading-snug">{{ $course->title }}</h3>
-        <p class="mt-1 text-sm text-muted">{{ tr_date_long($session->starts_at) }} · {{ $session->starts_at->format('H:i') }}@if ($session->venue) · {{ $session->venue }}@endif</p>
+        <p class="mt-1 text-sm text-muted">{{ tr_date_long($session->starts_at) }} · {{ $session->starts_at->format('H:i') }}@if (! $course->is_live_online && $session->venue) · {{ $session->venue }}@endif</p>
         <div class="mt-3 flex flex-wrap items-center gap-2">
             <x-ui.price :amount="$session->effectivePrice()" />
             @if ($left === 0)<x-ui.badge tone="warning">{{ __('Dolu') }}</x-ui.badge>
