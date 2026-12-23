@@ -39,6 +39,53 @@ class UserController extends Controller
         ]);
     }
 
+    public function create(Request $request)
+    {
+        $this->adminOnly($request);
+
+        return view('admin.users.create', ['roles' => collect(Role::cases())->mapWithKeys(fn (Role $r) => [$r->value => $r->label()])->all()]);
+    }
+
+    /** Yönetici hesap açar: parola girilmezse kullanıcıya parola belirleme bağlantısı gider. */
+    public function store(Request $request)
+    {
+        $this->adminOnly($request);
+        $v = $request->validate([
+            'name' => ['required', 'string', 'max:120'],
+            'email' => ['required', 'email', 'max:190', 'unique:users,email'],
+            'phone' => ['nullable', 'string', 'max:30'],
+            'role' => ['required', Rule::enum(Role::class)],
+            'password' => ['nullable', 'confirmed', PasswordRule::min(8)],
+        ], [], ['name' => 'ad soyad', 'email' => 'e-posta', 'phone' => 'telefon', 'password' => 'parola']);
+
+        $user = DB::transaction(function () use ($v) {
+            $user = User::create([
+                'name' => $v['name'], 'email' => $v['email'], 'phone' => $v['phone'] ?? null,
+                'password' => $v['password'] ?? Str::random(40),
+            ]);
+            $user->forceFill(['email_verified_at' => now()])->save();
+            $user->syncRoles([$v['role']]);
+            if ($v['role'] === Role::Instructor->value) {
+                InstructorProfile::create(['user_id' => $user->id, 'slug' => $this->slug($user->name), 'is_public' => false]);
+            }
+
+            return $user;
+        });
+
+        $note = __('Kullanıcı eklendi.');
+        if (empty($v['password'])) {
+            try {
+                Password::sendResetLink(['email' => $user->email]);
+                $note = __('Kullanıcı eklendi; parola belirleme bağlantısı e-postayla gönderilecek.');
+            } catch (\Throwable $e) {
+                report($e);
+                $note = __('Kullanıcı eklendi; e-posta kuyruğa alınamadı, bağlantıyı bu sayfadan yeniden gönderin.');
+            }
+        }
+
+        return redirect()->route('admin.users.edit', $user)->with('status', $note);
+    }
+
     public function edit(Request $request, User $user)
     {
         $this->adminOnly($request);

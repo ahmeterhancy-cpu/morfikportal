@@ -172,6 +172,8 @@ Route::middleware(['web', 'auth', 'verified', 'role:yonetici|egitmen|asistan'])-
     });
     Route::prefix('kullanicilar')->name('users.')->controller(\App\Http\Controllers\Admin\UserController::class)->group(function () {
         Route::get('/', 'index')->name('index');
+        Route::get('/yeni', 'create')->name('create');
+        Route::post('/', 'store')->name('store');
         Route::get('/{user}', 'edit')->name('edit');
         Route::put('/{user}', 'update')->name('update');
         Route::put('/{user}/rol', 'updateRole')->name('role');

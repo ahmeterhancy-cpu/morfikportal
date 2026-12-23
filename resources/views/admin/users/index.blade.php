@@ -1,5 +1,6 @@
 @php($tones = ['yonetici' => 'accent', 'asistan' => 'warning', 'egitmen' => 'success', 'ogrenci' => 'neutral'])
-<x-layouts.admin :title="__('Kullanıcılar')" :subtitle="__('Tüm hesaplar: bilgiler, rol, parola ve doğrulama')">
+<x-layouts.admin :title="__('Kullanıcılar')" >
+    <x-slot:actions><x-ui.button :href="route('admin.users.create')" size="sm">+ {{ __('Yeni kullanıcı') }}</x-ui.button></x-slot:actions>
     @if (session('status'))<x-ui.alert tone="success" class="mb-6">{{ session('status') }}</x-ui.alert>@endif
 
     <nav aria-label="{{ __('Rol filtresi') }}" class="mb-4 flex gap-1 overflow-x-auto [scrollbar-width:none]">

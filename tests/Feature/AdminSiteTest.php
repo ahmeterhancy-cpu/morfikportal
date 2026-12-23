@@ -320,3 +320,21 @@ it('kullanıcılar: parola bağlantısı kuyruğa alınır, yönetici parola bel
     $this->delete($url)->assertRedirect('/yonetim/kullanicilar');
     expect(User::find($this->student->id))->toBeNull()->and(User::withTrashed()->find($this->student->id))->not->toBeNull();
 });
+it('kullanıcılar: yönetici yeni hesap açar; parola boşsa bağlantı gider, eğitmene profil açılır', function () {
+    Illuminate\Support\Facades\Notification::fake();
+    $this->actingAs($this->admin)->get('/yonetim/kullanicilar/yeni')->assertOk()->assertSee('Kullanıcıyı ekle');
+
+    $this->post('/yonetim/kullanicilar', ['name' => 'Yeni Asistan', 'email' => 'yeni@example.com', 'role' => 'asistan'])->assertRedirect();
+    $u = User::where('email', 'yeni@example.com')->first();
+    expect($u->hasRole('asistan'))->toBeTrue()->and($u->email_verified_at)->not->toBeNull();
+    Illuminate\Support\Facades\Notification::assertSentTo($u, App\Notifications\QueuedResetPassword::class);
+
+    $this->post('/yonetim/kullanicilar', ['name' => 'Yeni Eğitmen', 'email' => 'hoca@example.com', 'role' => 'egitmen', 'password' => 'GucluParola1', 'password_confirmation' => 'GucluParola1']);
+    $t = User::where('email', 'hoca@example.com')->first();
+    expect($t->hasRole('egitmen'))->toBeTrue()->and($t->instructorProfile)->not->toBeNull()
+        ->and(Illuminate\Support\Facades\Hash::check('GucluParola1', $t->password))->toBeTrue();
+    Illuminate\Support\Facades\Notification::assertNotSentTo($t, App\Notifications\QueuedResetPassword::class);
+
+    $this->post('/yonetim/kullanicilar', ['name' => 'Kopya', 'email' => 'yeni@example.com', 'role' => 'ogrenci'])->assertSessionHasErrors('email');
+    $this->actingAs($this->assistant)->post('/yonetim/kullanicilar', ['name' => 'X', 'email' => 'x@example.com', 'role' => 'yonetici'])->assertForbidden();
+});

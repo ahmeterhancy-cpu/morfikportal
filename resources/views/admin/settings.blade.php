@@ -27,7 +27,7 @@
 
     <form id="ayarlar-form" method="POST" action="{{ route('admin.settings.update') }}">@csrf @method('PUT')
 
-        <x-admin.section id="site" icon="building" :title="__('Site ve şirket')" :description="__('Yasal unvan ve vergi bilgileri fatura, sözleşme ve yasal metinlerde kullanılır.')">
+        <x-admin.section id="site" icon="building" :title="__('Site ve şirket')">
             <div class="grid gap-4 sm:grid-cols-2">
                 <x-ui.input name="site[name]" :label="__('Site adı')" :value="$s('site.name')" required />
                 <x-ui.input name="site[tagline]" :label="__('Slogan')" :value="$s('site.tagline')" />
@@ -37,11 +37,11 @@
             </div>
         </x-admin.section>
 
-        <x-admin.section id="iletisim" icon="phone" :title="__('İletişim ve sosyal medya')" :description="__('Site altbilgisinde, iletişim sayfasında ve bildirimlerde görünür. Boş bırakılan sosyal hesap gösterilmez.')">
+        <x-admin.section id="iletisim" icon="phone" :title="__('İletişim ve sosyal medya')">
             <div class="grid gap-4 sm:grid-cols-2">
                 <x-ui.input name="contact[phone]" type="tel" :label="__('Telefon')" :value="$s('contact.phone')" />
                 <x-ui.input name="contact[email]" type="email" :label="__('E-posta')" :value="$s('contact.email')" />
-                <x-ui.input name="contact[whatsapp]" type="tel" :label="__('WhatsApp numarası')" :hint="__('Ülke koduyla, boşluksuz: 905xx…')" :value="$s('contact.whatsapp')" />
+                <x-ui.input name="contact[whatsapp]" type="tel" :label="__('WhatsApp numarası')" :value="$s('contact.whatsapp')" />
                 <div class="sm:col-span-2"><x-ui.textarea name="contact[address]" :label="__('Adres')" rows="2">{{ $s('contact.address') }}</x-ui.textarea></div>
             </div>
             <div class="mt-6 border-t border-line pt-5">
@@ -54,16 +54,15 @@
             </div>
         </x-admin.section>
 
-        <x-admin.section id="odeme" icon="card" :title="__('Ödeme')" :description="__('Tiko, Zoom, WhatsApp ve video anahtarları güvenlik için buraya değil, sunucudaki .env dosyasına yazılır.')">
+        <x-admin.section id="odeme" icon="card" :title="__('Ödeme')">
             <div class="divide-y divide-line">
-                <x-ui.switch name="payment_card_enabled" :checked="$s('payment.card_enabled', true)" :description="__('Tiko ile kredi/banka kartı ödemesi.')">{{ __('Kart ile ödeme') }}</x-ui.switch>
-                <x-ui.switch name="payment_bank_transfer_enabled" :checked="$s('payment.bank_transfer_enabled', true)" :description="__('Sipariş, havale yönetimden onaylanınca tamamlanır.')">{{ __('Havale / EFT') }}</x-ui.switch>
+                <x-ui.switch name="payment_card_enabled" :checked="$s('payment.card_enabled', true)">{{ __('Kart ile ödeme') }}</x-ui.switch>
+                <x-ui.switch name="payment_bank_transfer_enabled" :checked="$s('payment.bank_transfer_enabled', true)">{{ __('Havale / EFT') }}</x-ui.switch>
             </div>
             <div class="mt-4 max-w-56"><x-ui.input name="payment[bank_transfer_expiry_days]" type="number" min="1" :label="__('Havale bekleme süresi (gün)')" :value="$s('payment.bank_transfer_expiry_days', 3)" /></div>
 
             <div class="mt-6 border-t border-line pt-5">
                 <p class="text-sm font-medium">{{ __('Banka hesapları') }}</p>
-                <p class="mt-0.5 text-sm text-muted">{{ __('Havale seçen müşteriye gösterilir. Boş satırlar gizlenir.') }}</p>
                 <div class="mt-4 space-y-3">
                     @foreach ($accounts as $i => $a)
                         <div class="rounded-md border border-line bg-paper/60 p-4">
@@ -79,7 +78,7 @@
             </div>
         </x-admin.section>
 
-        <x-admin.section id="kargo" icon="truck" :title="__('Kargo')" :description="__('Fiziksel ürünlerde her siparişe bölgeye göre sabit ücret eklenir. Kupon sonrası ürün tutarı eşiği geçerse kargo ücretsizdir; eşik boşsa ücretsiz kargo olmaz.')">
+        <x-admin.section id="kargo" icon="truck" :title="__('Kargo')">
             <div class="space-y-4">
                 @foreach (\App\Services\Shop\Shipping::regions() as $r => $label)
                     <div @class(['grid gap-3 sm:grid-cols-[8rem_1fr_1fr] sm:items-end', 'border-t border-line pt-4' => ! $loop->first])>
@@ -91,7 +90,7 @@
             </div>
         </x-admin.section>
 
-        <x-admin.section id="paylar" icon="wallet" :title="__('Satış payları')" :description="__('Ödenen tutar (kupon düşülmüş) bu oranlarla bölünür; toplam 100 olmalı. Kurs, etkinlik ve paketlerde ayrı oran verilebilir. Abonelikte eğitmen payı havuza girer, tamamlanan derse göre dağıtılır.')">
+        <x-admin.section id="paylar" icon="wallet" :title="__('Satış payları')">
             <div class="grid gap-4 sm:grid-cols-3">
                 <x-ui.input name="commission[system_pct]" type="number" min="0" max="100" :label="__('Sistem payı (%)')" :value="$s('commission.system_pct', 15)" required />
                 <x-ui.input name="commission[manager_pct]" type="number" min="0" max="100" :label="__('Yönetici payı (%)')" :value="$s('commission.manager_pct', 15)" required />
@@ -99,21 +98,21 @@
             </div>
             <div class="mt-4 grid gap-4 sm:grid-cols-2">
                 <x-ui.select name="commission[manager_user_id]" :label="__('Yönetici payı hangi hesaba gider?')" :value="$s('commission.manager_user_id')" :options="$managers" :placeholder="__('Seçin')" />
-                <x-ui.input name="commission[hold_days]" type="number" min="0" max="90" :label="__('İade süresi (gün)')" :hint="__('Bu süre dolunca pay ödenebilir olur.')" :value="$s('commission.hold_days', 14)" required />
+                <x-ui.input name="commission[hold_days]" type="number" min="0" max="90" :label="__('İade süresi (gün)')" :value="$s('commission.hold_days', 14)" required />
             </div>
         </x-admin.section>
 
-        <x-admin.section id="randevu" icon="clock" :title="__('Randevu kuralları')" :description="__('Danışmanlık randevularında iptal, hatırlatma ve görüşme bağlantısı zamanlamaları.')">
+        <x-admin.section id="randevu" icon="clock" :title="__('Randevu kuralları')">
             <div class="grid gap-4 sm:grid-cols-2">
                 <x-ui.input name="appointments[cancel_hours]" type="number" min="0" :label="__('İptal süresi (saat)')" :value="$s('appointments.cancel_hours', 24)" />
                 <x-ui.input name="appointments[reminder_hours]" type="number" min="0" :label="__('Hatırlatma (saat önce)')" :value="$s('appointments.reminder_hours', 24)" />
                 <x-ui.input name="appointments[link_visible_minutes]" type="number" min="0" :label="__('Bağlantı görünme (dk önce)')" :value="$s('appointments.link_visible_minutes', 15)" />
                 <x-ui.input name="appointments[min_lead_hours]" type="number" min="0" :label="__('En geç randevu (saat önce)')" :value="$s('appointments.min_lead_hours', 12)" />
-                <div class="sm:col-span-2"><x-ui.input name="appointments[default_meeting_url]" type="url" :label="__('Varsayılan görüşme bağlantısı')" :hint="__('Zoom bağlı değilse randevularda bu bağlantı verilir.')" :value="$s('appointments.default_meeting_url')" placeholder="https://" /></div>
+                <div class="sm:col-span-2"><x-ui.input name="appointments[default_meeting_url]" type="url" :label="__('Varsayılan görüşme bağlantısı')" :value="$s('appointments.default_meeting_url')" placeholder="https://" /></div>
             </div>
         </x-admin.section>
 
-        <x-admin.section id="whatsapp" icon="whatsapp" :title="__('WhatsApp şablonları')" :description="__('Meta Business\'ta onaylanan şablon adları (küçük harf, rakam, alt çizgi). Boş bırakılan bildirim WhatsApp ile gönderilmez. Gönderim için .env\'de WHATSAPP_DRIVER=cloud ve anahtarlar gerekir.')">
+        <x-admin.section id="whatsapp" icon="whatsapp" :title="__('WhatsApp şablonları')">
             <div class="grid gap-4 sm:grid-cols-2">
                 @foreach (['appointment_booked' => __('Randevu alındı'), 'appointment_reminder' => __('Randevu hatırlatma'), 'event_reminder' => __('Etkinlik hatırlatma'), 'waitlist_offer' => __('Bekleme listesi teklifi'), 'order_shipped' => __('Sipariş kargoya verildi')] as $k => $label)
                     <x-ui.input :name="'whatsapp[templates]['.$k.']'" :label="$label" :value="data_get(setting('whatsapp.templates', []), $k)" class="font-mono" />
@@ -121,29 +120,28 @@
             </div>
         </x-admin.section>
 
-        <x-admin.section id="analitik" icon="chart" :title="__('Analitik')" :description="__('Yalnız çerez onayı veren ziyaretçilerde yüklenir.')">
+        <x-admin.section id="analitik" icon="chart" :title="__('Analitik')">
             <div class="grid gap-4 sm:grid-cols-2">
                 <x-ui.input name="analytics[ga4_id]" :label="__('GA4 ölçüm kimliği')" :value="$s('analytics.ga4_id')" placeholder="G-XXXXXXX" class="font-mono" />
                 <x-ui.input name="analytics[meta_pixel_id]" :label="__('Meta Pixel kimliği')" :value="$s('analytics.meta_pixel_id')" class="font-mono" />
             </div>
         </x-admin.section>
 
-        <x-admin.section id="moduller" icon="toggle" :title="__('Modüller')" :description="__('Kapatılan modülün sayfaları 404 verir, menü ve bağlantıları kalkar; veri silinmez.')">
+        <x-admin.section id="moduller" icon="toggle" :title="__('Modüller')">
             <div class="-my-3 divide-y divide-line">
                 @foreach ([
-                    'certificates' => [__('Sertifika'), __('Kurs tamamlayana doğrulanabilir sertifika.')],
-                    'appointments' => [__('Danışmanlık randevuları'), __('Paket satışı ve takvimden randevu.')],
-                    'event_capacity' => [__('Etkinlik kontenjanı ve bekleme listesi'), __('Dolan oturumda bekleme listesi açılır.')],
-                    'membership_page' => [__('Üyelik (abonelik)'), __('Abonelik planları sayfası ve satışı.')],
-                    'shop' => [__('Mağaza'), __('E-kitap ve kargolu ürün satışı.')],
+                    'certificates' => [__('Sertifika'), null],
+                    'appointments' => [__('Danışmanlık randevuları'), null],
+                    'event_capacity' => [__('Etkinlik kontenjanı ve bekleme listesi'), null],
+                    'membership_page' => [__('Üyelik (abonelik)'), null],
+                    'shop' => [__('Mağaza'), null],
                 ] as $k => [$label, $desc])
-                    <x-ui.switch :name="'features_'.$k" :checked="feature($k)" :description="$desc">{{ $label }}</x-ui.switch>
+                    <x-ui.switch :name="'features_'.$k" :checked="feature($k)">{{ $label }}</x-ui.switch>
                 @endforeach
             </div>
         </x-admin.section>
 
         <div class="sticky bottom-0 z-20 -mx-4 mt-2 flex items-center justify-end gap-3 border-t border-line bg-surface/95 px-4 py-3 backdrop-blur lg:-mx-8 lg:px-8">
-            <p class="mr-auto hidden text-sm text-muted sm:block">{{ __('Değişiklikler kaydedilene kadar uygulanmaz.') }}</p>
             <x-ui.button type="submit">{{ __('Ayarları kaydet') }}</x-ui.button>
         </div>
     </form>
