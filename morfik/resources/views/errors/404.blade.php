@@ -1,0 +1,5 @@
+@extends('errors.layout')
+@section('title', __('Sayfa bulunamadı'))
+@section('code', '404')
+@section('heading', __('Sayfa bulunamadı'))
+@section('message', __('Aradığınız sayfa taşınmış ya da hiç var olmamış olabilir.'))

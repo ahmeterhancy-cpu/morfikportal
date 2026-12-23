@@ -1,0 +1,42 @@
+# Bağımlılıklar ve derleme çıktıları (vendor yayın paketine girer, git'e girmez)
+/vendor
+/node_modules
+/public/build
+/public/hot
+/public/storage
+
+# Yüklemeler (yalnızca koruma dosyası izlenir)
+/public/uploads/*
+!/public/uploads/.htaccess
+
+# Ortam ve gizli bilgiler
+.env
+.env.*
+!.env.example
+!.env.production.example
+/auth.json
+/storage/*.key
+/storage/pail
+/storage/app/qa
+
+# Yayın paketleri
+/deploy
+
+# Araç / IDE / sistem
+*.log
+.DS_Store
+Thumbs.db
+.phpunit.result.cache
+/.phpunit.cache
+/.idea
+/.vscode
+/.cursor/
+/.claude/settings.local.json
+
+# dompdf font önbelleği
+/storage/fonts/*
+!/storage/fonts/.gitignore
+
+# Veritabanı dökümleri (kişisel veri)
+*.sql
+*.sql.gz

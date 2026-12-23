@@ -1,0 +1,11 @@
+---
+# cPanel Git Version Control: "Deploy HEAD Commit" bu görevleri çalıştırır.
+# morfik/ -> ~/morfik (uygulama), public_html/ -> ~/public_html (dışarıya açık kısım).
+# .env ve public_html/uploads bu dalda yoktur; sunucudakiler korunur.
+deployment:
+  tasks:
+    - export DEPLOYPATH=/home2/morf6075
+    - /bin/mkdir -p $DEPLOYPATH/morfik $DEPLOYPATH/public_html
+    - /bin/cp -R morfik/. $DEPLOYPATH/morfik/
+    - /bin/cp -R public_html/. $DEPLOYPATH/public_html/
+    - /bin/rm -f $DEPLOYPATH/morfik/bootstrap/cache/config.php $DEPLOYPATH/morfik/bootstrap/cache/routes-v7.php

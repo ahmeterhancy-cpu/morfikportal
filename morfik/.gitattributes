@@ -1,0 +1,22 @@
+* text=auto eol=lf
+
+*.blade.php diff=html
+*.css diff=css
+*.html diff=html
+*.md diff=markdown
+*.php diff=php
+
+/.github export-ignore
+CHANGELOG.md export-ignore
+.styleci.yml export-ignore
+
+# Yayın paketine (git archive) girmeyenler
+/docs export-ignore
+/design export-ignore
+/data export-ignore
+/tests export-ignore
+/.claude export-ignore
+/CLAUDE.md export-ignore
+/README.md export-ignore
+/phpunit.xml export-ignore
+/AGENTS.md export-ignore

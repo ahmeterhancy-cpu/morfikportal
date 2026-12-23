@@ -1,0 +1,5 @@
+@extends('errors.layout')
+@section('title', __('Bir şeyler ters gitti'))
+@section('code', '500')
+@section('heading', __('Bir şeyler ters gitti'))
+@section('message', __('Sorunu kaydettik. Lütfen biraz sonra tekrar deneyin.'))

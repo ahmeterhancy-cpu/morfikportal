@@ -1,0 +1,5 @@
+@extends('errors.layout')
+@section('title', __('Oturum süresi doldu'))
+@section('code', '419')
+@section('heading', __('Oturum süresi doldu'))
+@section('message', __('Sayfayı yenileyip işlemi tekrar deneyin.'))

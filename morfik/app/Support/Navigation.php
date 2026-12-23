@@ -1,0 +1,135 @@
+<?php
+
+namespace App\Support;
+
+use App\Enums\Role;
+use Illuminate\Support\Facades\Auth;
+
+/**
+ * Site, mobil alt sekme, panel ve yönetim menüleri tek yerde.
+ * Kapalı modüller (feature) menüden kalkar; yönetim menüsü role göre süzülür.
+ */
+final class Navigation
+{
+    /** @return list<array{label: string, url: string, match: string}> */
+    public static function site(): array
+    {
+        return self::filter([
+            ['label' => __('Eğitimler'), 'url' => '/egitimler', 'match' => 'egitimler*'],
+            ['label' => __('Etkinlikler'), 'url' => '/etkinlikler', 'match' => 'etkinlikler*'],
+            ['label' => __('Eğitmenler'), 'url' => '/egitmenler', 'match' => 'egitmenler*'],
+            ['label' => __('Danışmanlık'), 'url' => '/danismanlik', 'match' => 'danismanlik*', 'feature' => 'appointments'],
+            ['label' => __('Şifa ve Enerji'), 'url' => '/sifa-ve-enerji', 'match' => 'sifa-ve-enerji*', 'feature' => 'appointments'],
+            ['label' => __('Üyelik'), 'url' => '/uyelik', 'match' => 'uyelik*', 'feature' => 'membership_page'],
+            ['label' => __('Mağaza'), 'url' => '/magaza', 'match' => 'magaza*', 'feature' => 'shop'],
+            ['label' => __('Hakkımızda'), 'url' => '/hakkimizda', 'match' => 'hakkimizda'],
+            ['label' => __('İletişim'), 'url' => '/iletisim', 'match' => 'iletisim'],
+        ]);
+    }
+
+    /** @return list<array{label: string, url: string, match: string}> */
+    public static function footerLegal(): array
+    {
+        return self::filter([
+            ['label' => __('KVKK Aydınlatma Metni'), 'url' => '/yasal/kvkk', 'match' => 'yasal/kvkk'],
+            ['label' => __('Gizlilik Politikası'), 'url' => '/yasal/gizlilik', 'match' => 'yasal/gizlilik'],
+            ['label' => __('Çerez Politikası'), 'url' => '/yasal/cerez', 'match' => 'yasal/cerez'],
+            ['label' => __('Mesafeli Satış Sözleşmesi'), 'url' => '/yasal/mesafeli-satis', 'match' => 'yasal/mesafeli-satis'],
+            ['label' => __('İade ve İptal Koşulları'), 'url' => '/yasal/iade', 'match' => 'yasal/iade'],
+        ]);
+    }
+
+    /** Mobil alt sekme çubuğu (site). */
+    public static function mobileTabs(): array
+    {
+        return [
+            ['label' => __('Ana sayfa'), 'url' => '/', 'match' => '/', 'icon' => 'home'],
+            ['label' => __('Eğitimler'), 'url' => '/egitimler', 'match' => 'egitimler*', 'icon' => 'book'],
+            ['label' => __('Sepet'), 'url' => '/sepet', 'match' => 'sepet*', 'icon' => 'cart'],
+            ['label' => Auth::check() ? __('Panelim') : __('Giriş'), 'url' => Auth::check() ? '/panel' : '/giris', 'match' => Auth::check() ? 'panel*' : 'giris', 'icon' => 'user'],
+        ];
+    }
+
+    /** Öğrenci paneli. */
+    public static function panel(): array
+    {
+        return self::filter([
+            ['label' => __('Özet'), 'url' => '/panel', 'match' => 'panel', 'icon' => 'home'],
+            ['label' => __('Eğitimlerim'), 'url' => '/panel/egitimlerim', 'match' => 'panel/egitimlerim*', 'icon' => 'book'],
+            ['label' => __('Biletlerim'), 'url' => '/panel/biletlerim', 'match' => 'panel/biletlerim*', 'icon' => 'ticket', 'feature' => 'event_capacity'],
+            ['label' => __('Randevularım'), 'url' => '/panel/randevularim', 'match' => 'panel/randevularim*', 'icon' => 'calendar', 'feature' => 'appointments'],
+            ['label' => __('Sertifikalarım'), 'url' => '/panel/sertifikalarim', 'match' => 'panel/sertifikalarim*', 'icon' => 'award', 'feature' => 'certificates'],
+            ['label' => __('Siparişlerim'), 'url' => '/panel/siparislerim', 'match' => 'panel/siparislerim*', 'icon' => 'receipt'],
+            ['label' => __('Dosyalarım'), 'url' => '/panel/dosyalarim', 'match' => 'panel/dosyalarim*', 'icon' => 'download', 'feature' => 'shop'],
+            ['label' => __('Aboneliğim'), 'url' => '/panel/abonelik', 'match' => 'panel/abonelik*', 'icon' => 'repeat', 'feature' => 'membership_page'],
+            ['label' => __('Hesabım'), 'url' => '/panel/hesabim', 'match' => 'panel/hesabim*', 'icon' => 'user'],
+        ]);
+    }
+
+    /**
+     * Yönetim menüsü, kullanıcının rolüne göre. `roles` yoksa yetkili tüm roller görür.
+     *
+     * @return list<array{label: string, url: string, match: string, group: string}>
+     */
+    public static function admin(?Role $role = null): array
+    {
+        $role ??= self::currentRole();
+        $all = [Role::Admin, Role::Instructor, Role::Assistant];
+        $manage = [Role::Admin, Role::Instructor];
+        $admin = [Role::Admin];
+
+        $items = [
+            ['label' => __('Gösterge Paneli'), 'url' => '/yonetim', 'match' => 'yonetim', 'group' => __('Genel'), 'roles' => $all],
+            ['label' => __('Profilim'), 'url' => '/yonetim/profilim', 'match' => 'yonetim/profilim', 'group' => __('Genel'), 'roles' => [Role::Instructor]],
+            ['label' => __('Kurslar'), 'url' => '/yonetim/kurslar', 'match' => 'yonetim/kurslar*', 'group' => __('İçerik'), 'roles' => $manage],
+            ['label' => __('Eğitmenler'), 'url' => '/yonetim/egitmenler', 'match' => 'yonetim/egitmenler*', 'group' => __('İçerik'), 'roles' => $admin],
+            ['label' => __('Kategoriler'), 'url' => '/yonetim/kategoriler', 'match' => 'yonetim/kategoriler*', 'group' => __('İçerik'), 'roles' => $admin],
+            ['label' => __('Etkinlikler'), 'url' => '/yonetim/etkinlikler', 'match' => 'yonetim/etkinlikler*', 'group' => __('İçerik'), 'roles' => $all],
+            ['label' => __('Danışmanlık'), 'url' => '/yonetim/danismanlik', 'match' => 'yonetim/danismanlik*', 'group' => __('İçerik'), 'roles' => $manage, 'feature' => 'appointments'],
+            ['label' => __('Abonelik Planları'), 'url' => '/yonetim/abonelikler', 'match' => 'yonetim/abonelikler*', 'group' => __('İçerik'), 'roles' => $admin, 'feature' => 'membership_page'],
+            ['label' => __('Siparişler'), 'url' => '/yonetim/siparisler', 'match' => 'yonetim/siparisler*', 'group' => __('Satış'), 'roles' => $admin],
+            ['label' => __('Ürünler'), 'url' => '/yonetim/urunler', 'match' => 'yonetim/urunler*', 'group' => __('Satış'), 'roles' => $admin, 'feature' => 'shop'],
+            ['label' => __('Hakedişler'), 'url' => '/yonetim/hakedisler', 'match' => 'yonetim/hakedisler*', 'group' => __('Satış'), 'roles' => $admin],
+            ['label' => __('Kazançlarım'), 'url' => '/yonetim/kazanclarim', 'match' => 'yonetim/kazanclarim*', 'group' => __('Genel'), 'roles' => [Role::Instructor]],
+            ['label' => __('Kuponlar'), 'url' => '/yonetim/kuponlar', 'match' => 'yonetim/kuponlar*', 'group' => __('Satış'), 'roles' => $admin],
+            ['label' => __('Öğrenciler'), 'url' => '/yonetim/ogrenciler', 'match' => 'yonetim/ogrenciler*', 'group' => __('Satış'), 'roles' => $admin],
+            ['label' => __('Sertifikalar'), 'url' => '/yonetim/sertifikalar', 'match' => 'yonetim/sertifikalar*', 'group' => __('Topluluk'), 'roles' => $manage, 'feature' => 'certificates'],
+            ['label' => __('Yorumlar'), 'url' => '/yonetim/yorumlar', 'match' => 'yonetim/yorumlar*', 'group' => __('Topluluk'), 'roles' => $all],
+            ['label' => __('Sorular'), 'url' => '/yonetim/sorular', 'match' => 'yonetim/sorular*', 'group' => __('Topluluk'), 'roles' => $all],
+            ['label' => __('Ana Sayfa Blokları'), 'url' => '/yonetim/ana-sayfa', 'match' => 'yonetim/ana-sayfa*', 'group' => __('Site'), 'roles' => $admin],
+            ['label' => __('Sayfalar'), 'url' => '/yonetim/sayfalar', 'match' => 'yonetim/sayfalar*', 'group' => __('Site'), 'roles' => $admin],
+            ['label' => __('Site Metinleri'), 'url' => '/yonetim/site-metinleri', 'match' => 'yonetim/site-metinleri*', 'group' => __('Site'), 'roles' => $admin],
+            ['label' => __('Mesajlar'), 'url' => '/yonetim/mesajlar', 'match' => 'yonetim/mesajlar*', 'group' => __('Site'), 'roles' => [Role::Admin, Role::Assistant]],
+            ['label' => __('Raporlar'), 'url' => '/yonetim/raporlar', 'match' => 'yonetim/raporlar*', 'group' => __('Site'), 'roles' => $admin],
+            ['label' => __('Ayarlar'), 'url' => '/yonetim/ayarlar', 'match' => 'yonetim/ayarlar*', 'group' => __('Site'), 'roles' => $admin],
+        ];
+
+        return array_values(array_filter(self::filter($items), fn ($i) => $role && in_array($role, $i['roles'], true)));
+    }
+
+    public static function currentRole(): ?Role
+    {
+        $user = Auth::user();
+        if (! $user) {
+            return null;
+        }
+        foreach ([Role::Admin, Role::Instructor, Role::Assistant] as $role) {
+            if ($user->hasRole($role->value)) {
+                return $role;
+            }
+        }
+
+        return null;
+    }
+
+    public static function isActive(string $match): bool
+    {
+        return $match === '/' ? request()->path() === '/' : request()->is($match);
+    }
+
+    /** `feature` anahtarı kapalı olan öğeleri kaldırır. */
+    private static function filter(array $items): array
+    {
+        return array_values(array_filter($items, fn ($i) => empty($i['feature']) || feature($i['feature'])));
+    }
+}

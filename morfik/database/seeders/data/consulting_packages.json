@@ -1,0 +1,224 @@
+[
+  {
+    "slug": "kuantum-alan-calismasi",
+    "title": "Kuantum Alan Çalışması",
+    "description": "Tek konuya odaklanan, tek seanslık bir çalışma. Seans öncesinde çalışmak istediğiniz konuyu birlikte netleştiririz.",
+    "sessions_count": 1,
+    "duration_minutes": 60,
+    "price": 2500,
+    "validity_days": 90,
+    "delivery": "both",
+    "locations": [
+      "Kıbrıs",
+      "Aydın",
+      "Ankara"
+    ],
+    "image_path": "seed/danismanlik-kuantum.jpg",
+    "category": "danismanlik"
+  },
+  {
+    "slug": "bireysel-danismanlik-4-gorusme",
+    "title": "Bireysel Danışmanlık · 4 Görüşme",
+    "description": "Dört görüşmelik birebir süreç. Hedefinizi belirler, her görüşmede bir sonraki adımı birlikte planlarız.",
+    "sessions_count": 4,
+    "duration_minutes": 60,
+    "price": 8000,
+    "validity_days": 120,
+    "delivery": "both",
+    "locations": [
+      "Kıbrıs",
+      "Aydın",
+      "Ankara"
+    ],
+    "image_path": "seed/danismanlik-bireysel-4.jpg",
+    "category": "danismanlik"
+  },
+  {
+    "slug": "bireysel-danismanlik-6-gorusme",
+    "title": "Bireysel Danışmanlık · 6 Görüşme",
+    "description": "Altı görüşmelik, daha derin ve sürekliliği olan birebir süreç. Görüşmeler arasında küçük uygulamalarla ilerleriz.",
+    "sessions_count": 6,
+    "duration_minutes": 60,
+    "price": 11500,
+    "validity_days": 180,
+    "delivery": "both",
+    "locations": [
+      "Kıbrıs",
+      "Aydın",
+      "Ankara"
+    ],
+    "image_path": "seed/danismanlik-bireysel-6.jpg",
+    "category": "danismanlik"
+  },
+  {
+    "slug": "sistem-calismasi",
+    "title": "Sistem Çalışması",
+    "description": "Beş görüşmede farklı yöntemleri bir araya getiren online program. Her görüşmenin konusu aşağıdaki plandadır.",
+    "sessions_count": 5,
+    "duration_minutes": 60,
+    "price": 12500,
+    "validity_days": 150,
+    "delivery": "online",
+    "locations": [],
+    "session_plan": [
+      "Çakra analizi, pandül çalışması",
+      "Kuantum alan çalışması",
+      "Theta Healing",
+      "Hipnoz",
+      "Pandül çalışması"
+    ],
+    "image_path": "seed/danismanlik-sistem.jpg",
+    "category": "danismanlik"
+  },
+  {
+    "slug": "yasam-koclugu-danismanlik",
+    "title": "Yaşam Koçluğu Danışmanlık",
+    "description": "Bir saatlik koçluk görüşmesi. Önceliklerinizi netleştirir, uygulanabilir bir eylem planıyla ayrılırsınız.",
+    "sessions_count": 1,
+    "duration_minutes": 60,
+    "price": 2000,
+    "validity_days": 90,
+    "delivery": "both",
+    "locations": [
+      "Kıbrıs"
+    ],
+    "image_path": "seed/danismanlik-kocluk.jpg",
+    "category": "danismanlik"
+  },
+  {
+    "slug": "bilincalti-sembol-dili",
+    "title": "Bilinçaltı Sembol Dili",
+    "description": "Tek konuya odaklanan, tek seanslık çalışma. Rüya ve sembollerin size ne anlattığını birlikte okuruz.",
+    "sessions_count": 1,
+    "duration_minutes": 60,
+    "price": 2250,
+    "validity_days": 90,
+    "delivery": "both",
+    "locations": [
+      "Ankara"
+    ],
+    "image_path": "seed/danismanlik-sembol.jpg",
+    "category": "danismanlik"
+  },
+  {
+    "slug": "hipnoz-calismasi",
+    "title": "Hipnoz Çalışması",
+    "description": "Tek konuya odaklanan, tek seanslık hipnoz çalışması. Seans öncesinde kısa bir ön görüşme yapılır.",
+    "sessions_count": 1,
+    "duration_minutes": 60,
+    "price": 3000,
+    "validity_days": 90,
+    "delivery": "both",
+    "locations": [
+      "Ankara"
+    ],
+    "image_path": "seed/danismanlik-hipnoz.jpg",
+    "category": "danismanlik"
+  },
+  {
+    "slug": "fitness-seans",
+    "category": "danismanlik",
+    "subgroup": "Fitness Danışmanlık",
+    "title": "Fitness Seans",
+    "description": "Birebir, bir saatlik antrenman seansı. Hedefinize ve seviyenize göre online ya da yüz yüze çalışırız.",
+    "sessions_count": 1,
+    "duration_minutes": 60,
+    "price": 1000,
+    "validity_days": 90,
+    "delivery": "both",
+    "locations": [
+      "Kıbrıs"
+    ],
+    "image_path": "seed/fitness-seans.jpg"
+  },
+  {
+    "slug": "holistik-egzersiz-programi",
+    "category": "danismanlik",
+    "subgroup": "Fitness Danışmanlık",
+    "title": "Holistik Egzersiz Programı",
+    "description": "Ön görüşmede hedefinizi, düzeninizi ve beden durumunuzu konuşur; size özel fitness programını hazırlarız.",
+    "sessions_count": 1,
+    "duration_minutes": 60,
+    "price": 2500,
+    "validity_days": 90,
+    "delivery": "online",
+    "locations": [],
+    "image_path": "seed/fitness-program.jpg"
+  },
+  {
+    "slug": "yoga-seansi",
+    "category": "danismanlik",
+    "subgroup": "Fitness Danışmanlık",
+    "title": "Yoga Seansı",
+    "description": "Birebir, bir saatlik online yoga seansı. Nefes, duruş ve esneklik çalışmalarını seviyenize göre ayarlarız.",
+    "sessions_count": 1,
+    "duration_minutes": 60,
+    "price": 900,
+    "validity_days": 90,
+    "delivery": "online",
+    "locations": [],
+    "image_path": "seed/fitness-yoga.jpg"
+  },
+  {
+    "slug": "mekan-temizligi",
+    "category": "sifa",
+    "title": "Mekan Temizliği",
+    "description": "Ev veya iş yerinizin enerjisini dengelemeye yönelik bir saatlik çalışma. Online ya da Kıbrıs'ta yerinde yapılır.",
+    "sessions_count": 1,
+    "duration_minutes": 60,
+    "price": 2000,
+    "validity_days": 90,
+    "delivery": "both",
+    "locations": [
+      "Kıbrıs"
+    ],
+    "image_path": "seed/sifa-mekan.jpg"
+  },
+  {
+    "slug": "prana-enerji-seansi",
+    "category": "sifa",
+    "title": "Prana Enerji Seansı",
+    "description": "Bir saatlik prana enerji seansı. Seans öncesinde kısa bir ön görüşme yapılır.",
+    "sessions_count": 1,
+    "duration_minutes": 60,
+    "price": 1750,
+    "validity_days": 90,
+    "delivery": "both",
+    "locations": [
+      "Kıbrıs"
+    ],
+    "image_path": "seed/sifa-prana.jpg"
+  },
+  {
+    "slug": "theta-healing-seansi",
+    "category": "sifa",
+    "title": "Theta Healing Seansı",
+    "description": "Tek konuya odaklanan 45 dakikalık Theta Healing seansı.",
+    "sessions_count": 1,
+    "duration_minutes": 45,
+    "price": 1500,
+    "validity_days": 90,
+    "delivery": "both",
+    "locations": [
+      "Aydın"
+    ],
+    "image_path": "seed/sifa-theta.jpg"
+  },
+  {
+    "slug": "cakra-analizi",
+    "category": "sifa",
+    "title": "Çakra Analizi",
+    "description": "Bir saatlik çakra analizi; sonuçlar ve öneriler seans sonunda birlikte değerlendirilir.",
+    "sessions_count": 1,
+    "duration_minutes": 60,
+    "price": 1750,
+    "validity_days": 90,
+    "delivery": "both",
+    "locations": [
+      "Kıbrıs",
+      "Aydın",
+      "Ankara"
+    ],
+    "image_path": "seed/sifa-cakra.jpg"
+  }
+]
