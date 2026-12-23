@@ -14,6 +14,8 @@ class LessonProgress extends Model
     {
         return [
             'completed_at' => 'datetime',
+            'last_viewed_at' => 'datetime',
+            'position_seconds' => 'integer',
         ];
     }
 

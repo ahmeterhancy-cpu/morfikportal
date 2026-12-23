@@ -11,8 +11,13 @@
                 @if ($course->is_live_online)<p class="mb-2 text-sm font-semibold uppercase tracking-wide text-brand">{{ __('Canlı online eğitim') }}</p>@endif
                 <h1 class="text-3xl md:text-4xl">{{ $course->title }}</h1>
                 <p class="mt-3 text-lg text-muted">{{ $course->summary }}</p>
-                <x-site.cover :course="$course" class="mt-6 rounded-lg" />
+                @include('site.courses._intro')
                 @if ($course->description)<div class="prose-morfik mt-8">{!! $course->description !!}</div>@endif
+                @if ($course->requirements)
+                    <h2 class="mt-12 text-2xl">{{ __('Gereksinimler') }}</h2>
+                    <ul class="mt-3 list-disc space-y-1.5 pl-4 text-[0.95rem]">@foreach ($course->requirements as $item)<li class="break-words">{{ $item }}</li>@endforeach</ul>
+                @endif
+                @include('site.courses._faq')
             </div>
             <aside class="lg:sticky lg:top-24 lg:self-start space-y-4">
                 <h2 class="text-xl">{{ __('Tarih seçin') }}</h2>

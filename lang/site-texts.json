@@ -7,6 +7,20 @@
         ]
     },
     {
+        "key": "(Boş)",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/quizzes/result.blade.php"
+        ]
+    },
+    {
+        "key": "(kopya)",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Actions/Courses/DuplicateCourse.php"
+        ]
+    },
+    {
         "key": ":c canlı online eğitimi :w tarihinde.",
         "area": "Sistem mesajları",
         "files": [
@@ -43,6 +57,13 @@
         ]
     },
     {
+        "key": ":d tarihinde açılır",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/watch.blade.php"
+        ]
+    },
+    {
         "key": ":d tarihine kadar",
         "area": "Öğrenci paneli",
         "files": [
@@ -57,6 +78,13 @@
         ]
     },
     {
+        "key": ":e / :t puan · geçme notu %:p",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/quizzes/result.blade.php"
+        ]
+    },
+    {
         "key": ":email adresine 6 haneli bir kod gönderdik.",
         "area": "Giriş ve kayıt",
         "files": [
@@ -64,10 +92,34 @@
         ]
     },
     {
-        "key": ":m dk",
-        "area": "Site sayfaları",
+        "key": ":h sa :m dk",
+        "area": "Öğrenci paneli",
         "files": [
+            "resources/views/panel/watch.blade.php"
+        ]
+    },
+    {
+        "key": ":m dk",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/quizzes/show.blade.php",
+            "resources/views/panel/quizzes/_course-quizzes.blade.php",
+            "resources/views/panel/watch.blade.php",
             "resources/views/site/consulting.blade.php"
+        ]
+    },
+    {
+        "key": ":m dk kaldı",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/courses.blade.php"
+        ]
+    },
+    {
+        "key": ":n ay erişim",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Models/Course.php"
         ]
     },
     {
@@ -107,6 +159,13 @@
         ]
     },
     {
+        "key": ":n puan",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/quizzes/take.blade.php"
+        ]
+    },
+    {
         "key": ":n yer kaldı",
         "area": "Üst menü ve alt bilgi",
         "files": [
@@ -119,6 +178,13 @@
         "area": "Sistem mesajları",
         "files": [
             "app/Http/Controllers/Panel/DownloadController.php"
+        ]
+    },
+    {
+        "key": ":n. deneme",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/quizzes/take.blade.php"
         ]
     },
     {
@@ -154,6 +220,27 @@
         "area": "Öğrenci paneli",
         "files": [
             "resources/views/panel/appointments.blade.php"
+        ]
+    },
+    {
+        "key": ":s kaldı",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/watch.blade.php"
+        ]
+    },
+    {
+        "key": ":t ders",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/watch.blade.php"
+        ]
+    },
+    {
+        "key": ":t dersi :d tarihinde açılacak.",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/lesson-locked.blade.php"
         ]
     },
     {
@@ -410,6 +497,13 @@
         ]
     },
     {
+        "key": "Arşivle",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Enums/CourseBulkAction.php"
+        ]
+    },
+    {
         "key": "Asistan",
         "area": "Sistem mesajları",
         "files": [
@@ -442,6 +536,20 @@
         "area": "Sistem mesajları",
         "files": [
             "app/Enums/ConsentType.php"
+        ]
+    },
+    {
+        "key": "Açık uçlu",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Enums/QuestionType.php"
+        ]
+    },
+    {
+        "key": "Açık uçlu cevaplarınız eğitmen tarafından puanlanınca sonuç burada görünür.",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/quizzes/result.blade.php"
         ]
     },
     {
@@ -502,6 +610,14 @@
         ]
     },
     {
+        "key": "Başla",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/courses.blade.php",
+            "resources/views/panel/quizzes/_course-quizzes.blade.php"
+        ]
+    },
+    {
         "key": "Beklediğiniz oturumda yer açıldı. Yeriniz :u tarihine kadar sizin için ayrıldı.",
         "area": "Sistem mesajları",
         "files": [
@@ -538,8 +654,9 @@
     },
     {
         "key": "Bekliyor",
-        "area": "Sistem mesajları",
+        "area": "Öğrenci paneli",
         "files": [
+            "resources/views/panel/quizzes/result.blade.php",
             "app/Enums/OrderStatus.php",
             "app/Enums/PaymentStatus.php",
             "app/Enums/WaitlistStatus.php"
@@ -590,6 +707,13 @@
         ]
     },
     {
+        "key": "Birden çok doğru olabilir.",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/quizzes/take.blade.php"
+        ]
+    },
+    {
         "key": "Bireysel danışmanlık paketleri.",
         "area": "Site sayfaları",
         "files": [
@@ -632,10 +756,24 @@
         ]
     },
     {
-        "key": "Bu ders metin/PDF içeriklidir.",
+        "key": "Bu denemede geçme notuna ulaşılamadı.",
         "area": "Öğrenci paneli",
         "files": [
-            "resources/views/panel/watch.blade.php"
+            "resources/views/panel/quizzes/result.blade.php"
+        ]
+    },
+    {
+        "key": "Bu ders henüz açılmadı",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/lesson-locked.blade.php"
+        ]
+    },
+    {
+        "key": "Bu ders henüz açılmadı.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Http/Controllers/Panel/LearningController.php"
         ]
     },
     {
@@ -660,7 +798,7 @@
         ]
     },
     {
-        "key": "Bu eğitimde henüz ders yok",
+        "key": "Bu eğitimde henüz açık ders yok",
         "area": "Öğrenci paneli",
         "files": [
             "resources/views/panel/watch.blade.php"
@@ -801,6 +939,14 @@
         ]
     },
     {
+        "key": "Bu sınavda henüz soru yok.",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/quizzes/show.blade.php",
+            "app/Services/Learning/QuizGrader.php"
+        ]
+    },
+    {
         "key": "Bu ödeme yöntemi şu an kapalı.",
         "area": "Sistem mesajları",
         "files": [
@@ -857,6 +1003,27 @@
         ]
     },
     {
+        "key": "Canlı ders",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Enums/LessonType.php"
+        ]
+    },
+    {
+        "key": "Canlı ders zamanı duyurulacak.",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/watch.blade.php"
+        ]
+    },
+    {
+        "key": "Canlı ders: :d",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/watch.blade.php"
+        ]
+    },
+    {
         "key": "Canlı online",
         "area": "Üst menü ve alt bilgi",
         "files": [
@@ -892,6 +1059,20 @@
         "area": "Site sayfaları",
         "files": [
             "resources/views/site/instructors/show.blade.php"
+        ]
+    },
+    {
+        "key": "Cevabınız",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/quizzes/take.blade.php"
+        ]
+    },
+    {
+        "key": "Cevapsız sorular yanlış sayılır.",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/quizzes/take.blade.php"
         ]
     },
     {
@@ -938,6 +1119,21 @@
         ]
     },
     {
+        "key": "Deneme hakkınız kalmadı.",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/quizzes/show.blade.php",
+            "app/Services/Learning/QuizGrader.php"
+        ]
+    },
+    {
+        "key": "Ders listesi",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/watch.blade.php"
+        ]
+    },
+    {
         "key": "Ders tamamlandı olarak işaretlendi.",
         "area": "Sistem mesajları",
         "files": [
@@ -945,10 +1141,67 @@
         ]
     },
     {
+        "key": "Ders tamamlandı.",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/watch.blade.php"
+        ]
+    },
+    {
+        "key": "Ders tamamlanmadı olarak işaretlendi.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Http/Controllers/Panel/LearningController.php"
+        ]
+    },
+    {
+        "key": "Derse katıl",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/watch.blade.php"
+        ]
+    },
+    {
         "key": "Dersi tamamla",
         "area": "Öğrenci paneli",
         "files": [
             "resources/views/panel/watch.blade.php"
+        ]
+    },
+    {
+        "key": "Derslere dön",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/lesson-locked.blade.php"
+        ]
+    },
+    {
+        "key": "Devam ediyor",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Enums/QuizAttemptStatus.php"
+        ]
+    },
+    {
+        "key": "Değerlendiriliyor",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/quizzes/show.blade.php",
+            "resources/views/panel/quizzes/_course-quizzes.blade.php"
+        ]
+    },
+    {
+        "key": "Değerlendirme bekleniyor",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/quizzes/result.blade.php"
+        ]
+    },
+    {
+        "key": "Değerlendirme bekliyor",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Enums/QuizAttemptStatus.php"
         ]
     },
     {
@@ -1025,6 +1278,20 @@
         ]
     },
     {
+        "key": "Doğru",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/quizzes/result.blade.php"
+        ]
+    },
+    {
+        "key": "Doğru / Yanlış",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Enums/QuestionType.php"
+        ]
+    },
+    {
         "key": "Doğrula",
         "area": "Giriş ve kayıt",
         "files": [
@@ -1060,6 +1327,13 @@
         "area": "Sertifika ve bilet",
         "files": [
             "resources/views/certificates/pdf.blade.php"
+        ]
+    },
+    {
+        "key": "Düzenle",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/watch.blade.php"
         ]
     },
     {
@@ -1133,6 +1407,13 @@
         ]
     },
     {
+        "key": "Ek dosyalar",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/watch.blade.php"
+        ]
+    },
+    {
         "key": "Elle",
         "area": "Sistem mesajları",
         "files": [
@@ -1145,6 +1426,14 @@
         "files": [
             "resources/views/auth/register.blade.php",
             "resources/views/auth/reset-password.blade.php"
+        ]
+    },
+    {
+        "key": "En iyi: %:s",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/quizzes/show.blade.php",
+            "resources/views/panel/quizzes/_course-quizzes.blade.php"
         ]
     },
     {
@@ -1292,6 +1581,13 @@
         ]
     },
     {
+        "key": "Eğitmen notu",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/quizzes/result.blade.php"
+        ]
+    },
+    {
         "key": "Eğitmene soru sorun",
         "area": "Öğrenci paneli",
         "files": [
@@ -1386,6 +1682,35 @@
         ]
     },
     {
+        "key": "Gereksinimler",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/courses/show.blade.php",
+            "resources/views/site/events/show.blade.php"
+        ]
+    },
+    {
+        "key": "Geri al",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/watch.blade.php"
+        ]
+    },
+    {
+        "key": "Geri bildirim",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/quizzes/result.blade.php"
+        ]
+    },
+    {
+        "key": "Geri yükle",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Enums/CourseBulkAction.php"
+        ]
+    },
+    {
         "key": "Geçerli",
         "area": "Sistem mesajları",
         "files": [
@@ -1417,7 +1742,23 @@
         "key": "Geçildi",
         "area": "Öğrenci paneli",
         "files": [
+            "resources/views/panel/quizzes/show.blade.php",
+            "resources/views/panel/quizzes/_course-quizzes.blade.php",
             "resources/views/panel/watch.blade.php"
+        ]
+    },
+    {
+        "key": "Geçme %:n",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/quizzes/_course-quizzes.blade.php"
+        ]
+    },
+    {
+        "key": "Geçme notu",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/quizzes/show.blade.php"
         ]
     },
     {
@@ -1447,6 +1788,13 @@
         "area": "Site sayfaları",
         "files": [
             "resources/views/site/events/index.blade.php"
+        ]
+    },
+    {
+        "key": "Geçti",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/quizzes/show.blade.php"
         ]
     },
     {
@@ -1520,6 +1868,13 @@
         "area": "Sistem mesajları",
         "files": [
             "app/Services/Messaging/Notifier.php"
+        ]
+    },
+    {
+        "key": "Gönderimden sonra göster",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Enums/QuizShowAnswers.php"
         ]
     },
     {
@@ -1597,6 +1952,13 @@
         "area": "Sistem mesajları",
         "files": [
             "app/Support/Navigation.php"
+        ]
+    },
+    {
+        "key": "Gösterme",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Enums/QuizShowAnswers.php"
         ]
     },
     {
@@ -1696,6 +2058,13 @@
         "area": "Öğrenci paneli",
         "files": [
             "resources/views/panel/tickets.blade.php"
+        ]
+    },
+    {
+        "key": "Henüz deneme yok.",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/quizzes/show.blade.php"
         ]
     },
     {
@@ -1801,6 +2170,48 @@
         ]
     },
     {
+        "key": "Kalan deneme hakkı: :n",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/quizzes/result.blade.php"
+        ]
+    },
+    {
+        "key": "Kalan hak",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/quizzes/show.blade.php"
+        ]
+    },
+    {
+        "key": "Kalan hak: :n",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/quizzes/_course-quizzes.blade.php"
+        ]
+    },
+    {
+        "key": "Kalan süre",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/quizzes/take.blade.php"
+        ]
+    },
+    {
+        "key": "Kaldı",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/quizzes/show.blade.php"
+        ]
+    },
+    {
+        "key": "Kaldığın yerden devam",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/courses.blade.php"
+        ]
+    },
+    {
         "key": "Kampanya ve duyurulardan e-posta/WhatsApp ile haberdar olmak istiyorum.",
         "area": "Öğrenci paneli",
         "files": [
@@ -1897,7 +2308,8 @@
         "area": "Üst menü ve alt bilgi",
         "files": [
             "resources/views/components/site/consent.blade.php",
-            "resources/views/panel/account.blade.php"
+            "resources/views/panel/account.blade.php",
+            "resources/views/panel/watch.blade.php"
         ]
     },
     {
@@ -2131,6 +2543,13 @@
         ]
     },
     {
+        "key": "Kursa dön",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/quizzes/result.blade.php"
+        ]
+    },
+    {
         "key": "Kurslar",
         "area": "Sistem mesajları",
         "files": [
@@ -2149,6 +2568,20 @@
         "area": "Hata sayfaları",
         "files": [
             "resources/views/errors/503.blade.php"
+        ]
+    },
+    {
+        "key": "Kısayollar:",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/watch.blade.php"
+        ]
+    },
+    {
+        "key": "Kısmen",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/quizzes/result.blade.php"
         ]
     },
     {
@@ -2276,6 +2709,13 @@
         ]
     },
     {
+        "key": "Neler öğreneceksiniz",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/courses/_intro.blade.php"
+        ]
+    },
+    {
         "key": "No: :n · Tarih: :d",
         "area": "Site sayfaları",
         "files": [
@@ -2283,10 +2723,59 @@
         ]
     },
     {
+        "key": "Not",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/watch.blade.php"
+        ]
+    },
+    {
         "key": "Not (isteğe bağlı)",
         "area": "Sepet ve ödeme",
         "files": [
             "resources/views/checkout/bank.blade.php"
+        ]
+    },
+    {
+        "key": "Not ekle",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/watch.blade.php"
+        ]
+    },
+    {
+        "key": "Not güncellendi.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Http/Controllers/Panel/LessonNoteController.php"
+        ]
+    },
+    {
+        "key": "Not kaydedildi.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Http/Controllers/Panel/LessonNoteController.php"
+        ]
+    },
+    {
+        "key": "Not silindi.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Http/Controllers/Panel/LessonNoteController.php"
+        ]
+    },
+    {
+        "key": "Not silinsin mi?",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/watch.blade.php"
+        ]
+    },
+    {
+        "key": "Notlarım",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/watch.blade.php"
         ]
     },
     {
@@ -2555,6 +3044,13 @@
         "area": "Öğrenci paneli",
         "files": [
             "resources/views/panel/watch.blade.php"
+        ]
+    },
+    {
+        "key": "Puanlandı",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Enums/QuizAttemptStatus.php"
         ]
     },
     {
@@ -2898,6 +3394,13 @@
         ]
     },
     {
+        "key": "Sil",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/watch.blade.php"
+        ]
+    },
+    {
         "key": "Sipariş",
         "area": "Sepet ve ödeme",
         "files": [
@@ -3036,6 +3539,27 @@
         ]
     },
     {
+        "key": "Sonuçlarım",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/quizzes/show.blade.php"
+        ]
+    },
+    {
+        "key": "Soru",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/quizzes/show.blade.php"
+        ]
+    },
+    {
+        "key": "Soru & cevap",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/watch.blade.php"
+        ]
+    },
+    {
         "key": "Soru-Cevap",
         "area": "Site sayfaları",
         "files": [
@@ -3054,13 +3578,6 @@
         "area": "Hata sayfaları",
         "files": [
             "resources/views/errors/500.blade.php"
-        ]
-    },
-    {
-        "key": "Sorunuz",
-        "area": "Öğrenci paneli",
-        "files": [
-            "resources/views/panel/watch.blade.php"
         ]
     },
     {
@@ -3092,6 +3609,20 @@
         ]
     },
     {
+        "key": "Süre",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/quizzes/show.blade.php"
+        ]
+    },
+    {
+        "key": "Süre başlatınca işlemeye başlar.",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/quizzes/show.blade.php"
+        ]
+    },
+    {
         "key": "Süre dolarsa yer sıradaki kişiye geçer.",
         "area": "Sistem mesajları",
         "files": [
@@ -3109,6 +3640,13 @@
         ]
     },
     {
+        "key": "Süresiz",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/quizzes/show.blade.php"
+        ]
+    },
+    {
         "key": "Sürüm :v · Yayın: :d",
         "area": "Site sayfaları",
         "files": [
@@ -3119,7 +3657,22 @@
         "key": "Sık sorulan sorular",
         "area": "Site sayfaları",
         "files": [
+            "resources/views/site/courses/_faq.blade.php",
             "resources/views/site/faq.blade.php"
+        ]
+    },
+    {
+        "key": "Sınava başla",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/quizzes/show.blade.php"
+        ]
+    },
+    {
+        "key": "Sınava devam et",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/quizzes/show.blade.php"
         ]
     },
     {
@@ -3127,6 +3680,14 @@
         "area": "Sistem mesajları",
         "files": [
             "app/Http/Controllers/Panel/LearningController.php"
+        ]
+    },
+    {
+        "key": "Sınavlar",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/quizzes/_course-quizzes.blade.php",
+            "app/Support/Navigation.php"
         ]
     },
     {
@@ -3140,7 +3701,15 @@
         "key": "Sınavı gönder",
         "area": "Öğrenci paneli",
         "files": [
+            "resources/views/panel/quizzes/take.blade.php",
             "resources/views/panel/watch.blade.php"
+        ]
+    },
+    {
+        "key": "Sınırsız",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/quizzes/show.blade.php"
         ]
     },
     {
@@ -3180,8 +3749,9 @@
     },
     {
         "key": "Tamamlandı",
-        "area": "Sistem mesajları",
+        "area": "Öğrenci paneli",
         "files": [
+            "resources/views/panel/watch.blade.php",
             "app/Enums/AppointmentStatus.php",
             "app/Enums/EventSessionStatus.php"
         ]
@@ -3191,6 +3761,13 @@
         "area": "Öğrenci paneli",
         "files": [
             "resources/views/panel/watch.blade.php"
+        ]
+    },
+    {
+        "key": "Tanıtım videosu: :t",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/courses/_intro.blade.php"
         ]
     },
     {
@@ -3217,6 +3794,13 @@
         ]
     },
     {
+        "key": "Taslağa al",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Enums/CourseBulkAction.php"
+        ]
+    },
+    {
         "key": "Tebrikler! :c eğitimini tamamladınız ve sertifikanız hazır.",
         "area": "Sistem mesajları",
         "files": [
@@ -3224,10 +3808,38 @@
         ]
     },
     {
+        "key": "Tebrikler, sınavı geçtiniz.",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/quizzes/result.blade.php"
+        ]
+    },
+    {
         "key": "Tek seans",
         "area": "Site sayfaları",
         "files": [
             "resources/views/site/consulting.blade.php"
+        ]
+    },
+    {
+        "key": "Tek seçim",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Enums/QuestionType.php"
+        ]
+    },
+    {
+        "key": "Tekrar dene",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/quizzes/_course-quizzes.blade.php"
+        ]
+    },
+    {
+        "key": "Tekrar izle",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/courses.blade.php"
         ]
     },
     {
@@ -3420,7 +4032,8 @@
         "key": "Vazgeç",
         "area": "Üst menü ve alt bilgi",
         "files": [
-            "resources/views/components/site/consent.blade.php"
+            "resources/views/components/site/consent.blade.php",
+            "resources/views/panel/watch.blade.php"
         ]
     },
     {
@@ -3516,6 +4129,13 @@
         ]
     },
     {
+        "key": "Yanlış",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/quizzes/result.blade.php"
+        ]
+    },
+    {
         "key": "Yanıtlandı",
         "area": "Sistem mesajları",
         "files": [
@@ -3543,6 +4163,13 @@
         "area": "Site sayfaları",
         "files": [
             "resources/views/site/instructors/show.blade.php"
+        ]
+    },
+    {
+        "key": "Yayınla",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Enums/CourseBulkAction.php"
         ]
     },
     {
@@ -3629,6 +4256,14 @@
         "area": "Sistem mesajları",
         "files": [
             "app/Services/Messaging/Notifier.php"
+        ]
+    },
+    {
+        "key": "Yeniden dene",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/quizzes/result.blade.php",
+            "resources/views/panel/quizzes/show.blade.php"
         ]
     },
     {
@@ -3761,10 +4396,31 @@
         ]
     },
     {
+        "key": "anına bağla",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/watch.blade.php"
+        ]
+    },
+    {
         "key": "aşağıdaki eğitimi başarıyla tamamladığını belgelemektedir",
         "area": "Sertifika ve bilet",
         "files": [
             "resources/views/certificates/pdf.blade.php"
+        ]
+    },
+    {
+        "key": "cevaplandı",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/quizzes/take.blade.php"
+        ]
+    },
+    {
+        "key": "doğru cevap",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/quizzes/result.blade.php"
         ]
     },
     {
@@ -3800,6 +4456,27 @@
         "area": "Site sayfaları",
         "files": [
             "resources/views/site/instructors/show.blade.php"
+        ]
+    },
+    {
+        "key": "seçiminiz",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/quizzes/result.blade.php"
+        ]
+    },
+    {
+        "key": "sonraki",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/watch.blade.php"
+        ]
+    },
+    {
+        "key": "tamamla",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/watch.blade.php"
         ]
     },
     {
@@ -3857,6 +4534,20 @@
         "area": "Sistem mesajları",
         "files": [
             "app/Http/Middleware/ThrottleAuthEndpoints.php"
+        ]
+    },
+    {
+        "key": "Çoklu seçim",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Enums/QuestionType.php"
+        ]
+    },
+    {
+        "key": "Çöpe at",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Enums/CourseBulkAction.php"
         ]
     },
     {
@@ -3993,10 +4684,24 @@
         ]
     },
     {
-        "key": "Ömür boyu erişim",
-        "area": "Site sayfaları",
+        "key": "Ödev",
+        "area": "Sistem mesajları",
         "files": [
-            "resources/views/site/courses/show.blade.php"
+            "app/Enums/LessonType.php"
+        ]
+    },
+    {
+        "key": "Ödev yönergesi",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/watch.blade.php"
+        ]
+    },
+    {
+        "key": "Ömür boyu erişim",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Models/Course.php"
         ]
     },
     {
@@ -4004,6 +4709,20 @@
         "area": "Sepet ve ödeme",
         "files": [
             "resources/views/checkout/checkout.blade.php"
+        ]
+    },
+    {
+        "key": "Ön koşul:",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/courses/show.blade.php"
+        ]
+    },
+    {
+        "key": "Önceki",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/watch.blade.php"
         ]
     },
     {
@@ -4134,6 +4853,13 @@
         "area": "Site sayfaları",
         "files": [
             "resources/views/site/membership.blade.php"
+        ]
+    },
+    {
+        "key": "önceki",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/watch.blade.php"
         ]
     },
     {

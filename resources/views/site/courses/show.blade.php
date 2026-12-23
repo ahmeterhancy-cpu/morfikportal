@@ -1,3 +1,4 @@
+@php($prereq = $course->prerequisite_course_id ? \App\Models\Course::published()->where('type', 'online')->find($course->prerequisite_course_id) : null)
 <x-layouts.site :title="$course->seo_title ?: $course->title" :description="$course->seo_description ?: $course->summary" :image="upload_url($course->cover_path)">
     <x-slot:head>
         <script type="application/ld+json">{!! json_encode(array_filter(['@'.'context' => 'https://schema.org', '@type' => 'Course', 'name' => $course->title, 'description' => $course->summary, 'provider' => ['@type' => 'Organization', 'name' => setting('company.title', config('app.name'))], 'offers' => ['@type' => 'Offer', 'price' => number_format($course->price / 100, 2, '.', ''), 'priceCurrency' => 'TRY', 'availability' => 'https://schema.org/InStock'], 'aggregateRating' => $rating ? ['@type' => 'AggregateRating', 'ratingValue' => $rating, 'reviewCount' => $reviews->count()] : null]), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) !!}</script>
@@ -14,9 +15,17 @@
                     @if ($course->instructor)@php($ip = $course->instructor->instructorProfile)@if ($ip?->is_public)<a href="{{ url('/egitmenler/'.$ip->slug) }}" class="underline hover:text-brand">{{ $course->instructor->name }}</a>@else<span>{{ $course->instructor->name }}</span>@endif @endif
                     <span>{{ __(':n ders', ['n' => $lessonCount]) }}</span>
                 </p>
-                <x-site.cover :course="$course" class="mt-6 rounded-lg" />
+                @include('site.courses._intro')
 
                 @if ($course->description)<div class="prose-morfik mt-8">{!! $course->description !!}</div>@endif
+
+                @if ($course->requirements || $prereq)
+                    <h2 class="mt-12 text-2xl">{{ __('Gereksinimler') }}</h2>
+                    <ul class="mt-3 list-disc space-y-1.5 pl-4 text-[0.95rem]">
+                        @if ($prereq)<li>{{ __('Ön koşul:') }} <a href="{{ $prereq->publicUrl() }}" class="text-brand underline">{{ $prereq->title }}</a></li>@endif
+                        @foreach ($course->requirements ?? [] as $item)<li class="break-words">{{ $item }}</li>@endforeach
+                    </ul>
+                @endif
 
                 <h2 class="mt-12 text-2xl">{{ __('Müfredat') }}</h2>
                 <div class="mt-3 border-t border-line">
@@ -28,6 +37,8 @@
                         </x-ui.accordion>
                     @endforeach
                 </div>
+
+                @include('site.courses._faq')
 
                 @if (($ip ?? null)?->is_public)
                     <h2 class="mt-12 text-2xl">{{ __('Eğitmen') }}</h2>
@@ -56,7 +67,7 @@
                 <x-ui.card class="space-y-4">
                     <x-ui.price :amount="$course->price" :old="$course->compare_price" class="text-2xl" />
                     <x-site.buy-button type="course" :id="$course->id" :label="__('Sepete ekle')" size="lg" />
-                    <ul class="space-y-1.5 text-sm text-muted"><li>✓ {{ __('Ömür boyu erişim') }}</li>@if (feature('certificates') && $course->certificate_enabled)<li>✓ {{ __('Tamamlama sertifikası') }}</li>@endif<li>✓ {{ __('Havale/EFT veya kart ile ödeme') }}</li></ul>
+                    <ul class="space-y-1.5 text-sm text-muted"><li>✓ {{ $course->accessLabel() }}</li>@if (feature('certificates') && $course->certificate_enabled)<li>✓ {{ __('Tamamlama sertifikası') }}</li>@endif<li>✓ {{ __('Havale/EFT veya kart ile ödeme') }}</li></ul>
                 </x-ui.card>
             </aside>
         </div>
