@@ -2038,6 +2038,13 @@
         ]
     },
     {
+        "key": "Kullanıcılar",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Support/Navigation.php"
+        ]
+    },
+    {
         "key": "Kullanıldı",
         "area": "Sistem mesajları",
         "files": [

@@ -23,6 +23,9 @@ class OpsRunner
 
         [$command, $parameters] = $action->command();
 
+        // migrate/seed paylaşımlı hostingte 30 sn varsayılanını aşabilir
+        @set_time_limit(300);
+
         try {
             $exitCode = Artisan::call($command, $parameters);
 

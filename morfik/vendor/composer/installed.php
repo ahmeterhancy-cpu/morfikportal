@@ -3,7 +3,7 @@
         'name' => 'morfik/portal',
         'pretty_version' => 'dev-master',
         'version' => 'dev-master',
-        'reference' => 'c97a438cca0232fe428932056460f029359be884',
+        'reference' => 'a2a12a1dff01d382cf8c71d8c672d66d00583354',
         'type' => 'project',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -568,7 +568,7 @@
         'morfik/portal' => array(
             'pretty_version' => 'dev-master',
             'version' => 'dev-master',
-            'reference' => 'c97a438cca0232fe428932056460f029359be884',
+            'reference' => 'a2a12a1dff01d382cf8c71d8c672d66d00583354',
             'type' => 'project',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),

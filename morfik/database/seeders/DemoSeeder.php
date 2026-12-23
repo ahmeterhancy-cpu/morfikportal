@@ -40,12 +40,17 @@ use Illuminate\Support\Facades\Hash;
  */
 class DemoSeeder extends Seeder
 {
+    /** LiveDemoSeeder açar: yasal metinler yayımlanmaz, demo yönetici/asistan hesabı açılmaz. */
+    public static bool $live = false;
+
     public function run(): void
     {
         $this->call(ProductionSeeder::class);
 
         // Yerelde kayıt/ödeme denenebilsin diye yasal metinler yer tutucu içerikle yayımlanır (canlıda yapılmaz)
-        \App\Models\Page::where('kind', 'legal')->update(['status' => 'published', 'published_at' => now()]);
+        if (! self::$live) {
+            \App\Models\Page::where('kind', 'legal')->update(['status' => 'published', 'published_at' => now()]);
+        }
 
         $users = $this->users();
         $category = Category::query()->first() ?? Category::factory()->create();
@@ -83,12 +88,12 @@ class DemoSeeder extends Seeder
             return $user;
         };
 
-        return [
-            'yonetici' => $make('Demo Yönetici', 'yonetici@demo.test', 'yonetici'),
+        return array_filter([
+            'yonetici' => self::$live ? null : $make('Demo Yönetici', 'yonetici@demo.test', 'yonetici'),
             'egitmen' => $make('Ece Demir', 'egitmen@demo.test', 'egitmen'),
-            'asistan' => $make('Demo Asistan', 'asistan@demo.test', 'asistan'),
+            'asistan' => self::$live ? null : $make('Demo Asistan', 'asistan@demo.test', 'asistan'),
             'ogrenci' => $make('Ayşe Yılmaz', 'ogrenci@demo.test', 'ogrenci'),
-        ];
+        ]);
     }
 
     private function onlineCourse(Category $category, User $instructor): Course

@@ -170,6 +170,17 @@ Route::middleware(['web', 'auth', 'verified', 'role:yonetici|egitmen|asistan'])-
         Route::post('/{student}/erisim', [StudentController::class, 'grant'])->name('grant');
         Route::delete('/{student}/erisim/{enrollment}', [StudentController::class, 'revoke'])->name('revoke');
     });
+    Route::prefix('kullanicilar')->name('users.')->controller(\App\Http\Controllers\Admin\UserController::class)->group(function () {
+        Route::get('/', 'index')->name('index');
+        Route::get('/yeni', 'create')->name('create');
+        Route::post('/', 'store')->name('store');
+        Route::get('/{user}', 'edit')->name('edit');
+        Route::put('/{user}', 'update')->name('update');
+        Route::put('/{user}/rol', 'updateRole')->name('role');
+        Route::post('/{user}/parola-baglantisi', 'sendReset')->name('reset-link');
+        Route::put('/{user}/parola', 'setPassword')->name('password');
+        Route::delete('/{user}', 'destroy')->name('destroy');
+    });
     Route::get('ana-sayfa', [HomeBlockController::class, 'index'])->name('home-blocks');
     Route::put('ana-sayfa/{block}', [HomeBlockController::class, 'update'])->name('home-blocks.update');
     Route::post('ana-sayfa/{block}/tasi', [HomeBlockController::class, 'move'])->name('home-blocks.move');
