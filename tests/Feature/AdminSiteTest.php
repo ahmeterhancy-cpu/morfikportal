@@ -268,3 +268,55 @@ it('ana sayfa kategori kartları görselli ve eğitim sayısını gösterir', fu
 
     expect($html)->toContain('Kişisel Gelişim')->toContain('/uploads/seed/kategori-kisisel-gelisim.jpg')->toContain('/egitimler?kategori=saglik-yasam');
 });
+
+it('kullanıcılar: tüm roller listelenir, filtre ve arama çalışır, yalnız yönetici görür', function () {
+    $this->actingAs($this->admin)->get('/yonetim/kullanicilar')->assertOk()
+        ->assertSee('Ayşe Yılmaz')->assertSee('Ece Demir')->assertSee('Demo Asistan')->assertSee('Demo Yönetici');
+    $this->get('/yonetim/kullanicilar?rol=asistan')->assertSee('Demo Asistan')->assertDontSee('Ayşe Yılmaz');
+    $this->get('/yonetim/kullanicilar?q=ogrenci@demo.test')->assertSee('Ayşe Yılmaz')->assertDontSee('Demo Asistan');
+    $this->get('/yonetim/kullanicilar/'.$this->teacher->id)->assertOk()->assertSee('Eğitmen profili')->assertSee('Rolü kaydet');
+
+    $this->actingAs($this->assistant)->get('/yonetim/kullanicilar')->assertForbidden();
+    $this->actingAs($this->teacher)->get('/yonetim/kullanicilar/'.$this->student->id)->assertForbidden();
+});
+
+it('kullanıcılar: bilgiler, doğrulama ve rol güncellenir; eğitmen kursu, kendi yetkisi ve son yönetici korunur', function () {
+    $this->actingAs($this->admin);
+    $url = '/yonetim/kullanicilar/'.$this->student->id;
+
+    $this->put($url, ['name' => 'Ayşe Y.', 'email' => 'ayse@example.com', 'phone' => '0533 111 11 11', 'email_verified' => '0'])->assertSessionHas('status');
+    $s = $this->student->fresh();
+    expect($s->name)->toBe('Ayşe Y.')->and($s->email)->toBe('ayse@example.com')->and($s->email_verified_at)->toBeNull();
+    $this->put($url, ['name' => 'Ayşe Y.', 'email' => 'ayse@example.com', 'email_verified' => '1']);
+    expect($this->student->fresh()->email_verified_at)->not->toBeNull();
+    $this->put($url, ['name' => 'X', 'email' => 'egitmen@demo.test'])->assertSessionHasErrors('email');
+
+    // Öğrenci → eğitmen: yayında olmayan profil açılır; kursu olmadığı için geri alınabilir
+    $this->put($url.'/rol', ['role' => 'egitmen'])->assertSessionHas('status');
+    expect($this->student->fresh()->hasRole('egitmen'))->toBeTrue()->and($this->student->fresh()->instructorProfile->is_public)->toBeFalse();
+    $this->put($url.'/rol', ['role' => 'asistan'])->assertSessionHas('status');
+    expect($this->student->fresh()->hasRole('asistan'))->toBeTrue();
+
+    $this->put('/yonetim/kullanicilar/'.$this->teacher->id.'/rol', ['role' => 'ogrenci'])->assertSessionHasErrors('role');
+    $this->put('/yonetim/kullanicilar/'.$this->admin->id.'/rol', ['role' => 'ogrenci'])->assertSessionHasErrors('role');
+    expect($this->admin->fresh()->hasRole('yonetici'))->toBeTrue();
+    $this->put($url.'/rol', ['role' => 'patron'])->assertSessionHasErrors('role');
+});
+
+it('kullanıcılar: parola bağlantısı kuyruğa alınır, yönetici parola belirler, hesap yumuşak silinir', function () {
+    Illuminate\Support\Facades\Notification::fake();
+    $this->actingAs($this->admin);
+    $url = '/yonetim/kullanicilar/'.$this->student->id;
+
+    $this->post($url.'/parola-baglantisi')->assertSessionHas('status');
+    Illuminate\Support\Facades\Notification::assertSentTo($this->student, App\Notifications\QueuedResetPassword::class);
+
+    $this->put($url.'/parola', ['password' => 'kisa', 'password_confirmation' => 'kisa'])->assertSessionHasErrors('password');
+    $this->put($url.'/parola', ['password' => 'YeniParola123', 'password_confirmation' => 'YeniParola123'])->assertSessionHas('status');
+    expect(Illuminate\Support\Facades\Hash::check('YeniParola123', $this->student->fresh()->password))->toBeTrue();
+
+    $this->delete('/yonetim/kullanicilar/'.$this->teacher->id)->assertSessionHasErrors('delete'); // kursu var
+    $this->delete('/yonetim/kullanicilar/'.$this->admin->id)->assertSessionHasErrors('delete'); // kendisi
+    $this->delete($url)->assertRedirect('/yonetim/kullanicilar');
+    expect(User::find($this->student->id))->toBeNull()->and(User::withTrashed()->find($this->student->id))->not->toBeNull();
+});

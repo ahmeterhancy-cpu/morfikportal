@@ -16,6 +16,8 @@ enum OpsAction: string
     case Up = 'up';
     case MakeAdmin = 'make-admin';
     case Health = 'health';
+    /** Bakım modunda içerik önizlemesi için demo katalog; hesaplar rastgele parolalı (LiveDemoSeeder). */
+    case SeedDemo = 'seed-demo';
 
     /** @return list<string> */
     public static function values(): array
@@ -39,6 +41,7 @@ enum OpsAction: string
             self::Down => ['down', ['--retry' => 60] + (filled(config('morfik.ops.maintenance_secret')) ? ['--secret' => config('morfik.ops.maintenance_secret')] : [])],
             self::Up => ['up', []],
             self::MakeAdmin => ['morfik:make-admin', []],
+            self::SeedDemo => ['db:seed', ['--class' => \Database\Seeders\LiveDemoSeeder::class, '--force' => true]],
             self::Health => null,
         };
     }
