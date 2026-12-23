@@ -26,3 +26,7 @@ it('canlı demo tohumu katalog kurar ama bilinen parolalı hesap ve yasal yayın
 it('seed-demo ops eylemi LiveDemoSeeder çalıştırır', function () {
     expect(OpsAction::SeedDemo->command())->toBe(['db:seed', ['--class' => LiveDemoSeeder::class, '--force' => true]]);
 });
+
+it('PDF üretimi uygulamanın public yolunu kullanır (Yöntem B: public_html ayrı)', function () {
+    expect(config('dompdf.public_path'))->toBe(public_path());
+});
