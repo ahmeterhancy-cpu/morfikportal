@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\Schedule;
 */
 $tasks = fn () => app(ScheduledTasks::class);
 
-Schedule::call(fn () => $tasks()->heartbeat())->everyMinute()->name('heartbeat');
+Schedule::call(fn () => $tasks()->heartbeat())->everyMinute()->evenInMaintenanceMode()->name('heartbeat');
 Schedule::call(fn () => $tasks()->cancelExpiredOrders())->everyFiveMinutes()->name('siparis-sureleri')->withoutOverlapping();
 Schedule::call(fn () => $tasks()->expireWaitlistOffers())->everyFiveMinutes()->name('bekleme-teklifleri')->withoutOverlapping();
 Schedule::call(fn () => $tasks()->sendAppointmentReminders())->everyFifteenMinutes()->name('randevu-hatirlatma')->withoutOverlapping();

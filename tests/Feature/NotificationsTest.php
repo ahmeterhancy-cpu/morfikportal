@@ -253,6 +253,8 @@ it('zamanlama listesinde tüm görevler tanımlı ve alt süreç (command) kulla
     $events = collect(app(Illuminate\Console\Scheduling\Schedule::class)->events());
     expect($events->map->description->filter()->sort()->values()->all())->toBe(['abonelik-havuzu', 'abonelikler', 'bekleme-teklifleri', 'etkinlik-hatirlatma', 'heartbeat', 'randevu-hatirlatma', 'siparis-sureleri', 'veritabani-yedegi']);
     expect($events->contains(fn ($e) => str_contains((string) $e->command, 'artisan')))->toBeFalse();
+    // Yalnız heartbeat bakım modunda da çalışır (kurulumda cron_ok doğrulanabilsin); işler bakımda durur.
+    expect($events->filter->evenInMaintenanceMode->map->description->values()->all())->toBe(['heartbeat']);
 });
 
 it('yedek: MySQL dışında atlanır; en yeni 4 kopya tutulur', function () {
