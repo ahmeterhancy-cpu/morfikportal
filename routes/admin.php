@@ -198,4 +198,9 @@ Route::middleware(['web', 'auth', 'verified', 'role:yonetici|egitmen|asistan'])-
 
     // Ders eki indirme: private disk, imzalı olmayan ama yetki denetimli
     Route::get('/ekler/{attachment}', [CurriculumController::class, 'download'])->name('attachment.download');
+
+    // LMS genişletmeleri (ayrı dosyalar)
+    require __DIR__.'/lms/admin-courses.php';
+    require __DIR__.'/lms/admin-quizzes.php';
+    require __DIR__.'/lms/admin-curriculum.php';
 });
