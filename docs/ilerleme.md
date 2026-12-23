@@ -187,3 +187,13 @@ Kullanıcı kararları (tek tek soruldu):
 - Danışmanlık paketlerine eğitmen atanmadı: paket eğitmeni yalnız hakediş payını belirliyor, randevu herhangi bir müsait eğitmenle alınabiliyor. Pay kararı kullanıcıda.
 - Metin olduğu gibi alındı; yalnız "…Kuantum alan eğitimleri" cümlesine nokta eklendi. "Reiki insiyeleri" ifadesi kaynakta böyle (muhtemelen "inisiyasyonları").
 - Ayrıca düzeltildi: JSON-LD'deki `'@context'` Blade'in `@context` direktifi sanılıp PHP koduna dönüşüyordu (ana sayfa, SSS, kurs, etkinlik, eğitmen). Artık geçerli; testli.
+
+## Canlıya taşıma: Git ile yayın (23.12.2026)
+- cPanel hesabı `morf6075`, ana dizin **`/home2/morf6075`** (rehberdeki `/home/...` değil). Giriş `https://srvc197.trwww.com:2083` (`morfikportal.com:2083` sertifika hatası verir). PHP **8.4** (Laravel 13 uyumlu; gereken eklentiler açık), SSL AutoSSL ile geçerli (23.03.2027'ye kadar).
+- Veritabanı `morf6075_morfik`, kullanıcı `morf6075_morfik` (ALL PRIVILEGES). Parolayı kullanıcı üretti ve sakladı.
+- GitHub deposu `ahmeterhancy-cpu/morfikportal` **herkese açık** (kullanıcı kararı: cPanel kimlikli klon adresini reddediyor, SSH anahtar ekranı yok). Gizli bilgi taraması temiz; `.env` ve `deploy/` git'te yok.
+  - `master`: kaynak kod.
+  - `yayin`: `/paket b` çıktısının (vendor + build dahil) kendisi + `.cpanel.yml`. Dağıtım `morfik/` → `~/morfik`, `public_html/` → `~/public_html` kopyalar ve `bootstrap/cache/config.php` ile `routes-v7.php`'yi siler. `.env` ve `public_html/uploads` korunur; silinen dosyalar sunucuda kalır (zip yöntemi gibi).
+- Sunucu klonu `~/repositories/morfikportal`, dal `yayin`. İlk dağıtım (paket 20261223-1556, master 72d893f) başarılı: `/.env` 403, `/build/manifest.json` 200, ana sayfa 500 (`.env` henüz yok, beklenen).
+- **Güncelleme akışı:** `/paket b` → zip'i boş bir klasöre aç, `yayin` dalının üzerine koy (`.cpanel.yml` kalsın), `git add -A -f` + commit + push → cPanel › Git Version Control › Manage › Pull or Deploy: "Update from Remote", ardından "Deploy HEAD Commit". Migration varsa `/_ops/migrate` (docs/13 "Güncelleme yayını").
+- Kalan: `.env` (docs/13 Adım 4), `/_ops` kurulum çağrıları, cron, `public_html/index.php5` ve `index.php8` (Turhost varsayılanı, 403) silinebilir.
