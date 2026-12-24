@@ -24,4 +24,10 @@ class Certificate extends Model
     {
         return $this->belongsTo(Course::class);
     }
+
+    /** PDF'in üretildiği şablon (anlık görüntü; yeniden indirmede aynı görünüm) */
+    public function template()
+    {
+        return $this->belongsTo(CertificateTemplate::class, 'certificate_template_id');
+    }
 }

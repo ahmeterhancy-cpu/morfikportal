@@ -205,6 +205,10 @@ class CourseController extends Controller
         if ($user->hasRole('yonetici')) {
             $course->fill(\App\Support\Shares::fromRequest($request));
         }
+        // Sertifika şablonu (boş = varsayılan). Alan yalnız sertifika modülü açıkken formda; yoksa dokunulmaz.
+        if ($request->has('certificate_template_id')) {
+            $course->certificate_template_id = $data['certificate_template_id'] ?? null;
+        }
 
         // İleri tarih verilirse kurs o ana kadar sitede görünmez (Course::scopePublished)
         if (! empty($data['published_at'])) {

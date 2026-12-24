@@ -6,7 +6,7 @@
 @php($canCreate = auth()->user()->can('create', App\Models\Course::class))
 <x-layouts.admin :title="$isOnline ? __('Kurslar') : __('Etkinlikler')">
     @if ($canCreate)
-        <x-slot:actions><x-ui.button :href="route('admin.'.$base.'.create')" size="sm">{{ $isOnline ? __('Yeni kurs') : __('Yeni etkinlik') }}</x-ui.button></x-slot:actions>
+        <x-slot:actions>@if ($isOnline)<x-ui.button :href="route('admin.imports.create', 'kurslar')" variant="secondary" size="sm">{{ __('İçe aktar') }}</x-ui.button>@endif<x-ui.button :href="route('admin.'.$base.'.create')" size="sm">{{ $isOnline ? __('Yeni kurs') : __('Yeni etkinlik') }}</x-ui.button></x-slot:actions>
     @endif
     @if (session('status'))<x-ui.alert tone="success" class="mb-4">{{ session('status') }}</x-ui.alert>@endif
     @if (session('error'))<x-ui.alert tone="danger" class="mb-4">{{ session('error') }}</x-ui.alert>@endif

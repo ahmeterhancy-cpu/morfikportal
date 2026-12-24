@@ -32,15 +32,12 @@ class StudentController extends Controller
     }
 
     /** Elle kurs erişimi ver. */
-    public function grant(Request $request, User $student)
+    public function grant(Request $request, User $student, \App\Actions\Enrollments\GrantCourseAccess $grant)
     {
         $this->adminOnly($request);
         $data = $request->validate(['course_id' => ['required', 'exists:courses,id']]);
 
-        Enrollment::updateOrCreate(
-            ['user_id' => $student->id, 'course_id' => $data['course_id'], 'source' => EnrollmentSource::Manual],
-            ['status' => 'active', 'starts_at' => now(), 'ends_at' => null]
-        );
+        $grant->handle($student, (int) $data['course_id']);
 
         return back()->with('status', __('Erişim verildi.'));
     }

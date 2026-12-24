@@ -9,7 +9,8 @@
                     <a href="{{ url('/etkinlikler').'?'.http_build_query(array_filter(['bicim' => $key, 'gecmis' => $past ? 1 : null])) }}" @class(['rounded-md border px-4 py-2 text-sm', 'border-brand bg-brand text-white' => $format === ($key ?: null), 'border-line-strong hover:border-brand hover:text-brand' => $format !== ($key ?: null)]) @if ($format === ($key ?: null)) aria-current="page" @endif>{{ $label }}</a>
                 @endforeach
             </nav>
-            <div class="flex gap-2">
+            <div class="flex flex-wrap gap-2">
+                <x-ui.button :href="url('/etkinlikler/takvim')" variant="ghost" size="sm"><x-layouts.icon name="calendar" class="size-4" />{{ __('Takvim') }}</x-ui.button>
                 <x-ui.button :href="url('/etkinlikler').($format ? '?bicim='.$format : '')" :variant="$past ? 'secondary' : 'primary'" size="sm">{{ __('Yaklaşan') }}</x-ui.button>
                 <x-ui.button :href="url('/etkinlikler?'.http_build_query(array_filter(['bicim' => $format, 'gecmis' => 1])))" :variant="$past ? 'primary' : 'secondary'" size="sm">{{ __('Geçmiş') }}</x-ui.button>
             </div>

@@ -330,7 +330,7 @@ class QuizGrader
     }
 
     /**
-     * Eski tek adımlı gönderim (POST /panel/sinavlar/{quiz}) için: başlat + hemen gönder.
+     * Tek adımda başlat + gönder (testler ve içe aktarım araçları için).
      * Deneme hakkı kuralı geçerlidir.
      */
     public function grade(User $user, Quiz $quiz, array $answers): QuizAttempt

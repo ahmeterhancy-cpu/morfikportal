@@ -86,7 +86,7 @@ it('YOLCULUK 1: ziyaretçi → kayıt → e-posta kodu → kuponlu satın alma �
     expect(Certificate::where('user_id', $user->id)->exists())->toBeFalse(); // sınav geçilmedi
     $quiz = $course->quizzes()->with('questions.options')->first();
     $answers = $quiz->questions->mapWithKeys(fn ($q) => [$q->id => $q->options->firstWhere('is_correct', true)->id])->all();
-    $this->post('/panel/sinavlar/'.$quiz->id, ['answers' => $answers])->assertSessionHas('status');
+    expect(takeQuiz($this, $quiz, $answers)->passed)->toBeTrue();
 
     $certificate = Certificate::where('user_id', $user->id)->first();
     expect($certificate)->not->toBeNull();

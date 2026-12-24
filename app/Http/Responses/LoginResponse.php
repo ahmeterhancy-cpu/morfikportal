@@ -16,6 +16,10 @@ class LoginResponse implements LoginResponseContract
 
         $default = Navigation::currentRole() ? url('/yonetim') : url('/panel');
 
-        return redirect()->intended($default);
+        $response = redirect()->intended($default);
+        // Bakım açıkken yönetici siteyi de gezebilsin
+        $cookie = app(\App\Services\Site\MaintenanceSwitch::class)->bypassCookieFor($request->user());
+
+        return $cookie ? $response->withCookie($cookie) : $response;
     }
 }

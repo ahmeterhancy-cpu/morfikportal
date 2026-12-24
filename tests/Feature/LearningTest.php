@@ -109,17 +109,17 @@ it('sınav: yanlış cevap geçmez ve tamamlamayı engeller; doğru cevap geçer
     expect($enrollment->fresh()->completed_at)->toBeNull(); // sınav geçilmedi
 
     $wrong = $quiz->questions->mapWithKeys(fn ($q) => [$q->id => $q->options->firstWhere('is_correct', false)->id])->all();
-    $this->post('/panel/sinavlar/'.$quiz->id, ['answers' => $wrong])->assertSessionHas('quiz_failed');
-    $this->post('/panel/sinavlar/'.$quiz->id, [])->assertSessionHas('quiz_failed'); // cevapsız = yanlış
+    expect(takeQuiz($this, $quiz, $wrong)->passed)->toBeFalse();
+    expect(takeQuiz($this, $quiz, [])->passed)->toBeFalse(); // cevapsız = yanlış
     expect($enrollment->fresh()->completed_at)->toBeNull();
 
     $right = $quiz->questions->mapWithKeys(fn ($q) => [$q->id => $q->options->firstWhere('is_correct', true)->id])->all();
-    $this->post('/panel/sinavlar/'.$quiz->id, ['answers' => $right])->assertSessionHas('status');
+    expect(takeQuiz($this, $quiz, $right)->passed)->toBeTrue();
     expect($enrollment->fresh()->completed_at)->not->toBeNull()->and($quiz->attempts()->count())->toBe(3)->and($quiz->attempts()->where('passed', true)->first()->score)->toBe(100);
 
     // yarım doğru: %50 < %70
     $half = [$quiz->questions[0]->id => $quiz->questions[0]->options->firstWhere('is_correct', true)->id, $quiz->questions[1]->id => $quiz->questions[1]->options->firstWhere('is_correct', false)->id];
-    $this->post('/panel/sinavlar/'.$quiz->id, ['answers' => $half])->assertSessionHas('quiz_failed');
+    expect(takeQuiz($this, $quiz, $half)->passed)->toBeFalse();
     expect($quiz->attempts()->latest('id')->first()->score)->toBe(50);
 });
 

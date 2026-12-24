@@ -120,6 +120,7 @@
                 <div class="space-y-3">
                     <x-ui.checkbox name="is_featured" :checked="$course->is_featured">{{ __('Ana sayfada öne çıkar') }}</x-ui.checkbox>
                     @if ($isOnline && feature('certificates'))<x-ui.checkbox name="certificate_enabled" :checked="$course->certificate_enabled">{{ __('Tamamlama sertifikası ver') }}</x-ui.checkbox>@endif
+                    @if (feature('certificates'))<x-ui.select name="certificate_template_id" :label="__('Sertifika şablonu')" :value="$course->certificate_template_id" :placeholder="__('Varsayılan şablon')" :options="\App\Models\CertificateTemplate::options()" />@endif
                     @if ($isOnline && feature('membership_page'))<x-ui.checkbox name="in_subscription" :checked="$course->in_subscription">{{ __('Abonelik kapsamında') }}</x-ui.checkbox>@endif
                 </div>
             </x-admin.section>

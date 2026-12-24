@@ -105,3 +105,9 @@
     cursor: pointer;
 }
 .admin-ui input[type=file]::file-selector-button:hover { border-color: var(--color-ink); }
+
+/* Kaydırmalı kapsayıcı içindeki `sr-only` (absolute) öğeler kapsayıcı dışına taşıp
+   mobilde sayfayı genişletmesin. Base katmanda: `absolute`/`sticky` gibi yardımcılar yine kazanır. */
+@layer base {
+    .overflow-x-auto { position: relative; }
+}

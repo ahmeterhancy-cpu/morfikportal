@@ -1,0 +1,15 @@
+[
+    {
+        "name": "Standart sertifika",
+        "layout": "classic",
+        "orientation": "landscape",
+        "primary_color": "brand",
+        "accent_color": "ink",
+        "title": "Başarı Sertifikası",
+        "intro_text": "Bu belge, aşağıda adı yazılı katılımcının",
+        "body_text": "aşağıdaki eğitimi başarıyla tamamladığını belgelemektedir",
+        "show_logo": true,
+        "show_qr": true,
+        "is_default": true
+    }
+]

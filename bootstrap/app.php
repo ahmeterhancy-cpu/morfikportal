@@ -36,16 +36,20 @@ $app = Application::configure(basePath: dirname(__DIR__))
         $middleware->replace(\Illuminate\Http\Middleware\TrustProxies::class, \App\Http\Middleware\TrustConfiguredProxies::class);
 
         // Çerez onayı ve sepet kimliği (rastgele UUID) tarayıcıda okunur/yazılır (şifrelenmez)
-        $middleware->encryptCookies(except: ['mp_consent', 'mp_cart']);
+        $middleware->encryptCookies(except: ['mp_consent', 'mp_cart', 'laravel_maintenance']);
 
         // Ödeme bildirimi sağlayıcı sunucusundan gelir; imza ile doğrulanır (docs/06).
         $middleware->validateCsrfTokens(except: ['odeme/bildirim']);
 
         // Bakım modunda da erişilebilir olmalı: ops (aksi hâlde `down` sonrası `up`
-        // çağrılamaz) ve ödeme bildirimi (bakım sırasında gelen ödeme kaybolmasın).
+        // çağrılamaz), ödeme bildirimi (bakım sırasında gelen ödeme kaybolmasın) ve
+        // yönetim paneli + giriş (yönetici bakımı panelden kapatabilsin; rol denetimi rotada).
         $middleware->preventRequestsDuringMaintenance(except: [
             '_ops/*',
             'odeme/bildirim',
+            'yonetim', 'yonetim/*',
+            'giris', 'cikis', 'sifremi-unuttum', 'sifre-sifirla', 'sifre-sifirla/*',
+            'livewire*',
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

@@ -125,8 +125,8 @@ it('deneme hakkı: açık deneme yeniden açılır, hak bitince yeni deneme baş
     $this->post(route('panel.quizzes.start', $quiz))->assertSessionHasErrors('quiz');
     expect(QuizAttempt::where('quiz_id', $quiz->id)->count())->toBe(2);
 
-    // eski tek adımlı gönderim de hak kuralına uyar
-    $this->post('/panel/sinavlar/'.$quiz->id, ['answers' => []])->assertSessionHasErrors('quiz');
+    // eski tek adımlı gönderim rotası kaldırıldı
+    $this->post('/panel/sinavlar/'.$quiz->id, ['answers' => []])->assertStatus(405);
 });
 
 it('süre sunucuda uygulanır: süre + pay geçince cevaplar sayılmaz, deneme kapanır', function () {

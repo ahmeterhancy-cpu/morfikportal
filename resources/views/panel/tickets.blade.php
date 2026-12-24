@@ -13,6 +13,14 @@
                 <div class="min-w-0 flex-1 space-y-1">
                     <h2 class="text-lg">{{ $t->session->course->title }}</h2>
                     <p class="text-sm text-muted">{{ tr_date_long($t->session->starts_at, $t->session->ends_at) }} · {{ $t->session->starts_at->format('H:i') }}@if ($t->session->placeLabel()) · {{ $t->session->placeLabel() }}@endif</p>
+                    @if ($t->session->isMultiDay())
+                        @php($seen = $t->attendances->pluck('event_session_day_id'))
+                        <ul class="space-y-0.5 border-l-2 border-brand-100 pl-3 text-sm">
+                            @foreach ($t->session->days as $d)
+                                <li class="flex flex-wrap items-center gap-x-2"><span class="font-medium">{{ $d->displayLabel($loop->iteration) }}</span><span class="text-muted">{{ $d->starts_at->format('H:i') }}–{{ $d->ends_at->format('H:i') }}</span>@if ($seen->contains($d->id))<x-ui.badge tone="success">{{ __('Katıldınız') }}</x-ui.badge>@endif</li>
+                            @endforeach
+                        </ul>
+                    @endif
                     @if ($online && $t->status->value !== 'cancelled')
                         @if ($t->session->linkVisible())<div class="pt-1"><x-ui.button :href="$t->session->meeting_url" target="_blank" rel="noopener" size="sm">{{ __('Eğitime katıl') }}</x-ui.button></div>
                         @elseif ($t->session->ends_at->isFuture())<p class="text-sm text-muted">{{ __('Katılım bağlantısı başlamadan :n dk önce burada görünür.', ['n' => setting('appointments.link_visible_minutes', 15)]) }}</p>@endif

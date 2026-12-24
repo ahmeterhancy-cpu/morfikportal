@@ -12,6 +12,7 @@ Route::get('/', [PageController::class, 'home'])->name('home');
 Route::get('/egitimler', [CatalogController::class, 'courses'])->name('courses.index');
 Route::get('/egitimler/{slug}', [CatalogController::class, 'course'])->name('courses.show');
 
+require __DIR__.'/lms/site-events.php'; // takvim vb. ({slug} rotasından önce)
 Route::get('/etkinlikler', [CatalogController::class, 'events'])->name('events.index');
 Route::get('/etkinlikler/{slug}', [CatalogController::class, 'event'])->name('events.show');
 
@@ -61,7 +62,6 @@ Route::middleware(['auth', 'verified'])->prefix('panel')->group(function () {
     Route::get('/egitimlerim/{slug}/izle', [\App\Http\Controllers\Panel\LearningController::class, 'watch'])->name('panel.watch');
     Route::post('/dersler/{lesson}/tamamla', [\App\Http\Controllers\Panel\LearningController::class, 'complete'])->name('panel.lesson.complete');
     Route::post('/dersler/{lesson}/konum', [\App\Http\Controllers\Panel\LearningController::class, 'position'])->middleware('throttle:120,1')->name('panel.lesson.position');
-    Route::post('/sinavlar/{quiz}', [\App\Http\Controllers\Panel\LearningController::class, 'quiz'])->middleware('throttle:30,1')->name('panel.quiz');
     Route::get('/biletlerim', [\App\Http\Controllers\Panel\TicketController::class, 'index'])->middleware('feature:event_capacity')->name('panel.tickets');
     Route::get('/biletlerim/{ticket}/qr.svg', [\App\Http\Controllers\Panel\TicketController::class, 'qr'])->name('panel.tickets.qr');
     Route::get('/biletlerim/{ticket}/takvim.ics', [\App\Http\Controllers\Panel\TicketController::class, 'calendar'])->name('panel.tickets.ics');

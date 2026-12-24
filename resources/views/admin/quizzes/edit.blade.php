@@ -1,5 +1,6 @@
 <x-layouts.admin :title="$quiz->title" :subtitle="$course->title">
     <x-slot:actions>
+        <x-ui.button :href="route('admin.imports.create', ['type' => 'sinav-sorulari', 'sinav' => $quiz->id])" variant="secondary" size="sm">{{ __('İçe aktar') }}</x-ui.button>
         <x-ui.button :href="route('admin.quizzes.attempts', $quiz)" variant="secondary" size="sm">{{ __('Denemeler') }}</x-ui.button>
         <x-ui.button :href="route('admin.curriculum.quiz.index', $course)" variant="ghost" size="sm" class="hidden sm:inline-flex">{{ __('Kursun sınavları') }}</x-ui.button>
     </x-slot:actions>

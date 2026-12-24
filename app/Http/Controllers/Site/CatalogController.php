@@ -64,7 +64,7 @@ class CatalogController extends Controller
         $format = in_array($request->query('bicim'), ['online', 'yuz-yuze'], true) ? $request->query('bicim') : null;
 
         $sessions = CourseSession::query()
-            ->with('course')
+            ->with(['course', 'days'])
             ->whereHas('course', fn ($c) => $c->published()->where('type', CourseType::InPerson->value)
                 ->when($format, fn ($q) => $q->where('is_live_online', $format === 'online')))
             ->where('status', '!=', EventSessionStatus::Cancelled->value)
@@ -81,7 +81,7 @@ class CatalogController extends Controller
             ->with(['category', 'instructor.instructorProfile'])->firstOrFail();
 
         $sessions = $course->sessions()->where('status', '!=', EventSessionStatus::Cancelled->value)
-            ->where('starts_at', '>=', now())->orderBy('starts_at')->get();
+            ->where('starts_at', '>=', now())->with('days')->orderBy('starts_at')->get();
         $sessions->each->setRelation('course', $course); // N+1 önleme
 
         return view('site.events.show', ['course' => $course, 'sessions' => $sessions]);

@@ -17,6 +17,23 @@
     @if (session('status'))<x-ui.alert tone="success" class="mb-6">{{ session('status') }}</x-ui.alert>@endif
     @if ($errors->any())<x-ui.alert tone="danger" class="mb-6">{{ $errors->first() }}</x-ui.alert>@endif
 
+    @php($maintenance = app(\App\Services\Site\MaintenanceSwitch::class))
+    @php($down = $maintenance->isOn())
+    <section id="bakim" @class(['mb-8 flex flex-wrap items-center justify-between gap-4 rounded-lg border p-5 shadow-card', 'border-warning/40 bg-warning-50' => $down, 'border-line bg-surface' => ! $down])>
+        <div class="flex min-w-0 items-center gap-3">
+            <span @class(['grid size-9 shrink-0 place-items-center rounded-md', 'bg-warning/15 text-warning' => $down, 'bg-brand-50 text-brand' => ! $down])><x-layouts.icon name="toggle" class="size-5" /></span>
+            <div class="min-w-0">
+                <h2 class="text-base font-semibold">{{ __('Bakım modu') }} · <span @class(['text-warning' => $down, 'text-success' => ! $down])>{{ $down ? __('Açık') : __('Kapalı') }}</span></h2>
+                <p class="text-sm text-muted">@if ($down){{ __('Ziyaretçiler bakım sayfasını görüyor.') }}@if ($maintenance->info()['since']) {{ __(':date tarihinden beri', ['date' => \Illuminate\Support\Carbon::createFromTimestamp($maintenance->info()['since'])->timezone(config('app.timezone'))->format('d.m.Y H:i')]) }}@endif @else{{ __('Site herkese açık.') }}@endif</p>
+            </div>
+        </div>
+        <form method="POST" action="{{ route('admin.maintenance.update') }}" onsubmit="return confirm(this.dataset.confirm)" data-confirm="{{ $down ? __('Site herkese açılsın mı?') : __('Site bakım moduna alınsın mı? Ziyaretçiler siteye giremez.') }}">
+            @csrf @method('PUT')
+            <input type="hidden" name="enabled" value="{{ $down ? 0 : 1 }}">
+            <x-ui.button type="submit" size="sm" :variant="$down ? 'primary' : 'secondary'">{{ $down ? __('Bakımı kapat, siteyi aç') : __('Bakım moduna al') }}</x-ui.button>
+        </form>
+    </section>
+
     <nav aria-label="{{ __('Ayar bölümleri') }}" class="sticky top-16 z-20 -mx-4 mb-8 border-b border-line bg-paper/95 px-4 backdrop-blur lg:-mx-8 lg:px-8">
         <ul class="-mb-px flex gap-1 overflow-x-auto py-2 [scrollbar-width:none]">
             @foreach ($sections as $id => [$label, $icon])

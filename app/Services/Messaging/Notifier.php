@@ -67,13 +67,18 @@ class Notifier
 
     public function eventReminder(Ticket $t): void
     {
-        $t->loadMissing(['user', 'session.course']);
+        $t->loadMissing(['user', 'session.course', 'session.days']);
         $when = tr_date_long($t->session->starts_at).' '.$t->session->starts_at->format('H:i');
         $online = $t->session->isOnline();
+        // Çok günlü oturumda tüm günler: "1. gün · 5 Kas 10:00–17:00; 2. gün · …"
+        $days = $t->session->isMultiDay()
+            ? [__('Günler: :d', ['d' => $t->session->days->values()->map(fn ($d, $i) => $d->displayLabel($i + 1).' '.$d->starts_at->format('H:i').'–'.$d->ends_at->format('H:i'))->implode('; ')])]
+            : [];
         $t->user->notify(new Transactional('event_reminder', __('Etkinlik hatırlatma: :c', ['c' => $t->session->course->title]), [
             $online
                 ? __(':c canlı online eğitimi :w tarihinde.', ['c' => $t->session->course->title, 'w' => $when])
                 : __(':c etkinliği :w tarihinde. Yer: :v', ['c' => $t->session->course->title, 'w' => $when, 'v' => $t->session->venue ?: $t->session->course->location]),
+            ...$days,
             $online
                 ? __('Katılım bağlantısı başlamadan kısa süre önce Panelim › Biletlerim\'de görünür.')
                 : __('Girişte biletinizin QR kodunu göstermeniz yeterli.'),
