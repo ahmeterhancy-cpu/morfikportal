@@ -40,6 +40,9 @@ class CourseRequest extends FormRequest
             'published_at' => $this->filled('published_at') ? $this->input('published_at') : null,
             'prerequisite_course_id' => $this->filled('prerequisite_course_id') ? $this->input('prerequisite_course_id') : null,
         ]);
+        if ($this->has('certificate_template_id') && ! $this->filled('certificate_template_id')) {
+            $this->merge(['certificate_template_id' => null]);
+        }
     }
 
     public function rules(): array
@@ -60,6 +63,7 @@ class CourseRequest extends FormRequest
             'is_featured' => ['boolean'],
             'is_live_online' => ['nullable', 'boolean'],
             'certificate_enabled' => ['boolean'],
+            'certificate_template_id' => ['nullable', 'integer', 'exists:certificate_templates,id'],
             'in_subscription' => ['boolean'],
             'intro_video_url' => ['nullable', 'url:http,https', 'max:500', function ($attribute, $value, $fail) {
                 if (! IntroVideo::embedUrl($value)) {

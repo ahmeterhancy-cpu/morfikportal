@@ -80,12 +80,15 @@ final class Navigation
 
         $items = [
             ['label' => __('Gösterge Paneli'), 'url' => '/yonetim', 'match' => 'yonetim', 'icon' => 'grid', 'group' => __('Genel'), 'roles' => $all],
+            ['label' => __('Takvim'), 'url' => '/yonetim/takvim', 'icon' => 'calendar', 'match' => 'yonetim/takvim*', 'group' => __('Genel'), 'roles' => $all],
             ['label' => __('Profilim'), 'url' => '/yonetim/profilim', 'icon' => 'user', 'match' => 'yonetim/profilim', 'group' => __('Genel'), 'roles' => [Role::Instructor]],
             ['label' => __('Kurslar'), 'url' => '/yonetim/kurslar', 'icon' => 'book', 'match' => 'yonetim/kurslar*', 'group' => __('İçerik'), 'roles' => $manage],
             ['label' => __('Sınavlar'), 'url' => '/yonetim/sinavlar', 'icon' => 'file', 'match' => 'yonetim/sinav*', 'group' => __('İçerik'), 'roles' => $all],
+            ['label' => __('İçe aktar'), 'url' => '/yonetim/ice-aktar', 'icon' => 'file', 'match' => 'yonetim/ice-aktar*', 'group' => __('İçerik'), 'roles' => $manage],
             ['label' => __('Eğitmenler'), 'url' => '/yonetim/egitmenler', 'icon' => 'users', 'match' => 'yonetim/egitmenler*', 'group' => __('İçerik'), 'roles' => $admin],
             ['label' => __('Kategoriler'), 'url' => '/yonetim/kategoriler', 'icon' => 'tag', 'match' => 'yonetim/kategoriler*', 'group' => __('İçerik'), 'roles' => $admin],
             ['label' => __('Etkinlikler'), 'url' => '/yonetim/etkinlikler', 'icon' => 'calendar', 'match' => 'yonetim/etkinlikler*', 'group' => __('İçerik'), 'roles' => $all],
+            ['label' => __('Oturumlar'), 'url' => '/yonetim/oturumlar', 'icon' => 'ticket', 'match' => 'yonetim/oturumlar*', 'group' => __('İçerik'), 'roles' => $all],
             ['label' => __('Danışmanlık'), 'url' => '/yonetim/danismanlik', 'icon' => 'phone', 'match' => 'yonetim/danismanlik*', 'group' => __('İçerik'), 'roles' => $manage, 'feature' => 'appointments'],
             ['label' => __('Abonelik Planları'), 'url' => '/yonetim/abonelikler', 'icon' => 'repeat', 'match' => 'yonetim/abonelikler*', 'group' => __('İçerik'), 'roles' => $admin, 'feature' => 'membership_page'],
             ['label' => __('Siparişler'), 'url' => '/yonetim/siparisler', 'icon' => 'receipt', 'match' => 'yonetim/siparisler*', 'group' => __('Satış'), 'roles' => $admin],
@@ -96,6 +99,7 @@ final class Navigation
             ['label' => __('Öğrenciler'), 'url' => '/yonetim/ogrenciler', 'icon' => 'users', 'match' => 'yonetim/ogrenciler*', 'group' => __('Satış'), 'roles' => $admin],
             ['label' => __('Kullanıcılar'), 'url' => '/yonetim/kullanicilar', 'match' => 'yonetim/kullanicilar*', 'icon' => 'shield', 'group' => __('Satış'), 'roles' => $admin],
             ['label' => __('Sertifikalar'), 'url' => '/yonetim/sertifikalar', 'icon' => 'award', 'match' => 'yonetim/sertifikalar*', 'group' => __('Topluluk'), 'roles' => $manage, 'feature' => 'certificates'],
+            ['label' => __('Sertifika Şablonları'), 'url' => '/yonetim/sertifika-sablonlari', 'icon' => 'award', 'match' => 'yonetim/sertifika-sablon*', 'group' => __('Topluluk'), 'roles' => $admin, 'feature' => 'certificates'],
             ['label' => __('Yorumlar'), 'url' => '/yonetim/yorumlar', 'icon' => 'star', 'match' => 'yonetim/yorumlar*', 'group' => __('Topluluk'), 'roles' => $all],
             ['label' => __('Sorular'), 'url' => '/yonetim/sorular', 'icon' => 'help', 'match' => 'yonetim/sorular*', 'group' => __('Topluluk'), 'roles' => $all],
             ['label' => __('Ana Sayfa Blokları'), 'url' => '/yonetim/ana-sayfa', 'icon' => 'layout', 'match' => 'yonetim/ana-sayfa*', 'group' => __('Site'), 'roles' => $admin],

@@ -21,6 +21,13 @@
         ]
     },
     {
+        "key": "+:n daha",
+        "area": "Diğer",
+        "files": [
+            "resources/views/components/calendar/month.blade.php"
+        ]
+    },
+    {
         "key": ":c canlı online eğitimi :w tarihinde.",
         "area": "Sistem mesajları",
         "files": [
@@ -92,10 +99,45 @@
         ]
     },
     {
+        "key": ":f geçersiz: :v",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Imports/CourseImporter.php"
+        ]
+    },
+    {
         "key": ":h sa :m dk",
         "area": "Öğrenci paneli",
         "files": [
             "resources/views/panel/watch.blade.php"
+        ]
+    },
+    {
+        "key": ":h saat",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Learning/CertificatePdf.php"
+        ]
+    },
+    {
+        "key": ":h saat :m dakika",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Learning/CertificatePdf.php"
+        ]
+    },
+    {
+        "key": ":l seçeneği en çok 500 karakter olabilir.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Imports/QuizQuestionImporter.php"
+        ]
+    },
+    {
+        "key": ":m dakika",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Learning/CertificatePdf.php"
         ]
     },
     {
@@ -152,10 +194,25 @@
         ]
     },
     {
+        "key": ":n gün",
+        "area": "Üst menü ve alt bilgi",
+        "files": [
+            "resources/views/components/site/session-card.blade.php",
+            "resources/views/site/events/show.blade.php"
+        ]
+    },
+    {
         "key": ":n numaralı siparişiniz kargoya verildi.",
         "area": "Sistem mesajları",
         "files": [
             "app/Services/Messaging/Notifier.php"
+        ]
+    },
+    {
+        "key": ":n parola bağlantısı kuyruğa alınamadı; kullanıcı sayfasından yeniden gönderin.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Imports/UserImporter.php"
         ]
     },
     {
@@ -192,6 +249,27 @@
         "area": "Site sayfaları",
         "files": [
             "resources/views/site/consulting.blade.php"
+        ]
+    },
+    {
+        "key": ":n. gün · :d",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Models/EventSessionDay.php"
+        ]
+    },
+    {
+        "key": ":n/:t. gün",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Http/Controllers/Panel/TicketController.php"
+        ]
+    },
+    {
+        "key": ":name (kopya)",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Actions/Certificates/DuplicateCertificateTemplate.php"
         ]
     },
     {
@@ -344,12 +422,20 @@
         ]
     },
     {
+        "key": "Ad boş; e-posta adı kullanılır.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Imports/UserImporter.php"
+        ]
+    },
+    {
         "key": "Ad soyad",
         "area": "Giriş ve kayıt",
         "files": [
             "resources/views/auth/register.blade.php",
             "resources/views/panel/account.blade.php",
-            "resources/views/site/contact.blade.php"
+            "resources/views/site/contact.blade.php",
+            "app/Services/Imports/UserImporter.php"
         ]
     },
     {
@@ -357,6 +443,13 @@
         "area": "Sepet ve ödeme",
         "files": [
             "resources/views/checkout/checkout.blade.php"
+        ]
+    },
+    {
+        "key": "Ad soyad en çok 120 karakter olabilir.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Imports/UserImporter.php"
         ]
     },
     {
@@ -462,6 +555,13 @@
         ]
     },
     {
+        "key": "Antrasit",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Enums/CertificateColor.php"
+        ]
+    },
+    {
         "key": "Ara",
         "area": "Site sayfaları",
         "files": [
@@ -511,6 +611,20 @@
         ]
     },
     {
+        "key": "Atölye",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Enums/CalendarEventType.php"
+        ]
+    },
+    {
+        "key": "Ay seçimi",
+        "area": "Diğer",
+        "files": [
+            "resources/views/components/calendar/month.blade.php"
+        ]
+    },
+    {
         "key": "Ayarlar",
         "area": "Sistem mesajları",
         "files": [
@@ -522,6 +636,20 @@
         "area": "Sistem mesajları",
         "files": [
             "app/Enums/SubscriptionPeriod.php"
+        ]
+    },
+    {
+        "key": "Aynı kursun başka bir satırında hata var; kurs aktarılmayacak.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Imports/CourseImporter.php"
+        ]
+    },
+    {
+        "key": "Ayşe Yılmaz",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Learning/CertificatePdf.php"
         ]
     },
     {
@@ -550,6 +678,27 @@
         "area": "Öğrenci paneli",
         "files": [
             "resources/views/panel/quizzes/result.blade.php"
+        ]
+    },
+    {
+        "key": "Açık uçlu soruda seçenekler yok sayıldı.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Imports/QuizQuestionImporter.php"
+        ]
+    },
+    {
+        "key": "Açıklama en çok 2000 karakter olabilir.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Imports/QuizQuestionImporter.php"
+        ]
+    },
+    {
+        "key": "Açılış günü 0–3650 arası bir sayı olmalı.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Imports/CourseImporter.php"
         ]
     },
     {
@@ -589,9 +738,9 @@
     },
     {
         "key": "Başarı Sertifikası",
-        "area": "Sertifika ve bilet",
+        "area": "Sistem mesajları",
         "files": [
-            "resources/views/certificates/pdf.blade.php"
+            "app/Models/CertificateTemplate.php"
         ]
     },
     {
@@ -735,10 +884,45 @@
         ]
     },
     {
-        "key": "Bu belge, aşağıda adı yazılı katılımcının",
-        "area": "Sertifika ve bilet",
+        "key": "Bu adres yüz yüze bir etkinliğe ait.",
+        "area": "Sistem mesajları",
         "files": [
-            "resources/views/certificates/pdf.blade.php"
+            "app/Services/Imports/CourseImporter.php"
+        ]
+    },
+    {
+        "key": "Bu adres çöpteki bir kursa ait; önce geri yükleyin veya kalıcı silin.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Imports/CourseImporter.php"
+        ]
+    },
+    {
+        "key": "Bu ay",
+        "area": "Diğer",
+        "files": [
+            "resources/views/components/calendar/month.blade.php"
+        ]
+    },
+    {
+        "key": "Bu ay kayıt yok",
+        "area": "Diğer",
+        "files": [
+            "resources/views/components/calendar/month.blade.php"
+        ]
+    },
+    {
+        "key": "Bu belge, aşağıda adı yazılı katılımcının",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Models/CertificateTemplate.php"
+        ]
+    },
+    {
+        "key": "Bu bilet iptal edilmiş.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Actions/Events/CheckInTicket.php"
         ]
     },
     {
@@ -763,6 +947,13 @@
         ]
     },
     {
+        "key": "Bu ders dosyada iki kez geçiyor (satır :n).",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Imports/CourseImporter.php"
+        ]
+    },
+    {
         "key": "Bu ders henüz açılmadı",
         "area": "Öğrenci paneli",
         "files": [
@@ -774,6 +965,20 @@
         "area": "Sistem mesajları",
         "files": [
             "app/Http/Controllers/Panel/LearningController.php"
+        ]
+    },
+    {
+        "key": "Bu e-posta dosyada iki kez geçiyor (satır :n).",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Imports/UserImporter.php"
+        ]
+    },
+    {
+        "key": "Bu e-posta silinmiş bir hesaba ait.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Imports/UserImporter.php"
         ]
     },
     {
@@ -851,6 +1056,13 @@
         "area": "Sistem mesajları",
         "files": [
             "app/Services/Coupons/CouponService.php"
+        ]
+    },
+    {
+        "key": "Bu kursu düzenleme yetkiniz yok.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Imports/CourseImporter.php"
         ]
     },
     {
@@ -939,6 +1151,13 @@
         ]
     },
     {
+        "key": "Bu soru dosyada iki kez geçiyor (satır :n).",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Imports/QuizQuestionImporter.php"
+        ]
+    },
+    {
         "key": "Bu sınavda henüz soru yok.",
         "area": "Öğrenci paneli",
         "files": [
@@ -982,6 +1201,20 @@
         ]
     },
     {
+        "key": "Bu şablon :n kurs veya etkinlikte kullanılıyor; önce onlarda başka şablon seçin.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Models/CertificateTemplate.php"
+        ]
+    },
+    {
+        "key": "Bugün",
+        "area": "Diğer",
+        "files": [
+            "resources/views/components/calendar/month.blade.php"
+        ]
+    },
+    {
         "key": "Bunny Stream",
         "area": "Sistem mesajları",
         "files": [
@@ -996,6 +1229,27 @@
         ]
     },
     {
+        "key": "Bölüm",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Imports/CourseImporter.php"
+        ]
+    },
+    {
+        "key": "Bölüm adı en çok 200 karakter olabilir.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Imports/CourseImporter.php"
+        ]
+    },
+    {
+        "key": "Bölüm boş.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Imports/CourseImporter.php"
+        ]
+    },
+    {
         "key": "Bültene kaydınız alındı.",
         "area": "Sistem mesajları",
         "files": [
@@ -1006,7 +1260,8 @@
         "key": "Canlı ders",
         "area": "Sistem mesajları",
         "files": [
-            "app/Enums/LessonType.php"
+            "app/Enums/LessonType.php",
+            "app/Services/Calendar/CalendarFeed.php"
         ]
     },
     {
@@ -1029,6 +1284,7 @@
         "files": [
             "resources/views/components/site/session-card.blade.php",
             "resources/views/panel/tickets.blade.php",
+            "resources/views/site/events/calendar.blade.php",
             "resources/views/site/events/show.blade.php",
             "app/Models/CourseSession.php"
         ]
@@ -1062,6 +1318,13 @@
         ]
     },
     {
+        "key": "Canlı yayın",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Enums/CalendarEventType.php"
+        ]
+    },
+    {
         "key": "Cevabınız",
         "area": "Öğrenci paneli",
         "files": [
@@ -1073,6 +1336,20 @@
         "area": "Öğrenci paneli",
         "files": [
             "resources/views/panel/quizzes/take.blade.php"
+        ]
+    },
+    {
+        "key": "Cmt",
+        "area": "Diğer",
+        "files": [
+            "resources/views/components/calendar/month.blade.php"
+        ]
+    },
+    {
+        "key": "Cum",
+        "area": "Diğer",
+        "files": [
+            "resources/views/components/calendar/month.blade.php"
         ]
     },
     {
@@ -1127,6 +1404,27 @@
         ]
     },
     {
+        "key": "Ders",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Imports/CourseImporter.php"
+        ]
+    },
+    {
+        "key": "Ders adı boş.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Imports/CourseImporter.php"
+        ]
+    },
+    {
+        "key": "Ders adı en çok 200 karakter olabilir.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Imports/CourseImporter.php"
+        ]
+    },
+    {
         "key": "Ders listesi",
         "area": "Öğrenci paneli",
         "files": [
@@ -1152,6 +1450,13 @@
         "area": "Sistem mesajları",
         "files": [
             "app/Http/Controllers/Panel/LearningController.php"
+        ]
+    },
+    {
+        "key": "Ders türü tanınmadı: :v (video, metin, pdf, canlı, ödev)",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Imports/CourseImporter.php"
         ]
     },
     {
@@ -1205,6 +1510,20 @@
         ]
     },
     {
+        "key": "Değişiklik olmayan hesap",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Imports/UserImporter.php"
+        ]
+    },
+    {
+        "key": "Değişiklik yok",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Enums/ImportRowStatus.php"
+        ]
+    },
+    {
         "key": "Dijital (indirilebilir)",
         "area": "Sistem mesajları",
         "files": [
@@ -1248,6 +1567,20 @@
         ]
     },
     {
+        "key": "Dikey",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Enums/CertificateOrientation.php"
+        ]
+    },
+    {
+        "key": "Diğer",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Enums/CalendarEventType.php"
+        ]
+    },
+    {
         "key": "Dolu",
         "area": "Üst menü ve alt bilgi",
         "files": [
@@ -1255,10 +1588,38 @@
         ]
     },
     {
+        "key": "Dosya boş.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Imports/TabularFile.php"
+        ]
+    },
+    {
         "key": "Dosya hazırlanıyor",
         "area": "Öğrenci paneli",
         "files": [
             "resources/views/panel/downloads.blade.php"
+        ]
+    },
+    {
+        "key": "Dosya okunamadı. CSV (UTF-8) veya XLSX yükleyin.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Imports/TabularFile.php"
+        ]
+    },
+    {
+        "key": "Dosyada başlık satırından sonra veri yok.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Imports/TabularFile.php"
+        ]
+    },
+    {
+        "key": "Dosyada en çok :n veri satırı olabilir. Dosyayı bölerek yükleyin.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Imports/TabularFile.php"
         ]
     },
     {
@@ -1281,7 +1642,8 @@
         "key": "Doğru",
         "area": "Öğrenci paneli",
         "files": [
-            "resources/views/panel/quizzes/result.blade.php"
+            "resources/views/panel/quizzes/result.blade.php",
+            "app/Services/Imports/QuizQuestionImporter.php"
         ]
     },
     {
@@ -1289,6 +1651,27 @@
         "area": "Sistem mesajları",
         "files": [
             "app/Enums/QuestionType.php"
+        ]
+    },
+    {
+        "key": "Doğru cevap A–F harfleriyle yazılmalı: :v",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Imports/QuizQuestionImporter.php"
+        ]
+    },
+    {
+        "key": "Doğru cevap boş bir seçeneği gösteriyor: :v",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Imports/QuizQuestionImporter.php"
+        ]
+    },
+    {
+        "key": "Doğru/Yanlış sorusunda doğru cevaba D veya Y yazın.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Imports/QuizQuestionImporter.php"
         ]
     },
     {
@@ -1311,7 +1694,7 @@
         "area": "Giriş ve kayıt",
         "files": [
             "resources/views/auth/verify-code.blade.php",
-            "resources/views/certificates/pdf.blade.php",
+            "resources/views/certificates/layouts/_meta.blade.php",
             "resources/views/site/certificate-verify.blade.php"
         ]
     },
@@ -1326,7 +1709,16 @@
         "key": "Doğrulamak için okutun",
         "area": "Sertifika ve bilet",
         "files": [
-            "resources/views/certificates/pdf.blade.php"
+            "resources/views/certificates/layouts/classic.blade.php",
+            "resources/views/certificates/layouts/minimal.blade.php",
+            "resources/views/certificates/layouts/modern.blade.php"
+        ]
+    },
+    {
+        "key": "Durum taslak, yayında veya arşiv olmalı.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Imports/CourseImporter.php"
         ]
     },
     {
@@ -1361,7 +1753,8 @@
             "resources/views/auth/reset-password.blade.php",
             "resources/views/components/site/newsletter.blade.php",
             "resources/views/panel/account.blade.php",
-            "resources/views/site/contact.blade.php"
+            "resources/views/site/contact.blade.php",
+            "app/Services/Imports/UserImporter.php"
         ]
     },
     {
@@ -1386,10 +1779,24 @@
         ]
     },
     {
+        "key": "E-posta boş.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Imports/UserImporter.php"
+        ]
+    },
+    {
         "key": "E-posta doğrulama kodunuz",
         "area": "Sistem mesajları",
         "files": [
             "app/Notifications/VerificationCodeNotification.php"
+        ]
+    },
+    {
+        "key": "E-posta geçersiz: :v",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Imports/UserImporter.php"
         ]
     },
     {
@@ -1414,6 +1821,27 @@
         ]
     },
     {
+        "key": "Eklenen bölüm",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Imports/CourseImporter.php"
+        ]
+    },
+    {
+        "key": "Eklenen ders",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Imports/CourseImporter.php"
+        ]
+    },
+    {
+        "key": "Eklenen soru",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Imports/QuizQuestionImporter.php"
+        ]
+    },
+    {
         "key": "Elle",
         "area": "Sistem mesajları",
         "files": [
@@ -1426,6 +1854,27 @@
         "files": [
             "resources/views/auth/register.blade.php",
             "resources/views/auth/reset-password.blade.php"
+        ]
+    },
+    {
+        "key": "En az bir doğru cevap yazın.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Imports/QuizQuestionImporter.php"
+        ]
+    },
+    {
+        "key": "En az bir gün girin.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Events/SessionDays.php"
+        ]
+    },
+    {
+        "key": "En az iki seçenek girin.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Imports/QuizQuestionImporter.php"
         ]
     },
     {
@@ -1451,6 +1900,13 @@
         ]
     },
     {
+        "key": "Eski fiyat",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Imports/CourseImporter.php"
+        ]
+    },
+    {
         "key": "Etkinlik biçimi",
         "area": "Site sayfaları",
         "files": [
@@ -1465,9 +1921,17 @@
         ]
     },
     {
+        "key": "Etkinlik takvimi",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/events/calendar.blade.php"
+        ]
+    },
+    {
         "key": "Etkinlikler",
         "area": "Site sayfaları",
         "files": [
+            "resources/views/site/events/calendar.blade.php",
             "resources/views/site/events/index.blade.php",
             "resources/views/site/events/show.blade.php",
             "app/Support/Navigation.php"
@@ -1581,10 +2045,31 @@
         ]
     },
     {
+        "key": "Eğitmen Adı",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Learning/CertificatePdf.php"
+        ]
+    },
+    {
+        "key": "Eğitmen bulunamadı: :v",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Imports/CourseImporter.php"
+        ]
+    },
+    {
         "key": "Eğitmen notu",
         "area": "Öğrenci paneli",
         "files": [
             "resources/views/panel/quizzes/result.blade.php"
+        ]
+    },
+    {
+        "key": "Eğitmen sütunu yalnız yönetici için geçerli; yok sayıldı.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Imports/CourseImporter.php"
         ]
     },
     {
@@ -1622,6 +2107,13 @@
         "area": "Site sayfaları",
         "files": [
             "resources/views/site/courses/index.blade.php"
+        ]
+    },
+    {
+        "key": "Fiyat",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Imports/CourseImporter.php"
         ]
     },
     {
@@ -1743,8 +2235,7 @@
         "area": "Öğrenci paneli",
         "files": [
             "resources/views/panel/quizzes/show.blade.php",
-            "resources/views/panel/quizzes/_course-quizzes.blade.php",
-            "resources/views/panel/watch.blade.php"
+            "resources/views/panel/quizzes/_course-quizzes.blade.php"
         ]
     },
     {
@@ -1759,13 +2250,6 @@
         "area": "Öğrenci paneli",
         "files": [
             "resources/views/panel/quizzes/show.blade.php"
-        ]
-    },
-    {
-        "key": "Geçme notu: %:n",
-        "area": "Öğrenci paneli",
-        "files": [
-            "resources/views/panel/watch.blade.php"
         ]
     },
     {
@@ -1852,6 +2336,13 @@
         "area": "Sistem mesajları",
         "files": [
             "app/Support/Navigation.php"
+        ]
+    },
+    {
+        "key": "Gri",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Enums/CertificateColor.php"
         ]
     },
     {
@@ -1962,6 +2453,48 @@
         ]
     },
     {
+        "key": "Güncellenecek",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Enums/ImportRowStatus.php"
+        ]
+    },
+    {
+        "key": "Güncellenen ders",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Imports/CourseImporter.php"
+        ]
+    },
+    {
+        "key": "Güncellenen hesap",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Imports/UserImporter.php"
+        ]
+    },
+    {
+        "key": "Güncellenen kurs",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Imports/CourseImporter.php"
+        ]
+    },
+    {
+        "key": "Güncellenen soru",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Imports/QuizQuestionImporter.php"
+        ]
+    },
+    {
+        "key": "Günler: :d",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Messaging/Notifier.php"
+        ]
+    },
+    {
         "key": "Güvenli ödeme sayfasına yönlendirilirsiniz.",
         "area": "Sepet ve ödeme",
         "files": [
@@ -1987,6 +2520,13 @@
         "area": "Sistem mesajları",
         "files": [
             "app/Support/Navigation.php"
+        ]
+    },
+    {
+        "key": "Hata",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Enums/ImportRowStatus.php"
         ]
     },
     {
@@ -2110,6 +2650,13 @@
         ]
     },
     {
+        "key": "Her satır bir ders: kurs, bölüm ve ders bilgileri. Kurslar taslak olarak açılır, adresiyle eşleşen kurs güncellenir.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Enums/ImportType.php"
+        ]
+    },
+    {
         "key": "Hesabım",
         "area": "Üst menü ve alt bilgi",
         "files": [
@@ -2130,6 +2677,13 @@
         "area": "Hata sayfaları",
         "files": [
             "resources/views/errors/403.blade.php"
+        ]
+    },
+    {
+        "key": "Hesap açar veya ad/telefon günceller, isteğe bağlı kurs erişimi verir.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Enums/ImportType.php"
         ]
     },
     {
@@ -2283,10 +2837,24 @@
         ]
     },
     {
+        "key": "Kategori bulunamadı: :v",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Imports/CourseImporter.php"
+        ]
+    },
+    {
         "key": "Kategoriler",
         "area": "Sistem mesajları",
         "files": [
             "app/Support/Navigation.php"
+        ]
+    },
+    {
+        "key": "Katıldınız",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/tickets.blade.php"
         ]
     },
     {
@@ -2394,6 +2962,13 @@
         ]
     },
     {
+        "key": "Klasik çerçeve",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Enums/CertificateLayout.php"
+        ]
+    },
+    {
         "key": "Kod :n dakika geçerlidir. Bu işlemi siz yapmadıysanız bu e-postayı yok sayabilirsiniz.",
         "area": "Sistem mesajları",
         "files": [
@@ -2436,6 +3011,13 @@
         ]
     },
     {
+        "key": "Koyu mor",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Enums/CertificateColor.php"
+        ]
+    },
+    {
         "key": "Kredi / banka kartı",
         "area": "Sepet ve ödeme",
         "files": [
@@ -2453,6 +3035,7 @@
         "key": "Kullanıcılar",
         "area": "Sistem mesajları",
         "files": [
+            "app/Enums/ImportType.php",
             "app/Support/Navigation.php"
         ]
     },
@@ -2543,6 +3126,55 @@
         ]
     },
     {
+        "key": "Kurs",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Imports/CourseImporter.php"
+        ]
+    },
+    {
+        "key": "Kurs adresi oluşturulamadı.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Imports/CourseImporter.php"
+        ]
+    },
+    {
+        "key": "Kurs başlığı en çok 200 karakter olabilir.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Imports/CourseImporter.php"
+        ]
+    },
+    {
+        "key": "Kurs başlığı veya adresi boş.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Imports/CourseImporter.php"
+        ]
+    },
+    {
+        "key": "Kurs bulunamadı: :v",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Imports/UserImporter.php"
+        ]
+    },
+    {
+        "key": "Kurs erişimi",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Imports/UserImporter.php"
+        ]
+    },
+    {
+        "key": "Kurs oluşturma yetkiniz yok.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Imports/CourseImporter.php"
+        ]
+    },
+    {
         "key": "Kursa dön",
         "area": "Öğrenci paneli",
         "files": [
@@ -2554,6 +3186,20 @@
         "area": "Sistem mesajları",
         "files": [
             "app/Support/Navigation.php"
+        ]
+    },
+    {
+        "key": "Kurslar ve müfredat",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Enums/ImportType.php"
+        ]
+    },
+    {
+        "key": "Kuyruğa alınan parola bağlantısı",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Imports/UserImporter.php"
         ]
     },
     {
@@ -2582,6 +3228,13 @@
         "area": "Öğrenci paneli",
         "files": [
             "resources/views/panel/quizzes/result.blade.php"
+        ]
+    },
+    {
+        "key": "Liste görünümü",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/events/calendar.blade.php"
         ]
     },
     {
@@ -2688,6 +3341,20 @@
         ]
     },
     {
+        "key": "Modern şerit",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Enums/CertificateLayout.php"
+        ]
+    },
+    {
+        "key": "Mor",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Enums/CertificateColor.php"
+        ]
+    },
+    {
         "key": "Morfik Portal",
         "area": "Üst menü ve alt bilgi",
         "files": [
@@ -2786,6 +3453,20 @@
         ]
     },
     {
+        "key": "Oluşturulan hesap",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Imports/UserImporter.php"
+        ]
+    },
+    {
+        "key": "Oluşturulan kurs",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Imports/CourseImporter.php"
+        ]
+    },
+    {
         "key": "Onay bekliyor",
         "area": "Sistem mesajları",
         "files": [
@@ -2861,6 +3542,13 @@
         "area": "Üst menü ve alt bilgi",
         "files": [
             "resources/views/components/site/consent.blade.php"
+        ]
+    },
+    {
+        "key": "Oturumlar",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Support/Navigation.php"
         ]
     },
     {
@@ -2983,6 +3671,13 @@
         ]
     },
     {
+        "key": "Paz",
+        "area": "Diğer",
+        "files": [
+            "resources/views/components/calendar/month.blade.php"
+        ]
+    },
+    {
         "key": "Pazarlama",
         "area": "Üst menü ve alt bilgi",
         "files": [
@@ -2994,6 +3689,13 @@
         "area": "Sistem mesajları",
         "files": [
             "app/Enums/ConsentType.php"
+        ]
+    },
+    {
+        "key": "Per",
+        "area": "Diğer",
+        "files": [
+            "resources/views/components/calendar/month.blade.php"
         ]
     },
     {
@@ -3043,7 +3745,15 @@
         "key": "Puan",
         "area": "Öğrenci paneli",
         "files": [
-            "resources/views/panel/watch.blade.php"
+            "resources/views/panel/watch.blade.php",
+            "app/Services/Imports/QuizQuestionImporter.php"
+        ]
+    },
+    {
+        "key": "Puan 1–100 arası bir tam sayı olmalı.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Imports/QuizQuestionImporter.php"
         ]
     },
     {
@@ -3051,6 +3761,13 @@
         "area": "Sistem mesajları",
         "files": [
             "app/Enums/QuizAttemptStatus.php"
+        ]
+    },
+    {
+        "key": "Pzt",
+        "area": "Diğer",
+        "files": [
+            "resources/views/components/calendar/month.blade.php"
         ]
     },
     {
@@ -3093,6 +3810,13 @@
         "area": "Öğrenci paneli",
         "files": [
             "resources/views/panel/appointments.blade.php"
+        ]
+    },
+    {
+        "key": "Randevu: :n",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Calendar/CalendarFeed.php"
         ]
     },
     {
@@ -3147,6 +3871,27 @@
         ]
     },
     {
+        "key": "Rol",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Imports/UserImporter.php"
+        ]
+    },
+    {
+        "key": "Rol değiştirilmedi (mevcut: :r). Rol, kullanıcı sayfasından değiştirilir.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Imports/UserImporter.php"
+        ]
+    },
+    {
+        "key": "Rol tanınmadı: :v (öğrenci, eğitmen, asistan, yönetici)",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Imports/UserImporter.php"
+        ]
+    },
+    {
         "key": "Saat seçin",
         "area": "Öğrenci paneli",
         "files": [
@@ -3161,10 +3906,24 @@
         ]
     },
     {
+        "key": "Sade",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Enums/CertificateLayout.php"
+        ]
+    },
+    {
         "key": "Sahte ödeme (yerel)",
         "area": "Sepet ve ödeme",
         "files": [
             "resources/views/checkout/fake.blade.php"
+        ]
+    },
+    {
+        "key": "Sal",
+        "area": "Diğer",
+        "files": [
+            "resources/views/components/calendar/month.blade.php"
         ]
     },
     {
@@ -3231,6 +3990,13 @@
         "area": "Giriş ve kayıt",
         "files": [
             "resources/views/auth/register.blade.php"
+        ]
+    },
+    {
+        "key": "Satır :n: :m",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Imports/Importer.php"
         ]
     },
     {
@@ -3339,7 +4105,14 @@
         "key": "Sertifika no",
         "area": "Sertifika ve bilet",
         "files": [
-            "resources/views/certificates/pdf.blade.php"
+            "resources/views/certificates/layouts/_meta.blade.php"
+        ]
+    },
+    {
+        "key": "Sertifika Şablonları",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Support/Navigation.php"
         ]
     },
     {
@@ -3370,6 +4143,34 @@
         "area": "Sistem mesajları",
         "files": [
             "app/Services/Messaging/Notifier.php"
+        ]
+    },
+    {
+        "key": "Seviye başlangıç, orta veya ileri olmalı.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Imports/CourseImporter.php"
+        ]
+    },
+    {
+        "key": "Seçenek",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Imports/QuizQuestionImporter.php"
+        ]
+    },
+    {
+        "key": "Seçilen gün bu biletin oturumuna ait değil.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Actions/Events/CheckInTicket.php"
+        ]
+    },
+    {
+        "key": "Seçilen sınava soru ekler; aynı metinli soru güncellenir.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Enums/ImportType.php"
         ]
     },
     {
@@ -3518,10 +4319,10 @@
         ]
     },
     {
-        "key": "Son sonuç: %:s",
-        "area": "Öğrenci paneli",
+        "key": "Son tarih",
+        "area": "Sistem mesajları",
         "files": [
-            "resources/views/panel/watch.blade.php"
+            "app/Enums/CalendarEventType.php"
         ]
     },
     {
@@ -3549,7 +4350,8 @@
         "key": "Soru",
         "area": "Öğrenci paneli",
         "files": [
-            "resources/views/panel/quizzes/show.blade.php"
+            "resources/views/panel/quizzes/show.blade.php",
+            "app/Services/Imports/QuizQuestionImporter.php"
         ]
     },
     {
@@ -3557,6 +4359,27 @@
         "area": "Öğrenci paneli",
         "files": [
             "resources/views/panel/watch.blade.php"
+        ]
+    },
+    {
+        "key": "Soru en çok 2000 karakter olabilir.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Imports/QuizQuestionImporter.php"
+        ]
+    },
+    {
+        "key": "Soru metni boş.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Imports/QuizQuestionImporter.php"
+        ]
+    },
+    {
+        "key": "Soru tipi tanınmadı: :v (tek, çok, doğru-yanlış, açık)",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Imports/QuizQuestionImporter.php"
         ]
     },
     {
@@ -3595,6 +4418,13 @@
         ]
     },
     {
+        "key": "Standart sertifika",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Models/CertificateTemplate.php"
+        ]
+    },
+    {
         "key": "Stokta en fazla :n adet var.",
         "area": "Sistem mesajları",
         "files": [
@@ -3612,7 +4442,8 @@
         "key": "Süre",
         "area": "Öğrenci paneli",
         "files": [
-            "resources/views/panel/quizzes/show.blade.php"
+            "resources/views/panel/quizzes/show.blade.php",
+            "app/Services/Imports/CourseImporter.php"
         ]
     },
     {
@@ -3647,6 +4478,13 @@
         ]
     },
     {
+        "key": "Süreyi 12, 12:30 veya 1:02:30 biçiminde yazın.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Imports/CourseImporter.php"
+        ]
+    },
+    {
         "key": "Sürüm :v · Yayın: :d",
         "area": "Site sayfaları",
         "files": [
@@ -3659,6 +4497,13 @@
         "files": [
             "resources/views/site/courses/_faq.blade.php",
             "resources/views/site/faq.blade.php"
+        ]
+    },
+    {
+        "key": "Sınav soruları",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Enums/ImportType.php"
         ]
     },
     {
@@ -3676,13 +4521,6 @@
         ]
     },
     {
-        "key": "Sınavdan %:score aldınız, geçme notu %:pass. Tekrar deneyebilirsiniz.",
-        "area": "Sistem mesajları",
-        "files": [
-            "app/Http/Controllers/Panel/LearningController.php"
-        ]
-    },
-    {
         "key": "Sınavlar",
         "area": "Öğrenci paneli",
         "files": [
@@ -3691,18 +4529,10 @@
         ]
     },
     {
-        "key": "Sınavı geçtiniz: %:score",
-        "area": "Sistem mesajları",
-        "files": [
-            "app/Http/Controllers/Panel/LearningController.php"
-        ]
-    },
-    {
         "key": "Sınavı gönder",
         "area": "Öğrenci paneli",
         "files": [
-            "resources/views/panel/quizzes/take.blade.php",
-            "resources/views/panel/watch.blade.php"
+            "resources/views/panel/quizzes/take.blade.php"
         ]
     },
     {
@@ -3731,6 +4561,16 @@
         "area": "Öğrenci paneli",
         "files": [
             "resources/views/panel/orders.blade.php"
+        ]
+    },
+    {
+        "key": "Takvim",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/events/calendar.blade.php",
+            "resources/views/site/events/index.blade.php",
+            "resources/views/site/events/show.blade.php",
+            "app/Support/Navigation.php"
         ]
     },
     {
@@ -3774,7 +4614,7 @@
         "key": "Tarih",
         "area": "Sertifika ve bilet",
         "files": [
-            "resources/views/certificates/pdf.blade.php"
+            "resources/views/certificates/layouts/_meta.blade.php"
         ]
     },
     {
@@ -3798,6 +4638,13 @@
         "area": "Sistem mesajları",
         "files": [
             "app/Enums/CourseBulkAction.php"
+        ]
+    },
+    {
+        "key": "Tatil / kapalı",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Enums/CalendarEventType.php"
         ]
     },
     {
@@ -3829,6 +4676,13 @@
         ]
     },
     {
+        "key": "Tek seçimli soruda bir doğru cevap olmalı.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Imports/QuizQuestionImporter.php"
+        ]
+    },
+    {
         "key": "Tekrar dene",
         "area": "Öğrenci paneli",
         "files": [
@@ -3848,7 +4702,8 @@
         "files": [
             "resources/views/checkout/checkout.blade.php",
             "resources/views/panel/account.blade.php",
-            "resources/views/site/contact.blade.php"
+            "resources/views/site/contact.blade.php",
+            "app/Services/Imports/UserImporter.php"
         ]
     },
     {
@@ -3856,6 +4711,13 @@
         "area": "Giriş ve kayıt",
         "files": [
             "resources/views/auth/register.blade.php"
+        ]
+    },
+    {
+        "key": "Telefon geçersiz: :v",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Imports/UserImporter.php"
         ]
     },
     {
@@ -3922,6 +4784,13 @@
         ]
     },
     {
+        "key": "Tip",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Imports/QuizQuestionImporter.php"
+        ]
+    },
+    {
         "key": "Toplam",
         "area": "Sepet ve ödeme",
         "files": [
@@ -3937,10 +4806,24 @@
         ]
     },
     {
+        "key": "Toplantı",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Enums/CalendarEventType.php"
+        ]
+    },
+    {
         "key": "Topluluk",
         "area": "Sistem mesajları",
         "files": [
             "app/Support/Navigation.php"
+        ]
+    },
+    {
+        "key": "Turuncu",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Enums/CertificateColor.php"
         ]
     },
     {
@@ -4008,6 +4891,13 @@
         ]
     },
     {
+        "key": "Tür",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Imports/CourseImporter.php"
+        ]
+    },
+    {
         "key": "Türkiye",
         "area": "Sistem mesajları",
         "files": [
@@ -4026,6 +4916,13 @@
         "area": "Üst menü ve alt bilgi",
         "files": [
             "resources/views/components/layouts/auth.blade.php"
+        ]
+    },
+    {
+        "key": "Varsayılan şablon silinemez. Önce başka bir şablonu varsayılan yapın.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Models/CertificateTemplate.php"
         ]
     },
     {
@@ -4051,10 +4948,24 @@
         ]
     },
     {
+        "key": "Verilen kurs erişimi",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Imports/UserImporter.php"
+        ]
+    },
+    {
         "key": "Video",
         "area": "Sistem mesajları",
         "files": [
             "app/Enums/LessonType.php"
+        ]
+    },
+    {
+        "key": "Video bağlantısı tanınmadı (YouTube, Vimeo veya Bunny).",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Imports/CourseImporter.php"
         ]
     },
     {
@@ -4087,6 +4998,20 @@
         ]
     },
     {
+        "key": "XLSX dosyası açılamadı.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Imports/TabularFile.php"
+        ]
+    },
+    {
+        "key": "XLSX dosyası okunamadı.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Imports/TabularFile.php"
+        ]
+    },
+    {
         "key": "Yaklaşan",
         "area": "Site sayfaları",
         "files": [
@@ -4115,6 +5040,13 @@
         ]
     },
     {
+        "key": "Yaklaşan yüz yüze atölyeler ve canlı online eğitimlerin takvimi.",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/events/calendar.blade.php"
+        ]
+    },
+    {
         "key": "Yakında",
         "area": "Sistem mesajları",
         "files": [
@@ -4132,7 +5064,8 @@
         "key": "Yanlış",
         "area": "Öğrenci paneli",
         "files": [
-            "resources/views/panel/quizzes/result.blade.php"
+            "resources/views/panel/quizzes/result.blade.php",
+            "app/Services/Imports/QuizQuestionImporter.php"
         ]
     },
     {
@@ -4148,6 +5081,13 @@
         "files": [
             "resources/views/components/layouts/site.blade.php",
             "resources/views/site/legal.blade.php"
+        ]
+    },
+    {
+        "key": "Yatay",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Enums/CertificateOrientation.php"
         ]
     },
     {
@@ -4176,7 +5116,8 @@
         "key": "Yeni",
         "area": "Sistem mesajları",
         "files": [
-            "app/Enums/ContactStatus.php"
+            "app/Enums/ContactStatus.php",
+            "app/Enums/ImportRowStatus.php"
         ]
     },
     {
@@ -4184,6 +5125,13 @@
         "area": "Site sayfaları",
         "files": [
             "resources/views/site/blocks/newsletter.blade.php"
+        ]
+    },
+    {
+        "key": "Yeni hesaba yönetici yetkisi verilir.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Imports/UserImporter.php"
         ]
     },
     {
@@ -4205,6 +5153,13 @@
         "area": "Sistem mesajları",
         "files": [
             "app/Http/Controllers/Auth/EmailCodeController.php"
+        ]
+    },
+    {
+        "key": "Yeni kurs için kurs başlığı gerekli.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Imports/CourseImporter.php"
         ]
     },
     {
@@ -4248,6 +5203,7 @@
         "key": "Yeni tarihler için bültene abone olabilirsiniz.",
         "area": "Site sayfaları",
         "files": [
+            "resources/views/site/events/calendar.blade.php",
             "resources/views/site/events/index.blade.php"
         ]
     },
@@ -4295,6 +5251,20 @@
         ]
     },
     {
+        "key": "Yeşil",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Enums/CertificateColor.php"
+        ]
+    },
+    {
+        "key": "Yoklaması alınmış gün silinemez.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Events/SessionDays.php"
+        ]
+    },
+    {
         "key": "Yorumlar",
         "area": "Sistem mesajları",
         "files": [
@@ -4334,6 +5304,7 @@
         "area": "Öğrenci paneli",
         "files": [
             "resources/views/panel/appointments.blade.php",
+            "resources/views/site/events/calendar.blade.php",
             "resources/views/site/events/index.blade.php",
             "app/Enums/ConsultingDelivery.php",
             "app/Enums/CourseType.php"
@@ -4375,6 +5346,13 @@
         ]
     },
     {
+        "key": "Zaten erişimi var: :c",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Imports/UserImporter.php"
+        ]
+    },
+    {
         "key": "Zaten hesabınız var mı?",
         "area": "Giriş ve kayıt",
         "files": [
@@ -4404,9 +5382,9 @@
     },
     {
         "key": "aşağıdaki eğitimi başarıyla tamamladığını belgelemektedir",
-        "area": "Sertifika ve bilet",
+        "area": "Sistem mesajları",
         "files": [
-            "resources/views/certificates/pdf.blade.php"
+            "app/Models/CertificateTemplate.php"
         ]
     },
     {
@@ -4459,6 +5437,13 @@
         ]
     },
     {
+        "key": "rolsüz",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Imports/UserImporter.php"
+        ]
+    },
+    {
         "key": "seçiminiz",
         "area": "Öğrenci paneli",
         "files": [
@@ -4491,6 +5476,13 @@
         "area": "Üst menü ve alt bilgi",
         "files": [
             "resources/views/components/layouts/site.blade.php"
+        ]
+    },
+    {
+        "key": "Çar",
+        "area": "Diğer",
+        "files": [
+            "resources/views/components/calendar/month.blade.php"
         ]
     },
     {
@@ -4748,10 +5740,24 @@
         ]
     },
     {
+        "key": "Önizleme evet veya hayır olmalı.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Imports/CourseImporter.php"
+        ]
+    },
+    {
         "key": "Önümüzdeki günlerde müsait saat yok.",
         "area": "Öğrenci paneli",
         "files": [
             "resources/views/panel/appointments.blade.php"
+        ]
+    },
+    {
+        "key": "Örnek Eğitim Programı",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Learning/CertificatePdf.php"
         ]
     },
     {
@@ -4760,6 +5766,13 @@
         "files": [
             "resources/views/checkout/checkout.blade.php",
             "app/Support/Navigation.php"
+        ]
+    },
+    {
+        "key": "Özet en çok 500 karakter olabilir.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Imports/CourseImporter.php"
         ]
     },
     {
@@ -4913,7 +5926,8 @@
             "app/Enums/EventSessionStatus.php",
             "app/Enums/OrderStatus.php",
             "app/Enums/SubscriptionStatus.php",
-            "app/Enums/TicketStatus.php"
+            "app/Enums/TicketStatus.php",
+            "app/Services/Calendar/CalendarFeed.php"
         ]
     },
     {
@@ -4945,10 +5959,24 @@
         ]
     },
     {
+        "key": "İçe aktar",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Support/Navigation.php"
+        ]
+    },
+    {
         "key": "İçerik",
         "area": "Sistem mesajları",
         "files": [
             "app/Support/Navigation.php"
+        ]
+    },
+    {
+        "key": "İçerik çok uzun.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Imports/CourseImporter.php"
         ]
     },
     {

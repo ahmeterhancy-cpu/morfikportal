@@ -23,6 +23,8 @@ class IssueCertificate
             'user_id' => $user->id, 'course_id' => $course->id, 'issued_at' => now(),
             'number' => 'T'.Str::upper(Str::random(12)), // geçici; id'den üretilir
             'verification_code' => $this->uniqueCode(),
+            // Şablonun anlık görüntüsü: kursun şablonu sonradan değişse de bu sertifika aynı görünür
+            'certificate_template_id' => app(\App\Services\Learning\CertificatePdf::class)->templateFor($course)->id,
         ]);
         $certificate->update(['number' => sprintf('MP-%s-%06d', now()->format('Y'), $certificate->id)]);
 

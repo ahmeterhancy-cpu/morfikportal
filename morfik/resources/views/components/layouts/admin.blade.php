@@ -56,6 +56,9 @@
                     @if ($subtitle)<p class="hidden truncate text-xs text-muted sm:block">{{ $subtitle }}</p>@endif
                 </div>
                 @if ($actions)<div class="flex shrink-0 items-center gap-2">{{ $actions }}</div>@endif
+                @if (app()->isDownForMaintenance())
+                    <a href="{{ auth()->user()?->hasRole('yonetici') ? route('admin.settings').'#bakim' : '#' }}" class="inline-flex h-7 shrink-0 items-center gap-1.5 rounded-md bg-warning-50 px-2 text-xs font-medium text-warning" title="{{ __('Bakım modu açık') }}"><span class="size-1.5 rounded-full bg-warning"></span><span class="hidden sm:inline">{{ __('Bakım modu açık') }}</span><span class="sm:hidden">{{ __('Bakım') }}</span></a>
+                @endif
                 <a href="{{ url('/') }}" target="_blank" rel="noopener" class="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-md border border-line px-3 text-sm text-muted hover:border-line-strong hover:text-ink" title="{{ __('Siteyi gör') }}"><x-layouts.icon name="external" class="size-4" /><span class="hidden sm:inline">{{ __('Siteyi gör') }}</span></a>
             </header>
             <main id="icerik" class="min-w-0 flex-1 px-4 py-6 lg:px-8 lg:py-8">

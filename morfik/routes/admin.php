@@ -24,7 +24,7 @@ use App\Http\Controllers\Admin\QuizController;
 use Illuminate\Support\Facades\Route;
 
 /* Yönetim paneli: giriş + doğrulanmış e-posta + yönetim rolü. Ayrıntılı yetki Policy ile. */
-Route::middleware(['web', 'auth', 'verified', 'role:yonetici|egitmen|asistan'])->prefix('yonetim')->name('admin.')->group(function () {
+Route::middleware(['web', 'auth', 'verified', 'role:yonetici|egitmen|asistan', \App\Http\Middleware\GrantMaintenanceBypass::class])->prefix('yonetim')->name('admin.')->group(function () {
     Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
 
     // Online kurslar ve yüz yüze etkinlikler aynı denetleyiciyi kullanır (type rota varsayılanı)
@@ -192,6 +192,7 @@ Route::middleware(['web', 'auth', 'verified', 'role:yonetici|egitmen|asistan'])-
     Route::get('raporlar', [ReportController::class, 'index'])->name('reports');
     Route::get('ayarlar', [SettingsController::class, 'edit'])->name('settings');
     Route::put('ayarlar', [SettingsController::class, 'update'])->name('settings.update');
+    Route::put('bakim-modu', [\App\Http\Controllers\Admin\MaintenanceController::class, 'update'])->name('maintenance.update');
     Route::get('mesajlar', [MessageController::class, 'index'])->name('messages');
     Route::put('mesajlar/{message}', [MessageController::class, 'update'])->name('messages.update');
     Route::get('mesajlar/aboneler.csv', [MessageController::class, 'exportSubscribers'])->name('subscribers.export');
@@ -203,4 +204,7 @@ Route::middleware(['web', 'auth', 'verified', 'role:yonetici|egitmen|asistan'])-
     require __DIR__.'/lms/admin-courses.php';
     require __DIR__.'/lms/admin-quizzes.php';
     require __DIR__.'/lms/admin-curriculum.php';
+    require __DIR__.'/lms/admin-sessions.php';
+    require __DIR__.'/lms/admin-certificates.php';
+    require __DIR__.'/lms/admin-imports.php';
 });

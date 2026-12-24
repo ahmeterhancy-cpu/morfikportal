@@ -6,8 +6,13 @@
         @foreach ($sessions as $s)
             <x-ui.card padding="p-4" class="space-y-3">
                 <div class="flex flex-wrap items-center justify-between gap-3">
-                    <div><p class="font-medium">{{ tr_date_long($s->starts_at, $s->ends_at) }} · {{ $s->starts_at->format('H:i') }}–{{ $s->ends_at->format('H:i') }}</p><p class="text-sm text-muted">{{ $s->venue }}</p></div>
+                    <div class="min-w-0">
+                        <p class="font-medium">{{ tr_date_long($s->starts_at, $s->ends_at) }}@if ($s->isMultiDay()) · {{ __(':n gün', ['n' => $s->days->count()]) }}@else · {{ $s->starts_at->format('H:i') }}–{{ $s->ends_at->format('H:i') }}@endif</p>
+                        <p class="text-sm text-muted">{{ $s->venue }}@if ($s->isMultiDay() && $s->min_attendance_days) · {{ __('Sertifika: en az :n gün', ['n' => $s->requiredAttendanceDays()]) }}@endif</p>
+                        @if ($s->isMultiDay())<p class="mt-1 text-xs text-muted">@foreach ($s->days as $d){{ $d->displayLabel($loop->iteration) }} {{ $d->starts_at->format('H:i') }}–{{ $d->ends_at->format('H:i') }}@unless ($loop->last) · @endunless @endforeach</p>@endif
+                    </div>
                     <div class="flex flex-wrap items-center gap-2 text-sm"><x-ui.badge :tone="$s->status === \App\Enums\EventSessionStatus::Cancelled ? 'danger' : 'brand'">{{ $s->status->label() }}</x-ui.badge><span>{{ $s->sold_count }} / {{ $s->capacity ?? '∞' }}</span>@if ($s->waiting_count)<x-ui.badge tone="accent">{{ __(':n bekliyor', ['n' => $s->waiting_count]) }}</x-ui.badge>@endif
+                        <x-ui.button :href="route('admin.sessions.attendance', $s)" size="sm" variant="secondary">{{ __('Yoklama') }}</x-ui.button>
                         <x-ui.button :href="route('admin.sessions.show', $s)" size="sm" variant="secondary">{{ __('Katılımcılar') }}</x-ui.button></div>
                 </div>
                 @can('update', $course)

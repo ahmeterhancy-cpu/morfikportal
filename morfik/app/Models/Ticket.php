@@ -26,8 +26,15 @@ class Ticket extends Model
         return $this->belongsTo(CourseSession::class, 'course_session_id');
     }
 
+    /** İlk yoklama kaydı (tek günlük oturumda tek kayıt). */
     public function attendance()
     {
-        return $this->hasOne(Attendance::class);
+        return $this->hasOne(Attendance::class)->oldestOfMany('checked_in_at');
+    }
+
+    /** Gün bazlı yoklama kayıtları. */
+    public function attendances()
+    {
+        return $this->hasMany(Attendance::class);
     }
 }

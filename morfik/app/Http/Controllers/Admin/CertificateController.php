@@ -18,7 +18,7 @@ class CertificateController extends Controller
         $this->allowed($request);
 
         return view('admin.certificates.index', [
-            'certificates' => Certificate::with(['user', 'course'])->when($request->query('q'), fn ($q, $t) => $q->where(fn ($w) => $w->where('number', 'like', "%{$t}%")->orWhere('verification_code', 'like', "%{$t}%")->orWhereHas('user', fn ($u) => $u->where('name', 'like', "%{$t}%")->orWhere('email', 'like', "%{$t}%"))))->latest('issued_at')->paginate(25)->withQueryString(),
+            'certificates' => Certificate::with(['user', 'course', 'template'])->when($request->query('q'), fn ($q, $t) => $q->where(fn ($w) => $w->where('number', 'like', "%{$t}%")->orWhere('verification_code', 'like', "%{$t}%")->orWhereHas('user', fn ($u) => $u->where('name', 'like', "%{$t}%")->orWhere('email', 'like', "%{$t}%"))))->latest('issued_at')->paginate(25)->withQueryString(),
             'courses' => Course::orderBy('title')->pluck('title', 'id')->all(), 'q' => $request->query('q'),
         ]);
     }
@@ -43,6 +43,15 @@ class CertificateController extends Controller
         $this->allowed($request);
 
         return Storage::disk('local')->download($pdf->path($certificate), 'sertifika-'.$certificate->number.'.pdf');
+    }
+
+    /** Saklı PDF'i silip kursun güncel şablonuyla yeniden üretir (yalnız yönetici). */
+    public function regenerate(Request $request, Certificate $certificate, CertificatePdf $pdf)
+    {
+        abort_unless($request->user()->hasRole('yonetici'), 403);
+        $pdf->regenerate($certificate);
+
+        return back()->with('status', __('Sertifika PDF\'i yeniden oluşturuldu.'));
     }
 
     public function destroy(Request $request, Certificate $certificate)

@@ -151,26 +151,8 @@
                     <x-ui.empty :title="__('Bu eğitimde henüz açık ders yok')" />
                 @endif
 
-                {{-- Sınavlar: sınav modülü kendi bölümünü sağlar; yoksa basit form --}}
-                @if (view()->exists('panel.quizzes._course-quizzes'))
-                    @include('panel.quizzes._course-quizzes', ['course' => $course, 'lesson' => null])
-                @else
-                    @foreach ($course->quizzes as $quiz)
-                        <x-ui.card class="mt-8">
-                            <h2 class="text-xl">{{ $quiz->title }}</h2>
-                            <p class="mt-1 text-sm text-muted">{{ __('Geçme notu: %:n', ['n' => $quiz->pass_score]) }}@if (($attempts[$quiz->id] ?? collect())->isNotEmpty()) · {{ __('Son sonuç: %:s', ['s' => $attempts[$quiz->id]->first()->score]) }} @if ($attempts[$quiz->id]->contains('passed', true))<x-ui.badge tone="success">{{ __('Geçildi') }}</x-ui.badge>@endif @endif</p>
-                            <form method="POST" action="{{ url('/panel/sinavlar/'.$quiz->id) }}" class="mt-4 space-y-5">
-                                @csrf
-                                @foreach ($quiz->questions as $q)
-                                    <fieldset><legend class="font-medium">{{ $loop->iteration }}. {{ $q->body }}</legend>
-                                        @foreach ($q->options as $option)<label class="mt-2 flex items-center gap-3 text-[0.95rem]"><input type="radio" name="answers[{{ $q->id }}]" value="{{ $option->id }}" class="size-4"> {{ $option->body }}</label>@endforeach
-                                    </fieldset>
-                                @endforeach
-                                <x-ui.button type="submit">{{ __('Sınavı gönder') }}</x-ui.button>
-                            </form>
-                        </x-ui.card>
-                    @endforeach
-                @endif
+                {{-- Sınavlar --}}
+                @include('panel.quizzes._course-quizzes', ['course' => $course, 'lesson' => null])
 
                 {{-- Soru & cevap (bu ders) --}}
                 @if ($lesson)

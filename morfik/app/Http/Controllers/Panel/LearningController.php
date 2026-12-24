@@ -144,18 +144,6 @@ class LearningController extends Controller
         return $lesson;
     }
 
-    public function quiz(Request $request, int $quiz, QuizGrader $grader)
-    {
-        $quiz = Quiz::with('course')->findOrFail($quiz);
-        abort_unless($this->access->canAccess($request->user(), $quiz->course), 403);
-
-        $attempt = $grader->grade($request->user(), $quiz, (array) $request->input('answers', []));
-
-        return back()->with($attempt->passed ? 'status' : 'quiz_failed', $attempt->passed
-            ? __('Sınavı geçtiniz: %:score', ['score' => $attempt->score])
-            : __('Sınavdan %:score aldınız, geçme notu %:pass. Tekrar deneyebilirsiniz.', ['score' => $attempt->score, 'pass' => $quiz->pass_score]));
-    }
-
     /** Önizleme dersi: giriş gerekmez; yalnız is_preview dersler. */
     public function preview(string $slug, int $lesson, VideoManager $video)
     {
