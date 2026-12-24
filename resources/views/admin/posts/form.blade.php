@@ -32,7 +32,13 @@
             <x-admin.section :title="__('Yayın')" icon="calendar">
                 <div class="space-y-4">
                     <x-ui.select name="status" :label="__('Durum')" :value="$post->status?->value ?? 'draft'" :options="\App\Enums\PageStatus::options()" />
-                    <x-ui.input name="published_at" type="datetime-local" :label="__('Yayın tarihi (ileri tarih = planlı)')" :value="$post->published_at?->format('Y-m-d\TH:i')" />
+                    <x-ui.input name="published_at" type="datetime-local" :label="__('Yayın tarihi (ileri tarih = planlı)')" :value="$post->published_at?->format('Y-m-d\TH:i')" :hint="__('Site saati: :t', ['t' => now()->format('d.m.Y H:i')])" />
+                    @if ($post->exists && $post->isScheduled())
+                        <div class="rounded-md border border-brand/30 bg-brand-50 p-3 text-sm">
+                            <p>{{ __(':t tarihinde yayına girecek.', ['t' => $post->published_at->format('d.m.Y H:i')]) }}</p>
+                            <x-ui.button type="submit" form="simdi-yayinla" size="sm" class="mt-2">{{ __('Şimdi yayınla') }}</x-ui.button>
+                        </div>
+                    @endif
                     <x-ui.select name="post_category_id" :label="__('Kategori')" :value="$post->post_category_id" :options="$categories" :placeholder="__('Kategorisiz')" />
                     <div class="divide-y divide-line rounded-md border border-line px-3"><x-ui.switch name="is_featured" :checked="(bool) $post->is_featured">{{ __('Öne çıkar') }}</x-ui.switch></div>
                 </div>
@@ -51,5 +57,8 @@
 
     @if ($editing)
         <form method="POST" action="{{ route('admin.posts.destroy', $post) }}" class="mt-8 border-t border-line pt-6" onsubmit="return confirm(this.dataset.c)" data-c="{{ __('Yazı kalıcı olarak silinsin mi?') }}">@csrf @method('DELETE')<x-ui.button type="submit" variant="danger" size="sm">{{ __('Yazıyı sil') }}</x-ui.button></form>
+    @endif
+    @if ($post->exists && ! $post->isLive())
+        <form id="simdi-yayinla" method="POST" action="{{ route('admin.posts.publish-now', $post) }}" class="hidden">@csrf</form>
     @endif
 </x-layouts.admin>

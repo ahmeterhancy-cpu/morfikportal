@@ -46,6 +46,7 @@ Route::middleware('feature:blog')->group(function () {
         Route::post('/', 'store')->name('store');
         Route::get('/{post}/duzenle', 'edit')->name('edit');
         Route::put('/{post}', 'update')->name('update');
+        Route::post('/{post}/simdi-yayinla', 'publishNow')->name('publish-now');
         Route::delete('/{post}', 'destroy')->name('destroy');
     });
     Route::prefix('blog-kategorileri')->name('post-categories.')->controller(PostCategoryController::class)->group(function () {

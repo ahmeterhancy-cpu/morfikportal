@@ -26,7 +26,7 @@
     <h2 id="kb-publish" class="text-base font-semibold">{{ __('Yayın') }}</h2>
     <div class="grid gap-4 sm:grid-cols-2">
         <x-ui.select name="status" :label="__('Durum')" :value="$cfg['status']" :options="\App\Enums\CourseStatus::options()" x-model="status" />
-        <x-ui.input name="published_at" type="datetime-local" :label="__('Yayın tarihi')" :value="$course->published_at?->format('Y-m-d\TH:i')" />
+        <x-ui.input name="published_at" type="datetime-local" :label="__('Yayın tarihi')" :value="$course->published_at?->format('Y-m-d\TH:i')" :hint="__('Site saati: :t', ['t' => now()->format('d.m.Y H:i')])" />
         <x-ui.input name="sort_order" type="number" min="0" max="65000" :label="__('Sıralama')" :value="$course->sort_order" placeholder="0" />
     </div>
     <div class="max-w-md border-t border-line"><x-ui.switch name="is_featured" :checked="$course->is_featured">{{ __('Ana sayfada öne çıkar') }}</x-ui.switch></div>

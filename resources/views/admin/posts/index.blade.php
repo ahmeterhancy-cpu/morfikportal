@@ -37,6 +37,7 @@
                         </span>
                         @if ($post->isLive())<x-ui.badge tone="success">{{ __('Yayında') }}</x-ui.badge>
                         @elseif ($post->isScheduled())<x-ui.badge tone="brand">{{ __('Planlı') }}</x-ui.badge>
+                            <form method="POST" action="{{ route('admin.posts.publish-now', $post) }}">@csrf<button class="shrink-0 text-sm text-brand underline">{{ __('Şimdi yayınla') }}</button></form>
                         @else<x-ui.badge tone="warning">{{ __('Taslak') }}</x-ui.badge>@endif
                         <a href="{{ url('/blog/'.$post->slug) }}" target="_blank" rel="noopener" class="grid size-9 shrink-0 place-items-center rounded-md text-muted hover:bg-paper hover:text-ink" aria-label="{{ __('Görüntüle: :t', ['t' => $post->title]) }}"><x-layouts.icon name="external" class="size-4" /></a>
                     </li>

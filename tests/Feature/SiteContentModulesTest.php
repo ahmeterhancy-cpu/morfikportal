@@ -317,3 +317,16 @@ it('ana sayfadaki yorum bloğu, kursu silinmiş yorum yüzünden hata vermez', f
 
     $this->get('/')->assertOk();
 });
+
+it('planlı blog yazısı "Şimdi yayınla" ile hemen yayına girer; formda site saati görünür', function () {
+    $this->travelTo('2026-12-24 18:50');
+    $this->seed(\Database\Seeders\DatabaseSeeder::class);
+    $admin = \App\Models\User::where('email', 'yonetici@demo.test')->first();
+    $post = \App\Models\Post::create(['title' => 'Planlı yazı', 'slug' => 'planli-yazi', 'body' => '<p>Metin</p>', 'status' => 'published', 'published_at' => now()->addHour()]);
+
+    $this->get('/blog/planli-yazi')->assertNotFound();
+    $this->actingAs($admin)->get('/yonetim/blog/'.$post->id.'/duzenle')->assertOk()->assertSee('Site saati: 24.12.2026 18:50')->assertSee('Şimdi yayınla');
+    $this->actingAs($admin)->post('/yonetim/blog/'.$post->id.'/simdi-yayinla')->assertRedirect();
+    auth()->logout();
+    $this->get('/blog/planli-yazi')->assertOk()->assertSee('Planlı yazı');
+});
