@@ -32,6 +32,17 @@ class PageController extends Controller
         return view('site.page', ['page' => $page]);
     }
 
+    /** Yönetim › Sayfalar'dan eklenen serbest sayfa (/sayfa/{slug}). Taslak 404. */
+    public function show(string $slug)
+    {
+        if ($slug === 'hakkimizda') {
+            return redirect('/hakkimizda', 301);
+        }
+        $page = Page::where('kind', 'page')->where('slug', $slug)->where('status', PageStatus::Published->value)->firstOrFail();
+
+        return view('site.page', ['page' => $page]);
+    }
+
     public function faq()
     {
         $faqs = Faq::where('is_published', true)->orderBy('sort_order')->get()->groupBy(fn ($f) => $f->category ?: __('Genel'));
@@ -64,10 +75,12 @@ class PageController extends Controller
             'featured_courses' => ['courses' => Course::published()->with('category')->whereIn('type', \App\Enums\CourseType::curriculumValues())->orderByDesc('is_featured')->orderByDesc('published_at')->limit($limit)->get()],
             'upcoming_events' => ['sessions' => CourseSession::with('course')->whereHas('course', fn ($c) => $c->published())->where('status', 'scheduled')->where('starts_at', '>=', now())->orderBy('starts_at')->limit($limit)->get()],
             'plans' => ['plans' => \App\Models\SubscriptionPlan::where('is_active', true)->orderBy('sort_order')->get()],
-            'reviews' => ['reviews' => Review::with(['user', 'course'])->where('status', ReviewStatus::Approved->value)->latest()->limit($limit)->get()],
+            // Yalnız onaylı ve yöneticinin "Ana sayfada göster" işaretlediği yorumlar
+            'reviews' => ['reviews' => Review::with(['user:id,name', 'course:id,title'])->where('status', ReviewStatus::Approved->value)->where('show_on_home', true)->latest()->limit($limit)->get()],
             'instructors' => ['profiles' => \App\Models\InstructorProfile::public()->with('user')->orderByDesc('is_featured')->orderBy('sort_order')->limit($limit)->get()],
-            'books' => ['books' => \App\Models\Product::published()->where('is_book', true)->orderBy('sort_order')->limit(4)->get()],
+            'books' => ['books' => \App\Models\Product::published()->where('is_book', true)->orderBy('sort_order')->limit((int) ($block->settings['limit'] ?? 4))->get()],
             'faq' => ['faqs' => Faq::where('is_published', true)->orderBy('sort_order')->limit($limit)->get()],
+            'posts' => ['posts' => feature('blog') ? \App\Models\Post::published()->with('category')->orderByDesc('is_featured')->latest('published_at')->limit(min($limit, 6))->get() : collect()],
             default => [],
         };
     }

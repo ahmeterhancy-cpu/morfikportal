@@ -7,6 +7,7 @@ enum ContactStatus: string
     case New = 'new';
     case Read = 'read';
     case Replied = 'replied';
+    case Archived = 'archived';
 
     public function label(): string
     {
@@ -14,6 +15,7 @@ enum ContactStatus: string
             self::New => __('Yeni'),
             self::Read => __('Okundu'),
             self::Replied => __('Yanıtlandı'),
+            self::Archived => __('Arşiv'),
         };
     }
 

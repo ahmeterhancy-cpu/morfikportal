@@ -5,6 +5,8 @@
 <x-layouts.base :title="$title" :description="$description" :noindex="$noindex" :image="$image" class="pb-16 lg:pb-0">
     <x-slot:head>{{ $head ?? '' }}</x-slot:head>
 
+    <x-site.announcement-bar />
+
     <header class="sticky top-0 z-40 border-b border-line bg-paper/95 backdrop-blur" x-data="{ open: false }" x-on:keydown.escape.window="open = false">
         <div class="container-page flex h-[4.5rem] items-center justify-between gap-6 sm:h-20 xl:gap-4">
             <a href="{{ url('/') }}" class="shrink-0"><x-ui.logo class="xl:h-14" /></a>
@@ -84,6 +86,7 @@
         <div class="container-page grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-12">
             <div class="sm:col-span-2 lg:col-span-4">
                 <a href="{{ url('/') }}" class="inline-block"><x-ui.logo size="lg" /></a>
+                @if ($footerText = $real('site.footer_text'))<p class="mt-4 max-w-sm text-sm text-muted">{{ $footerText }}</p>@endif
                 @if ($phone || $email || $address)
                     <ul class="mt-6 space-y-3 text-sm text-muted">
                         @if ($phone)<li><a href="tel:{{ preg_replace('/[^\d+]/', '', $phone) }}" class="inline-flex items-center gap-2.5 hover:text-brand"><x-layouts.icon name="phone" class="size-4 shrink-0 text-brand" />{{ $phone }}</a></li>@endif
@@ -103,7 +106,7 @@
             <nav class="lg:col-span-3" aria-label="{{ __('Keşfet') }}">
                 <p class="mb-4 text-sm font-semibold text-ink">{{ __('Keşfet') }}</p>
                 <ul class="grid grid-cols-2 gap-x-4 gap-y-2.5 text-sm text-muted lg:grid-cols-1">
-                    @foreach (\App\Support\Navigation::site() as $item)
+                    @foreach (array_merge(\App\Support\Navigation::site(), \App\Support\Navigation::footerExtra()) as $item)
                         <li><a class="hover:text-brand" href="{{ url($item['url']) }}">{{ $item['label'] }}</a></li>
                     @endforeach
                 </ul>

@@ -39,6 +39,30 @@ final class Navigation
         ]);
     }
 
+    /**
+     * Alt bilgi "Keşfet" ekleri (üst menü dolu olduğu için yalnız alt bilgide): Blog, SSS ve
+     * Yönetim › Sayfalar'da "Alt bilgide göster" işaretli yayımlanmış sayfalar.
+     *
+     * @return list<array{label: string, url: string, match: string}>
+     */
+    public static function footerExtra(): array
+    {
+        $attrs = request()->attributes;
+        if (! $attrs->has('mp.footer_pages')) {
+            try {
+                $attrs->set('mp.footer_pages', \App\Models\Page::where('kind', 'page')->where('show_in_footer', true)->where('status', 'published')->orderBy('title')->get(['slug', 'title']));
+            } catch (\Throwable) {
+                $attrs->set('mp.footer_pages', collect());
+            }
+        }
+        $pages = $attrs->get('mp.footer_pages');
+
+        return array_merge(self::filter([
+            ['label' => __('Blog'), 'url' => '/blog', 'match' => 'blog*', 'feature' => 'blog'],
+            ['label' => __('Sık sorulan sorular'), 'url' => '/sss', 'match' => 'sss'],
+        ]), $pages->map(fn ($p) => ['label' => $p->title, 'url' => $p->slug === 'hakkimizda' ? '/hakkimizda' : '/sayfa/'.$p->slug, 'match' => 'sayfa/'.$p->slug])->all());
+    }
+
     /** Mobil alt sekme çubuğu (site). */
     public static function mobileTabs(): array
     {
@@ -59,6 +83,8 @@ final class Navigation
             ['label' => __('Biletlerim'), 'url' => '/panel/biletlerim', 'match' => 'panel/biletlerim*', 'icon' => 'ticket', 'feature' => 'event_capacity'],
             ['label' => __('Randevularım'), 'url' => '/panel/randevularim', 'match' => 'panel/randevularim*', 'icon' => 'calendar', 'feature' => 'appointments'],
             ['label' => __('Sertifikalarım'), 'url' => '/panel/sertifikalarim', 'match' => 'panel/sertifikalarim*', 'icon' => 'award', 'feature' => 'certificates'],
+            ['label' => __('Soru & Cevap'), 'url' => '/panel/sorularim', 'match' => 'panel/sorularim*', 'icon' => 'help'],
+            ['label' => __('Favorilerim'), 'url' => '/panel/favorilerim', 'match' => 'panel/favorilerim*', 'icon' => 'star'],
             ['label' => __('Siparişlerim'), 'url' => '/panel/siparislerim', 'match' => 'panel/siparislerim*', 'icon' => 'receipt'],
             ['label' => __('Dosyalarım'), 'url' => '/panel/dosyalarim', 'match' => 'panel/dosyalarim*', 'icon' => 'download', 'feature' => 'shop'],
             ['label' => __('Aboneliğim'), 'url' => '/panel/abonelik', 'match' => 'panel/abonelik*', 'icon' => 'repeat', 'feature' => 'membership_page'],
@@ -92,9 +118,11 @@ final class Navigation
             ['label' => __('Etkinlikler'), 'url' => '/yonetim/etkinlikler', 'icon' => 'calendar', 'match' => 'yonetim/etkinlikler*', 'group' => __('Yüz Yüze'), 'roles' => $all],
             ['label' => __('Oturumlar & Yoklama'), 'url' => '/yonetim/oturumlar', 'icon' => 'ticket', 'match' => 'yonetim/oturumlar*', 'group' => __('Yüz Yüze'), 'roles' => $all],
             ['label' => __('Takvim'), 'url' => '/yonetim/takvim', 'icon' => 'clock', 'match' => 'yonetim/takvim*', 'group' => __('Yüz Yüze'), 'roles' => $all],
-            ['label' => __('Danışmanlık'), 'url' => '/yonetim/danismanlik', 'icon' => 'phone', 'match' => 'yonetim/danismanlik*', 'group' => __('Hizmetler'), 'roles' => $manage, 'feature' => 'appointments'],
-            ['label' => __('Abonelik Planları'), 'url' => '/yonetim/abonelikler', 'icon' => 'repeat', 'match' => 'yonetim/abonelikler*', 'group' => __('Hizmetler'), 'roles' => $admin, 'feature' => 'membership_page'],
-            ['label' => __('Siparişler'), 'url' => '/yonetim/siparisler', 'icon' => 'receipt', 'match' => 'yonetim/siparisler*', 'group' => __('Satış'), 'roles' => $admin],
+            ['label' => __('Danışmanlık'), 'url' => '/yonetim/danismanlik', 'icon' => 'phone', 'match' => 'yonetim/danismanlik*', 'except' => 'yonetim/danismanlik/takvim*', 'group' => __('Hizmetler'), 'roles' => $manage, 'feature' => 'appointments'],
+            ['label' => __('Randevu Takvimi'), 'url' => '/yonetim/danismanlik/takvim', 'icon' => 'clock', 'match' => 'yonetim/danismanlik/takvim*', 'group' => __('Hizmetler'), 'roles' => $all, 'feature' => 'appointments'],
+            ['label' => __('Abonelik Planları'), 'url' => '/yonetim/abonelikler', 'icon' => 'repeat', 'match' => 'yonetim/abonelikler*', 'except' => 'yonetim/abonelikler/aboneler*', 'group' => __('Hizmetler'), 'roles' => $admin, 'feature' => 'membership_page'],
+            ['label' => __('Aboneler'), 'url' => '/yonetim/abonelikler/aboneler', 'icon' => 'users', 'match' => 'yonetim/abonelikler/aboneler*', 'group' => __('Hizmetler'), 'roles' => $admin, 'feature' => 'membership_page'],
+            ['label' => __('Siparişler & Ödemeler'), 'url' => '/yonetim/siparisler', 'icon' => 'receipt', 'match' => 'yonetim/siparisler*', 'group' => __('Satış'), 'roles' => $admin],
             ['label' => __('Ürünler'), 'url' => '/yonetim/urunler', 'icon' => 'box', 'match' => 'yonetim/urunler*', 'group' => __('Satış'), 'roles' => $admin, 'feature' => 'shop'],
             ['label' => __('Hakedişler'), 'url' => '/yonetim/hakedisler', 'icon' => 'wallet', 'match' => 'yonetim/hakedisler*', 'group' => __('Satış'), 'roles' => $admin],
             ['label' => __('Kazançlarım'), 'url' => '/yonetim/kazanclarim', 'icon' => 'wallet', 'match' => 'yonetim/kazanclarim*', 'group' => __('Genel'), 'roles' => [Role::Instructor]],
@@ -103,13 +131,17 @@ final class Navigation
             ['label' => __('Kullanıcılar'), 'url' => '/yonetim/kullanicilar', 'match' => 'yonetim/kullanicilar*', 'icon' => 'shield', 'group' => __('Satış'), 'roles' => $admin],
             ['label' => __('Sertifikalar'), 'url' => '/yonetim/sertifikalar', 'icon' => 'award', 'match' => 'yonetim/sertifikalar*', 'group' => __('Topluluk'), 'roles' => $manage, 'feature' => 'certificates'],
             ['label' => __('Sertifika Şablonları'), 'url' => '/yonetim/sertifika-sablonlari', 'icon' => 'award', 'match' => 'yonetim/sertifika-sablon*', 'group' => __('Topluluk'), 'roles' => $admin, 'feature' => 'certificates'],
-            ['label' => __('Yorumlar'), 'url' => '/yonetim/yorumlar', 'icon' => 'star', 'match' => 'yonetim/yorumlar*', 'group' => __('Topluluk'), 'roles' => $all],
-            ['label' => __('Sorular'), 'url' => '/yonetim/sorular', 'icon' => 'help', 'match' => 'yonetim/sorular*', 'group' => __('Topluluk'), 'roles' => $all],
-            ['label' => __('Ana Sayfa Blokları'), 'url' => '/yonetim/ana-sayfa', 'icon' => 'layout', 'match' => 'yonetim/ana-sayfa*', 'group' => __('Site'), 'roles' => $admin],
+            ['label' => __('Yorumlar & Soru-Cevap'), 'url' => '/yonetim/yorumlar', 'icon' => 'star', 'match' => ['yonetim/yorumlar*', 'yonetim/sorular*'], 'group' => __('Topluluk'), 'roles' => $all],
+            ['label' => __('Bülten Aboneleri'), 'url' => '/yonetim/bulten', 'icon' => 'mail', 'match' => 'yonetim/bulten*', 'group' => __('Topluluk'), 'roles' => $admin],
+            ['label' => __('Hesap Kapatma Talepleri'), 'url' => '/yonetim/hesap-kapatma', 'icon' => 'shield', 'match' => 'yonetim/hesap-kapatma*', 'group' => __('Topluluk'), 'roles' => $admin],
+            ['label' => __('Ana Sayfa & Duyurular'), 'url' => '/yonetim/ana-sayfa', 'icon' => 'layout', 'match' => ['yonetim/ana-sayfa*', 'yonetim/duyurular*'], 'group' => __('Site'), 'roles' => $admin],
             ['label' => __('Sayfalar'), 'url' => '/yonetim/sayfalar', 'icon' => 'file', 'match' => 'yonetim/sayfalar*', 'group' => __('Site'), 'roles' => $admin],
+            ['label' => __('SSS'), 'url' => '/yonetim/sss', 'icon' => 'help', 'match' => 'yonetim/sss*', 'group' => __('Site'), 'roles' => $admin],
+            ['label' => __('Blog'), 'url' => '/yonetim/blog', 'icon' => 'file', 'match' => 'yonetim/blog*', 'group' => __('Site'), 'roles' => $admin, 'feature' => 'blog'],
             ['label' => __('Site Metinleri'), 'url' => '/yonetim/site-metinleri', 'icon' => 'type', 'match' => 'yonetim/site-metinleri*', 'group' => __('Site'), 'roles' => $admin],
-            ['label' => __('Mesajlar'), 'url' => '/yonetim/mesajlar', 'icon' => 'inbox', 'match' => 'yonetim/mesajlar*', 'group' => __('Site'), 'roles' => [Role::Admin, Role::Assistant]],
-            ['label' => __('Raporlar'), 'url' => '/yonetim/raporlar', 'icon' => 'chart', 'match' => 'yonetim/raporlar*', 'group' => __('Site'), 'roles' => $admin],
+            ['label' => __('İletişim Mesajları'), 'url' => '/yonetim/mesajlar', 'icon' => 'inbox', 'match' => 'yonetim/mesajlar*', 'group' => __('Site'), 'roles' => [Role::Admin, Role::Assistant]],
+            ['label' => __('E-posta Şablonları'), 'url' => '/yonetim/bildirim-sablonlari', 'icon' => 'mail', 'match' => 'yonetim/bildirim-sablonlari*', 'group' => __('Site'), 'roles' => $admin],
+            ['label' => __('Raporlar'), 'url' => '/yonetim/raporlar', 'icon' => 'chart', 'match' => 'yonetim/raporlar*', 'group' => __('Satış'), 'roles' => $admin],
             ['label' => __('Ayarlar'), 'url' => '/yonetim/ayarlar', 'icon' => 'settings', 'match' => 'yonetim/ayarlar*', 'group' => __('Site'), 'roles' => $admin],
         ];
 
@@ -132,13 +164,13 @@ final class Navigation
     }
 
     /** $except: eşleşse de etkin sayılmayan alt yol (ör. Kurslar menüsü, Kurs Oluşturucu açıkken etkin görünmez). */
-    public static function isActive(string $match, ?string $except = null): bool
+    public static function isActive(string|array $match, ?string $except = null): bool
     {
         if ($except !== null && request()->is($except)) {
             return false;
         }
 
-        return $match === '/' ? request()->path() === '/' : request()->is($match);
+        return $match === '/' ? request()->path() === '/' : request()->is(...(array) $match);
     }
 
     /** `feature` anahtarı kapalı olan öğeleri kaldırır. */

@@ -51,6 +51,20 @@ class SeoController extends Controller
         foreach (Page::where('kind', 'legal')->where('status', PageStatus::Published->value)->get(['slug', 'updated_at']) as $page) {
             $urls[] = ['/yasal/'.$page->slug, $page->updated_at];
         }
+        // Yönetim › Sayfalar'dan eklenen serbest sayfalar
+        foreach (Page::where('kind', 'page')->where('slug', '!=', 'hakkimizda')->where('status', PageStatus::Published->value)->get(['slug', 'updated_at']) as $page) {
+            $urls[] = ['/sayfa/'.$page->slug, $page->updated_at];
+        }
+        if (feature('blog')) {
+            $last = \App\Models\Post::published()->max('published_at');
+            $urls[] = ['/blog', $last ? \Illuminate\Support\Carbon::parse($last) : null];
+            foreach (\App\Models\PostCategory::whereHas('posts', fn ($q) => $q->published())->get(['slug', 'updated_at']) as $c) {
+                $urls[] = ['/blog/kategori/'.$c->slug, null];
+            }
+            foreach (\App\Models\Post::published()->get(['slug', 'updated_at']) as $post) {
+                $urls[] = ['/blog/'.$post->slug, $post->updated_at];
+            }
+        }
 
         return response()->view('site.sitemap', ['urls' => $urls], 200, ['Content-Type' => 'application/xml; charset=UTF-8']);
     }

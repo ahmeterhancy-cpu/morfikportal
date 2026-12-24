@@ -13,7 +13,7 @@ class SettingsController extends Controller
     {
         abort_unless($request->user()->hasRole('yonetici'), 403);
 
-        return view('admin.settings', ['managers' => \App\Models\User::role('yonetici')->orderBy('name')->pluck('name', 'id')->all(), 'accounts' => array_pad(array_values((array) setting('payment.bank_accounts', [])), 3, ['bank' => '', 'holder' => '', 'iban' => ''])]);
+        return view('admin.settings', ['managers' => \App\Models\User::role('yonetici')->orderBy('name')->pluck('name', 'id')->all(), 'accounts' => array_pad(array_values((array) setting('payment.bank_accounts', [])), 3, ['bank' => '', 'holder' => '', 'iban' => '']), 'integrations' => \App\Services\Content\IntegrationStatus::all()]);
     }
 
     public function update(Request $request, Settings $settings)
@@ -22,6 +22,8 @@ class SettingsController extends Controller
 
         $v = $request->validate([
             'site.name' => ['required', 'string', 'max:120'], 'site.tagline' => ['nullable', 'string', 'max:200'],
+            'site.meta_description' => ['nullable', 'string', 'max:300'], 'site.footer_text' => ['nullable', 'string', 'max:300'],
+            'notifications.admin_email' => ['nullable', 'email', 'max:190'],
             'company.title' => ['required', 'string', 'max:200'], 'company.tax_office' => ['nullable', 'string', 'max:120'], 'company.tax_number' => ['nullable', 'string', 'max:30'],
             'contact.phone' => ['nullable', 'string', 'max:40'], 'contact.email' => ['nullable', 'email', 'max:190'], 'contact.address' => ['nullable', 'string', 'max:500'], 'contact.whatsapp' => ['nullable', 'string', 'max:40'],
             'social.instagram' => ['nullable', 'url'], 'social.youtube' => ['nullable', 'url'], 'social.x' => ['nullable', 'url'], 'social.facebook' => ['nullable', 'url'],
@@ -35,7 +37,7 @@ class SettingsController extends Controller
             'commission.hold_days' => ['sometimes', 'required', 'integer', 'between:0,90'], 'commission.manager_user_id' => ['nullable', 'integer', 'exists:users,id'],
             'shipping' => ['sometimes', 'array'], 'shipping.*.fee' => ['nullable', 'string', 'max:20'], 'shipping.*.free_over' => ['nullable', 'string', 'max:20'],
             'analytics.ga4_id' => ['nullable', 'regex:/^G-[A-Z0-9]+$/'], 'analytics.meta_pixel_id' => ['nullable', 'regex:/^\d{5,20}$/'],
-        ], [], ['site.name' => 'site adı', 'company.title' => 'şirket unvanı', 'analytics.ga4_id' => 'GA4 kimliği', 'analytics.meta_pixel_id' => 'Meta Pixel kimliği']);
+        ], [], ['notifications.admin_email' => 'bildirim e-postası', 'site.name' => 'site adı', 'company.title' => 'şirket unvanı', 'analytics.ga4_id' => 'GA4 kimliği', 'analytics.meta_pixel_id' => 'Meta Pixel kimliği']);
 
         if (isset($v['commission']['system_pct'], $v['commission']['manager_pct'], $v['commission']['instructor_pct']) && $v['commission']['system_pct'] + $v['commission']['manager_pct'] + $v['commission']['instructor_pct'] !== 100) {
             throw \Illuminate\Validation\ValidationException::withMessages(['commission.instructor_pct' => __('Sistem, yönetici ve eğitmen paylarının toplamı 100 olmalı.')]);
@@ -54,7 +56,7 @@ class SettingsController extends Controller
         $settings->set('whatsapp.templates', array_filter($v['whatsapp']['templates'] ?? [], fn ($t) => filled($t)));
         $settings->set('payment.card_enabled', $request->boolean('payment_card_enabled'));
         $settings->set('payment.bank_transfer_enabled', $request->boolean('payment_bank_transfer_enabled'));
-        foreach (['certificates', 'appointments', 'event_capacity', 'membership_page', 'shop'] as $feature) {
+        foreach (['certificates', 'appointments', 'event_capacity', 'membership_page', 'shop', 'blog'] as $feature) {
             // Formda olmayan anahtar (eski form) değiştirilmez
             if ($request->has("features_{$feature}")) {
                 $settings->set("features.{$feature}", $request->boolean("features_{$feature}"));

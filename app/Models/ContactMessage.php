@@ -13,6 +13,12 @@ class ContactMessage extends Model
     {
         return [
             'status' => ContactStatus::class,
+            'replied_at' => 'datetime',
         ];
+    }
+
+    public function replier()
+    {
+        return $this->belongsTo(User::class, 'replied_by');
     }
 }

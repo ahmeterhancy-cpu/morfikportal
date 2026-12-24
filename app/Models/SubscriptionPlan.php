@@ -28,6 +28,11 @@ class SubscriptionPlan extends Model
         return $this->belongsToMany(Course::class, 'subscription_plan_course');
     }
 
+    public function subscriptions()
+    {
+        return $this->hasMany(Subscription::class, 'subscription_plan_id');
+    }
+
     /** Kullanıcının aktif aboneliklerinden en yüksek üye indirimi (%), yoksa 0. */
     public static function memberDiscountFor(?User $user): int
     {

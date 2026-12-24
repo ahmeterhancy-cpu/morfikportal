@@ -51,7 +51,7 @@ class CalendarFeed
                 ->when($own, fn ($q) => $q->where('instructor_id', $own))
                 ->orderBy('starts_at')->get();
             foreach ($appointments as $a) {
-                $items->push($this->item($a->starts_at, __('Randevu: :n', ['n' => $a->user?->name]), url('/yonetim/danismanlik'), 'success', 'appointment', $a->instructor?->name,
+                $items->push($this->item($a->starts_at, __('Randevu: :n', ['n' => $a->user?->name]), url('/yonetim/danismanlik/takvim?tarih='.$a->starts_at->format('Y-m-d').'&randevu='.$a->id), 'success', 'appointment', $a->instructor?->name,
                     $a->starts_at->format('H:i').'–'.$a->ends_at->format('H:i')));
             }
         }

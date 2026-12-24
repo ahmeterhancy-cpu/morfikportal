@@ -33,6 +33,7 @@ return [
         'event_capacity' => (bool) env('EVENT_CAPACITY', true),  // yüz yüze kontenjan + bekleme listesi
         'membership_page' => (bool) env('MEMBERSHIP_PAGE', true), // /uyelik sayfası
         'shop' => (bool) env('SHOP', true),                       // mağaza: dijital + fiziksel ürün satışı
+        'blog' => (bool) env('BLOG', true),                       // blog (yazılar, kategoriler, RSS)
     ],
 
     // İçerik güvenliği politikası (SecurityHeaders). Tiko alan adları docs/06 doğrulanınca eklenir.

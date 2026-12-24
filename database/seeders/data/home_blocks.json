@@ -158,6 +158,14 @@
     }
   },
   {
+    "type": "posts",
+    "title": "Blogdan",
+    "is_active": false,
+    "settings": {
+      "limit": 3
+    }
+  },
+  {
     "type": "newsletter",
     "title": "Haberdar olun",
     "settings": {}

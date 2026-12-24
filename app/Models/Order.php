@@ -24,12 +24,13 @@ class Order extends Model
             'paid_at' => 'datetime',
             'expires_at' => 'datetime',
             'cancelled_at' => 'datetime',
+            'refunded_at' => 'datetime',
         ];
     }
 
     public function user()
     {
-        return $this->belongsTo(User::class);
+        return $this->belongsTo(User::class)->withTrashed();
     }
 
     public function coupon()
@@ -55,6 +56,33 @@ class Order extends Model
     public function invoices()
     {
         return $this->hasMany(Invoice::class);
+    }
+
+    public function events()
+    {
+        return $this->hasMany(OrderEvent::class);
+    }
+
+    public function refunder()
+    {
+        return $this->belongsTo(User::class, 'refunded_by');
+    }
+
+    /** Liste ve rozetlerde durum tonu. */
+    public function statusTone(): string
+    {
+        return match ($this->status) {
+            OrderStatus::Paid => 'success',
+            OrderStatus::Pending => 'warning',
+            OrderStatus::Refunded => 'neutral',
+            default => 'danger',
+        };
+    }
+
+    /** Onay bekleyen havale/EFT siparişi. */
+    public function awaitsTransfer(): bool
+    {
+        return $this->status === OrderStatus::Pending && $this->payment_method === PaymentMethod::BankTransfer;
     }
 
     /** Kargolanacak ürünü olan sipariş (teslimat adresi girilmiş). */

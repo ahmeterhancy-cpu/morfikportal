@@ -152,7 +152,7 @@ it('yönetim: kupon oluştur (kod büyük harf, TL → kuruş), doğrula, günce
 
     $this->post('/yonetim/kuponlar', ['code' => 'YAZ10'] + $base)->assertSessionHasErrors('code');
     $this->post('/yonetim/kuponlar', ['code' => 'BOZUK KOD!'] + $base)->assertSessionHasErrors('code');
-    $this->post('/yonetim/kuponlar', ['code' => 'YUZYIRMI', 'value' => '120'] + $base)->assertStatus(422);
+    $this->post('/yonetim/kuponlar', ['code' => 'YUZYIRMI', 'value' => '120'] + $base)->assertSessionHasErrors('value');
 
     $this->put('/yonetim/kuponlar/'.$c->id, ['type' => 'fixed', 'value' => '50,50', 'scope' => 'all'] + $base);
     expect($c->fresh()->value)->toBe(5050)->and($c->fresh()->scope_ids)->toBeNull();

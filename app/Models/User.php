@@ -79,12 +79,34 @@ class User extends Authenticatable implements MustVerifyEmail
         return $this->hasMany(Course::class, 'instructor_id');
     }
 
+    public function favorites()
+    {
+        return $this->hasMany(Favorite::class);
+    }
+
+    public function questions()
+    {
+        return $this->hasMany(Question::class);
+    }
+
+    public function reviews()
+    {
+        return $this->hasMany(Review::class);
+    }
+
+    public function consents()
+    {
+        return $this->hasMany(Consent::class);
+    }
+
     protected function casts(): array
     {
         return [
             'email_verified_at' => 'datetime',
             'email_verification_expires_at' => 'datetime',
             'last_login_at' => 'datetime',
+            'deletion_requested_at' => 'datetime',
+            'anonymized_at' => 'datetime',
             'password' => 'hashed',
             'payout_iban' => 'encrypted',
         ];
