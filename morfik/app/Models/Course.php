@@ -24,7 +24,19 @@ class Course extends Model
             'is_live_online' => 'boolean',
             'certificate_enabled' => 'boolean',
             'in_subscription' => 'boolean',
+            'outcomes' => 'array',
+            'requirements' => 'array',
+            'faq' => 'array',
+            'access_months' => 'integer',
         ];
+    }
+
+    /** Erişim süresi seçenekleri (ay). null = ömür boyu. */
+    public const ACCESS_MONTHS = [1, 3, 6, 12, 24];
+
+    public function prerequisite()
+    {
+        return $this->belongsTo(self::class, 'prerequisite_course_id');
     }
 
     public function category()
@@ -69,11 +81,57 @@ class Course extends Model
 
     public function scopePublished($query)
     {
-        return $query->where('status', CourseStatus::Published->value);
+        // İleri tarihli yayın: published_at gelene kadar sitede görünmez
+        return $query->where('status', CourseStatus::Published->value)
+            ->where(fn ($q) => $q->whereNull('published_at')->orWhere('published_at', '<=', now()));
     }
 
     public function isOnline(): bool
     {
         return $this->type === CourseType::Online;
+    }
+
+    /** Başlıktan benzersiz Türkçe-ASCII adres (çöptekiler dahil). */
+    public static function uniqueSlug(string $title): string
+    {
+        $base = \Illuminate\Support\Str::slug($title, '-', 'tr') ?: 'egitim';
+        $slug = $base;
+        for ($i = 2; static::withTrashed()->where('slug', $slug)->exists(); $i++) {
+            $slug = $base.'-'.$i;
+        }
+
+        return $slug;
+    }
+
+    /** Yayında ama yayın tarihi ileride mi? */
+    public function isScheduled(): bool
+    {
+        return $this->status === CourseStatus::Published && $this->published_at?->isFuture();
+    }
+
+    public function isPubliclyVisible(): bool
+    {
+        return $this->status === CourseStatus::Published && ! $this->isScheduled() && ! $this->trashed();
+    }
+
+    public function publicUrl(): string
+    {
+        return url(($this->isOnline() ? '/egitimler/' : '/etkinlikler/').$this->slug);
+    }
+
+    public function introEmbedUrl(): ?string
+    {
+        return \App\Support\IntroVideo::embedUrl($this->intro_video_url);
+    }
+
+    public function accessLabel(): string
+    {
+        return $this->access_months ? __(':n ay erişim', ['n' => $this->access_months]) : __('Ömür boyu erişim');
+    }
+
+    /** Satın alımdan doğan erişimin bitişi (null = ömür boyu). */
+    public function accessEndsAt(?\DateTimeInterface $from = null): ?\Illuminate\Support\Carbon
+    {
+        return $this->access_months ? \Illuminate\Support\Carbon::instance($from ?? now())->addMonthsNoOverflow($this->access_months) : null;
     }
 }

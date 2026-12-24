@@ -53,6 +53,8 @@ Route::middleware('auth')->group(function () {
 
 // Öğrenci paneli (Faz 6'da genişler)
 Route::middleware(['auth', 'verified'])->prefix('panel')->group(function () {
+    require __DIR__.'/lms/panel-learning.php'; // LMS öğrenci tarafı genişletmesi
+    require __DIR__.'/lms/panel-quizzes.php'; // LMS sınav oynatıcı
     Route::get('/', [\App\Http\Controllers\Panel\AccountController::class, 'dashboard'])->name('panel');
     Route::get('/hesabim', [\App\Http\Controllers\Panel\AccountController::class, 'account'])->name('panel.account');
     Route::get('/egitimlerim', [\App\Http\Controllers\Panel\LearningController::class, 'index'])->name('panel.courses');

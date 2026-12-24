@@ -99,10 +99,27 @@ class CompleteOrder
 
     private function grantCourse(Order $order, Course $course, OrderItem $item): void
     {
-        Enrollment::firstOrCreate(
+        $enrollment = Enrollment::firstOrCreate(
             ['user_id' => $order->user_id, 'course_id' => $course->id, 'source' => EnrollmentSource::Purchase],
-            ['order_item_id' => $item->id, 'starts_at' => now(), 'status' => 'active']
+            // Erişim süresi tanımlı online kursta bitiş tarihi yazılır (null = ömür boyu)
+            ['order_item_id' => $item->id, 'starts_at' => now(), 'status' => 'active', 'ends_at' => $course->isOnline() ? $course->accessEndsAt() : null]
         );
+
+        // Yeniden satın alma: süresi dolmuş/iptal erişim yenilenir, süreli erişim kalan sürenin üstüne uzar
+        if ($course->isOnline() && ! $enrollment->wasRecentlyCreated && $enrollment->order_item_id !== $item->id) {
+            $active = $enrollment->isActive();
+            $lifetime = $active && $enrollment->ends_at === null; // ömür boyu erişim kısaltılmaz
+            $endsAt = match (true) {
+                $lifetime || ! $course->access_months => $active ? $enrollment->ends_at : null,
+                default => $course->accessEndsAt($active ? $enrollment->ends_at : now()),
+            };
+            $enrollment->update([
+                'order_item_id' => $item->id,
+                'status' => 'active',
+                'starts_at' => $active ? $enrollment->starts_at : now(),
+                'ends_at' => $endsAt,
+            ]);
+        }
     }
 
     private function grantTicket(Order $order, CourseSession $session, OrderItem $item): void

@@ -15,6 +15,6 @@ class CourseSection extends Model
 
     public function lessons()
     {
-        return $this->hasMany(Lesson::class, 'section_id');
+        return $this->hasMany(Lesson::class, 'section_id')->orderBy('sort_order')->orderBy('id');
     }
 }

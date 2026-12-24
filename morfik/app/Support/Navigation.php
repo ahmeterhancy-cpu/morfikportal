@@ -82,6 +82,7 @@ final class Navigation
             ['label' => __('Gösterge Paneli'), 'url' => '/yonetim', 'match' => 'yonetim', 'icon' => 'grid', 'group' => __('Genel'), 'roles' => $all],
             ['label' => __('Profilim'), 'url' => '/yonetim/profilim', 'icon' => 'user', 'match' => 'yonetim/profilim', 'group' => __('Genel'), 'roles' => [Role::Instructor]],
             ['label' => __('Kurslar'), 'url' => '/yonetim/kurslar', 'icon' => 'book', 'match' => 'yonetim/kurslar*', 'group' => __('İçerik'), 'roles' => $manage],
+            ['label' => __('Sınavlar'), 'url' => '/yonetim/sinavlar', 'icon' => 'file', 'match' => 'yonetim/sinav*', 'group' => __('İçerik'), 'roles' => $all],
             ['label' => __('Eğitmenler'), 'url' => '/yonetim/egitmenler', 'icon' => 'users', 'match' => 'yonetim/egitmenler*', 'group' => __('İçerik'), 'roles' => $admin],
             ['label' => __('Kategoriler'), 'url' => '/yonetim/kategoriler', 'icon' => 'tag', 'match' => 'yonetim/kategoriler*', 'group' => __('İçerik'), 'roles' => $admin],
             ['label' => __('Etkinlikler'), 'url' => '/yonetim/etkinlikler', 'icon' => 'calendar', 'match' => 'yonetim/etkinlikler*', 'group' => __('İçerik'), 'roles' => $all],

@@ -6,9 +6,16 @@
         @else
             <div class="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
                 @foreach ($courses as $course)
-                    <x-ui.card :href="url('/panel/egitimlerim/'.$course->slug.'/izle')" padding="p-0" class="overflow-hidden">
+                    @php($resume = $course->resume_lesson_id && $course->progress['percent'] < 100)
+                    @php($href = route('panel.watch', $course->slug).($resume ? '?ders='.$course->resume_lesson_id : ''))
+                    <x-ui.card :href="$href" padding="p-0" class="overflow-hidden">
                         <x-site.cover :course="$course" />
-                        <div class="space-y-3 p-4"><h2 class="text-lg leading-snug">{{ $course->title }}</h2><x-ui.progress :value="$course->progress['percent']" /><p class="text-sm text-muted">{{ __(':d / :t ders · %:p', ['d' => $course->progress['done'], 't' => $course->progress['total'], 'p' => $course->progress['percent']]) }}</p></div>
+                        <div class="space-y-3 p-4">
+                            <h2 class="text-lg leading-snug">{{ $course->title }}</h2>
+                            <x-ui.progress :value="$course->progress['percent']" />
+                            <p class="text-sm text-muted">{{ __(':d / :t ders · %:p', ['d' => $course->progress['done'], 't' => $course->progress['total'], 'p' => $course->progress['percent']]) }}@if ($course->remaining_seconds > 0 && $course->progress['percent'] < 100) · {{ __(':m dk kaldı', ['m' => (int) ceil($course->remaining_seconds / 60)]) }}@endif</p>
+                            <p class="text-sm font-medium text-brand">{{ $course->progress['percent'] >= 100 ? __('Tekrar izle') : ($resume ? __('Kaldığın yerden devam') : __('Başla')) }} →</p>
+                        </div>
                     </x-ui.card>
                 @endforeach
             </div>

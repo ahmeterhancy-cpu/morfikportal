@@ -12,6 +12,7 @@ class QuizOption extends Model
     {
         return [
             'is_correct' => 'boolean',
+            'sort_order' => 'integer',
         ];
     }
 

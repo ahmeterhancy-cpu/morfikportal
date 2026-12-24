@@ -7,6 +7,8 @@ enum LessonType: string
     case Video = 'video';
     case Text = 'text';
     case Pdf = 'pdf';
+    case Live = 'live';
+    case Assignment = 'assignment';
 
     public function label(): string
     {
@@ -14,6 +16,8 @@ enum LessonType: string
             self::Video => __('Video'),
             self::Text => __('Metin'),
             self::Pdf => __('PDF'),
+            self::Live => __('Canlı ders'),
+            self::Assignment => __('Ödev'),
         };
     }
 

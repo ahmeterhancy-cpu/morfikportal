@@ -2,17 +2,16 @@
 
 namespace App\Http\Controllers\Admin;
 
-use App\Enums\LessonType;
-use App\Enums\VideoProviderType;
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Admin\CurriculumOrderRequest;
+use App\Http\Requests\Admin\LessonRequest;
 use App\Models\Course;
 use App\Models\CourseSection;
 use App\Models\Lesson;
 use App\Models\LessonAttachment;
-use App\Support\Html;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
-use Illuminate\Validation\Rule;
 
 class CurriculumController extends Controller
 {
@@ -21,7 +20,10 @@ class CurriculumController extends Controller
         $this->authorize('update', $course);
         abort_unless($course->type->value === 'online', 404);
 
-        return view('admin.courses.curriculum', ['course' => $course->load(['sections.lessons.attachments'])]);
+        $course->load(['sections' => fn ($q) => $q->orderBy('sort_order')->orderBy('id'), 'sections.lessons.attachments']);
+        $orphans = $course->lessons()->with('attachments')->where(fn ($q) => $q->whereNull('section_id')->orWhereNotIn('section_id', $course->sections->pluck('id')))->orderBy('sort_order')->get();
+
+        return view('admin.courses.curriculum', ['course' => $course, 'orphans' => $orphans]);
     }
 
     public function storeSection(Request $request, Course $course)
@@ -37,9 +39,9 @@ class CurriculumController extends Controller
     public function updateSection(Request $request, Course $course, CourseSection $section)
     {
         $this->owns($course, $section->course_id);
-        $section->update($request->validate(['title' => ['required', 'string', 'max:200']]));
+        $section->update($request->validate(['title' => ['required', 'string', 'max:200']], [], ['title' => 'bölüm adı']));
 
-        return back()->with('status', __('Kaydedildi.'));
+        return $request->wantsJson() ? response()->json(['ok' => true, 'title' => $section->title]) : back()->with('status', __('Kaydedildi.'));
     }
 
     public function destroySection(Course $course, CourseSection $section)
@@ -51,24 +53,71 @@ class CurriculumController extends Controller
         return back()->with('status', __('Bölüm silindi.'));
     }
 
-    public function storeLesson(Request $request, Course $course, CourseSection $section)
+    public function storeLesson(LessonRequest $request, Course $course, CourseSection $section)
     {
         $this->owns($course, $section->course_id);
 
-        $lesson = $course->lessons()->create($this->lessonData($request) + [
-            'section_id' => $section->id,
+        $lesson = $course->lessons()->create(['section_id' => $section->id] + $request->lessonData() + [
             'sort_order' => (int) $course->lessons()->max('sort_order') + 1,
         ]);
 
         return back()->with('status', __('Ders eklendi: :t', ['t' => $lesson->title]));
     }
 
-    public function updateLesson(Request $request, Course $course, Lesson $lesson)
+    public function updateLesson(LessonRequest $request, Course $course, Lesson $lesson)
     {
         $this->owns($course, $lesson->course_id);
-        $lesson->update($this->lessonData($request));
+        $this->saveLesson($lesson, $request->lessonData());
 
         return back()->with('status', __('Kaydedildi.'));
+    }
+
+    /** Satır içi hızlı düzenleme (JSON): yalnız gönderilen alanlar. */
+    public function quickLesson(LessonRequest $request, Course $course, Lesson $lesson)
+    {
+        $this->owns($course, $lesson->course_id);
+        $this->saveLesson($lesson, $request->lessonData());
+
+        return response()->json(['ok' => true, 'title' => $lesson->title, 'duration' => $lesson->durationLabel(), 'is_preview' => $lesson->is_preview, 'drip_days' => $lesson->drip_days]);
+    }
+
+    /**
+     * Sürükle-bırak sonrası tam sıra. Bölümler ve dersler bu kursa ait olmalı;
+     * ders başka bölüme taşınabilir. sort_order kurs genelinde ardışık yazılır.
+     */
+    public function reorder(CurriculumOrderRequest $request, Course $course)
+    {
+        $this->authorize('update', $course);
+        $sections = collect($request->validated('sections'));
+        $sectionIds = $sections->pluck('id')->map(fn ($id) => (int) $id);
+        $lessonIds = $sections->flatMap(fn ($s) => $s['lessons'])->map(fn ($id) => (int) $id);
+
+        abort_if($lessonIds->duplicates()->isNotEmpty(), 422);
+        abort_unless($course->sections()->whereIn('id', $sectionIds)->count() === $sectionIds->count(), 404);
+        abort_unless($course->lessons()->whereIn('id', $lessonIds)->count() === $lessonIds->count(), 404);
+
+        DB::transaction(function () use ($sections) {
+            $n = 0;
+            foreach ($sections->values() as $i => $s) {
+                CourseSection::whereKey($s['id'])->update(['sort_order' => $i + 1]);
+                foreach ($s['lessons'] as $lessonId) {
+                    Lesson::whereKey($lessonId)->update(['section_id' => $s['id'], 'sort_order' => ++$n]);
+                }
+            }
+        });
+
+        return response()->json(['ok' => true]);
+    }
+
+    /** Bölüm değişirse ders yeni bölümün sonuna gider. */
+    private function saveLesson(Lesson $lesson, array $data): void
+    {
+        if (array_key_exists('section_id', $data) && $data['section_id'] !== null && (int) $data['section_id'] !== $lesson->section_id) {
+            $data['sort_order'] = (int) Lesson::where('section_id', $data['section_id'])->max('sort_order') + 1;
+        } elseif (array_key_exists('section_id', $data) && $data['section_id'] === null) {
+            unset($data['section_id']); // bölümsüz bırakma yok
+        }
+        $lesson->update($data);
     }
 
     public function destroyLesson(Course $course, Lesson $lesson)
@@ -135,28 +184,6 @@ class CurriculumController extends Controller
         abort_unless($user->hasAnyRole(['yonetici', 'egitmen', 'asistan']) || app(\App\Services\Learning\CourseAccess::class)->canAccess($user, $course), 403);
 
         return Storage::disk('local')->download($attachment->path, $attachment->title.'.'.pathinfo($attachment->path, PATHINFO_EXTENSION));
-    }
-
-    private function lessonData(Request $request): array
-    {
-        $data = $request->validate([
-            'title' => ['required', 'string', 'max:200'],
-            'type' => ['required', Rule::enum(LessonType::class)],
-            'video_provider' => ['nullable', Rule::enum(VideoProviderType::class)],
-            'video_ref' => ['nullable', 'string', 'max:200'],
-            'duration_minutes' => ['nullable', 'integer', 'min:0', 'max:1000'],
-            'content' => ['nullable', 'string', 'max:100000'],
-        ], [], ['title' => 'ders adı', 'video_ref' => 'video kimliği']);
-
-        return [
-            'title' => $data['title'],
-            'type' => $data['type'],
-            'video_provider' => $data['video_provider'] ?? null,
-            'video_ref' => $data['video_ref'] ?? null,
-            'duration_seconds' => ((int) ($data['duration_minutes'] ?? 0)) * 60,
-            'content' => Html::clean($data['content'] ?? null),
-            'is_preview' => $request->boolean('is_preview'),
-        ];
     }
 
     private function owns(Course $course, int $courseId): void
