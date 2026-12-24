@@ -22,7 +22,7 @@ class Notifier
             [__('Siparişinizi aldık, teşekkürler. Sipariş no: :n', ['n' => $order->number])],
             $order->items->map(fn ($i) => '• '.$i->title)->all(),
             [__('Toplam: :t', ['t' => money($order->total)]), __('Eğitimlerinize, biletlerinize ve randevularınıza panelinizden ulaşabilirsiniz.')]
-        ), [__('Panelime git'), url('/panel')]));
+        ), [__('Panelime git'), url('/panel')], vars: ['siparis_no' => $order->number, 'toplam' => money($order->total), 'urunler' => $order->items->pluck('title')->implode(', ')]));
     }
 
     public function orderShipped(Order $order): void
@@ -32,7 +32,8 @@ class Notifier
             __(':n numaralı siparişiniz kargoya verildi.', ['n' => $order->number]),
             __('Kargo firması: :c · Takip no: :t', ['c' => $order->carrier, 't' => $order->tracking_number]),
             __('Teslimat adresi: :a', ['a' => $order->shippingAddressText()]),
-        ], [__('Siparişlerim'), url('/panel/siparislerim')], [$order->user->name, $order->number, (string) $order->tracking_number]));
+        ], [__('Siparişlerim'), url('/panel/siparislerim')], [$order->user->name, $order->number, (string) $order->tracking_number],
+            ['siparis_no' => $order->number, 'kargo_firmasi' => (string) $order->carrier, 'takip_no' => (string) $order->tracking_number, 'adres' => $order->shippingAddressText()]));
     }
 
     public function bankInstructions(Order $order): void
@@ -42,7 +43,7 @@ class Notifier
             __('Siparişiniz oluşturuldu. Tutar: :t', ['t' => money($order->total)]),
             __('Havale açıklamasına sipariş numaranızı (:n) yazın ve dekontunuzu sipariş sayfasından yükleyin.', ['n' => $order->number]),
             $order->expires_at ? __('Ödeme :d tarihine kadar beklenir.', ['d' => tr_date($order->expires_at)]) : '',
-        ], [__('Havale bilgileri ve dekont'), url('/odeme/havale/'.$order->number)]));
+        ], [__('Havale bilgileri ve dekont'), url('/odeme/havale/'.$order->number)], vars: ['siparis_no' => $order->number, 'toplam' => money($order->total), 'son_tarih' => tr_date($order->expires_at)]));
     }
 
     public function appointmentBooked(Appointment $a): void
@@ -55,14 +56,36 @@ class Notifier
         $this->appointment($a, 'appointment_reminder', __('Randevu hatırlatma'));
     }
 
+    public function appointmentRescheduled(Appointment $a): void
+    {
+        $this->appointment($a, 'appointment_rescheduled', __('Randevunuz yeni saate taşındı'));
+    }
+
+    public function appointmentLinkReady(Appointment $a): void
+    {
+        $this->appointment($a, 'appointment_link', __('Görüşme bağlantınız hazır'));
+    }
+
+    public function appointmentCancelled(Appointment $a, bool $refunded): void
+    {
+        $a->loadMissing(['user', 'instructor']);
+        $when = tr_date_long($a->starts_at).' '.$a->starts_at->format('H:i');
+        $a->user->notify(new Transactional('appointment_cancelled', __('Randevunuz iptal edildi'), [
+            __(':w tarihli danışmanlık görüşmeniz iptal edildi.', ['w' => $when]),
+            $refunded ? __('Görüşme hakkınız iade edildi; panelinizden yeni randevu alabilirsiniz.') : '',
+        ], [__('Randevularım'), url('/panel/randevularim')], [$a->user->name, $when],
+            ['tarih' => $when, 'iade_bilgisi' => $refunded ? __('Görüşme hakkınız iade edildi; panelinizden yeni randevu alabilirsiniz.') : '']));
+    }
+
     private function appointment(Appointment $a, string $template, string $subject): void
     {
         $a->loadMissing(['user', 'instructor']);
         $when = tr_date_long($a->starts_at).' '.$a->starts_at->format('H:i');
+        $info = $a->mode === 'in_person' ? __('Yüz yüze görüşme (:c). Adres size ayrıca bildirilecek.', ['c' => $a->location]) : __('Görüşme bağlantısı başlamadan kısa süre önce panelinizde görünür.');
         $a->user->notify(new Transactional($template, $subject, [
             __('Danışmanlık görüşmeniz: :w (:i)', ['w' => $when, 'i' => $a->instructor->name]),
-            __('Görüşme bağlantısı başlamadan kısa süre önce panelinizde görünür.'),
-        ], [__('Randevularım'), url('/panel/randevularim')], [$a->user->name, $when]));
+            $info,
+        ], [__('Randevularım'), url('/panel/randevularim')], [$a->user->name, $when], ['tarih' => $when, 'danisman' => $a->instructor->name, 'gorusme_bilgisi' => $info]));
     }
 
     public function eventReminder(Ticket $t): void
@@ -82,7 +105,11 @@ class Notifier
             $online
                 ? __('Katılım bağlantısı başlamadan kısa süre önce Panelim › Biletlerim\'de görünür.')
                 : __('Girişte biletinizin QR kodunu göstermeniz yeterli.'),
-        ],[__('Biletlerim'), url('/panel/biletlerim')], [$t->user->name, $t->session->course->title, $when]));
+        ],[__('Biletlerim'), url('/panel/biletlerim')], [$t->user->name, $t->session->course->title, $when], [
+            'etkinlik' => $t->session->course->title, 'tarih' => $when,
+            'yer' => $online ? __('Online (bağlantı Panelim › Biletlerim\'de)') : (string) ($t->session->venue ?: $t->session->course->location),
+            'gunler' => $days[0] ?? '',
+        ]));
     }
 
     public function waitlistOffer(Waitlist $w): void
@@ -92,7 +119,7 @@ class Notifier
         $w->user->notify(new Transactional('waitlist_offer', __('Yer açıldı: :c', ['c' => $w->session->course->title]), [
             __('Beklediğiniz oturumda yer açıldı. Yeriniz :u tarihine kadar sizin için ayrıldı.', ['u' => $until]),
             __('Süre dolarsa yer sıradaki kişiye geçer.'),
-        ], [__('Satın al'), $w->session->course->publicUrl()], [$w->user->name, $w->session->course->title, (string) $until]));
+        ], [__('Satın al'), $w->session->course->publicUrl()], [$w->user->name, $w->session->course->title, (string) $until], ['etkinlik' => $w->session->course->title, 'son_tarih' => (string) $until]));
     }
 
     public function subscriptionExpiring(Subscription $s): void
@@ -101,7 +128,7 @@ class Notifier
         $s->user->notify(new Transactional('subscription_expiring', __('Aboneliğiniz yakında bitiyor'), [
             __(':p aboneliğiniz :d tarihinde sona eriyor.', ['p' => $s->plan->name, 'd' => tr_date($s->ends_at)]),
             __('Kesintisiz erişim için süre bitmeden yenileyebilirsiniz; kalan süreniz korunur.'),
-        ], [__('Aboneliği yenile'), url('/uyelik')]));
+        ], [__('Aboneliği yenile'), url('/uyelik')], vars: ['plan' => $s->plan->name, 'bitis' => tr_date($s->ends_at)]));
     }
 
     public function subscriptionExpired(Subscription $s): void
@@ -109,7 +136,7 @@ class Notifier
         $s->loadMissing(['user', 'plan']);
         $s->user->notify(new Transactional('subscription_expired', __('Aboneliğiniz sona erdi'), [
             __(':p aboneliğiniz sona erdi. Satın aldığınız eğitimlere erişiminiz devam eder.', ['p' => $s->plan->name]),
-        ], [__('Yeniden abone ol'), url('/uyelik')]));
+        ], [__('Yeniden abone ol'), url('/uyelik')], vars: ['plan' => $s->plan->name]));
     }
 
     public function certificateIssued(Certificate $c): void
@@ -117,18 +144,19 @@ class Notifier
         $c->loadMissing(['user', 'course']);
         $c->user->notify(new Transactional('certificate_issued', __('Sertifikanız hazır'), [
             __('Tebrikler! :c eğitimini tamamladınız ve sertifikanız hazır.', ['c' => $c->course->title]),
-        ], [__('Sertifikalarım'), url('/panel/sertifikalarim')]));
+        ], [__('Sertifikalarım'), url('/panel/sertifikalarim')], vars: ['egitim' => $c->course->title]));
     }
 
     public function contactMessage(ContactMessage $m): void
     {
-        $to = setting('contact.email');
+        // Yönetim bildirim adresi (Ayarlar › Bildirimler) yoksa iletişim e-postası
+        $to = setting('notifications.admin_email') ?: setting('contact.email');
         if (! filter_var($to, FILTER_VALIDATE_EMAIL)) {
             return; // iletişim e-postası henüz tanımlı değil: mesaj yine de yönetimde görünür
         }
         Notification::route('mail', $to)->notify(new Transactional('contact_message', __('Yeni iletişim mesajı: :n', ['n' => $m->name]), [
             __('Gönderen: :n <:e> :p', ['n' => $m->name, 'e' => $m->email, 'p' => (string) $m->phone]),
             (string) $m->subject, $m->message,
-        ], [__('Mesajlar'), url('/yonetim/mesajlar')]));
+        ], [__('Mesajlar'), url('/yonetim/mesajlar')], vars: ['gonderen' => $m->name, 'eposta' => $m->email, 'telefon' => (string) $m->phone, 'konu' => (string) $m->subject, 'mesaj' => $m->message]));
     }
 }

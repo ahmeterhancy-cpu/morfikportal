@@ -7,9 +7,11 @@
     'kargo' => [__('Kargo'), 'truck'],
     'paylar' => [__('Satış payları'), 'wallet'],
     'randevu' => [__('Randevu'), 'clock'],
+    'bildirimler' => [__('Bildirimler'), 'mail'],
     'whatsapp' => [__('WhatsApp'), 'whatsapp'],
     'analitik' => [__('Analitik'), 'chart'],
     'moduller' => [__('Modüller'), 'toggle'],
+    'entegrasyonlar' => [__('Entegrasyonlar'), 'layers'],
 ])
 <x-layouts.admin :title="__('Ayarlar')" :subtitle="__('Site bilgileri, ödeme, kargo ve modüller')">
     <x-slot:actions><x-ui.button type="submit" form="ayarlar-form" size="sm">{{ __('Kaydet') }}</x-ui.button></x-slot:actions>
@@ -51,6 +53,8 @@
                 <div class="sm:col-span-2"><x-ui.input name="company[title]" :label="__('Yasal unvan')" :value="$s('company.title')" required /></div>
                 <x-ui.input name="company[tax_office]" :label="__('Vergi dairesi')" :value="$s('company.tax_office')" />
                 <x-ui.input name="company[tax_number]" :label="__('Vergi no')" :value="$s('company.tax_number')" />
+                <div class="sm:col-span-2"><x-ui.textarea name="site[meta_description]" :label="__('Arama motoru açıklaması (varsayılan)')" rows="2" maxlength="300">{{ $s('site.meta_description') }}</x-ui.textarea></div>
+                <div class="sm:col-span-2"><x-ui.input name="site[footer_text]" :label="__('Alt bilgi metni')" :value="$s('site.footer_text')" maxlength="300" /></div>
             </div>
         </x-admin.section>
 
@@ -129,6 +133,13 @@
             </div>
         </x-admin.section>
 
+        <x-admin.section id="bildirimler" icon="mail" :title="__('Bildirimler')">
+            <div class="grid gap-4 sm:grid-cols-2 sm:items-end">
+                <x-ui.input name="notifications[admin_email]" type="email" :label="__('Yönetim bildirim e-postası')" :value="$s('notifications.admin_email')" :placeholder="$s('contact.email') ?: 'ornek@morfikportal.com'" />
+                <div class="sm:pb-1"><x-ui.button :href="route('admin.notification-templates.index')" variant="secondary" size="sm">{{ __('E-posta şablonlarını düzenle') }}</x-ui.button></div>
+            </div>
+        </x-admin.section>
+
         <x-admin.section id="whatsapp" icon="whatsapp" :title="__('WhatsApp şablonları')">
             <div class="grid gap-4 sm:grid-cols-2">
                 @foreach (['appointment_booked' => __('Randevu alındı'), 'appointment_reminder' => __('Randevu hatırlatma'), 'event_reminder' => __('Etkinlik hatırlatma'), 'waitlist_offer' => __('Bekleme listesi teklifi'), 'order_shipped' => __('Sipariş kargoya verildi')] as $k => $label)
@@ -152,10 +163,22 @@
                     'event_capacity' => [__('Etkinlik kontenjanı ve bekleme listesi'), null],
                     'membership_page' => [__('Üyelik (abonelik)'), null],
                     'shop' => [__('Mağaza'), null],
+                    'blog' => [__('Blog'), null],
                 ] as $k => [$label, $desc])
                     <x-ui.switch :name="'features_'.$k" :checked="feature($k)">{{ $label }}</x-ui.switch>
                 @endforeach
             </div>
+        </x-admin.section>
+
+        <x-admin.section id="entegrasyonlar" icon="layers" :title="__('Entegrasyonlar')" :description="__('.env dosyasından, salt okunur')">
+            <ul class="-my-3 divide-y divide-line">
+                @foreach ($integrations as $i)
+                    <li class="flex flex-wrap items-center justify-between gap-2 py-3">
+                        <span class="min-w-0"><span class="block text-sm font-medium">{{ $i['name'] }}</span><span class="block font-mono text-xs text-muted">{{ $i['detail'] }}</span></span>
+                        <x-ui.badge :tone="$i['tone']">{{ $i['status'] }}</x-ui.badge>
+                    </li>
+                @endforeach
+            </ul>
         </x-admin.section>
 
         <div class="sticky bottom-0 z-20 -mx-4 mt-2 flex items-center justify-end gap-3 border-t border-line bg-surface/95 px-4 py-3 backdrop-blur lg:-mx-8 lg:px-8">

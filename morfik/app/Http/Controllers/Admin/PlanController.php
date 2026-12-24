@@ -2,44 +2,76 @@
 
 namespace App\Http\Controllers\Admin;
 
-use App\Enums\SubscriptionPeriod;
+use App\Enums\CourseType;
+use App\Enums\OrderStatus;
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Admin\Sales\PlanRequest;
 use App\Models\Course;
+use App\Models\OrderItem;
 use App\Models\Subscription;
 use App\Models\SubscriptionPlan;
-use App\Support\Money;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
-use Illuminate\Validation\Rule;
 
-/** Abonelik planları ve aboneler (yalnız yönetici; rota grubunda role süzgeci + burada ek denetim). */
+/** Abonelik planları (yalnız yönetici; rota grubunda role süzgeci + burada ek denetim). Aboneler: SubscriberController. */
 class PlanController extends Controller
 {
     public function index(Request $request)
     {
         $this->adminOnly($request);
+        $active = fn ($q) => $q->where('status', 'active')->where('ends_at', '>', now());
+
+        $plans = SubscriptionPlan::withCount([
+            'courses',
+            'subscriptions as active_count' => $active,
+            'subscriptions as ending_count' => fn ($q) => $active($q)->where('ends_at', '<=', now()->addDays(7)),
+            'subscriptions as total_count',
+        ])->orderBy('sort_order')->orderBy('id')->get();
+
+        $revenue = OrderItem::where('purchasable_type', 'subscription_plan')
+            ->whereHas('order', fn ($q) => $q->where('status', OrderStatus::Paid->value))
+            ->select('purchasable_id', DB::raw('sum(total) as t'), DB::raw('count(*) as c'))->groupBy('purchasable_id')->get()->keyBy('purchasable_id');
 
         return view('admin.plans.index', [
-            'plans' => SubscriptionPlan::withCount(['courses'])->orderBy('sort_order')->get(),
-            'courses' => Course::whereIn('type', \App\Enums\CourseType::curriculumValues())->orderBy('title')->pluck('title', 'id')->all(),
-            'subscribers' => Subscription::with(['user', 'plan'])->orderByDesc('ends_at')->limit(50)->get(),
+            'plans' => $plans,
+            'revenue' => $revenue,
+            'stats' => [
+                'active' => Subscription::where('status', 'active')->where('ends_at', '>', now())->count(),
+                'ending' => Subscription::where('status', 'active')->whereBetween('ends_at', [now(), now()->addDays(7)])->count(),
+                'not_renewing' => Subscription::where('status', 'active')->where('ends_at', '>', now())->whereNotNull('cancelled_at')->count(),
+                'revenue30' => (int) OrderItem::where('purchasable_type', 'subscription_plan')->whereHas('order', fn ($q) => $q->where('status', OrderStatus::Paid->value)->where('paid_at', '>=', now()->subDays(30)))->sum('total'),
+            ],
+            'recent' => Subscription::with(['user', 'plan'])->latest('id')->limit(5)->get(),
         ]);
     }
 
-    public function store(Request $request)
+    public function create(Request $request)
     {
         $this->adminOnly($request);
-        $data = $this->data($request);
+
+        return view('admin.plans.form', ['p' => null, 'courses' => $this->courses()]);
+    }
+
+    public function edit(Request $request, SubscriptionPlan $plan)
+    {
+        $this->adminOnly($request);
+
+        return view('admin.plans.form', ['p' => $plan->load('courses'), 'courses' => $this->courses()]);
+    }
+
+    public function store(PlanRequest $request)
+    {
+        $data = $request->planData();
         $plan = SubscriptionPlan::create($data['plan'] + ['slug' => $this->slug($data['plan']['name'])]);
         $plan->courses()->sync($data['courses']);
 
-        return back()->with('status', __('Plan eklendi.'));
+        return redirect()->route('admin.plans.index')->with('status', __('Plan eklendi.'));
     }
 
-    public function update(Request $request, SubscriptionPlan $plan)
+    public function update(PlanRequest $request, SubscriptionPlan $plan)
     {
-        $this->adminOnly($request);
-        $data = $this->data($request);
+        $data = $request->planData();
         $plan->update($data['plan']);
         $plan->courses()->sync($data['courses']);
 
@@ -49,17 +81,17 @@ class PlanController extends Controller
     public function destroy(Request $request, SubscriptionPlan $plan)
     {
         $this->adminOnly($request);
-        if ($plan->hasMany(Subscription::class)->exists()) {
+        if ($plan->subscriptions()->exists()) {
             $plan->update(['is_active' => false]);
 
-            return back()->with('status', __('Planın aboneleri olduğu için pasife alındı.'));
+            return redirect()->route('admin.plans.index')->with('status', __('Planın aboneleri olduğu için pasife alındı.'));
         }
         $plan->delete();
 
-        return back()->with('status', __('Plan silindi.'));
+        return redirect()->route('admin.plans.index')->with('status', __('Plan silindi.'));
     }
 
-    /** Abonelik süresi uzat (gün) veya iptal et. */
+    /** Abonelik süresi uzat (gün veya ay) veya sonlandır. */
     public function adjust(Request $request, Subscription $subscription)
     {
         $this->adminOnly($request);
@@ -69,31 +101,22 @@ class PlanController extends Controller
 
             return back()->with('status', __('Abonelik sonlandırıldı.'));
         }
-        $days = (int) $request->validate(['gun' => ['required', 'integer', 'between:1,3650']])['gun'];
-        $subscription->update(['ends_at' => $subscription->ends_at->copy()->addDays($days), 'status' => 'active']);
+        $v = $request->validate(['gun' => ['required_without:ay', 'nullable', 'integer', 'between:1,3650'], 'ay' => ['required_without:gun', 'nullable', 'integer', 'between:1,60']]);
+        $from = $subscription->ends_at->isPast() ? now() : $subscription->ends_at->copy();
+        $end = ! empty($v['ay']) ? $from->addMonthsNoOverflow((int) $v['ay']) : $from->addDays((int) $v['gun']);
+        $subscription->update(['ends_at' => $end, 'status' => 'active']);
 
-        return back()->with('status', __(':n gün eklendi.', ['n' => $days]));
+        return back()->with('status', __(':n aboneliği :d tarihine uzatıldı.', ['n' => $subscription->user?->name, 'd' => tr_date($end)]));
+    }
+
+    private function courses(): array
+    {
+        return Course::whereIn('type', CourseType::curriculumValues())->orderBy('title')->pluck('title', 'id')->all();
     }
 
     private function adminOnly(Request $request): void
     {
         abort_unless($request->user()->hasRole('yonetici'), 403);
-    }
-
-    private function data(Request $request): array
-    {
-        $v = $request->validate([
-            'name' => ['required', 'string', 'max:150'], 'description' => ['nullable', 'string', 'max:2000'],
-            'period' => ['required', Rule::enum(SubscriptionPeriod::class)], 'price' => ['required', 'string', 'max:20'],
-            'sort_order' => ['nullable', 'integer', 'min:0'], 'features' => ['nullable', 'string', 'max:2000'], 'member_discount' => ['nullable', 'integer', 'between:0,90'], 'courses' => ['nullable', 'array'], 'courses.*' => ['integer', 'exists:courses,id'],
-        ], [], ['name' => 'plan adı', 'price' => 'fiyat']);
-
-        return ['plan' => [
-            'name' => $v['name'], 'description' => $v['description'] ?? null, 'period' => $v['period'], 'price' => Money::parse($v['price']),
-            'features' => array_values(array_filter(array_map('trim', preg_split('/\R/', (string) ($v['features'] ?? ''))))) ?: null,
-            'member_discount' => (int) ($v['member_discount'] ?? 0),
-            'includes_all_courses' => $request->boolean('includes_all_courses'), 'is_active' => $request->boolean('is_active'), 'sort_order' => (int) ($v['sort_order'] ?? 0),
-        ], 'courses' => $v['courses'] ?? []];
     }
 
     private function slug(string $name): string

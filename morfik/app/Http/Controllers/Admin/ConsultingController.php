@@ -20,13 +20,24 @@ class ConsultingController extends Controller
     // --- Randevular ---
     public function appointments(Request $request)
     {
+        $this->authorize('viewAny', Appointment::class);
         $user = $request->user();
-        $appointments = Appointment::with(['user', 'instructor'])
-            ->when(! $user->hasAnyRole(['yonetici', 'asistan']), fn ($q) => $q->where('instructor_id', $user->id))
-            ->when($request->query('durum'), fn ($q, $s) => $q->where('status', $s))
-            ->orderByDesc('starts_at')->paginate(25)->withQueryString();
+        $filters = \App\Services\Booking\AppointmentFilter::filters($request);
+        $own = $user->hasAnyRole(['yonetici', 'asistan']) ? null : $user->id;
+        $base = fn () => Appointment::query()->when($own, fn ($q) => $q->where('instructor_id', $own))->where('status', '!=', AppointmentStatus::Cancelled->value);
+        $recent = $base()->where('starts_at', '>=', now()->subDays(90))->where('ends_at', '<', now());
 
-        return view('admin.consulting.appointments', ['appointments' => $appointments, 'durum' => $request->query('durum')]);
+        return view('admin.consulting.appointments', [
+            'appointments' => \App\Services\Booking\AppointmentFilter::query($user, $filters)->paginate(25)->withQueryString(),
+            'filters' => $filters,
+            'instructors' => $own ? collect() : User::role(['egitmen', 'yonetici'])->orderBy('name')->pluck('name', 'id'),
+            'stats' => [
+                'today' => $base()->whereBetween('starts_at', [now()->startOfDay(), now()->endOfDay()])->count(),
+                'week' => $base()->whereBetween('starts_at', [now()->startOfWeek(), now()->endOfWeek()])->count(),
+                'upcoming' => $base()->where('status', AppointmentStatus::Scheduled->value)->where('starts_at', '>=', now())->count(),
+                'no_show' => ($total = (clone $recent)->count()) ? (int) round((clone $recent)->where('status', AppointmentStatus::NoShow->value)->count() * 100 / $total) : 0,
+            ],
+        ]);
     }
 
     public function updateAppointment(Request $request, Appointment $appointment)
@@ -47,7 +58,7 @@ class ConsultingController extends Controller
         $this->authorizeAppointment($request->user(), $appointment);
 
         try {
-            $cancel->handle($appointment, forceRefund: $request->boolean('iade', true));
+            $cancel->handle($appointment, forceRefund: $request->boolean('iade', true), by: $request->user());
         } catch (InvalidArgumentException $e) {
             return back()->with('error', $e->getMessage());
         }
@@ -60,7 +71,7 @@ class ConsultingController extends Controller
     {
         abort_unless($request->user()->hasRole('yonetici'), 403);
 
-        return view('admin.consulting.packages', ['packages' => ConsultingPackage::orderBy('category')->orderBy('sort_order')->orderBy('id')->get(), 'instructors' => \App\Models\User::role(['egitmen', 'yonetici'])->orderBy('name')->pluck('name', 'id')->all()]);
+        return view('admin.consulting.packages', ['packages' => ConsultingPackage::withCount('credits')->orderBy('category')->orderBy('sort_order')->orderBy('id')->get(), 'instructors' => \App\Models\User::role(['egitmen', 'yonetici'])->orderBy('name')->pluck('name', 'id')->all()]);
     }
 
     public function storePackage(Request $request)
@@ -107,16 +118,60 @@ class ConsultingController extends Controller
             'instructors' => $instructors, 'instructor' => $instructor,
             'rules' => AvailabilityRule::where('instructor_id', $instructor->id)->orderBy('weekday')->orderBy('start_time')->get(),
             'exceptions' => AvailabilityException::where('instructor_id', $instructor->id)->where('date', '>=', now()->toDateString())->orderBy('date')->get(),
+            // Önizleme: öğrencinin göreceği boş saatler (60 dk görüşme, 14 gün)
+            'preview' => app(\App\Services\Booking\AvailabilityService::class)->bookableDays($instructor, 60, 14),
+            'options' => collect(['min_lead_hours' => 12, 'max_days_ahead' => 30, 'cancel_hours' => 24, 'student_reschedule_limit' => 1, 'reminder_hours' => 24])
+                ->map(fn ($default, $key) => (int) setting('appointments.'.$key, $default))->all(),
         ]);
     }
 
-    public function storeRule(Request $request)
+    public function storeRule(\App\Http\Requests\Admin\Consulting\AvailabilityRuleRequest $request)
     {
         $instructor = $this->targetInstructor($request);
-        $data = $request->validate(['weekday' => ['required', 'integer', 'between:1,7'], 'start_time' => ['required', 'date_format:H:i'], 'end_time' => ['required', 'date_format:H:i', 'after:start_time'], 'slot_minutes' => ['required', 'integer', 'between:15,240']], [], ['start_time' => 'başlangıç', 'end_time' => 'bitiş']);
-        AvailabilityRule::create($data + ['instructor_id' => $instructor->id]);
+        AvailabilityRule::create($request->ruleData() + ['instructor_id' => $instructor->id]);
 
         return back()->with('status', __('Müsaitlik eklendi.'));
+    }
+
+    public function updateRule(\App\Http\Requests\Admin\Consulting\AvailabilityRuleRequest $request, AvailabilityRule $rule)
+    {
+        $this->ownsInstructor($request->user(), $rule->instructor_id);
+        $rule->update($request->ruleData());
+
+        return back()->with('status', __('Kaydedildi.'));
+    }
+
+    /** Bir günün kurallarını seçilen diğer günlere kopyalar (hedef günlerin eski kuralları silinir). */
+    public function copyRules(Request $request)
+    {
+        $instructor = $this->targetInstructor($request);
+        $data = $request->validate(['from' => ['required', 'integer', 'between:1,7'], 'to' => ['required', 'array', 'min:1'], 'to.*' => ['integer', 'between:1,7']]);
+        $source = AvailabilityRule::where('instructor_id', $instructor->id)->where('weekday', $data['from'])->get();
+        if ($source->isEmpty()) {
+            return back()->with('error', __('Kopyalanacak günde müsaitlik yok.'));
+        }
+        $targets = array_values(array_diff(array_unique(array_map('intval', $data['to'])), [(int) $data['from']]));
+        \Illuminate\Support\Facades\DB::transaction(function () use ($instructor, $source, $targets) {
+            AvailabilityRule::where('instructor_id', $instructor->id)->whereIn('weekday', $targets)->delete();
+            foreach ($targets as $day) {
+                foreach ($source as $r) {
+                    AvailabilityRule::create(['instructor_id' => $instructor->id, 'weekday' => $day] + $r->only(['start_time', 'end_time', 'slot_minutes', 'buffer_minutes', 'is_active']));
+                }
+            }
+        });
+
+        return back()->with('status', __('Müsaitlik :n güne kopyalandı.', ['n' => count($targets)]));
+    }
+
+    /** Randevu alma kuralları (yalnız yönetici). */
+    public function saveOptions(\App\Http\Requests\Admin\Consulting\BookingOptionsRequest $request, \App\Support\Settings $settings)
+    {
+        foreach ($request->validated() as $key => $value) {
+            $settings->set('appointments.'.$key, (int) $value);
+        }
+        $settings->flush();
+
+        return back()->with('status', __('Randevu kuralları kaydedildi.'));
     }
 
     public function destroyRule(Request $request, AvailabilityRule $rule)
@@ -163,7 +218,7 @@ class ConsultingController extends Controller
 
     private function authorizeAppointment(User $user, Appointment $appointment): void
     {
-        abort_unless($user->hasRole('yonetici') || ($user->hasRole('egitmen') && $appointment->instructor_id === $user->id), 403);
+        abort_unless($user->can('manage', $appointment), 403);
     }
 
     private function packageData(Request $request, ?ConsultingPackage $package = null): array

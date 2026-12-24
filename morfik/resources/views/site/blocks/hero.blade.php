@@ -1,5 +1,7 @@
 @php
-    $slides = collect($block->settings['slides'] ?? [])->filter(fn ($s) => filled($s['title'] ?? null) && (empty($s['feature']) || feature($s['feature'])))->values();
+    // Açık, tarih aralığında ve modülü açık slaytlar (Yönetim › Ana Sayfa › Slaytlar)
+    $slides = collect(\App\Services\Content\HeroSlides::visible((array) ($block->settings['slides'] ?? [])));
+    $interval = isset($block->settings['interval']) ? max(0, (int) $block->settings['interval']) * 1000 : 6500;
     if ($slides->isEmpty()) {
         $slides = collect([['title' => $block->title, 'text' => $block->settings['subtitle'] ?? null, 'cta_label' => $block->settings['cta_label'] ?? 'Eğitimleri keşfet', 'cta_url' => $block->settings['cta_url'] ?? '/egitimler', 'image' => null]]);
     }
@@ -7,7 +9,7 @@
 <section class="relative isolate overflow-hidden bg-ink text-white" aria-roledescription="carousel" aria-label="{{ __('Öne çıkanlar') }}"
     x-data="{ i: 0, n: {{ $slides->count() }}, timer: null, reduce: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
         go(k) { this.i = (k + this.n) % this.n },
-        start() { if (this.n > 1 && !this.reduce) this.timer = setInterval(() => this.go(this.i + 1), 6500) },
+        start() { if (this.n > 1 && !this.reduce && {{ $interval }} > 0) this.timer = setInterval(() => this.go(this.i + 1), {{ $interval }}) },
         stop() { clearInterval(this.timer) } }"
     x-init="start()" x-on:mouseenter="stop()" x-on:mouseleave="start()" x-on:focusin="stop()" x-on:focusout="start()"
     x-on:keydown.arrow-left="go(i - 1)" x-on:keydown.arrow-right="go(i + 1)">

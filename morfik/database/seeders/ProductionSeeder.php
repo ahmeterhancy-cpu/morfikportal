@@ -17,6 +17,7 @@ class ProductionSeeder extends Seeder
             SettingSeeder::class,
             ContentSeeder::class,
             CertificateTemplateSeeder::class,
+            SiteContentSeeder::class,
         ]);
     }
 }

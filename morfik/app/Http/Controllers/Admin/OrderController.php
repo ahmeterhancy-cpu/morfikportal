@@ -3,39 +3,84 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Actions\Checkout\ApproveBankTransfer;
+use App\Actions\Orders\CancelPendingOrder;
 use App\Actions\Orders\RefundOrder;
 use App\Enums\OrderStatus;
+use App\Enums\PaymentMethod;
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Admin\Sales\InvoiceRequest;
+use App\Http\Requests\Admin\Sales\OrderNoteRequest;
+use App\Http\Requests\Admin\Sales\RefundRequest;
 use App\Models\BankTransfer;
+use App\Models\ConsultingCredit;
+use App\Models\Enrollment;
 use App\Models\Order;
+use App\Models\OrderEvent;
+use App\Models\Subscription;
+use App\Models\Ticket;
+use App\Services\Messaging\Notifier;
+use App\Services\Sales\OrderFilter;
+use App\Services\Sales\OrderPdf;
+use App\Services\Sales\SalesGroups;
+use App\Services\Sales\SpreadsheetExporter;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
-use OpenSpout\Common\Entity\Row;
-use OpenSpout\Writer\CSV\Writer as CsvWriter;
 
+/** Siparişler & Ödemeler (yalnız yönetici). İş kuralları Actions altında. */
 class OrderController extends Controller
 {
     public function index(Request $request)
     {
         $this->adminOnly($request);
+        $f = OrderFilter::fromRequest($request->query());
+        $base = OrderFilter::base($f);
 
-        return view('admin.orders.index', ['orders' => $this->query($request)->with('user')->latest('id')->paginate(25)->withQueryString(), 'f' => $request->only('q', 'durum', 'yontem', 'baslangic', 'bitis')]);
+        $counts = (clone $base)->selectRaw('status, count(*) as c')->groupBy('status')->pluck('c', 'status')->all();
+        $counts[''] = array_sum($counts);
+
+        return view('admin.orders.index', [
+            'orders' => OrderFilter::apply($f)->with(['user', 'items', 'bankTransfers'])->latest('id')->paginate(25)->withQueryString(),
+            'f' => $f,
+            'counts' => $counts,
+            'kpis' => [
+                'revenue' => (int) (clone $base)->where('status', OrderStatus::Paid->value)->sum('total'),
+                'paid' => (int) ($counts[OrderStatus::Paid->value] ?? 0),
+                'awaiting' => (clone $base)->where('status', OrderStatus::Pending->value)->where('payment_method', PaymentMethod::BankTransfer->value)->count(),
+                'shipping' => (clone $base)->where('status', OrderStatus::Paid->value)->where('shipping_status', 'pending')->count(),
+                'refunds' => (int) (clone $base)->where('status', OrderStatus::Refunded->value)->sum('total'),
+            ],
+            'periods' => OrderFilter::periods(),
+            'types' => SalesGroups::labels(),
+        ]);
     }
 
     public function show(Request $request, Order $order)
     {
         $this->adminOnly($request);
+        $order->load(['user', 'items.purchasable', 'payments', 'bankTransfers.approver', 'coupon', 'invoices', 'refunder', 'events' => fn ($q) => $q->with('user')->latest('id')]);
+        $itemIds = $order->items->pluck('id');
 
-        return view('admin.orders.show', ['order' => $order->load(['user', 'items', 'payments', 'bankTransfers.approver', 'coupon'])]);
+        return view('admin.orders.show', [
+            'order' => $order,
+            'enrollments' => Enrollment::with('course')->whereIn('order_item_id', $itemIds)->get(),
+            'tickets' => Ticket::with('session.course')->whereIn('order_item_id', $itemIds)->get(),
+            'credits' => ConsultingCredit::with('package')->whereIn('order_item_id', $itemIds)->get(),
+            'subscriptions' => Subscription::with('plan')->where('order_id', $order->id)->get(),
+            'invoice' => $order->invoices->sortByDesc('id')->first(),
+            'otherOrders' => Order::where('user_id', $order->user_id)->whereKeyNot($order->id)->count(),
+        ]);
     }
 
     public function approve(Request $request, Order $order, ApproveBankTransfer $approve)
     {
         $this->adminOnly($request);
         $result = $approve->handle($order, $request->user());
+        if ($result === 'completed') {
+            OrderEvent::record($order, 'approved', $request->user());
+        }
 
         return back()->with($result === 'completed' ? 'status' : 'error', match ($result) {
-            'completed' => __('Havale onaylandı, erişim açıldı.'),
+            'completed' => __(':n havalesi onaylandı, erişim açıldı.', ['n' => $order->number]),
             'already_paid' => __('Sipariş zaten ödenmiş.'),
             default => __('Sipariş onaylanamadı (durum: :s).', ['s' => $result]),
         });
@@ -44,27 +89,28 @@ class OrderController extends Controller
     public function reject(Request $request, Order $order, ApproveBankTransfer $approve)
     {
         $this->adminOnly($request);
-        $approve->reject($order, $request->user(), $request->input('note'));
+        $note = $request->validate(['note' => ['nullable', 'string', 'max:500']])['note'] ?? null;
+        $wasPending = $order->status === OrderStatus::Pending;
+        $approve->reject($order, $request->user(), $note);
+        if ($wasPending) {
+            OrderEvent::record($order, 'rejected', $request->user(), $note);
+        }
 
         return back()->with('status', __('Sipariş iptal edildi.'));
     }
 
-    public function cancel(Request $request, Order $order)
+    public function cancel(Request $request, Order $order, CancelPendingOrder $cancel)
     {
         $this->adminOnly($request);
-        if (in_array($order->status, [OrderStatus::Pending, OrderStatus::Failed], true)) {
-            $order->update(['status' => OrderStatus::Cancelled, 'cancelled_at' => now()]);
 
-            return back()->with('status', __('Sipariş iptal edildi.'));
-        }
-
-        return back()->with('error', __('Yalnız bekleyen veya başarısız sipariş iptal edilir.'));
+        return $cancel->handle($order, $request->user())
+            ? back()->with('status', __('Sipariş iptal edildi.'))
+            : back()->with('error', __('Yalnız bekleyen veya başarısız sipariş iptal edilir.'));
     }
 
-    public function refund(Request $request, Order $order, RefundOrder $refund)
+    public function refund(RefundRequest $request, Order $order, RefundOrder $refund)
     {
-        $this->adminOnly($request);
-        $result = $refund->handle($order);
+        $result = $refund->handle($order, $request->user(), $request->validated('reason'), $request->validated('reference'));
 
         return back()->with($result === 'not_refundable' ? 'error' : 'status', match ($result) {
             'refunded' => __('Sipariş iade edildi ve teslimat geri alındı.'),
@@ -82,11 +128,42 @@ class OrderController extends Controller
 
         $first = $order->shipping_status !== 'shipped';
         $order->update($data + ['shipping_status' => 'shipped', 'shipped_at' => $order->shipped_at ?? now()]);
+        OrderEvent::record($order, 'shipped', $request->user(), $data['carrier'].' · '.$data['tracking_number']);
         if ($first) {
-            app(\App\Services\Messaging\Notifier::class)->orderShipped($order);
+            app(Notifier::class)->orderShipped($order);
         }
 
         return back()->with('status', $first ? __('Kargo bilgisi kaydedildi, müşteriye bildirildi.') : __('Kargo bilgisi güncellendi.'));
+    }
+
+    public function note(OrderNoteRequest $request, Order $order)
+    {
+        $order->update(['admin_note' => $request->validated('admin_note')]);
+        OrderEvent::record($order, 'note', $request->user());
+
+        return back()->with('status', __('Not kaydedildi.'));
+    }
+
+    /** Fatura muhasebede kesilir; burada yalnız numara/tarih tutulur (müşterinin sipariş özetinde görünür). */
+    public function invoice(InvoiceRequest $request, Order $order)
+    {
+        $number = $request->validated('number');
+        $invoice = $order->invoices()->latest('id')->first();
+        if (blank($number)) {
+            $invoice?->delete();
+        } else {
+            $order->invoices()->updateOrCreate(['id' => $invoice?->id], ['number' => $number, 'issued_at' => $request->validated('issued_at')]);
+        }
+        OrderEvent::record($order, 'invoice', $request->user(), $number);
+
+        return back()->with('status', __('Fatura bilgisi kaydedildi.'));
+    }
+
+    public function pdf(Request $request, Order $order, OrderPdf $pdf)
+    {
+        $this->adminOnly($request);
+
+        return $pdf->download($order);
     }
 
     public function receipt(Request $request, BankTransfer $transfer)
@@ -97,30 +174,29 @@ class OrderController extends Controller
         return Storage::disk('local')->download($transfer->receipt_path);
     }
 
-    public function export(Request $request)
+    /** CSV (varsayılan) veya XLSX; listedeki süzgeçlerle. */
+    public function export(Request $request, SpreadsheetExporter $exporter)
     {
         $this->adminOnly($request);
-        $orders = $this->query($request)->with('user')->latest('id')->get();
+        $query = OrderFilter::apply(OrderFilter::fromRequest($request->query()))->with(['user', 'items', 'invoices'])->latest('id');
 
-        return response()->streamDownload(function () use ($orders) {
-            $w = new CsvWriter;
-            $w->openToFile('php://output');
-            $w->addRow(Row::fromValues(['Sipariş', 'Tarih', 'Müşteri', 'E-posta', 'Durum', 'Yöntem', 'Ara toplam', 'İndirim', 'Toplam', 'Kupon']));
-            foreach ($orders as $o) {
-                $w->addRow(Row::fromValues([$o->number, $o->created_at->format('d.m.Y H:i'), $o->user->name, $o->user->email, $o->status->label(), $o->payment_method?->label(), $o->subtotal / 100, $o->discount_total / 100, $o->total / 100, $o->coupon_code]));
+        $rows = function () use ($query) {
+            yield ['Sipariş', 'Tarih', 'Müşteri', 'E-posta', 'Telefon', 'Ürünler', 'Durum', 'Yöntem', 'Ara toplam (TL)', 'İndirim (TL)', 'Kargo (TL)', 'Toplam (TL)', 'Kupon', 'Ödeme tarihi', 'Fatura no', 'Vergi dairesi', 'Vergi/T.C. no', 'Kargo durumu', 'Takip no'];
+            foreach ($query->lazy(200) as $o) {
+                yield [
+                    $o->number, $o->created_at->format('d.m.Y H:i'), $o->billing['name'] ?? $o->user->name, $o->user->email, $o->billing['phone'] ?? $o->user->phone,
+                    $o->items->map(fn ($i) => $i->title.($i->quantity > 1 ? ' ×'.$i->quantity : ''))->join(' + '),
+                    $o->status->label(), $o->payment_method?->label(),
+                    $o->subtotal / 100, $o->discount_total / 100, $o->shipping_total / 100, $o->total / 100, $o->coupon_code,
+                    $o->paid_at?->format('d.m.Y H:i'), $o->invoices->sortByDesc('id')->first()?->number,
+                    $o->billing['tax_office'] ?? null, $o->billing['tax_number'] ?? null, $o->shippingStatusLabel(), $o->tracking_number,
+                ];
             }
-            $w->close();
-        }, 'siparisler.csv', ['Content-Type' => 'text/csv; charset=UTF-8']);
-    }
+        };
 
-    private function query(Request $request)
-    {
-        return Order::query()
-            ->when($request->query('durum'), fn ($q, $v) => $q->where('status', $v))
-            ->when($request->query('yontem'), fn ($q, $v) => $q->where('payment_method', $v))
-            ->when($request->query('baslangic'), fn ($q, $v) => $q->whereDate('created_at', '>=', $v))
-            ->when($request->query('bitis'), fn ($q, $v) => $q->whereDate('created_at', '<=', $v))
-            ->when($request->query('q'), fn ($q, $t) => $q->where(fn ($w) => $w->where('number', 'like', "%{$t}%")->orWhereHas('user', fn ($u) => $u->where('name', 'like', "%{$t}%")->orWhere('email', 'like', "%{$t}%"))));
+        $format = $request->query('format') === 'xlsx' ? 'xlsx' : 'csv';
+
+        return $exporter->download('siparisler-'.now()->format('Y-m-d'), ['Siparişler' => $rows()], $format);
     }
 
     private function adminOnly(Request $request): void

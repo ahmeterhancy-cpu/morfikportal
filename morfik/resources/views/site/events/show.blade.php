@@ -13,6 +13,7 @@
                 @elseif ($course->format)<p class="mb-2 text-sm font-semibold uppercase tracking-wide text-brand">{{ $course->format->label() }}</p>@endif
                 <h1 class="text-3xl md:text-4xl">{{ $course->title }}</h1>
                 <p class="mt-3 text-lg text-muted">{{ $course->summary }}</p>
+                @unless ($preview ?? false)<div class="mt-4"><x-site.favorite-button :course="$course" labelled /></div>@endunless
                 @include('site.courses._intro')
                 @if ($course->description)<div class="prose-morfik mt-8">{!! $course->description !!}</div>@endif
                 @if ($course->requirements)

@@ -186,8 +186,8 @@ Route::middleware(['web', 'auth', 'verified', 'role:yonetici|egitmen|asistan', \
     Route::put('ana-sayfa/{block}', [HomeBlockController::class, 'update'])->name('home-blocks.update');
     Route::post('ana-sayfa/{block}/tasi', [HomeBlockController::class, 'move'])->name('home-blocks.move');
     Route::get('sayfalar', [PageController::class, 'index'])->name('pages');
-    Route::get('sayfalar/{page}', [PageController::class, 'edit'])->name('pages.edit');
-    Route::put('sayfalar/{page}', [PageController::class, 'update'])->name('pages.update');
+    Route::get('sayfalar/{page}', [PageController::class, 'edit'])->whereNumber('page')->name('pages.edit');
+    Route::put('sayfalar/{page}', [PageController::class, 'update'])->whereNumber('page')->name('pages.update');
     Route::get('site-metinleri', [TextController::class, 'index'])->name('texts');
     Route::post('site-metinleri', [TextController::class, 'update'])->name('texts.update');
     Route::get('raporlar', [ReportController::class, 'index'])->name('reports');
@@ -209,4 +209,8 @@ Route::middleware(['web', 'auth', 'verified', 'role:yonetici|egitmen|asistan', \
     require __DIR__.'/lms/admin-sessions.php';
     require __DIR__.'/lms/admin-certificates.php';
     require __DIR__.'/lms/admin-imports.php';
+    require __DIR__.'/lms/admin-sales.php';
+    require __DIR__.'/lms/admin-community.php';
+    require __DIR__.'/lms/admin-consulting.php';
+    require __DIR__.'/lms/admin-content.php';
 });

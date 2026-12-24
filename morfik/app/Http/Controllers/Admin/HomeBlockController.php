@@ -3,33 +3,37 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Admin\Content\HomeBlockRequest;
+use App\Models\Announcement;
 use App\Models\HomeBlock;
+use App\Services\Content\HeroSlides;
 use Illuminate\Http\Request;
 
+/** Yönetim › Ana Sayfa & Duyurular: blok sırası/görünürlüğü, blok ayarları, hero slaytları. */
 class HomeBlockController extends Controller
 {
     public function index(Request $request)
     {
         $this->adminOnly($request);
+        $blocks = HomeBlock::orderBy('sort_order')->orderBy('id')->get();
+        $block = $blocks->firstWhere('id', (int) $request->query('blok')) ?? $blocks->first();
 
-        return view('admin.home-blocks', ['blocks' => HomeBlock::orderBy('sort_order')->orderBy('id')->get()]);
+        return view('admin.home-blocks', [
+            'blocks' => $blocks,
+            'block' => $block,
+            'slides' => $block?->type === 'hero' ? HeroSlides::all($block) : [],
+            'announcementCount' => Announcement::current()->count(),
+        ]);
     }
 
-    public function update(Request $request, HomeBlock $block)
+    public function update(HomeBlockRequest $request, HomeBlock $block)
     {
-        $this->adminOnly($request);
-        $data = $request->validate(['title' => ['nullable', 'string', 'max:200'], 'settings' => ['nullable', 'string', 'max:5000']], [], ['settings' => 'ayarlar']);
-
-        $settings = $block->settings ?? [];
-        if (filled($data['settings'] ?? null)) {
-            $decoded = json_decode($data['settings'], true);
-            if (! is_array($decoded)) {
-                return back()->withErrors(['settings' => __('Ayarlar geçerli JSON olmalı.')]);
-            }
-            $settings = $decoded;
+        $settings = $request->blockSettings($block);
+        if ($settings === null) {
+            return back()->withErrors(['settings' => __('Ayarlar geçerli JSON olmalı.')])->withInput();
         }
 
-        $block->update(['title' => $data['title'] ?? null, 'settings' => $settings, 'is_active' => $request->boolean('is_active')]);
+        $block->update(['title' => $request->validated('title'), 'settings' => $settings, 'is_active' => $request->boolean('is_active')]);
 
         return back()->with('status', __('Kaydedildi.'));
     }
@@ -48,6 +52,19 @@ class HomeBlockController extends Controller
         }
 
         return back();
+    }
+
+    /** Blok türlerinin yönetimdeki adı */
+    public static function typeLabel(string $type): string
+    {
+        return match ($type) {
+            'hero' => __('Slayt gösterisi'), 'features' => __('Avantajlar'), 'categories' => __('Kategoriler'),
+            'featured_courses' => __('Öne çıkan eğitimler'), 'upcoming_events' => __('Yaklaşan etkinlikler'),
+            'instructors' => __('Eğitmenler'), 'steps' => __('Nasıl çalışır'), 'consulting' => __('Danışmanlık tanıtımı'),
+            'plans' => __('Üyelik planları'), 'reviews' => __('Öğrenci yorumları'), 'books' => __('Kitaplar'),
+            'faq' => __('Sık sorulan sorular'), 'newsletter' => __('Bülten'), 'posts' => __('Blog yazıları'),
+            default => $type,
+        };
     }
 
     private function adminOnly(Request $request): void

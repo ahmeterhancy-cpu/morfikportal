@@ -5,7 +5,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{ $title ? $title.' · ' : '' }}{{ setting('site.name', config('app.name')) }}</title>
-    @php($metaDescription = $description ?: setting('site.tagline'))
+    @php($metaDescription = $description ?: (setting('site.meta_description') ?: setting('site.tagline')))
     @if ($metaDescription)<meta name="description" content="{{ $metaDescription }}">@endif
     @if ($noindex || ! app()->isProduction())<meta name="robots" content="noindex, nofollow">@endif
     <meta name="theme-color" content="#7027b5">

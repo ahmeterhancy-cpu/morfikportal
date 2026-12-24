@@ -42,6 +42,13 @@
         ]
     },
     {
+        "key": ":c eğitimindeki sorunuza yanıt geldi.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Actions/Community/AnswerQuestion.php"
+        ]
+    },
+    {
         "key": ":d / :t ders · %:p",
         "area": "Öğrenci paneli",
         "files": [
@@ -89,6 +96,13 @@
         "area": "Öğrenci paneli",
         "files": [
             "resources/views/panel/quizzes/result.blade.php"
+        ]
+    },
+    {
+        "key": ":e adresine artık bülten gönderilmeyecek.",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/newsletter-unsubscribed.blade.php"
         ]
     },
     {
@@ -179,6 +193,14 @@
         ]
     },
     {
+        "key": ":n dk okuma",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/blog/show.blade.php",
+            "resources/views/site/blog/_card.blade.php"
+        ]
+    },
+    {
         "key": ":n eğitim",
         "area": "Site sayfaları",
         "files": [
@@ -202,6 +224,13 @@
         ]
     },
     {
+        "key": ":n gün kaldı",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/subscription.blade.php"
+        ]
+    },
+    {
         "key": ":n numaralı siparişiniz kargoya verildi.",
         "area": "Sistem mesajları",
         "files": [
@@ -213,6 +242,13 @@
         "area": "Sistem mesajları",
         "files": [
             "app/Services/Imports/UserImporter.php"
+        ]
+    },
+    {
+        "key": ":n planlı",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/appointments.blade.php"
         ]
     },
     {
@@ -322,6 +358,20 @@
         ]
     },
     {
+        "key": ":t favorilerden çıkarıldı.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Http/Controllers/Panel/FavoriteController.php"
+        ]
+    },
+    {
+        "key": ":t favorilere eklendi.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Http/Controllers/Panel/FavoriteController.php"
+        ]
+    },
+    {
         "key": ":t için stokta :n adet kaldı.",
         "area": "Sistem mesajları",
         "files": [
@@ -343,6 +393,20 @@
         ]
     },
     {
+        "key": ":w tarihli danışmanlık görüşmeniz iptal edildi.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Messaging/Notifier.php"
+        ]
+    },
+    {
+        "key": "Abone",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Community/StudentQuery.php"
+        ]
+    },
+    {
         "key": "Abone ol",
         "area": "Üst menü ve alt bilgi",
         "files": [
@@ -351,10 +415,18 @@
         ]
     },
     {
+        "key": "Aboneler",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Support/Navigation.php"
+        ]
+    },
+    {
         "key": "Abonelik",
         "area": "Sistem mesajları",
         "files": [
-            "app/Enums/EnrollmentSource.php"
+            "app/Enums/EnrollmentSource.php",
+            "app/Services/Sales/SalesGroups.php"
         ]
     },
     {
@@ -362,6 +434,20 @@
         "area": "Sistem mesajları",
         "files": [
             "app/Support/Navigation.php"
+        ]
+    },
+    {
+        "key": "Abonelik bitiyor",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Notifications/TemplateCatalog.php"
+        ]
+    },
+    {
+        "key": "Abonelik geçmişi",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/subscription.blade.php"
         ]
     },
     {
@@ -379,6 +465,13 @@
         ]
     },
     {
+        "key": "Abonelik sona erdi",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Notifications/TemplateCatalog.php"
+        ]
+    },
+    {
         "key": "Aboneliği iptal et",
         "area": "Öğrenci paneli",
         "files": [
@@ -389,7 +482,8 @@
         "key": "Aboneliği yenile",
         "area": "Sistem mesajları",
         "files": [
-            "app/Services/Messaging/Notifier.php"
+            "app/Services/Messaging/Notifier.php",
+            "app/Services/Notifications/TemplateCatalog.php"
         ]
     },
     {
@@ -411,14 +505,16 @@
         "key": "Aboneliğiniz sona erdi",
         "area": "Sistem mesajları",
         "files": [
-            "app/Services/Messaging/Notifier.php"
+            "app/Services/Messaging/Notifier.php",
+            "app/Services/Notifications/TemplateCatalog.php"
         ]
     },
     {
         "key": "Aboneliğiniz yakında bitiyor",
         "area": "Sistem mesajları",
         "files": [
-            "app/Services/Messaging/Notifier.php"
+            "app/Services/Messaging/Notifier.php",
+            "app/Services/Notifications/TemplateCatalog.php"
         ]
     },
     {
@@ -456,7 +552,8 @@
         "key": "Adet",
         "area": "Sepet ve ödeme",
         "files": [
-            "resources/views/checkout/cart.blade.php"
+            "resources/views/checkout/cart.blade.php",
+            "resources/views/pdf/order-summary.blade.php"
         ]
     },
     {
@@ -479,7 +576,8 @@
         "files": [
             "resources/views/panel/subscription.blade.php",
             "app/Enums/EnrollmentStatus.php",
-            "app/Enums/SubscriptionStatus.php"
+            "app/Enums/SubscriptionStatus.php",
+            "app/Services/Sales/CouponState.php"
         ]
     },
     {
@@ -487,6 +585,13 @@
         "area": "Öğrenci paneli",
         "files": [
             "resources/views/panel/subscription.blade.php"
+        ]
+    },
+    {
+        "key": "Aktif eğitimi olan",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Community/StudentQuery.php"
         ]
     },
     {
@@ -512,7 +617,14 @@
         ]
     },
     {
-        "key": "Ana Sayfa Blokları",
+        "key": "Alıcının adı",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Notifications/TemplateCatalog.php"
+        ]
+    },
+    {
+        "key": "Ana Sayfa & Duyurular",
         "area": "Sistem mesajları",
         "files": [
             "app/Support/Navigation.php"
@@ -537,7 +649,8 @@
         "key": "Ana sayfaya dön",
         "area": "Hata sayfaları",
         "files": [
-            "resources/views/errors/layout.blade.php"
+            "resources/views/errors/layout.blade.php",
+            "resources/views/site/newsletter-unsubscribed.blade.php"
         ]
     },
     {
@@ -562,9 +675,17 @@
         ]
     },
     {
+        "key": "Anında (kuyruksuz)",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Content/IntegrationStatus.php"
+        ]
+    },
+    {
         "key": "Ara",
         "area": "Site sayfaları",
         "files": [
+            "resources/views/site/blog/index.blade.php",
             "resources/views/site/courses/index.blade.php"
         ]
     },
@@ -572,7 +693,9 @@
         "key": "Ara toplam",
         "area": "Sepet ve ödeme",
         "files": [
-            "resources/views/checkout/cart.blade.php"
+            "resources/views/checkout/cart.blade.php",
+            "resources/views/panel/order.blade.php",
+            "resources/views/pdf/order-summary.blade.php"
         ]
     },
     {
@@ -593,6 +716,7 @@
         "key": "Arşiv",
         "area": "Sistem mesajları",
         "files": [
+            "app/Enums/ContactStatus.php",
             "app/Enums/CourseStatus.php"
         ]
     },
@@ -647,10 +771,39 @@
         ]
     },
     {
+        "key": "Ayrıntı",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/orders.blade.php"
+        ]
+    },
+    {
+        "key": "Ayrıntılar",
+        "area": "Üst menü ve alt bilgi",
+        "files": [
+            "resources/views/components/site/announcement-bar.blade.php",
+            "resources/views/components/site/announcement-popup.blade.php"
+        ]
+    },
+    {
+        "key": "Ayırma bitişi",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Notifications/TemplateCatalog.php"
+        ]
+    },
+    {
         "key": "Ayşe Yılmaz",
         "area": "Sistem mesajları",
         "files": [
             "app/Services/Learning/CertificatePdf.php"
+        ]
+    },
+    {
+        "key": "Açık",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Content/IntegrationStatus.php"
         ]
     },
     {
@@ -696,6 +849,13 @@
         ]
     },
     {
+        "key": "Açılır pencere (ana sayfa)",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Enums/AnnouncementPlacement.php"
+        ]
+    },
+    {
         "key": "Açılış günü 0–3650 arası bir sayı olmalı.",
         "area": "Sistem mesajları",
         "files": [
@@ -724,10 +884,24 @@
         ]
     },
     {
+        "key": "Bağlantı / adres bilgisi",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Notifications/TemplateCatalog.php"
+        ]
+    },
+    {
         "key": "Bağlantı gönder",
         "area": "Giriş ve kayıt",
         "files": [
             "resources/views/auth/forgot-password.blade.php"
+        ]
+    },
+    {
+        "key": "Bağlantı oluşturulamadı. Bağlantıyı elle girin ya da Ayarlar’da varsayılan görüşme bağlantısı tanımlayın.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Actions/Booking/UpdateMeetingLink.php"
         ]
     },
     {
@@ -768,6 +942,13 @@
         ]
     },
     {
+        "key": "Başlangıca :h saatten az kaldığı için randevu ertelenemez.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Actions/Booking/RescheduleAppointment.php"
+        ]
+    },
+    {
         "key": "Başlık",
         "area": "Sistem mesajları",
         "files": [
@@ -789,10 +970,24 @@
         ]
     },
     {
+        "key": "Beklediğiniz oturumda yer açıldı. Yeriniz {son_tarih} tarihine kadar sizin için ayrıldı.\nSüre dolarsa yer sıradaki kişiye geçer.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Notifications/TemplateCatalog.php"
+        ]
+    },
+    {
         "key": "Bekleme listem",
         "area": "Öğrenci paneli",
         "files": [
             "resources/views/panel/tickets.blade.php"
+        ]
+    },
+    {
+        "key": "Bekleme listesi: yer açıldı",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Notifications/TemplateCatalog.php"
         ]
     },
     {
@@ -820,6 +1015,7 @@
         "key": "Bekliyor",
         "area": "Öğrenci paneli",
         "files": [
+            "resources/views/panel/orders.blade.php",
             "resources/views/panel/quizzes/result.blade.php",
             "app/Enums/OrderStatus.php",
             "app/Enums/PaymentStatus.php",
@@ -853,6 +1049,7 @@
         "files": [
             "resources/views/panel/tickets.blade.php",
             "app/Services/Messaging/Notifier.php",
+            "app/Services/Notifications/TemplateCatalog.php",
             "app/Support/Navigation.php"
         ]
     },
@@ -885,6 +1082,20 @@
         ]
     },
     {
+        "key": "Birim",
+        "area": "Diğer",
+        "files": [
+            "resources/views/pdf/order-summary.blade.php"
+        ]
+    },
+    {
+        "key": "Bitiş tarihi",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Notifications/TemplateCatalog.php"
+        ]
+    },
+    {
         "key": "Biyografi",
         "area": "Site sayfaları",
         "files": [
@@ -896,6 +1107,37 @@
         "area": "Üst menü ve alt bilgi",
         "files": [
             "resources/views/components/layouts/site.blade.php"
+        ]
+    },
+    {
+        "key": "Blog",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/blog/index.blade.php",
+            "resources/views/site/blog/rss.blade.php",
+            "resources/views/site/blog/show.blade.php",
+            "app/Support/Navigation.php"
+        ]
+    },
+    {
+        "key": "Blogdan",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/blocks/posts.blade.php"
+        ]
+    },
+    {
+        "key": "Boş içerik yayımlanamaz.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Actions/Content/SavePage.php"
+        ]
+    },
+    {
+        "key": "Bu abonelik için işlem yapılamaz.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Http/Controllers/Panel/SubscriptionController.php"
         ]
     },
     {
@@ -916,7 +1158,8 @@
         "key": "Bu ay",
         "area": "Diğer",
         "files": [
-            "resources/views/components/calendar/month.blade.php"
+            "resources/views/components/calendar/month.blade.php",
+            "app/Services/Sales/OrderFilter.php"
         ]
     },
     {
@@ -924,6 +1167,13 @@
         "area": "Diğer",
         "files": [
             "resources/views/components/calendar/month.blade.php"
+        ]
+    },
+    {
+        "key": "Bu belge sipariş özetidir, fatura yerine geçmez.",
+        "area": "Diğer",
+        "files": [
+            "resources/views/pdf/order-summary.blade.php"
         ]
     },
     {
@@ -1060,13 +1310,6 @@
         ]
     },
     {
-        "key": "Bu gün için müsait saat kalmadı.",
-        "area": "Öğrenci paneli",
-        "files": [
-            "resources/views/panel/appointments.blade.php"
-        ]
-    },
-    {
         "key": "Bu koda ait sertifika bulunamadı.",
         "area": "Site sayfaları",
         "files": [
@@ -1159,6 +1402,13 @@
         ]
     },
     {
+        "key": "Bu randevu artık ertelenemez.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Http/Controllers/Panel/AppointmentController.php"
+        ]
+    },
+    {
         "key": "Bu randevu iptal edilemez.",
         "area": "Sistem mesajları",
         "files": [
@@ -1166,10 +1416,33 @@
         ]
     },
     {
+        "key": "Bu randevu için erteleme hakkınızı kullandınız.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Actions/Booking/RescheduleAppointment.php"
+        ]
+    },
+    {
+        "key": "Bu saat az önce başkası tarafından alındı.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Actions/Booking/CreateManualAppointment.php"
+        ]
+    },
+    {
         "key": "Bu saat az önce başkası tarafından alındı. Lütfen başka bir saat seçin.",
         "area": "Sistem mesajları",
         "files": [
-            "app/Actions/Booking/BookAppointment.php"
+            "app/Actions/Booking/BookAppointment.php",
+            "app/Actions/Booking/RescheduleAppointment.php"
+        ]
+    },
+    {
+        "key": "Bu saatte eğitmenin başka bir randevusu var.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Actions/Booking/CreateManualAppointment.php",
+            "app/Actions/Booking/RescheduleAppointment.php"
         ]
     },
     {
@@ -1177,6 +1450,20 @@
         "area": "Hata sayfaları",
         "files": [
             "resources/views/errors/403.blade.php"
+        ]
+    },
+    {
+        "key": "Bu sipariş artık iptal edilemez.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Http/Controllers/Panel/OrderController.php"
+        ]
+    },
+    {
+        "key": "Bu sipariş iade edilmiştir",
+        "area": "Diğer",
+        "files": [
+            "resources/views/pdf/order-summary.blade.php"
         ]
     },
     {
@@ -1199,6 +1486,13 @@
         "files": [
             "resources/views/panel/quizzes/show.blade.php",
             "app/Services/Learning/QuizGrader.php"
+        ]
+    },
+    {
+        "key": "Bu yıl",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Sales/OrderFilter.php"
         ]
     },
     {
@@ -1247,7 +1541,8 @@
         "key": "Bugün",
         "area": "Diğer",
         "files": [
-            "resources/views/components/calendar/month.blade.php"
+            "resources/views/components/calendar/month.blade.php",
+            "app/Services/Sales/OrderFilter.php"
         ]
     },
     {
@@ -1283,6 +1578,20 @@
         "area": "Sistem mesajları",
         "files": [
             "app/Services/Imports/CourseImporter.php"
+        ]
+    },
+    {
+        "key": "Bülten Aboneleri",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Support/Navigation.php"
+        ]
+    },
+    {
+        "key": "Bültenden ayrıldınız",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/newsletter-unsubscribed.blade.php"
         ]
     },
     {
@@ -1378,14 +1687,23 @@
         "key": "Cmt",
         "area": "Diğer",
         "files": [
-            "resources/views/components/calendar/month.blade.php"
+            "resources/views/components/calendar/month.blade.php",
+            "resources/views/panel/appointments.blade.php"
         ]
     },
     {
         "key": "Cum",
         "area": "Diğer",
         "files": [
-            "resources/views/components/calendar/month.blade.php"
+            "resources/views/components/calendar/month.blade.php",
+            "resources/views/panel/appointments.blade.php"
+        ]
+    },
+    {
+        "key": "Danışman",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Notifications/TemplateCatalog.php"
         ]
     },
     {
@@ -1393,6 +1711,8 @@
         "area": "Site sayfaları",
         "files": [
             "resources/views/site/blocks/hero.blade.php",
+            "app/Services/Notifications/TemplateCatalog.php",
+            "app/Services/Sales/SalesGroups.php",
             "app/Support/Navigation.php"
         ]
     },
@@ -1404,9 +1724,17 @@
         ]
     },
     {
+        "key": "Danışmanlık görüşmeniz: {tarih} ({danisman})\n{gorusme_bilgisi}",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Notifications/TemplateCatalog.php"
+        ]
+    },
+    {
         "key": "Danışmanlık görüşmesi",
         "area": "Sistem mesajları",
         "files": [
+            "app/Http/Controllers/Panel/AppointmentController.php",
             "app/Services/Meeting/ZoomMeetingProvider.php"
         ]
     },
@@ -1422,6 +1750,13 @@
         "area": "Sepet ve ödeme",
         "files": [
             "resources/views/checkout/bank.blade.php"
+        ]
+    },
+    {
+        "key": "Dekontunuz alındı, onay bekleniyor.",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/order.blade.php"
         ]
     },
     {
@@ -1444,6 +1779,13 @@
         "area": "Sistem mesajları",
         "files": [
             "app/Services/Imports/CourseImporter.php"
+        ]
+    },
+    {
+        "key": "Ders (isteğe bağlı)",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/questions.blade.php"
         ]
     },
     {
@@ -1617,6 +1959,13 @@
         ]
     },
     {
+        "key": "Diğer yazılar",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/blog/show.blade.php"
+        ]
+    },
+    {
         "key": "Dolu",
         "area": "Üst menü ve alt bilgi",
         "files": [
@@ -1663,6 +2012,7 @@
         "area": "Öğrenci paneli",
         "files": [
             "resources/views/panel/downloads.blade.php",
+            "resources/views/panel/order.blade.php",
             "resources/views/panel/orders.blade.php",
             "app/Support/Navigation.php"
         ]
@@ -1751,10 +2101,38 @@
         ]
     },
     {
+        "key": "Doğrulanmamış",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Community/StudentQuery.php"
+        ]
+    },
+    {
+        "key": "Durum",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/orders.blade.php"
+        ]
+    },
+    {
         "key": "Durum taslak, yayında veya arşiv olmalı.",
         "area": "Sistem mesajları",
         "files": [
             "app/Services/Imports/CourseImporter.php"
+        ]
+    },
+    {
+        "key": "Duyuru",
+        "area": "Üst menü ve alt bilgi",
+        "files": [
+            "resources/views/components/site/announcement-bar.blade.php"
+        ]
+    },
+    {
+        "key": "Duyuruyu kapat",
+        "area": "Üst menü ve alt bilgi",
+        "files": [
+            "resources/views/components/site/announcement-bar.blade.php"
         ]
     },
     {
@@ -1836,6 +2214,20 @@
         ]
     },
     {
+        "key": "E-posta gönderimi",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Content/IntegrationStatus.php"
+        ]
+    },
+    {
+        "key": "E-posta Şablonları",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Support/Navigation.php"
+        ]
+    },
+    {
         "key": "E-postanızı doğrulayın",
         "area": "Giriş ve kayıt",
         "files": [
@@ -1882,6 +2274,13 @@
         "area": "Sistem mesajları",
         "files": [
             "app/Enums/EnrollmentSource.php"
+        ]
+    },
+    {
+        "key": "Elle bağlantı",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Content/IntegrationStatus.php"
         ]
     },
     {
@@ -1943,6 +2342,20 @@
         ]
     },
     {
+        "key": "Ertele",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/appointments.blade.php"
+        ]
+    },
+    {
+        "key": "Erteleniyor",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/appointments.blade.php"
+        ]
+    },
+    {
         "key": "Eski fiyat",
         "area": "Sistem mesajları",
         "files": [
@@ -1957,6 +2370,14 @@
         ]
     },
     {
+        "key": "Etkinlik",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Notifications/TemplateCatalog.php",
+            "app/Services/Sales/SalesGroups.php"
+        ]
+    },
+    {
         "key": "Etkinlik biçimi",
         "area": "Site sayfaları",
         "files": [
@@ -1964,10 +2385,24 @@
         ]
     },
     {
+        "key": "Etkinlik hatırlatma",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Notifications/TemplateCatalog.php"
+        ]
+    },
+    {
         "key": "Etkinlik hatırlatma: :c",
         "area": "Sistem mesajları",
         "files": [
             "app/Services/Messaging/Notifier.php"
+        ]
+    },
+    {
+        "key": "Etkinlik hatırlatma: {etkinlik}",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Notifications/TemplateCatalog.php"
         ]
     },
     {
@@ -1996,8 +2431,10 @@
     },
     {
         "key": "Eğitim",
-        "area": "Sistem mesajları",
+        "area": "Öğrenci paneli",
         "files": [
+            "resources/views/panel/questions.blade.php",
+            "app/Services/Notifications/TemplateCatalog.php",
             "app/Support/Navigation.php"
         ]
     },
@@ -2020,6 +2457,13 @@
         "area": "Site sayfaları",
         "files": [
             "resources/views/site/events/_sessions.blade.php"
+        ]
+    },
+    {
+        "key": "Eğitim ve etkinlik kartlarındaki kalbe dokunarak favorilerinize ekleyebilirsiniz.",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/favorites.blade.php"
         ]
     },
     {
@@ -2072,7 +2516,8 @@
         "area": "Üst menü ve alt bilgi",
         "files": [
             "resources/views/components/layouts/site.blade.php",
-            "resources/views/panel/courses.blade.php"
+            "resources/views/panel/courses.blade.php",
+            "resources/views/panel/favorites.blade.php"
         ]
     },
     {
@@ -2097,6 +2542,13 @@
         "area": "Sistem mesajları",
         "files": [
             "app/Services/Messaging/Notifier.php"
+        ]
+    },
+    {
+        "key": "Eğitimlerinizle ilgili sorularınızı buradan eğitmene iletebilirsiniz.",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/questions.blade.php"
         ]
     },
     {
@@ -2164,6 +2616,70 @@
         "area": "Sepet ve ödeme",
         "files": [
             "resources/views/checkout/checkout.blade.php"
+        ]
+    },
+    {
+        "key": "Fatura bilgisi güncellendi",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Models/OrderEvent.php"
+        ]
+    },
+    {
+        "key": "Fatura no",
+        "area": "Diğer",
+        "files": [
+            "resources/views/pdf/order-summary.blade.php"
+        ]
+    },
+    {
+        "key": "Fatura no: :n",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/order.blade.php"
+        ]
+    },
+    {
+        "key": "Favorilerde",
+        "area": "Üst menü ve alt bilgi",
+        "files": [
+            "resources/views/components/site/favorite-button.blade.php"
+        ]
+    },
+    {
+        "key": "Favorilerden çıkar: :t",
+        "area": "Üst menü ve alt bilgi",
+        "files": [
+            "resources/views/components/site/favorite-button.blade.php"
+        ]
+    },
+    {
+        "key": "Favorilere ekle",
+        "area": "Üst menü ve alt bilgi",
+        "files": [
+            "resources/views/components/site/favorite-button.blade.php"
+        ]
+    },
+    {
+        "key": "Favorilere ekle: :t",
+        "area": "Üst menü ve alt bilgi",
+        "files": [
+            "resources/views/components/site/favorite-button.blade.php"
+        ]
+    },
+    {
+        "key": "Favorilere eklemek için giriş yapın",
+        "area": "Üst menü ve alt bilgi",
+        "files": [
+            "resources/views/components/site/favorite-button.blade.php"
+        ]
+    },
+    {
+        "key": "Favorilerim",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/favorites.blade.php",
+            "app/Support/Navigation.php"
         ]
     },
     {
@@ -2254,6 +2770,13 @@
         ]
     },
     {
+        "key": "Genel soru",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/questions.blade.php"
+        ]
+    },
+    {
         "key": "Gereksinimler",
         "area": "Site sayfaları",
         "files": [
@@ -2283,6 +2806,13 @@
         ]
     },
     {
+        "key": "Geçen ay",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Sales/OrderFilter.php"
+        ]
+    },
+    {
         "key": "Geçerli",
         "area": "Sistem mesajları",
         "files": [
@@ -2293,7 +2823,8 @@
         "key": "Geçersiz eğitmen.",
         "area": "Sistem mesajları",
         "files": [
-            "app/Actions/Booking/BookAppointment.php"
+            "app/Actions/Booking/BookAppointment.php",
+            "app/Actions/Booking/CreateManualAppointment.php"
         ]
     },
     {
@@ -2338,13 +2869,6 @@
         "files": [
             "resources/views/panel/appointments.blade.php",
             "resources/views/site/events/index.blade.php"
-        ]
-    },
-    {
-        "key": "Geçmiş abonelikler",
-        "area": "Öğrenci paneli",
-        "files": [
-            "resources/views/panel/subscription.blade.php"
         ]
     },
     {
@@ -2430,8 +2954,23 @@
         "area": "Sepet ve ödeme",
         "files": [
             "resources/views/checkout/bank.blade.php",
+            "resources/views/panel/questions.blade.php",
             "resources/views/panel/watch.blade.php",
             "resources/views/site/contact.blade.php"
+        ]
+    },
+    {
+        "key": "Gönderen adı",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Notifications/TemplateCatalog.php"
+        ]
+    },
+    {
+        "key": "Gönderen e-postası",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Notifications/TemplateCatalog.php"
         ]
     },
     {
@@ -2439,6 +2978,13 @@
         "area": "Sistem mesajları",
         "files": [
             "app/Services/Messaging/Notifier.php"
+        ]
+    },
+    {
+        "key": "Gönderen: {gonderen} <{eposta}> {telefon}\n{konu}\n{mesaj}",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Notifications/TemplateCatalog.php"
         ]
     },
     {
@@ -2453,6 +2999,21 @@
         "area": "Öğrenci paneli",
         "files": [
             "resources/views/panel/appointments.blade.php"
+        ]
+    },
+    {
+        "key": "Görüşme bağlantıları",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Content/IntegrationStatus.php"
+        ]
+    },
+    {
+        "key": "Görüşme bağlantınız hazır",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Messaging/Notifier.php",
+            "app/Services/Notifications/TemplateCatalog.php"
         ]
     },
     {
@@ -2477,6 +3038,20 @@
         ]
     },
     {
+        "key": "Görüşme bağlantısı hazır",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Notifications/TemplateCatalog.php"
+        ]
+    },
+    {
+        "key": "Görüşme hakkınız iade edildi; panelinizden yeni randevu alabilirsiniz.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Messaging/Notifier.php"
+        ]
+    },
+    {
         "key": "Görüşme hakkınız kalmadı.",
         "area": "Sistem mesajları",
         "files": [
@@ -2494,7 +3069,8 @@
         "key": "Görüşme hakkınızın süresi bu tarihten önce dolacak.",
         "area": "Sistem mesajları",
         "files": [
-            "app/Actions/Booking/BookAppointment.php"
+            "app/Actions/Booking/BookAppointment.php",
+            "app/Actions/Booking/RescheduleAppointment.php"
         ]
     },
     {
@@ -2530,6 +3106,13 @@
         "area": "Sistem mesajları",
         "files": [
             "app/Enums/QuizShowAnswers.php"
+        ]
+    },
+    {
+        "key": "Gün",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/appointments.blade.php"
         ]
     },
     {
@@ -2575,6 +3158,13 @@
         ]
     },
     {
+        "key": "Günlüğe yazılıyor (gönderilmiyor)",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Content/IntegrationStatus.php"
+        ]
+    },
+    {
         "key": "Güvenli ödeme sayfasına yönlendirilirsiniz.",
         "area": "Sepet ve ödeme",
         "files": [
@@ -2586,6 +3176,13 @@
         "area": "Üst menü ve alt bilgi",
         "files": [
             "resources/views/components/layouts/site.blade.php"
+        ]
+    },
+    {
+        "key": "Hak iadesi cümlesi (iade yoksa boş)",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Notifications/TemplateCatalog.php"
         ]
     },
     {
@@ -2639,9 +3236,17 @@
         ]
     },
     {
+        "key": "Havale bilgileri",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Notifications/TemplateCatalog.php"
+        ]
+    },
+    {
         "key": "Havale bilgileri / dekont",
         "area": "Öğrenci paneli",
         "files": [
+            "resources/views/panel/order.blade.php",
             "resources/views/panel/orders.blade.php"
         ]
     },
@@ -2649,7 +3254,8 @@
         "key": "Havale bilgileri ve dekont",
         "area": "Sistem mesajları",
         "files": [
-            "app/Services/Messaging/Notifier.php"
+            "app/Services/Messaging/Notifier.php",
+            "app/Services/Notifications/TemplateCatalog.php"
         ]
     },
     {
@@ -2657,6 +3263,27 @@
         "area": "Sistem mesajları",
         "files": [
             "app/Services/Messaging/Notifier.php"
+        ]
+    },
+    {
+        "key": "Havale bilgileriniz — {siparis_no}",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Notifications/TemplateCatalog.php"
+        ]
+    },
+    {
+        "key": "Havale onaylandı",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Models/OrderEvent.php"
+        ]
+    },
+    {
+        "key": "Havale reddedildi",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Models/OrderEvent.php"
         ]
     },
     {
@@ -2671,6 +3298,13 @@
         "area": "Site sayfaları",
         "files": [
             "resources/views/site/courses/show.blade.php"
+        ]
+    },
+    {
+        "key": "Havale/EFT ödemeniz bekleniyor.",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/order.blade.php"
         ]
     },
     {
@@ -2702,6 +3336,13 @@
         ]
     },
     {
+        "key": "Henüz favoriniz yok",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/favorites.blade.php"
+        ]
+    },
+    {
         "key": "Henüz kitap eklenmedi",
         "area": "Site sayfaları",
         "files": [
@@ -2730,10 +3371,31 @@
         ]
     },
     {
+        "key": "Henüz soru sormadınız",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/questions.blade.php"
+        ]
+    },
+    {
+        "key": "Henüz yazı yok",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/blog/index.blade.php"
+        ]
+    },
+    {
         "key": "Her satır bir ders: kurs, bölüm ve ders bilgileri. Kurslar taslak olarak açılır, adresiyle eşleşen kurs güncellenir.",
         "area": "Sistem mesajları",
         "files": [
             "app/Enums/ImportType.php"
+        ]
+    },
+    {
+        "key": "Hesabı kapat",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/account.blade.php"
         ]
     },
     {
@@ -2743,6 +3405,20 @@
             "resources/views/components/layouts/site.blade.php",
             "resources/views/panel/account.blade.php",
             "app/Support/Navigation.php"
+        ]
+    },
+    {
+        "key": "Hesabımın kapatılmasını ve kişisel verilerimin silinmesini istiyorum.",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/account.blade.php"
+        ]
+    },
+    {
+        "key": "Hesabınız kapatıldı",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Actions/Community/AnonymizeUser.php"
         ]
     },
     {
@@ -2760,10 +3436,45 @@
         ]
     },
     {
+        "key": "Hesap Kapatma Talepleri",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Support/Navigation.php"
+        ]
+    },
+    {
         "key": "Hesap açar veya ad/telefon günceller, isteğe bağlı kurs erişimi verir.",
         "area": "Sistem mesajları",
         "files": [
             "app/Enums/ImportType.php"
+        ]
+    },
+    {
+        "key": "Hesap kapatma talebi oluştur",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/account.blade.php"
+        ]
+    },
+    {
+        "key": "Hesap kapatma talebiniz :d tarihinde alındı ve inceleniyor.",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/account.blade.php"
+        ]
+    },
+    {
+        "key": "Hesap kapatma talebiniz alındı. Talebiniz incelendikten sonra size e-postayla bilgi verilecek.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Http/Controllers/Panel/AccountDeletionController.php"
+        ]
+    },
+    {
+        "key": "Hesap kapatma talebiniz geri çekildi.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Http/Controllers/Panel/AccountDeletionController.php"
         ]
     },
     {
@@ -2890,9 +3601,25 @@
         ]
     },
     {
-        "key": "Kapat",
-        "area": "Ortak öğeler",
+        "key": "Kapalı",
+        "area": "Sistem mesajları",
         "files": [
+            "app/Models/Announcement.php",
+            "app/Services/Content/HeroSlides.php"
+        ]
+    },
+    {
+        "key": "Kapalı (günlüğe yazılıyor)",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Content/IntegrationStatus.php"
+        ]
+    },
+    {
+        "key": "Kapat",
+        "area": "Üst menü ve alt bilgi",
+        "files": [
+            "resources/views/components/site/announcement-popup.blade.php",
             "resources/views/components/ui/modal.blade.php"
         ]
     },
@@ -2900,7 +3627,23 @@
         "key": "Kargo",
         "area": "Sepet ve ödeme",
         "files": [
-            "resources/views/checkout/checkout.blade.php"
+            "resources/views/checkout/checkout.blade.php",
+            "resources/views/panel/order.blade.php",
+            "resources/views/pdf/order-summary.blade.php"
+        ]
+    },
+    {
+        "key": "Kargo bilgisi girildi",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Models/OrderEvent.php"
+        ]
+    },
+    {
+        "key": "Kargo firması",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Notifications/TemplateCatalog.php"
         ]
     },
     {
@@ -2908,6 +3651,13 @@
         "area": "Sistem mesajları",
         "files": [
             "app/Services/Messaging/Notifier.php"
+        ]
+    },
+    {
+        "key": "Kargo ücreti",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Sales/SalesStats.php"
         ]
     },
     {
@@ -2940,6 +3690,13 @@
         ]
     },
     {
+        "key": "Kart ödemesi",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Content/IntegrationStatus.php"
+        ]
+    },
+    {
         "key": "Kategori",
         "area": "Site sayfaları",
         "files": [
@@ -2955,8 +3712,9 @@
     },
     {
         "key": "Kategoriler",
-        "area": "Sistem mesajları",
+        "area": "Site sayfaları",
         "files": [
+            "resources/views/site/blog/index.blade.php",
             "app/Support/Navigation.php"
         ]
     },
@@ -3131,7 +3889,8 @@
         "key": "Konu",
         "area": "Site sayfaları",
         "files": [
-            "resources/views/site/contact.blade.php"
+            "resources/views/site/contact.blade.php",
+            "app/Services/Notifications/TemplateCatalog.php"
         ]
     },
     {
@@ -3334,6 +4093,13 @@
         ]
     },
     {
+        "key": "Kuyruk",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Content/IntegrationStatus.php"
+        ]
+    },
+    {
         "key": "Kuyruğa alınan parola bağlantısı",
         "area": "Sistem mesajları",
         "files": [
@@ -3390,11 +4156,19 @@
         ]
     },
     {
+        "key": "Marka (mor)",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Enums/AnnouncementTone.php"
+        ]
+    },
+    {
         "key": "Mağaza",
         "area": "Site sayfaları",
         "files": [
             "resources/views/site/shop/index.blade.php",
             "resources/views/site/shop/show.blade.php",
+            "app/Services/Sales/SalesGroups.php",
             "app/Support/Navigation.php"
         ]
     },
@@ -3428,6 +4202,13 @@
         ]
     },
     {
+        "key": "Merhaba :name, hesap kapatma talebiniz onaylandı ve kişisel verileriniz silindi.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Actions/Community/AnonymizeUser.php"
+        ]
+    },
+    {
         "key": "Merhaba, :name",
         "area": "Öğrenci paneli",
         "files": [
@@ -3443,11 +4224,18 @@
         ]
     },
     {
+        "key": "Mesaj",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Notifications/TemplateCatalog.php"
+        ]
+    },
+    {
         "key": "Mesajlar",
         "area": "Sistem mesajları",
         "files": [
             "app/Services/Messaging/Notifier.php",
-            "app/Support/Navigation.php"
+            "app/Services/Notifications/TemplateCatalog.php"
         ]
     },
     {
@@ -3458,10 +4246,31 @@
         ]
     },
     {
+        "key": "Mesajınız (:d): :m",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Actions/Community/ReplyContactMessage.php"
+        ]
+    },
+    {
         "key": "Mesajınız alındı. En kısa sürede dönüş yapacağız.",
         "area": "Sistem mesajları",
         "files": [
             "app/Http/Controllers/Site/ContactController.php"
+        ]
+    },
+    {
+        "key": "Mesajınıza yanıt",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Actions/Community/ReplyContactMessage.php"
+        ]
+    },
+    {
+        "key": "Meta Cloud API",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Content/IntegrationStatus.php"
         ]
     },
     {
@@ -3507,6 +4316,13 @@
         ]
     },
     {
+        "key": "Morfik Portal blog yazıları.",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/blog/index.blade.php"
+        ]
+    },
+    {
         "key": "Morfik Portal eğitmenleri: uzmanlıkları, biyografileri ve verdikleri eğitimler.",
         "area": "Site sayfaları",
         "files": [
@@ -3526,6 +4342,27 @@
         "area": "Sistem mesajları",
         "files": [
             "app/Services/Courses/CourseSteps.php"
+        ]
+    },
+    {
+        "key": "Müşteri",
+        "area": "Diğer",
+        "files": [
+            "resources/views/pdf/order-summary.blade.php"
+        ]
+    },
+    {
+        "key": "Müşteri iptal etti",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Http/Controllers/Panel/OrderController.php"
+        ]
+    },
+    {
+        "key": "Neden (isteğe bağlı)",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/account.blade.php"
         ]
     },
     {
@@ -3641,12 +4478,40 @@
         ]
     },
     {
+        "key": "Onaylandığında kişisel verileriniz silinir ve eğitimlerinize erişiminiz sona erer. Sipariş ve fatura kayıtları yasal süre boyunca saklanır.",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/account.blade.php"
+        ]
+    },
+    {
         "key": "Online",
         "area": "Öğrenci paneli",
         "files": [
             "resources/views/panel/appointments.blade.php",
             "app/Enums/ConsultingDelivery.php",
             "app/Models/Course.php"
+        ]
+    },
+    {
+        "key": "Online (bağlantı Panelim › Biletlerim'de)",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Messaging/Notifier.php"
+        ]
+    },
+    {
+        "key": "Online (bağlantı Panelim › Randevularım’da)",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Http/Controllers/Panel/AppointmentController.php"
+        ]
+    },
+    {
+        "key": "Online eğitim",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Sales/SalesGroups.php"
         ]
     },
     {
@@ -3775,7 +4640,8 @@
         "area": "Sepet ve ödeme",
         "files": [
             "resources/views/checkout/result.blade.php",
-            "app/Services/Messaging/Notifier.php"
+            "app/Services/Messaging/Notifier.php",
+            "app/Services/Notifications/TemplateCatalog.php"
         ]
     },
     {
@@ -3803,6 +4669,13 @@
         ]
     },
     {
+        "key": "Parolanız",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/account.blade.php"
+        ]
+    },
+    {
         "key": "Parolayı değiştir",
         "area": "Giriş ve kayıt",
         "files": [
@@ -3825,6 +4698,13 @@
         ]
     },
     {
+        "key": "Pasif",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Sales/CouponState.php"
+        ]
+    },
+    {
         "key": "Pay oranlarının üçünü de doldurun ve toplamı 100 olsun (ya da üçünü de boş bırakıp varsayılanı kullanın).",
         "area": "Sistem mesajları",
         "files": [
@@ -3835,7 +4715,8 @@
         "key": "Paz",
         "area": "Diğer",
         "files": [
-            "resources/views/components/calendar/month.blade.php"
+            "resources/views/components/calendar/month.blade.php",
+            "resources/views/panel/appointments.blade.php"
         ]
     },
     {
@@ -3853,10 +4734,25 @@
         ]
     },
     {
+        "key": "Pencereyi kapat",
+        "area": "Üst menü ve alt bilgi",
+        "files": [
+            "resources/views/components/site/announcement-popup.blade.php"
+        ]
+    },
+    {
         "key": "Per",
         "area": "Diğer",
         "files": [
-            "resources/views/components/calendar/month.blade.php"
+            "resources/views/components/calendar/month.blade.php",
+            "resources/views/panel/appointments.blade.php"
+        ]
+    },
+    {
+        "key": "Plan",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Notifications/TemplateCatalog.php"
         ]
     },
     {
@@ -3879,6 +4775,22 @@
         "area": "Öğrenci paneli",
         "files": [
             "resources/views/panel/subscription.blade.php"
+        ]
+    },
+    {
+        "key": "Planlı",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Models/Announcement.php",
+            "app/Services/Content/HeroSlides.php",
+            "app/Services/Sales/CouponState.php"
+        ]
+    },
+    {
+        "key": "Planlı yazı önizlemesi: :d tarihinde yayımlanacak.",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/blog/show.blade.php"
         ]
     },
     {
@@ -3928,7 +4840,15 @@
         "key": "Pzt",
         "area": "Diğer",
         "files": [
-            "resources/views/components/calendar/month.blade.php"
+            "resources/views/components/calendar/month.blade.php",
+            "resources/views/panel/appointments.blade.php"
+        ]
+    },
+    {
+        "key": "Randevu Takvimi",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Support/Navigation.php"
         ]
     },
     {
@@ -3939,10 +4859,32 @@
         ]
     },
     {
+        "key": "Randevu alındı",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Notifications/TemplateCatalog.php"
+        ]
+    },
+    {
+        "key": "Randevu erteleme kapalı. Gerekirse iptal edip yeni randevu alın.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Actions/Booking/RescheduleAppointment.php"
+        ]
+    },
+    {
         "key": "Randevu hatırlatma",
         "area": "Sistem mesajları",
         "files": [
-            "app/Services/Messaging/Notifier.php"
+            "app/Services/Messaging/Notifier.php",
+            "app/Services/Notifications/TemplateCatalog.php"
+        ]
+    },
+    {
+        "key": "Randevu iptal edildi",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Notifications/TemplateCatalog.php"
         ]
     },
     {
@@ -3974,6 +4916,13 @@
         ]
     },
     {
+        "key": "Randevu taşındı",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Notifications/TemplateCatalog.php"
+        ]
+    },
+    {
         "key": "Randevu: :n",
         "area": "Sistem mesajları",
         "files": [
@@ -3986,14 +4935,24 @@
         "files": [
             "resources/views/panel/appointments.blade.php",
             "app/Services/Messaging/Notifier.php",
+            "app/Services/Notifications/TemplateCatalog.php",
             "app/Support/Navigation.php"
+        ]
+    },
+    {
+        "key": "Randevunuz iptal edildi",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Messaging/Notifier.php",
+            "app/Services/Notifications/TemplateCatalog.php"
         ]
     },
     {
         "key": "Randevunuz oluşturuldu",
         "area": "Sistem mesajları",
         "files": [
-            "app/Services/Messaging/Notifier.php"
+            "app/Services/Messaging/Notifier.php",
+            "app/Services/Notifications/TemplateCatalog.php"
         ]
     },
     {
@@ -4001,6 +4960,28 @@
         "area": "Sistem mesajları",
         "files": [
             "app/Http/Controllers/Panel/AppointmentController.php"
+        ]
+    },
+    {
+        "key": "Randevunuz yeni saate taşındı",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Messaging/Notifier.php",
+            "app/Services/Notifications/TemplateCatalog.php"
+        ]
+    },
+    {
+        "key": "Randevunuz yeni saate taşındı: :d.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Http/Controllers/Panel/AppointmentController.php"
+        ]
+    },
+    {
+        "key": "Randevuyu ertele",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/appointments.blade.php"
         ]
     },
     {
@@ -4067,7 +5048,14 @@
         ]
     },
     {
-        "key": "Saat seçin",
+        "key": "SSS",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Support/Navigation.php"
+        ]
+    },
+    {
+        "key": "Saat",
         "area": "Öğrenci paneli",
         "files": [
             "resources/views/panel/appointments.blade.php"
@@ -4088,6 +5076,20 @@
         ]
     },
     {
+        "key": "Sahte sürücü",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Content/IntegrationStatus.php"
+        ]
+    },
+    {
+        "key": "Sahte sürücü (test)",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Content/IntegrationStatus.php"
+        ]
+    },
+    {
         "key": "Sahte ödeme (yerel)",
         "area": "Sepet ve ödeme",
         "files": [
@@ -4098,7 +5100,8 @@
         "key": "Sal",
         "area": "Diğer",
         "files": [
-            "resources/views/components/calendar/month.blade.php"
+            "resources/views/components/calendar/month.blade.php",
+            "resources/views/panel/appointments.blade.php"
         ]
     },
     {
@@ -4106,7 +5109,8 @@
         "area": "Öğrenci paneli",
         "files": [
             "resources/views/panel/tickets.blade.php",
-            "app/Services/Messaging/Notifier.php"
+            "app/Services/Messaging/Notifier.php",
+            "app/Services/Notifications/TemplateCatalog.php"
         ]
     },
     {
@@ -4178,6 +5182,7 @@
         "key": "Satış",
         "area": "Sistem mesajları",
         "files": [
+            "app/Services/Notifications/TemplateCatalog.php",
             "app/Support/Navigation.php"
         ]
     },
@@ -4223,6 +5228,13 @@
             "resources/views/checkout/cart.blade.php",
             "resources/views/components/layouts/site.blade.php",
             "app/Support/Navigation.php"
+        ]
+    },
+    {
+        "key": "Sepet oluşturuldu",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Sales/SalesStats.php"
         ]
     },
     {
@@ -4291,6 +5303,13 @@
         ]
     },
     {
+        "key": "Sertifika hazır",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Notifications/TemplateCatalog.php"
+        ]
+    },
+    {
         "key": "Sertifika no",
         "area": "Sertifika ve bilet",
         "files": [
@@ -4324,6 +5343,7 @@
         "files": [
             "resources/views/panel/certificates.blade.php",
             "app/Services/Messaging/Notifier.php",
+            "app/Services/Notifications/TemplateCatalog.php",
             "app/Support/Navigation.php"
         ]
     },
@@ -4331,7 +5351,8 @@
         "key": "Sertifikanız hazır",
         "area": "Sistem mesajları",
         "files": [
-            "app/Services/Messaging/Notifier.php"
+            "app/Services/Messaging/Notifier.php",
+            "app/Services/Notifications/TemplateCatalog.php"
         ]
     },
     {
@@ -4356,6 +5377,13 @@
         ]
     },
     {
+        "key": "Seçilen pakette kullanılabilir görüşme hakkı yok.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Actions/Booking/CreateManualAppointment.php"
+        ]
+    },
+    {
         "key": "Seçilen sınava soru ekler; aynı metinli soru güncellenir.",
         "area": "Sistem mesajları",
         "files": [
@@ -4377,10 +5405,18 @@
         ]
     },
     {
+        "key": "Seçin",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/questions.blade.php"
+        ]
+    },
+    {
         "key": "Seçtiğiniz saat artık müsait değil. Lütfen başka bir saat seçin.",
         "area": "Sistem mesajları",
         "files": [
-            "app/Actions/Booking/BookAppointment.php"
+            "app/Actions/Booking/BookAppointment.php",
+            "app/Actions/Booking/RescheduleAppointment.php"
         ]
     },
     {
@@ -4391,6 +5427,13 @@
         ]
     },
     {
+        "key": "Silinmiş kullanıcı #:id",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Actions/Community/AnonymizeUser.php"
+        ]
+    },
+    {
         "key": "Sipariş",
         "area": "Sepet ve ödeme",
         "files": [
@@ -4398,11 +5441,40 @@
         ]
     },
     {
+        "key": "Sipariş :n",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/order.blade.php"
+        ]
+    },
+    {
+        "key": "Sipariş iptal edildi",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Models/OrderEvent.php"
+        ]
+    },
+    {
+        "key": "Sipariş iptal edilsin mi?",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/order.blade.php"
+        ]
+    },
+    {
+        "key": "Sipariş kargoya verildi",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Notifications/TemplateCatalog.php"
+        ]
+    },
+    {
         "key": "Sipariş no",
         "area": "Sepet ve ödeme",
         "files": [
             "resources/views/checkout/bank.blade.php",
-            "resources/views/checkout/result.blade.php"
+            "resources/views/checkout/result.blade.php",
+            "app/Services/Notifications/TemplateCatalog.php"
         ]
     },
     {
@@ -4420,10 +5492,59 @@
         ]
     },
     {
+        "key": "Sipariş tarihi",
+        "area": "Diğer",
+        "files": [
+            "resources/views/pdf/order-summary.blade.php"
+        ]
+    },
+    {
+        "key": "Sipariş tarihi: :d",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/order.blade.php"
+        ]
+    },
+    {
+        "key": "Sipariş verildi",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Sales/SalesStats.php"
+        ]
+    },
+    {
+        "key": "Sipariş özeti",
+        "area": "Diğer",
+        "files": [
+            "resources/views/pdf/order-summary.blade.php"
+        ]
+    },
+    {
+        "key": "Sipariş özetini indir (PDF)",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/order.blade.php"
+        ]
+    },
+    {
+        "key": "Siparişi iptal et",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/order.blade.php"
+        ]
+    },
+    {
         "key": "Siparişi tamamla",
         "area": "Sepet ve ödeme",
         "files": [
             "resources/views/checkout/checkout.blade.php"
+        ]
+    },
+    {
+        "key": "Siparişiniz iptal edildi.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Http/Controllers/Panel/OrderController.php"
         ]
     },
     {
@@ -4434,10 +5555,24 @@
         ]
     },
     {
+        "key": "Siparişiniz kargoya verildi — {siparis_no}",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Notifications/TemplateCatalog.php"
+        ]
+    },
+    {
         "key": "Siparişiniz oluşturuldu. Tutar: :t",
         "area": "Sistem mesajları",
         "files": [
             "app/Services/Messaging/Notifier.php"
+        ]
+    },
+    {
+        "key": "Siparişiniz oluşturuldu. Tutar: {toplam}\nHavale açıklamasına sipariş numaranızı ({siparis_no}) yazın ve dekontunuzu sipariş sayfasından yükleyin.\nÖdeme {son_tarih} tarihine kadar beklenir.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Notifications/TemplateCatalog.php"
         ]
     },
     {
@@ -4448,7 +5583,14 @@
         ]
     },
     {
-        "key": "Siparişler",
+        "key": "Siparişinizi aldık, teşekkürler. Sipariş no: {siparis_no}\nÜrünler: {urunler}\nToplam: {toplam}\nEğitimlerinize, biletlerinize ve randevularınıza panelinizden ulaşabilirsiniz.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Notifications/TemplateCatalog.php"
+        ]
+    },
+    {
+        "key": "Siparişler & Ödemeler",
         "area": "Sistem mesajları",
         "files": [
             "app/Support/Navigation.php"
@@ -4460,8 +5602,10 @@
         "files": [
             "resources/views/components/layouts/site.blade.php",
             "resources/views/panel/dashboard.blade.php",
+            "resources/views/panel/order.blade.php",
             "resources/views/panel/orders.blade.php",
             "app/Services/Messaging/Notifier.php",
+            "app/Services/Notifications/TemplateCatalog.php",
             "app/Support/Navigation.php"
         ]
     },
@@ -4508,10 +5652,45 @@
         ]
     },
     {
+        "key": "Son 3 ay",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Sales/OrderFilter.php"
+        ]
+    },
+    {
+        "key": "Son 30 gün",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Community/StudentQuery.php"
+        ]
+    },
+    {
+        "key": "Son 7 gün",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Sales/OrderFilter.php"
+        ]
+    },
+    {
         "key": "Son tarih",
         "area": "Sistem mesajları",
         "files": [
             "app/Enums/CalendarEventType.php"
+        ]
+    },
+    {
+        "key": "Son ödeme tarihi",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Notifications/TemplateCatalog.php"
+        ]
+    },
+    {
+        "key": "Son ödeme: :d.",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/order.blade.php"
         ]
     },
     {
@@ -4544,6 +5723,15 @@
         ]
     },
     {
+        "key": "Soru & Cevap",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/questions.blade.php",
+            "app/Actions/Community/AnswerQuestion.php",
+            "app/Support/Navigation.php"
+        ]
+    },
+    {
         "key": "Soru & cevap",
         "area": "Öğrenci paneli",
         "files": [
@@ -4565,6 +5753,13 @@
         ]
     },
     {
+        "key": "Soru sorabilmek için bir eğitime kayıtlı olmalısınız.",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/questions.blade.php"
+        ]
+    },
+    {
         "key": "Soru tipi tanınmadı: :v (tek, çok, doğru-yanlış, açık)",
         "area": "Sistem mesajları",
         "files": [
@@ -4579,13 +5774,6 @@
         ]
     },
     {
-        "key": "Sorular",
-        "area": "Sistem mesajları",
-        "files": [
-            "app/Support/Navigation.php"
-        ]
-    },
-    {
         "key": "Sorunu kaydettik. Lütfen biraz sonra tekrar deneyin.",
         "area": "Hata sayfaları",
         "files": [
@@ -4593,10 +5781,31 @@
         ]
     },
     {
+        "key": "Sorunuz",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/questions.blade.php"
+        ]
+    },
+    {
+        "key": "Sorunuz alındı. Yanıtlanınca burada ve e-postanızda görünecek.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Http/Controllers/Panel/QuestionController.php"
+        ]
+    },
+    {
         "key": "Sorunuz alındı. Yanıtlanınca kurs sayfasında görünecek.",
         "area": "Sistem mesajları",
         "files": [
             "app/Http/Controllers/Panel/FeedbackController.php"
+        ]
+    },
+    {
+        "key": "Sorunuz yanıtlandı: :c",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Actions/Community/AnswerQuestion.php"
         ]
     },
     {
@@ -4650,13 +5859,23 @@
         ]
     },
     {
+        "key": "Süresi dolan",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Sales/CouponState.php"
+        ]
+    },
+    {
         "key": "Süresi doldu",
         "area": "Öğrenci paneli",
         "files": [
+            "resources/views/panel/appointments.blade.php",
             "resources/views/panel/subscription.blade.php",
             "app/Enums/EnrollmentStatus.php",
             "app/Enums/SubscriptionStatus.php",
-            "app/Enums/WaitlistStatus.php"
+            "app/Enums/WaitlistStatus.php",
+            "app/Models/Announcement.php",
+            "app/Services/Content/HeroSlides.php"
         ]
     },
     {
@@ -4674,6 +5893,13 @@
         ]
     },
     {
+        "key": "Süreyi uzat",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/subscription.blade.php"
+        ]
+    },
+    {
         "key": "Sürüm :v · Yayın: :d",
         "area": "Site sayfaları",
         "files": [
@@ -4685,7 +5911,8 @@
         "area": "Site sayfaları",
         "files": [
             "resources/views/site/courses/_faq.blade.php",
-            "resources/views/site/faq.blade.php"
+            "resources/views/site/faq.blade.php",
+            "app/Support/Navigation.php"
         ]
     },
     {
@@ -4735,6 +5962,7 @@
         "key": "Sırada",
         "area": "Öğrenci paneli",
         "files": [
+            "resources/views/panel/subscription.blade.php",
             "resources/views/panel/tickets.blade.php"
         ]
     },
@@ -4749,7 +5977,10 @@
         "key": "Takip no",
         "area": "Öğrenci paneli",
         "files": [
-            "resources/views/panel/orders.blade.php"
+            "resources/views/panel/order.blade.php",
+            "resources/views/panel/orders.blade.php",
+            "resources/views/pdf/order-summary.blade.php",
+            "app/Services/Notifications/TemplateCatalog.php"
         ]
     },
     {
@@ -4766,7 +5997,22 @@
         "key": "Takvime ekle",
         "area": "Öğrenci paneli",
         "files": [
+            "resources/views/panel/appointments.blade.php",
             "resources/views/panel/tickets.blade.php"
+        ]
+    },
+    {
+        "key": "Talebi geri çek",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/account.blade.php"
+        ]
+    },
+    {
+        "key": "Talebi gönder",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/account.blade.php"
         ]
     },
     {
@@ -4780,6 +6026,7 @@
         "key": "Tamamlandı",
         "area": "Öğrenci paneli",
         "files": [
+            "resources/views/panel/appointments.blade.php",
             "resources/views/panel/watch.blade.php",
             "app/Enums/AppointmentStatus.php",
             "app/Enums/EventSessionStatus.php"
@@ -4815,10 +6062,16 @@
     },
     {
         "key": "Tarih seçin",
-        "area": "Öğrenci paneli",
+        "area": "Site sayfaları",
         "files": [
-            "resources/views/panel/appointments.blade.php",
             "resources/views/site/events/_sessions.blade.php"
+        ]
+    },
+    {
+        "key": "Tarih ve saat",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Notifications/TemplateCatalog.php"
         ]
     },
     {
@@ -4834,6 +6087,13 @@
         "area": "Site sayfaları",
         "files": [
             "resources/views/site/courses/_preview-banner.blade.php"
+        ]
+    },
+    {
+        "key": "Taslak önizleme: bu yazı sitede görünmüyor.",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/blog/show.blade.php"
         ]
     },
     {
@@ -4855,6 +6115,13 @@
         "area": "Sistem mesajları",
         "files": [
             "app/Services/Messaging/Notifier.php"
+        ]
+    },
+    {
+        "key": "Tebrikler! {egitim} eğitimini tamamladınız ve sertifikanız hazır.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Notifications/TemplateCatalog.php"
         ]
     },
     {
@@ -4906,7 +6173,8 @@
             "resources/views/checkout/checkout.blade.php",
             "resources/views/panel/account.blade.php",
             "resources/views/site/contact.blade.php",
-            "app/Services/Imports/UserImporter.php"
+            "app/Services/Imports/UserImporter.php",
+            "app/Services/Notifications/TemplateCatalog.php"
         ]
     },
     {
@@ -4959,10 +6227,19 @@
         ]
     },
     {
+        "key": "Teslimat",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/order.blade.php"
+        ]
+    },
+    {
         "key": "Teslimat adresi",
         "area": "Sepet ve ödeme",
         "files": [
-            "resources/views/checkout/checkout.blade.php"
+            "resources/views/checkout/checkout.blade.php",
+            "resources/views/pdf/order-summary.blade.php",
+            "app/Services/Notifications/TemplateCatalog.php"
         ]
     },
     {
@@ -5001,6 +6278,13 @@
         ]
     },
     {
+        "key": "Tiko",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Content/IntegrationStatus.php"
+        ]
+    },
+    {
         "key": "Tip",
         "area": "Sistem mesajları",
         "files": [
@@ -5013,6 +6297,28 @@
         "files": [
             "resources/views/checkout/cart.blade.php",
             "resources/views/checkout/checkout.blade.php"
+        ]
+    },
+    {
+        "key": "Toplam (KDV dahil)",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/order.blade.php",
+            "resources/views/pdf/order-summary.blade.php"
+        ]
+    },
+    {
+        "key": "Toplam tutar",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Notifications/TemplateCatalog.php"
+        ]
+    },
+    {
+        "key": "Toplam ödenen: :a",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/orders.blade.php"
         ]
     },
     {
@@ -5047,7 +6353,8 @@
         "key": "Tutar",
         "area": "Sepet ve ödeme",
         "files": [
-            "resources/views/checkout/bank.blade.php"
+            "resources/views/checkout/bank.blade.php",
+            "resources/views/pdf/order-summary.blade.php"
         ]
     },
     {
@@ -5055,6 +6362,13 @@
         "area": "Sistem mesajları",
         "files": [
             "app/Models/Product.php"
+        ]
+    },
+    {
+        "key": "Tükenen",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Sales/CouponState.php"
         ]
     },
     {
@@ -5079,6 +6393,13 @@
         ]
     },
     {
+        "key": "Tüm zamanlar",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Sales/OrderFilter.php"
+        ]
+    },
+    {
         "key": "Tüm ürünler",
         "area": "Sistem mesajları",
         "files": [
@@ -5087,10 +6408,13 @@
     },
     {
         "key": "Tümü",
-        "area": "Site sayfaları",
+        "area": "Öğrenci paneli",
         "files": [
+            "resources/views/panel/orders.blade.php",
+            "resources/views/site/blog/index.blade.php",
             "resources/views/site/events/index.blade.php",
-            "resources/views/site/shop/index.blade.php"
+            "resources/views/site/shop/index.blade.php",
+            "app/Services/Community/StudentQuery.php"
         ]
     },
     {
@@ -5122,6 +6446,13 @@
         ]
     },
     {
+        "key": "Uyarı (sarı)",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Enums/AnnouncementTone.php"
+        ]
+    },
+    {
         "key": "Uygula",
         "area": "Sepet ve ödeme",
         "files": [
@@ -5147,6 +6478,7 @@
         "area": "Üst menü ve alt bilgi",
         "files": [
             "resources/views/components/site/consent.blade.php",
+            "resources/views/panel/appointments.blade.php",
             "resources/views/panel/watch.blade.php"
         ]
     },
@@ -5172,10 +6504,18 @@
         ]
     },
     {
+        "key": "Veritabanı + cron",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Content/IntegrationStatus.php"
+        ]
+    },
+    {
         "key": "Video",
         "area": "Sistem mesajları",
         "files": [
-            "app/Enums/LessonType.php"
+            "app/Enums/LessonType.php",
+            "app/Services/Content/IntegrationStatus.php"
         ]
     },
     {
@@ -5201,10 +6541,24 @@
         ]
     },
     {
+        "key": "Vurgu (turuncu)",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Enums/AnnouncementTone.php"
+        ]
+    },
+    {
         "key": "Web sitesi",
         "area": "Sistem mesajları",
         "files": [
             "app/Models/InstructorProfile.php"
+        ]
+    },
+    {
+        "key": "WhatsApp",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Content/IntegrationStatus.php"
         ]
     },
     {
@@ -5285,6 +6639,20 @@
         ]
     },
     {
+        "key": "Yalnız planlanmış randevu ertelenebilir.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Actions/Booking/RescheduleAppointment.php"
+        ]
+    },
+    {
+        "key": "Yalnız planlanmış randevunun bağlantısı değiştirilir.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Actions/Booking/UpdateMeetingLink.php"
+        ]
+    },
+    {
         "key": "Yalnızca zorunlu",
         "area": "Üst menü ve alt bilgi",
         "files": [
@@ -5300,9 +6668,24 @@
         ]
     },
     {
-        "key": "Yanıtlandı",
+        "key": "Yanıt bekliyor",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/questions.blade.php"
+        ]
+    },
+    {
+        "key": "Yanıt: :s",
         "area": "Sistem mesajları",
         "files": [
+            "app/Actions/Community/ReplyContactMessage.php"
+        ]
+    },
+    {
+        "key": "Yanıtlandı",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/questions.blade.php",
             "app/Enums/ContactStatus.php"
         ]
     },
@@ -5312,6 +6695,13 @@
         "files": [
             "resources/views/components/layouts/site.blade.php",
             "resources/views/site/legal.blade.php"
+        ]
+    },
+    {
+        "key": "Yasal saklama süresi boyunca yalnız sipariş ve fatura kayıtları tutulur.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Actions/Community/AnonymizeUser.php"
         ]
     },
     {
@@ -5340,7 +6730,9 @@
         "area": "Sistem mesajları",
         "files": [
             "app/Enums/CourseStatus.php",
-            "app/Enums/PageStatus.php"
+            "app/Enums/PageStatus.php",
+            "app/Models/Announcement.php",
+            "app/Services/Content/HeroSlides.php"
         ]
     },
     {
@@ -5362,6 +6754,20 @@
         "area": "Sistem mesajları",
         "files": [
             "app/Services/Courses/CourseSteps.php"
+        ]
+    },
+    {
+        "key": "Yayınlanmadı",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/questions.blade.php"
+        ]
+    },
+    {
+        "key": "Yazılarda ara…",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/blog/index.blade.php"
         ]
     },
     {
@@ -5391,6 +6797,13 @@
         "area": "Sistem mesajları",
         "files": [
             "app/Services/Messaging/Notifier.php"
+        ]
+    },
+    {
+        "key": "Yeni iletişim mesajı: {gonderen}",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Notifications/TemplateCatalog.php"
         ]
     },
     {
@@ -5445,6 +6858,27 @@
         ]
     },
     {
+        "key": "Yeni saat mevcut randevuyla aynı.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Actions/Booking/RescheduleAppointment.php"
+        ]
+    },
+    {
+        "key": "Yeni saati onayla",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/appointments.blade.php"
+        ]
+    },
+    {
+        "key": "Yeni soru",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/questions.blade.php"
+        ]
+    },
+    {
         "key": "Yeni tarihler eklenince duyuracağız.",
         "area": "Site sayfaları",
         "files": [
@@ -5463,7 +6897,8 @@
         "key": "Yeniden abone ol",
         "area": "Sistem mesajları",
         "files": [
-            "app/Services/Messaging/Notifier.php"
+            "app/Services/Messaging/Notifier.php",
+            "app/Services/Notifications/TemplateCatalog.php"
         ]
     },
     {
@@ -5482,6 +6917,13 @@
         ]
     },
     {
+        "key": "Yer / bağlantı bilgisi",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Notifications/TemplateCatalog.php"
+        ]
+    },
+    {
         "key": "Yer açıldı! :t'e kadar satın alın",
         "area": "Öğrenci paneli",
         "files": [
@@ -5496,10 +6938,24 @@
         ]
     },
     {
+        "key": "Yer açıldı: {etkinlik}",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Notifications/TemplateCatalog.php"
+        ]
+    },
+    {
         "key": "Yer teklif edildi",
         "area": "Sistem mesajları",
         "files": [
             "app/Enums/WaitlistStatus.php"
+        ]
+    },
+    {
+        "key": "Yer tutucu ([… hazırlanacak]) içeren yasal metin yayımlanamaz. Gerçek metni girin.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Actions/Content/SavePage.php"
         ]
     },
     {
@@ -5517,7 +6973,7 @@
         ]
     },
     {
-        "key": "Yorumlar",
+        "key": "Yorumlar & Soru-Cevap",
         "area": "Sistem mesajları",
         "files": [
             "app/Support/Navigation.php"
@@ -5549,6 +7005,20 @@
         "area": "Sistem mesajları",
         "files": [
             "app/Enums/Role.php"
+        ]
+    },
+    {
+        "key": "Yönetici notu güncellendi",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Models/OrderEvent.php"
+        ]
+    },
+    {
+        "key": "Yönetim",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Notifications/TemplateCatalog.php"
         ]
     },
     {
@@ -5591,6 +7061,27 @@
         ]
     },
     {
+        "key": "Yüz yüze görüşme (:c). Adres size ayrıca bildirilecek.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Messaging/Notifier.php"
+        ]
+    },
+    {
+        "key": "Yüz yüze görüşmede toplantı bağlantısı kullanılmaz.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Actions/Booking/UpdateMeetingLink.php"
+        ]
+    },
+    {
+        "key": "Yüz yüze · :c",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Http/Controllers/Panel/AppointmentController.php"
+        ]
+    },
+    {
         "key": "Yüzde",
         "area": "Sistem mesajları",
         "files": [
@@ -5630,6 +7121,20 @@
         "area": "Site sayfaları",
         "files": [
             "resources/views/site/courses/_preview-banner.blade.php"
+        ]
+    },
+    {
+        "key": "Zoom anahtarı eksik",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Content/IntegrationStatus.php"
+        ]
+    },
+    {
+        "key": "Zoom bağlı",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Content/IntegrationStatus.php"
         ]
     },
     {
@@ -5710,6 +7215,13 @@
         ]
     },
     {
+        "key": "saat",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Http/Requests/Panel/RescheduleAppointmentRequest.php"
+        ]
+    },
+    {
         "key": "seçiminiz",
         "area": "Öğrenci paneli",
         "files": [
@@ -5745,10 +7257,53 @@
         ]
     },
     {
+        "key": "yeni",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Sales/SalesStats.php"
+        ]
+    },
+    {
+        "key": "{etkinlik} etkinliği {tarih} tarihinde. Yer: {yer}\nGirişte biletinizin QR kodunu göstermeniz yeterli.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Notifications/TemplateCatalog.php"
+        ]
+    },
+    {
+        "key": "{plan} aboneliğiniz sona erdi. Satın aldığınız eğitimlere erişiminiz devam eder.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Notifications/TemplateCatalog.php"
+        ]
+    },
+    {
+        "key": "{plan} aboneliğiniz {bitis} tarihinde sona eriyor.\nKesintisiz erişim için süre bitmeden yenileyebilirsiniz; kalan süreniz korunur.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Notifications/TemplateCatalog.php"
+        ]
+    },
+    {
+        "key": "{siparis_no} numaralı siparişiniz kargoya verildi.\nKargo firması: {kargo_firmasi} · Takip no: {takip_no}\nTeslimat adresi: {adres}",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Notifications/TemplateCatalog.php"
+        ]
+    },
+    {
+        "key": "{tarih} tarihli danışmanlık görüşmeniz iptal edildi.\n{iade_bilgisi}",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Notifications/TemplateCatalog.php"
+        ]
+    },
+    {
         "key": "Çar",
         "area": "Diğer",
         "files": [
-            "resources/views/components/calendar/month.blade.php"
+            "resources/views/components/calendar/month.blade.php",
+            "resources/views/panel/appointments.blade.php"
         ]
     },
     {
@@ -5792,6 +7347,13 @@
         "area": "Sistem mesajları",
         "files": [
             "app/Http/Middleware/ThrottleAuthEndpoints.php"
+        ]
+    },
+    {
+        "key": "Çok günlü oturumda günler",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Notifications/TemplateCatalog.php"
         ]
     },
     {
@@ -5840,7 +7402,9 @@
         "key": "Ödeme",
         "area": "Sepet ve ödeme",
         "files": [
-            "resources/views/checkout/checkout.blade.php"
+            "resources/views/checkout/checkout.blade.php",
+            "resources/views/panel/order.blade.php",
+            "resources/views/pdf/order-summary.blade.php"
         ]
     },
     {
@@ -5855,6 +7419,13 @@
         "area": "Sepet ve ödeme",
         "files": [
             "resources/views/checkout/bank.blade.php"
+        ]
+    },
+    {
+        "key": "Ödeme alındı",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Notifications/TemplateCatalog.php"
         ]
     },
     {
@@ -5875,7 +7446,15 @@
         "key": "Ödeme yöntemi",
         "area": "Sepet ve ödeme",
         "files": [
-            "resources/views/checkout/checkout.blade.php"
+            "resources/views/checkout/checkout.blade.php",
+            "resources/views/pdf/order-summary.blade.php"
+        ]
+    },
+    {
+        "key": "Ödeme: :d",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/order.blade.php"
         ]
     },
     {
@@ -5890,6 +7469,13 @@
         "area": "Sistem mesajları",
         "files": [
             "app/Services/Messaging/Notifier.php"
+        ]
+    },
+    {
+        "key": "Ödemeniz alındı — {siparis_no}",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Notifications/TemplateCatalog.php"
         ]
     },
     {
@@ -5936,9 +7522,11 @@
     },
     {
         "key": "Ödendi",
-        "area": "Sistem mesajları",
+        "area": "Öğrenci paneli",
         "files": [
-            "app/Enums/OrderStatus.php"
+            "resources/views/panel/orders.blade.php",
+            "app/Enums/OrderStatus.php",
+            "app/Services/Sales/SalesStats.php"
         ]
     },
     {
@@ -5994,7 +7582,8 @@
         "key": "Öne çıkanlar",
         "area": "Site sayfaları",
         "files": [
-            "resources/views/site/blocks/hero.blade.php"
+            "resources/views/site/blocks/hero.blade.php",
+            "app/Services/Content/HeroSlides.php"
         ]
     },
     {
@@ -6067,7 +7656,10 @@
         "area": "Sepet ve ödeme",
         "files": [
             "resources/views/checkout/checkout.blade.php",
-            "resources/views/components/ui/price.blade.php"
+            "resources/views/components/ui/price.blade.php",
+            "resources/views/panel/order.blade.php",
+            "resources/views/pdf/order-summary.blade.php",
+            "app/Services/Sales/SalesStats.php"
         ]
     },
     {
@@ -6076,6 +7668,13 @@
         "files": [
             "resources/views/site/courses/show.blade.php",
             "resources/views/site/events/_sessions.blade.php"
+        ]
+    },
+    {
+        "key": "Ürün",
+        "area": "Diğer",
+        "files": [
+            "resources/views/pdf/order-summary.blade.php"
         ]
     },
     {
@@ -6115,9 +7714,24 @@
     },
     {
         "key": "Ürünler",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/order.blade.php",
+            "app/Support/Navigation.php"
+        ]
+    },
+    {
+        "key": "Ürünler (virgülle)",
         "area": "Sistem mesajları",
         "files": [
-            "app/Support/Navigation.php"
+            "app/Services/Notifications/TemplateCatalog.php"
+        ]
+    },
+    {
+        "key": "Üst şerit",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Enums/AnnouncementPlacement.php"
         ]
     },
     {
@@ -6129,10 +7743,18 @@
         ]
     },
     {
+        "key": "Üye indiriminiz: mağaza ürünleri ve online eğitimlerde %:p.",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/subscription.blade.php"
+        ]
+    },
+    {
         "key": "Üyelik",
         "area": "Site sayfaları",
         "files": [
             "resources/views/site/membership.blade.php",
+            "app/Services/Notifications/TemplateCatalog.php",
             "app/Support/Navigation.php"
         ]
     },
@@ -6152,9 +7774,17 @@
     },
     {
         "key": "İade",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/orders.blade.php",
+            "app/Enums/OrderStatus.php"
+        ]
+    },
+    {
+        "key": "İade edildi",
         "area": "Sistem mesajları",
         "files": [
-            "app/Enums/OrderStatus.php"
+            "app/Models/OrderEvent.php"
         ]
     },
     {
@@ -6180,6 +7810,20 @@
         ]
     },
     {
+        "key": "İletişim Mesajları",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Support/Navigation.php"
+        ]
+    },
+    {
+        "key": "İletişim formu (yönetime)",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Notifications/TemplateCatalog.php"
+        ]
+    },
+    {
         "key": "İlçe",
         "area": "Sepet ve ödeme",
         "files": [
@@ -6194,9 +7838,18 @@
         ]
     },
     {
-        "key": "İptal",
-        "area": "Sistem mesajları",
+        "key": "İndirim",
+        "area": "Öğrenci paneli",
         "files": [
+            "resources/views/panel/order.blade.php",
+            "resources/views/pdf/order-summary.blade.php"
+        ]
+    },
+    {
+        "key": "İptal",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/orders.blade.php",
             "app/Enums/AppointmentStatus.php",
             "app/Enums/EventSessionStatus.php",
             "app/Enums/OrderStatus.php",
@@ -6217,6 +7870,27 @@
         "area": "Öğrenci paneli",
         "files": [
             "resources/views/panel/appointments.blade.php"
+        ]
+    },
+    {
+        "key": "İptal geri alındı.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Http/Controllers/Panel/SubscriptionController.php"
+        ]
+    },
+    {
+        "key": "İptal ve erteleme başlangıçtan :h saat öncesine kadar yapılabilir.",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/appointments.blade.php"
+        ]
+    },
+    {
+        "key": "İptalden vazgeç",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/subscription.blade.php"
         ]
     },
     {
@@ -6308,6 +7982,13 @@
         "area": "Site sayfaları",
         "files": [
             "resources/views/site/consulting.blade.php"
+        ]
+    },
+    {
+        "key": "Şu anki saat",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/appointments.blade.php"
         ]
     },
     {

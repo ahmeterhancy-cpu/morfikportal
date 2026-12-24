@@ -23,6 +23,11 @@ class ConsultingPackage extends Model
         ];
     }
 
+    public function credits()
+    {
+        return $this->hasMany(ConsultingCredit::class);
+    }
+
     /** Yüz yüze görüşülebilen şehirler (yüz yüze yoksa boş). @return list<string> */
     public function cities(): array
     {

@@ -1,4 +1,5 @@
 @props(['course'])
+<div class="relative h-full">
 <x-ui.card :href="url('/egitimler/'.$course->slug)" padding="p-0" class="overflow-hidden h-full flex flex-col">
     <x-site.cover :course="$course" />
     <div class="flex flex-1 flex-col p-4">
@@ -11,3 +12,5 @@
         </div>
     </div>
 </x-ui.card>
+<x-site.favorite-button :course="$course" class="absolute right-3 top-3" />
+</div>

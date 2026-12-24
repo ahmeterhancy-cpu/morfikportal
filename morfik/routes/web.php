@@ -15,7 +15,10 @@ Route::get('/egitimler/{slug}', [CatalogController::class, 'course'])->name('cou
 Route::post('/egitimler/{slug}/kaydol', [\App\Http\Controllers\Site\FreeEnrollmentController::class, 'store'])->middleware(['auth', 'verified', 'throttle:20,1'])->name('courses.enroll');
 Route::get('/egitimler/{slug}/kaydol', fn (string $slug) => redirect('/egitimler/'.$slug));
 
-require __DIR__.'/lms/site-events.php'; // takvim vb. ({slug} rotasından önce)
+require __DIR__.'/lms/site-events.php';
+require __DIR__.'/lms/site-community.php';
+require __DIR__.'/lms/site-consulting.php';
+require __DIR__.'/lms/site-content.php'; // takvim vb. ({slug} rotasından önce)
 Route::get('/etkinlikler', [CatalogController::class, 'events'])->name('events.index');
 Route::get('/etkinlikler/{slug}', [CatalogController::class, 'event'])->name('events.show');
 
@@ -59,6 +62,9 @@ Route::middleware('auth')->group(function () {
 Route::middleware(['auth', 'verified'])->prefix('panel')->group(function () {
     require __DIR__.'/lms/panel-learning.php'; // LMS öğrenci tarafı genişletmesi
     require __DIR__.'/lms/panel-quizzes.php'; // LMS sınav oynatıcı
+    require __DIR__.'/lms/panel-sales.php';
+    require __DIR__.'/lms/panel-community.php';
+    require __DIR__.'/lms/panel-consulting.php';
     Route::get('/', [\App\Http\Controllers\Panel\AccountController::class, 'dashboard'])->name('panel');
     Route::get('/hesabim', [\App\Http\Controllers\Panel\AccountController::class, 'account'])->name('panel.account');
     Route::get('/egitimlerim', [\App\Http\Controllers\Panel\LearningController::class, 'index'])->name('panel.courses');

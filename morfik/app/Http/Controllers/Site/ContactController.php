@@ -31,7 +31,10 @@ class ContactController extends Controller
     {
         $data = $request->validate(['email' => ['required', 'email:rfc', 'max:190']]);
 
-        NewsletterSubscriber::firstOrCreate(['email' => strtolower($data['email'])], ['subscribed_at' => now()]);
+        $subscriber = NewsletterSubscriber::firstOrCreate(['email' => strtolower($data['email'])], ['subscribed_at' => now()]);
+        if ($subscriber->unsubscribed_at) { // daha önce ayrılan yeniden kaydolabilir
+            $subscriber->update(['unsubscribed_at' => null, 'subscribed_at' => now()]);
+        }
 
         return back()->with('status', __('Bültene kaydınız alındı.'));
     }
