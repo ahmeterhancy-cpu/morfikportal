@@ -76,7 +76,7 @@ class PageController extends Controller
             'upcoming_events' => ['sessions' => CourseSession::with('course')->whereHas('course', fn ($c) => $c->published())->where('status', 'scheduled')->where('starts_at', '>=', now())->orderBy('starts_at')->limit($limit)->get()],
             'plans' => ['plans' => \App\Models\SubscriptionPlan::where('is_active', true)->orderBy('sort_order')->get()],
             // Yalnız onaylı ve yöneticinin "Ana sayfada göster" işaretlediği yorumlar
-            'reviews' => ['reviews' => Review::with(['user:id,name', 'course:id,title'])->where('status', ReviewStatus::Approved->value)->where('show_on_home', true)->latest()->limit($limit)->get()],
+            'reviews' => ['reviews' => Review::with(['user:id,name', 'course:id,title'])->where('status', ReviewStatus::Approved->value)->where('show_on_home', true)->whereHas('course')->latest()->limit($limit)->get()],
             'instructors' => ['profiles' => \App\Models\InstructorProfile::public()->with('user')->orderByDesc('is_featured')->orderBy('sort_order')->limit($limit)->get()],
             'books' => ['books' => \App\Models\Product::published()->where('is_book', true)->orderBy('sort_order')->limit((int) ($block->settings['limit'] ?? 4))->get()],
             'faq' => ['faqs' => Faq::where('is_published', true)->orderBy('sort_order')->limit($limit)->get()],

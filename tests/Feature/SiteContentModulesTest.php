@@ -307,3 +307,13 @@ it('yorumlar: yalnız onaylı ve "ana sayfada göster" işaretli yorumlar ana sa
     $this->get('/')->assertDontSee('Ana sayfa için harika yorum');
     $this->actingAs($this->admin)->put('/yonetim/yorumlar/'.$review->id.'/ana-sayfa', ['show_on_home' => 1])->assertSessionHasErrors('show_on_home');
 });
+
+it('ana sayfadaki yorum bloğu, kursu silinmiş yorum yüzünden hata vermez', function () {
+    $this->seed(\Database\Seeders\DatabaseSeeder::class);
+    $review = \App\Models\Review::query()->first() ?? \App\Models\Review::factory()->create();
+    $review->update(['status' => \App\Enums\ReviewStatus::Approved, 'show_on_home' => true]);
+    \App\Models\Course::whereKey($review->course_id)->first()?->delete();
+    \App\Models\HomeBlock::where('type', 'reviews')->update(['is_active' => true]);
+
+    $this->get('/')->assertOk();
+});
