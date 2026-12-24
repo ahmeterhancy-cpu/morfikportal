@@ -67,6 +67,14 @@ class PostController extends Controller
         return back()->with('status', __('Yazı kaydedildi.'));
     }
 
+    /** Planlı veya taslak yazıyı hemen yayına al (yayın tarihi = şimdi). */
+    public function publishNow(Post $post)
+    {
+        $post->forceFill(['status' => PageStatus::Published->value, 'published_at' => now()])->save();
+
+        return back()->with('status', __('Yazı yayına alındı.'));
+    }
+
     public function destroy(Request $request, Post $post)
     {
         $this->adminOnly($request);

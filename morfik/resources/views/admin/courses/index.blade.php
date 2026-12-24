@@ -106,7 +106,7 @@
                                         <div class="min-w-0">
                                             @if ($isTrash)<p class="font-medium">{{ $course->title }}</p>
                                             @else<a href="{{ route('admin.'.$base.'.edit', $course) }}" class="font-medium text-brand hover:underline">{{ $course->title }}</a>@endif
-                                            <p class="text-xs text-muted"><span class="font-medium text-brand">{{ $course->kindLabel() }}</span> · {{ $course->instructor?->name ?? __('Eğitmen atanmadı') }}@if ($isTrash) · {{ __('Silinme: :d', ['d' => $course->deleted_at->format('d.m.Y')]) }}@endif</p>
+                                            <p class="text-xs text-muted"><span class="font-medium text-brand">{{ $course->kindLabel() }}</span> · {{ $course->instructorSummary() ?? __('Eğitmen atanmadı') }}@if ($isTrash) · {{ __('Silinme: :d', ['d' => $course->deleted_at->format('d.m.Y')]) }}@endif</p>
                                             @include('admin.courses._row-actions', ['compact' => false])
                                         </div>
                                     </div>

@@ -36,7 +36,7 @@ class CourseController extends Controller
         $kind = array_key_exists((string) $request->query('tur'), $kinds) ? (string) $request->query('tur') : '';
 
         $scoped = fn () => Course::query()->whereIn('type', CourseType::forGroup($type))
-            ->when($user->hasRole('egitmen') && ! $user->hasRole('yonetici'), fn ($q) => $q->where('instructor_id', $user->id))
+            ->when($user->hasRole('egitmen') && ! $user->hasRole('yonetici'), fn ($q) => $q->forInstructor($user->id))
             ->tap(fn ($q) => match ($kind) {
                 'online' => $q->where('type', CourseType::Online->value),
                 'hibrit' => $q->where('type', CourseType::Hybrid->value),
@@ -60,7 +60,7 @@ class CourseController extends Controller
             ->when($tab === 'cop', fn ($q) => $q->onlyTrashed())
             ->when($tab !== '' && $tab !== 'cop', fn ($q) => $q->where('status', $tab))
             ->when($term !== '', fn ($q) => $q->where('title', 'like', "%{$term}%"))
-            ->with(['category', 'instructor'])->withCount(['lessons', 'sessions'])
+            ->with(['category', 'instructors'])->withCount(['lessons', 'sessions'])
             ->addSelect(['students_count' => $this->studentCount($type)])
             ->tap(fn ($q) => match ($sort) {
                 'sira' => $q->orderBy('sort_order')->orderBy('id'),
@@ -175,7 +175,7 @@ class CourseController extends Controller
             'description' => \App\Services\Courses\HtmlSanitizer::clean($data['description'] ?? null),
             'category_id' => $data['category_id'] ?? null,
             // Eğitmen yalnız kendisine atayabilir
-            'instructor_id' => $user->hasRole('yonetici') ? ($data['instructor_id'] ?? null) : $user->id,
+            'instructor_id' => $user->hasRole('yonetici') ? ($data['instructor_id'] ?? null) : ($course->instructor_id ?: $user->id),
             'price' => $data['price'],
             'is_free' => (int) $data['price'] === 0,
             'compare_price' => $data['compare_price'] ?? null,

@@ -31,6 +31,11 @@ class DuplicateCourse
             ]);
             $copy->save();
 
+            // Eğitmenler sırası ve pay yüzdeleriyle
+            DB::table('course_instructor')->where('course_id', $copy->id)->delete();
+            DB::table('course_instructor')->insert(DB::table('course_instructor')->where('course_id', $source->id)->orderBy('sort_order')->get()
+                ->map(fn ($r) => ['course_id' => $copy->id, 'user_id' => $r->user_id, 'share_pct' => $r->share_pct, 'sort_order' => $r->sort_order, 'created_at' => now(), 'updated_at' => now()])->all());
+
             $sectionMap = [];
             foreach ($source->sections as $section) {
                 $new = $section->replicate();

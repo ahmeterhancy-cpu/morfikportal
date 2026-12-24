@@ -61,7 +61,7 @@ class QuizController extends Controller
         $this->authorize('update', $quiz);
         $quiz->load('course.lessons');
         $sources = Quiz::visibleTo($request->user())->whereKeyNot($quiz->id)->withCount('questions')->with('course:id,title')
-            ->when(! $request->user()->hasRole('yonetici'), fn ($q) => $q->whereHas('course', fn ($c) => $c->where('instructor_id', $request->user()->id)))
+            ->when(! $request->user()->hasRole('yonetici'), fn ($q) => $q->whereHas('course', fn ($c) => $c->forInstructor($request->user()->id)))
             ->whereHas('questions')->orderBy('title')->get();
         $source = $request->query('kaynak') ? $sources->firstWhere('id', (int) $request->query('kaynak')) : null;
 
@@ -227,7 +227,7 @@ class QuizController extends Controller
         }
 
         return Course::whereIn('type', \App\Enums\CourseType::curriculumValues())
-            ->when(! $user->hasRole('yonetici'), fn ($q) => $q->where('instructor_id', $user->id))
+            ->when(! $user->hasRole('yonetici'), fn ($q) => $q->forInstructor($user->id))
             ->orderBy('title')->pluck('title', 'id');
     }
 

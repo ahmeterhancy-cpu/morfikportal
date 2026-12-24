@@ -51,5 +51,18 @@ class DemoInstructorSeeder extends Seeder
                 Course::where('slug', $r['slug'])->update(['instructor_id' => $profile->user_id]);
             }
         }
+
+        // Toplu update model olayı tetiklemez: eğitmen listesi sorumluya göre yeniden kurulur
+        Course::withTrashed()->whereNotNull('instructor_id')->get()->each(fn (Course $c) => $c->syncInstructors([$c->instructor_id]));
+
+        // Ortak eğitmenli örnek kurs (data/demo_co_instructors.json; ilk e-posta sorumlu)
+        $co = json_decode((string) file_get_contents(database_path('seeders/data/demo_co_instructors.json')), true);
+        foreach ($co as $r) {
+            $course = Course::where('slug', $r['course'])->first();
+            $ids = collect($r['instructors'])->map(fn ($e) => User::where('email', $e)->value('id'))->filter()->values()->all();
+            if ($course && $ids) {
+                $course->syncInstructors($ids);
+            }
+        }
     }
 }

@@ -4,6 +4,7 @@ namespace App\Actions\Earnings;
 
 use App\Models\Course;
 use App\Models\Earning;
+use App\Support\InstructorSplit;
 use Illuminate\Support\Facades\DB;
 
 /**
@@ -50,15 +51,37 @@ class DistributePool
         return $done;
     }
 
-    /** @return array<int,int> eğitmen kullanıcı id => tamamlanan ders sayısı */
+    /**
+     * Kurs başına tamamlanan ders sayısı, kursun eğitmenlerine pay yüzdesiyle (boşsa eşit) bölünür.
+     * Ölçek InstructorSplit::SCALE; tek eğitmenli kurslarda oranlar eskisiyle aynıdır.
+     *
+     * @return array<int,int> eğitmen kullanıcı id => ağırlık
+     */
     private function weights(): array
     {
-        return DB::table('lesson_progress')
+        $perCourse = DB::table('lesson_progress')
             ->join('lessons', 'lessons.id', '=', 'lesson_progress.lesson_id')
             ->join('courses', 'courses.id', '=', 'lessons.course_id')
             ->where('courses.in_subscription', true)->whereNotNull('courses.instructor_id')->whereNull('courses.deleted_at')
             ->where('lesson_progress.completed_at', '>=', now()->subDays(30))
-            ->groupBy('courses.instructor_id')->orderBy('courses.instructor_id')
-            ->selectRaw('courses.instructor_id as instructor_id, count(*) as n')->pluck('n', 'instructor_id')->map(fn ($n) => (int) $n)->all();
+            ->groupBy('courses.id')->selectRaw('courses.id as course_id, count(*) as n')->pluck('n', 'course_id');
+        if ($perCourse->isEmpty()) {
+            return [];
+        }
+
+        $members = DB::table('course_instructor')->whereIn('course_id', $perCourse->keys())->orderBy('sort_order')->orderBy('id')->get(['course_id', 'user_id', 'share_pct'])->groupBy('course_id');
+        $leads = DB::table('courses')->whereIn('id', $perCourse->keys())->pluck('instructor_id', 'id');
+
+        $weights = [];
+        foreach ($perCourse as $courseId => $n) {
+            $list = ($members[$courseId] ?? collect())->map(fn ($m) => [(int) $m->user_id, $m->share_pct === null ? null : (int) $m->share_pct])->all()
+                ?: [[(int) $leads[$courseId], null]];
+            foreach (InstructorSplit::weights($list) as $userId => $w) {
+                $weights[$userId] = ($weights[$userId] ?? 0) + (int) $n * $w;
+            }
+        }
+        ksort($weights);
+
+        return $weights;
     }
 }

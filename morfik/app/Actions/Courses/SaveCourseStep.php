@@ -18,12 +18,16 @@ use Illuminate\Support\Carbon;
  */
 class SaveCourseStep
 {
+    /** @var list<int>|null kayıttan sonra yazılacak eğitmen listesi */
+    private ?array $instructors = null;
+
     /**
      * @param  array<string, mixed>  $data  CourseStepRequest::validated()
-     * @param  array{cover?: ?UploadedFile, shares?: array<string, ?int>}  $extra
+     * @param  array{cover?: ?UploadedFile, shares?: array<string, ?int>, instructor_shares?: array<int, int>|null}  $extra  instructor_shares: anahtar varsa yazılır (null = eşit bölüşüm)
      */
     public function handle(Course $course, string $step, array $data, User $user, array $extra = []): Course
     {
+        $this->instructors = null;
         match ($step) {
             'temel' => $this->basics($course, $data, $user, $extra['cover'] ?? null),
             'fiyat' => $this->pricing($course, $data, $user, $extra['shares'] ?? null),
@@ -41,6 +45,13 @@ class SaveCourseStep
             $course->certificate_enabled ??= true;
         }
         $course->save();
+
+        if ($this->instructors !== null) {
+            $course->syncInstructors($this->instructors);
+        }
+        if ($step === 'fiyat' && array_key_exists('instructor_shares', $extra) && $user->hasRole('yonetici')) {
+            $course->setInstructorShares($extra['instructor_shares']);
+        }
 
         return $course;
     }
@@ -79,11 +90,14 @@ class SaveCourseStep
             'faq' => ($data['faq'] ?? []) ?: null,
         ]);
 
-        // Eğitmen yalnız kendisine atayabilir; yönetici seçer
-        if ($user->hasRole('yonetici')) {
-            $course->instructor_id = $data['instructor_id'] ?? null;
-        } elseif (! $course->exists || ! $course->instructor_id) {
-            $course->instructor_id = $user->id;
+        // Eğitmenler (ilk = sorumlu). Liste gelmezse değişmez; eğitmenin yeni kursunda kendisi atanır.
+        $ids = isset($data['instructor_ids']) ? array_map('intval', $data['instructor_ids']) : null;
+        if ($ids === null && ! $user->hasRole('yonetici') && (! $course->exists || ! $course->instructor_id)) {
+            $ids = [$user->id];
+        }
+        if ($ids !== null) {
+            $course->instructor_id = $ids[0] ?? null;
+            $this->instructors = $ids;
         }
 
         if (! $curriculum) {

@@ -15,9 +15,10 @@
     x-on:keydown.arrow-left="go(i - 1)" x-on:keydown.arrow-right="go(i + 1)">
     <div class="grid">
         @foreach ($slides as $k => $slide)
-            <div class="relative col-start-1 row-start-1 flex min-h-[30rem] items-center transition-opacity duration-700 motion-reduce:transition-none md:min-h-[34rem]"
-                role="group" aria-roledescription="slide" aria-label="{{ ($k + 1).' / '.$slides->count() }}"
-                :class="i === {{ $k }} ? 'opacity-100' : 'pointer-events-none opacity-0'" :aria-hidden="i !== {{ $k }}" :inert="i !== {{ $k }}">
+            {{-- Betik yüklenmeden önce de yalnız ilk slayt görünür (sunucu tarafı başlangıç durumu) --}}
+            <div @class(['relative col-start-1 row-start-1 flex min-h-[30rem] items-center transition-opacity duration-700 motion-reduce:transition-none md:min-h-[34rem]', 'pointer-events-none opacity-0' => $k > 0])
+                role="group" aria-roledescription="slide" aria-label="{{ ($k + 1).' / '.$slides->count() }}" @if ($k > 0) aria-hidden="true" inert @endif
+                :class="{ 'pointer-events-none opacity-0': i !== {{ $k }} }" :aria-hidden="i !== {{ $k }}" :inert="i !== {{ $k }}">
                 @if (! empty($slide['image']) && upload_url($slide['image']))
                     <img src="{{ upload_url($slide['image']) }}" alt="{{ $slide['image_alt'] ?? '' }}" @if ($k > 0) loading="lazy" @endif class="absolute inset-0 -z-10 size-full object-cover">
                 @endif
@@ -25,8 +26,8 @@
                 <div class="absolute inset-0 -z-10 bg-gradient-to-r from-ink/90 via-ink/75 to-ink/25 max-md:from-ink/85 max-md:via-ink/80 max-md:to-ink/70"></div>
                 <div class="container-page py-16">
                     {{-- Geçişte yazılar üst üste binmesin: eskisi hemen söner, yenisi fotoğraf oturunca gelir --}}
-                    <div class="max-w-2xl transition-opacity duration-300 motion-reduce:transition-none [text-shadow:0_1px_14px_rgb(0_0_0/0.45)]"
-                        :class="i === {{ $k }} ? 'opacity-100 delay-300' : 'opacity-0 delay-0'">
+                    <div @class(['max-w-2xl transition-opacity duration-300 motion-reduce:transition-none [text-shadow:0_1px_14px_rgb(0_0_0/0.45)]', 'opacity-0' => $k > 0])
+                        :class="{ 'opacity-0 delay-0': i !== {{ $k }}, 'delay-300': i === {{ $k }} }">
                         @if (! empty($slide['eyebrow']))<p class="text-sm font-semibold uppercase tracking-wide text-white">{{ $slide['eyebrow'] }}</p>@endif
                         @if ($k === 0)<h1 class="mt-3 text-4xl leading-tight text-white md:text-6xl">{{ $slide['title'] }}</h1>@else<h2 class="mt-3 text-4xl leading-tight text-white md:text-6xl">{{ $slide['title'] }}</h2>@endif
                         @if (! empty($slide['text']))<p class="mt-5 max-w-xl text-lg text-white md:text-xl">{{ $slide['text'] }}</p>@endif

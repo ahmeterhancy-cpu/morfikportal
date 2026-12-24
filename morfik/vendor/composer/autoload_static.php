@@ -1030,6 +1030,7 @@ class ComposerStaticInit8d8fa30e03856418cc5aecd06e883dbf
         'App\\Services\\Video\\YoutubeProvider' => __DIR__ . '/../..' . '/app/Services/Video/YoutubeProvider.php',
         'App\\Support\\Html' => __DIR__ . '/../..' . '/app/Support/Html.php',
         'App\\Support\\ImageUpload' => __DIR__ . '/../..' . '/app/Support/ImageUpload.php',
+        'App\\Support\\InstructorSplit' => __DIR__ . '/../..' . '/app/Support/InstructorSplit.php',
         'App\\Support\\IntroVideo' => __DIR__ . '/../..' . '/app/Support/IntroVideo.php',
         'App\\Support\\Legal' => __DIR__ . '/../..' . '/app/Support/Legal.php',
         'App\\Support\\Money' => __DIR__ . '/../..' . '/app/Support/Money.php',

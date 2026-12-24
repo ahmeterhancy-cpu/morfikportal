@@ -14,6 +14,7 @@ use App\Models\Course;
 use App\Models\User;
 use App\Services\Courses\CourseChecklist;
 use App\Services\Courses\CourseSteps;
+use App\Support\InstructorSplit;
 use App\Support\Shares;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
@@ -35,7 +36,7 @@ class CourseBuilderController extends Controller
 
         $course = new Course([
             'type' => CourseSteps::typeFor($kind), 'format' => \App\Enums\CourseFormat::tryFrom($kind), 'status' => CourseStatus::Draft,
-            'certificate_enabled' => true, 'instructor_id' => $request->user()->hasRole('yonetici') ? null : $request->user()->id,
+            'certificate_enabled' => true,
         ]);
 
         return view('admin.courses.builder', $this->data($course, 'temel', $request->user()));
@@ -79,6 +80,9 @@ class CourseBuilderController extends Controller
         $extra = ['cover' => $request->file('cover')];
         if ($step === 'fiyat' && $request->user()->hasRole('yonetici')) {
             $extra['shares'] = Shares::fromRequest($request);
+            if ($request->filled('instructor_shares_present')) {
+                $extra['instructor_shares'] = InstructorSplit::fromRequest($request, $course->instructors()->pluck('users.id')->map(fn ($id) => (int) $id)->all());
+            }
         }
         if ($step !== 'mufredat') {
             $save->handle($course, $step, $request->validated(), $request->user(), $extra);
@@ -153,7 +157,8 @@ class CourseBuilderController extends Controller
             'course' => $course, 'step' => $step, 'steps' => CourseSteps::all($course),
             'isAdmin' => $user->hasRole('yonetici'),
             'categories' => Category::orderBy('sort_order')->pluck('name', 'id')->all(),
-            'instructors' => User::role(['egitmen', 'yonetici'])->orderBy('name')->pluck('name', 'id')->all(),
+            'instructors' => User::role(['egitmen', 'yonetici'])->orderBy('name')->get(['id', 'name'])->map(fn ($u) => ['id' => $u->id, 'name' => $u->name])->all(),
+            'courseInstructors' => $course->exists ? $course->instructors()->get(['users.id', 'users.name']) : collect(),
             'prerequisites' => Course::whereIn('type', CourseType::curriculumValues())->when($course->exists, fn ($q) => $q->whereKeyNot($course->id))->orderBy('title')->pluck('title', 'id')->all(),
             'templates' => feature('certificates') ? CertificateTemplate::options() : [],
             'defaultTemplateId' => feature('certificates') ? CertificateTemplate::resolveDefault()->id : null,

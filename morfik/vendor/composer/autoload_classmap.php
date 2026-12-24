@@ -366,6 +366,7 @@ return array(
     'App\\Services\\Video\\YoutubeProvider' => $baseDir . '/app/Services/Video/YoutubeProvider.php',
     'App\\Support\\Html' => $baseDir . '/app/Support/Html.php',
     'App\\Support\\ImageUpload' => $baseDir . '/app/Support/ImageUpload.php',
+    'App\\Support\\InstructorSplit' => $baseDir . '/app/Support/InstructorSplit.php',
     'App\\Support\\IntroVideo' => $baseDir . '/app/Support/IntroVideo.php',
     'App\\Support\\Legal' => $baseDir . '/app/Support/Legal.php',
     'App\\Support\\Money' => $baseDir . '/app/Support/Money.php',

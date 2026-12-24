@@ -51,7 +51,7 @@
                         </td>
                         <td class="px-4 py-3">
                             <a href="{{ route('admin.events.sessions', $s->course) }}" class="font-medium hover:text-brand">{{ $s->course->title }}</a>
-                            <span class="block text-xs text-muted">{{ $s->placeLabel() }}@if (! $own && $s->course->instructor) · {{ $s->course->instructor->name }}@endif</span>
+                            <span class="block text-xs text-muted">{{ $s->placeLabel() }}@if (! $own && $s->course->instructorSummary()) · {{ $s->course->instructorSummary() }}@endif</span>
                             @if ($s->status === \App\Enums\EventSessionStatus::Cancelled)<x-ui.badge tone="danger" class="mt-1">{{ $s->status->label() }}</x-ui.badge>@endif
                         </td>
                         <td class="px-4 py-3">

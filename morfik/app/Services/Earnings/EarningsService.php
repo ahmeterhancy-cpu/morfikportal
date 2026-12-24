@@ -73,7 +73,7 @@ class EarningsService
                 if (! $instructorId || ! $percents || $base <= 0) {
                     continue;
                 }
-                $this->rows($item, $base, $percents, $instructorId, $course?->id, 'sale', $availableAt);
+                $this->rows($item, $base, $percents, $instructorId, $course?->id, 'sale', $availableAt, course: $course);
             }
         });
     }
@@ -115,7 +115,8 @@ class EarningsService
         return $out;
     }
 
-    private function rows(OrderItem $item, int $base, array $pct, ?int $instructorId, ?int $courseId, string $kind, $availableAt, bool $pool = false): void
+    /** Çok eğitmenli kursta ($course) eğitmen payı kişilere bölünür (yüzde veya eşit; artan kuruş sorumluya), kişi başı bir satır. */
+    private function rows(OrderItem $item, int $base, array $pct, ?int $instructorId, ?int $courseId, string $kind, $availableAt, bool $pool = false, ?Course $course = null): void
     {
         $manager = (int) floor($base * $pct['manager'] / 100);
         $instructor = (int) floor($base * $pct['instructor'] / 100);
@@ -124,7 +125,15 @@ class EarningsService
         $common = ['order_item_id' => $item->id, 'kind' => $kind, 'base_amount' => $base, 'status' => 'open', 'available_at' => $availableAt];
         Earning::create($common + ['party' => 'system', 'pct' => $pct['system'], 'amount' => $system]);
         Earning::create($common + ['party' => 'manager', 'user_id' => $this->managerId(), 'pct' => $pct['manager'], 'amount' => $manager]);
-        Earning::create($common + ['party' => $pool ? 'pool' : 'instructor', 'user_id' => $pool ? null : $instructorId, 'course_id' => $courseId, 'pct' => $pct['instructor'], 'amount' => $instructor]);
+        if ($pool) {
+            Earning::create($common + ['party' => 'pool', 'user_id' => null, 'course_id' => $courseId, 'pct' => $pct['instructor'], 'amount' => $instructor]);
+
+            return;
+        }
+        $split = $course ? $course->splitInstructorAmount($instructor) : [];
+        foreach ($split ?: [$instructorId => $instructor] as $userId => $amount) {
+            Earning::create($common + ['party' => 'instructor', 'user_id' => $userId, 'course_id' => $courseId, 'pct' => $pct['instructor'], 'amount' => $amount]);
+        }
     }
 
     public function managerId(): ?int

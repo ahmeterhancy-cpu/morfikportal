@@ -45,7 +45,7 @@ class CatalogController extends Controller
     public function course(Request $request, string $slug)
     {
         [$course, $preview] = $this->findForView($request, $slug, CourseType::curriculumValues());
-        $course->load(['category', 'instructor.instructorProfile', 'sections' => fn ($s) => $s->orderBy('sort_order')->orderBy('id'), 'sections.lessons' => fn ($l) => $l->orderBy('sort_order')]);
+        $course->load(['category', 'instructor.instructorProfile', 'instructors.instructorProfile', 'sections' => fn ($s) => $s->orderBy('sort_order')->orderBy('id'), 'sections.lessons' => fn ($l) => $l->orderBy('sort_order')]);
 
         $reviews = $course->reviews()->with('user')->where('status', ReviewStatus::Approved->value)->latest()->limit(10)->get();
 
@@ -110,7 +110,7 @@ class CatalogController extends Controller
     public function event(Request $request, string $slug)
     {
         [$course, $preview] = $this->findForView($request, $slug, [CourseType::InPerson->value]);
-        $course->load(['category', 'instructor.instructorProfile']);
+        $course->load(['category', 'instructor.instructorProfile', 'instructors.instructorProfile']);
 
         return view('site.events.show', ['course' => $course, 'sessions' => $this->upcomingSessions($course), 'preview' => $preview]);
     }

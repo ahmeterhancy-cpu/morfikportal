@@ -94,7 +94,13 @@ final class CourseSteps
                 'summary' => ['nullable', 'string', 'max:500'],
                 'description' => ['nullable', 'string', 'max:100000'],
                 'category_id' => ['nullable', 'integer', 'exists:categories,id'],
-                'instructor_id' => ['nullable', 'integer', Rule::in(User::role(['egitmen', 'yonetici'])->pluck('id')->all())],
+                // Eğitmenler sıralı (ilk = sorumlu). Formdan gelmezse (eski istemci) liste değişmez.
+                'instructor_ids' => ['required_with:instructors_present', 'array', 'max:'.Course::MAX_INSTRUCTORS, function ($attribute, $value, $fail) use ($user) {
+                    if (! $user->hasRole('yonetici') && ! in_array($user->id, array_map('intval', (array) $value), true)) {
+                        $fail(__('Kendinizi eğitmen listesinden çıkaramazsınız.'));
+                    }
+                }],
+                'instructor_ids.*' => ['integer', 'distinct', Rule::in(User::role(['egitmen', 'yonetici'])->pluck('id')->all())],
                 'level' => ['nullable', Rule::in(['baslangic', 'orta', 'ileri'])],
                 'duration_minutes' => ['nullable', 'integer', 'min:0', 'max:100000'],
                 'prerequisite_course_id' => ['nullable', 'integer', Rule::exists('courses', 'id')->whereIn('type', CourseType::curriculumValues())->whereNull('deleted_at'), Rule::notIn(array_filter([$courseId]))],
@@ -156,7 +162,7 @@ final class CourseSteps
     {
         return [
             'kind' => 'kurs tipi', 'title' => 'kurs başlığı', 'slug' => 'kalıcı bağlantı', 'summary' => 'kısa açıklama', 'description' => 'açıklama',
-            'category_id' => 'kategori', 'instructor_id' => 'eğitmen', 'level' => 'zorluk', 'duration_minutes' => 'toplam süre',
+            'category_id' => 'kategori', 'instructor_ids' => 'eğitmenler', 'instructor_ids.*' => 'eğitmen', 'level' => 'zorluk', 'duration_minutes' => 'toplam süre',
             'prerequisite_course_id' => 'ön koşul kurs', 'location' => 'mekân', 'accommodation' => 'konaklama', 'intro_video_url' => 'tanıtım videosu',
             'cover' => 'kapak görseli', 'outcomes' => 'kazanımlar', 'outcomes.*' => 'kazanım', 'requirements' => 'gereksinimler', 'requirements.*' => 'gereksinim',
             'faq' => 'SSS', 'faq.*.q' => 'soru', 'faq.*.a' => 'cevap', 'pricing' => 'fiyatlama', 'price' => 'fiyat', 'compare_price' => 'eski fiyat',
@@ -229,7 +235,7 @@ final class CourseSteps
 
         return match (true) {
             in_array($field, ['curriculum'], true) => 'mufredat',
-            in_array($field, ['pricing', 'price', 'compare_price', 'access_months', 'in_subscription', 'default_capacity', 'share_system_pct', 'share_manager_pct', 'share_instructor_pct'], true) => 'fiyat',
+            in_array($field, ['pricing', 'price', 'compare_price', 'access_months', 'in_subscription', 'default_capacity', 'share_system_pct', 'share_manager_pct', 'share_instructor_pct', 'instructor_shares'], true) => 'fiyat',
             in_array($field, ['certificate_enabled', 'certificate_template_id'], true) => 'sertifika',
             in_array($field, ['seo_title', 'seo_description', 'status', 'published_at', 'is_featured', 'sort_order'], true) => 'yayin',
             default => 'temel',
