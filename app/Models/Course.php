@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\CourseFormat;
 use App\Enums\CourseStatus;
 use App\Enums\CourseType;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -18,6 +19,9 @@ class Course extends Model
     {
         return [
             'type' => CourseType::class,
+            'format' => CourseFormat::class,
+            'default_capacity' => 'integer',
+            'is_free' => 'boolean',
             'status' => CourseStatus::class,
             'published_at' => 'datetime',
             'is_featured' => 'boolean',
@@ -86,17 +90,53 @@ class Course extends Model
             ->where(fn ($q) => $q->whereNull('published_at')->orWhere('published_at', '<=', now()));
     }
 
+    /** Yalnız saf online kurs (hibrit değil). İçerik/erişim için hasCurriculum() kullanın. */
     public function isOnline(): bool
     {
         return $this->type === CourseType::Online;
     }
 
-    /** Başlıktan benzersiz Türkçe-ASCII adres (çöptekiler dahil). */
-    public static function uniqueSlug(string $title): string
+    public function isHybrid(): bool
+    {
+        return $this->type === CourseType::Hybrid;
+    }
+
+    /** Online müfredat ve süreli erişim (online + hibrit). */
+    public function hasCurriculum(): bool
+    {
+        return (bool) $this->type?->hasCurriculum();
+    }
+
+    /** Tarihli oturum, bilet, kontenjan (yüz yüze + hibrit). */
+    public function hasSessions(): bool
+    {
+        return (bool) $this->type?->hasSessions();
+    }
+
+    /** Sitede ve listede gösterilen tür etiketi: Online / Hibrit / Yüz yüze / Canlı online / Atölye / Kamp. */
+    public function kindLabel(): string
+    {
+        return match (true) {
+            $this->format instanceof CourseFormat => $this->format->label(),
+            $this->type === CourseType::InPerson && $this->is_live_online => __('Canlı online'),
+            $this->type === CourseType::Online => __('Online'),
+            default => $this->type?->label() ?? '',
+        };
+    }
+
+    /** Kurs Oluşturucu tür kartı değeri: online | in_person | hybrid | workshop | camp. */
+    public function kind(): string
+    {
+        return $this->format?->value ?? ($this->type?->value ?? CourseType::Online->value);
+    }
+
+    /** Başlıktan benzersiz Türkçe-ASCII adres (çöptekiler dahil). $ignoreId: düzenlenen kursun kendi adresi çakışma sayılmaz. */
+    public static function uniqueSlug(string $title, ?int $ignoreId = null): string
     {
         $base = \Illuminate\Support\Str::slug($title, '-', 'tr') ?: 'egitim';
+        $taken = fn (string $s) => static::withTrashed()->where('slug', $s)->when($ignoreId, fn ($q) => $q->whereKeyNot($ignoreId))->exists();
         $slug = $base;
-        for ($i = 2; static::withTrashed()->where('slug', $slug)->exists(); $i++) {
+        for ($i = 2; $taken($slug); $i++) {
             $slug = $base.'-'.$i;
         }
 
@@ -114,9 +154,24 @@ class Course extends Model
         return $this->status === CourseStatus::Published && ! $this->isScheduled() && ! $this->trashed();
     }
 
+    /** Online ve hibrit kurs /egitimler, yüz yüze etkinlik /etkinlikler altında. */
     public function publicUrl(): string
     {
-        return url(($this->isOnline() ? '/egitimler/' : '/etkinlikler/').$this->slug);
+        return url(($this->hasCurriculum() ? '/egitimler/' : '/etkinlikler/').$this->slug);
+    }
+
+    /** Yönetimdeki düzenleme (Kurs Oluşturucu) adresi; $step: temel | mufredat | fiyat | sertifika | yayin. */
+    public function builderUrl(?string $step = null): string
+    {
+        $route = $this->type?->group() === 'in_person' ? 'admin.events.edit' : 'admin.courses.edit';
+
+        return route($route, array_filter(['course' => $this->id, 'adim' => $step && $step !== 'temel' ? $step : null]));
+    }
+
+    /** Sitede "Ücretsiz" görünür ve ödeme almadan kaydolunur (fiyat 0). */
+    public function isFree(): bool
+    {
+        return (int) $this->price === 0;
     }
 
     public function introEmbedUrl(): ?string

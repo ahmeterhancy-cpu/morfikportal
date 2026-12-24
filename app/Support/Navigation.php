@@ -80,17 +80,20 @@ final class Navigation
 
         $items = [
             ['label' => __('Gösterge Paneli'), 'url' => '/yonetim', 'match' => 'yonetim', 'icon' => 'grid', 'group' => __('Genel'), 'roles' => $all],
-            ['label' => __('Takvim'), 'url' => '/yonetim/takvim', 'icon' => 'calendar', 'match' => 'yonetim/takvim*', 'group' => __('Genel'), 'roles' => $all],
             ['label' => __('Profilim'), 'url' => '/yonetim/profilim', 'icon' => 'user', 'match' => 'yonetim/profilim', 'group' => __('Genel'), 'roles' => [Role::Instructor]],
-            ['label' => __('Kurslar'), 'url' => '/yonetim/kurslar', 'icon' => 'book', 'match' => 'yonetim/kurslar*', 'group' => __('İçerik'), 'roles' => $manage],
-            ['label' => __('Sınavlar'), 'url' => '/yonetim/sinavlar', 'icon' => 'file', 'match' => 'yonetim/sinav*', 'group' => __('İçerik'), 'roles' => $all],
-            ['label' => __('İçe aktar'), 'url' => '/yonetim/ice-aktar', 'icon' => 'file', 'match' => 'yonetim/ice-aktar*', 'group' => __('İçerik'), 'roles' => $manage],
-            ['label' => __('Eğitmenler'), 'url' => '/yonetim/egitmenler', 'icon' => 'users', 'match' => 'yonetim/egitmenler*', 'group' => __('İçerik'), 'roles' => $admin],
-            ['label' => __('Kategoriler'), 'url' => '/yonetim/kategoriler', 'icon' => 'tag', 'match' => 'yonetim/kategoriler*', 'group' => __('İçerik'), 'roles' => $admin],
-            ['label' => __('Etkinlikler'), 'url' => '/yonetim/etkinlikler', 'icon' => 'calendar', 'match' => 'yonetim/etkinlikler*', 'group' => __('İçerik'), 'roles' => $all],
-            ['label' => __('Oturumlar'), 'url' => '/yonetim/oturumlar', 'icon' => 'ticket', 'match' => 'yonetim/oturumlar*', 'group' => __('İçerik'), 'roles' => $all],
-            ['label' => __('Danışmanlık'), 'url' => '/yonetim/danismanlik', 'icon' => 'phone', 'match' => 'yonetim/danismanlik*', 'group' => __('İçerik'), 'roles' => $manage, 'feature' => 'appointments'],
-            ['label' => __('Abonelik Planları'), 'url' => '/yonetim/abonelikler', 'icon' => 'repeat', 'match' => 'yonetim/abonelikler*', 'group' => __('İçerik'), 'roles' => $admin, 'feature' => 'membership_page'],
+            // Eğitim: online + hibrit kurslar ve içerik araçları
+            ['label' => __('Kurslar'), 'url' => '/yonetim/kurslar', 'icon' => 'book', 'match' => 'yonetim/kurslar*', 'except' => 'yonetim/kurslar/yeni', 'group' => __('Eğitim'), 'roles' => $manage],
+            ['label' => __('Kurs Oluşturucu'), 'url' => '/yonetim/kurslar/yeni', 'icon' => 'plus', 'match' => 'yonetim/kurslar/yeni', 'group' => __('Eğitim'), 'roles' => $manage],
+            ['label' => __('Sınavlar'), 'url' => '/yonetim/sinavlar', 'icon' => 'file', 'match' => 'yonetim/sinav*', 'group' => __('Eğitim'), 'roles' => $all],
+            ['label' => __('İçe aktar'), 'url' => '/yonetim/ice-aktar', 'icon' => 'layers', 'match' => 'yonetim/ice-aktar*', 'group' => __('Eğitim'), 'roles' => $manage],
+            ['label' => __('Kategoriler'), 'url' => '/yonetim/kategoriler', 'icon' => 'tag', 'match' => 'yonetim/kategoriler*', 'group' => __('Eğitim'), 'roles' => $admin],
+            ['label' => __('Eğitmenler'), 'url' => '/yonetim/egitmenler', 'icon' => 'users', 'match' => 'yonetim/egitmenler*', 'group' => __('Eğitim'), 'roles' => $admin],
+            // Yüz yüze: etkinlik, atölye/kamp, canlı online; oturum ve yoklama
+            ['label' => __('Etkinlikler'), 'url' => '/yonetim/etkinlikler', 'icon' => 'calendar', 'match' => 'yonetim/etkinlikler*', 'group' => __('Yüz Yüze'), 'roles' => $all],
+            ['label' => __('Oturumlar & Yoklama'), 'url' => '/yonetim/oturumlar', 'icon' => 'ticket', 'match' => 'yonetim/oturumlar*', 'group' => __('Yüz Yüze'), 'roles' => $all],
+            ['label' => __('Takvim'), 'url' => '/yonetim/takvim', 'icon' => 'clock', 'match' => 'yonetim/takvim*', 'group' => __('Yüz Yüze'), 'roles' => $all],
+            ['label' => __('Danışmanlık'), 'url' => '/yonetim/danismanlik', 'icon' => 'phone', 'match' => 'yonetim/danismanlik*', 'group' => __('Hizmetler'), 'roles' => $manage, 'feature' => 'appointments'],
+            ['label' => __('Abonelik Planları'), 'url' => '/yonetim/abonelikler', 'icon' => 'repeat', 'match' => 'yonetim/abonelikler*', 'group' => __('Hizmetler'), 'roles' => $admin, 'feature' => 'membership_page'],
             ['label' => __('Siparişler'), 'url' => '/yonetim/siparisler', 'icon' => 'receipt', 'match' => 'yonetim/siparisler*', 'group' => __('Satış'), 'roles' => $admin],
             ['label' => __('Ürünler'), 'url' => '/yonetim/urunler', 'icon' => 'box', 'match' => 'yonetim/urunler*', 'group' => __('Satış'), 'roles' => $admin, 'feature' => 'shop'],
             ['label' => __('Hakedişler'), 'url' => '/yonetim/hakedisler', 'icon' => 'wallet', 'match' => 'yonetim/hakedisler*', 'group' => __('Satış'), 'roles' => $admin],
@@ -128,8 +131,13 @@ final class Navigation
         return null;
     }
 
-    public static function isActive(string $match): bool
+    /** $except: eşleşse de etkin sayılmayan alt yol (ör. Kurslar menüsü, Kurs Oluşturucu açıkken etkin görünmez). */
+    public static function isActive(string $match, ?string $except = null): bool
     {
+        if ($except !== null && request()->is($except)) {
+            return false;
+        }
+
         return $match === '/' ? request()->path() === '/' : request()->is($match);
     }
 

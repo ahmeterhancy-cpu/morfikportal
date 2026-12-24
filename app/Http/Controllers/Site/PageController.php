@@ -61,7 +61,7 @@ class PageController extends Controller
         $limit = (int) ($block->settings['limit'] ?? 6);
 
         return match ($block->type) {
-            'featured_courses' => ['courses' => Course::published()->with('category')->where('type', CourseType::Online->value)->orderByDesc('is_featured')->orderByDesc('published_at')->limit($limit)->get()],
+            'featured_courses' => ['courses' => Course::published()->with('category')->whereIn('type', \App\Enums\CourseType::curriculumValues())->orderByDesc('is_featured')->orderByDesc('published_at')->limit($limit)->get()],
             'upcoming_events' => ['sessions' => CourseSession::with('course')->whereHas('course', fn ($c) => $c->published())->where('status', 'scheduled')->where('starts_at', '>=', now())->orderBy('starts_at')->limit($limit)->get()],
             'plans' => ['plans' => \App\Models\SubscriptionPlan::where('is_active', true)->orderBy('sort_order')->get()],
             'reviews' => ['reviews' => Review::with(['user', 'course'])->where('status', ReviewStatus::Approved->value)->latest()->limit($limit)->get()],

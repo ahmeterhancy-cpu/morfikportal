@@ -42,7 +42,7 @@ class SeoController extends Controller
         }
 
         foreach (Course::published()->get(['slug', 'type', 'updated_at']) as $course) {
-            $prefix = $course->type === CourseType::Online ? '/egitimler/' : '/etkinlikler/';
+            $prefix = $course->hasCurriculum() ? '/egitimler/' : '/etkinlikler/';
             $urls[] = [$prefix.$course->slug, $course->updated_at];
         }
         foreach (\App\Models\InstructorProfile::public()->get(['slug', 'updated_at']) as $p) {

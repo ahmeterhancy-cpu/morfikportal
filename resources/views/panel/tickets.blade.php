@@ -36,7 +36,7 @@
             <h2 class="pt-4 text-xl">{{ __('Bekleme listem') }}</h2>
             @foreach ($waitlist as $w)
                 <x-ui.card class="flex flex-wrap items-center justify-between gap-3"><div><p class="font-medium">{{ $w->session->course->title }}</p><p class="text-sm text-muted">{{ tr_date_long($w->session->starts_at) }}</p></div>
-                    <div class="flex items-center gap-2">@if ($w->status->value === 'offered')<x-ui.badge tone="accent">{{ __('Yer açıldı! :t\'e kadar satın alın', ['t' => $w->expires_at->format('d.m H:i')]) }}</x-ui.badge><x-ui.button :href="url('/etkinlikler/'.$w->session->course->slug)" size="sm">{{ __('Satın al') }}</x-ui.button>@else<x-ui.badge>{{ __('Sırada') }}</x-ui.badge>@endif
+                    <div class="flex items-center gap-2">@if ($w->status->value === 'offered')<x-ui.badge tone="accent">{{ __('Yer açıldı! :t\'e kadar satın alın', ['t' => $w->expires_at->format('d.m H:i')]) }}</x-ui.badge><x-ui.button :href="$w->session->course->publicUrl()" size="sm">{{ __('Satın al') }}</x-ui.button>@else<x-ui.badge>{{ __('Sırada') }}</x-ui.badge>@endif
                         <form method="POST" action="{{ url('/etkinlikler/oturum/'.$w->course_session_id.'/bekleme-listesi') }}">@csrf @method('DELETE')<button class="text-sm text-muted hover:text-danger">{{ __('Çık') }}</button></form></div></x-ui.card>
             @endforeach
         @endif

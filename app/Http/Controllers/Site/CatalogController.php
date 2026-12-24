@@ -23,7 +23,8 @@ class CatalogController extends Controller
         $q = trim((string) $request->query('q', ''));
 
         $courses = Course::published()
-            ->where('type', CourseType::Online->value)
+            ->whereIn('type', \App\Enums\CourseType::curriculumValues())
+            ->when($request->query('tur') === 'hibrit', fn ($query) => $query->where('type', CourseType::Hybrid->value))
             ->with('category')
             ->withAvg(['reviews as rating' => fn ($r) => $r->where('status', ReviewStatus::Approved->value)], 'rating')
             ->when($category, fn ($query) => $query->whereHas('category', fn ($c) => $c->where('slug', $category)))
@@ -41,21 +42,52 @@ class CatalogController extends Controller
         ]);
     }
 
-    public function course(string $slug)
+    public function course(Request $request, string $slug)
     {
-        $course = Course::published()->where('slug', $slug)->where('type', CourseType::Online->value)
-            ->with(['category', 'instructor.instructorProfile', 'sections.lessons' => fn ($l) => $l->orderBy('sort_order')])
-            ->firstOrFail();
+        [$course, $preview] = $this->findForView($request, $slug, CourseType::curriculumValues());
+        $course->load(['category', 'instructor.instructorProfile', 'sections' => fn ($s) => $s->orderBy('sort_order')->orderBy('id'), 'sections.lessons' => fn ($l) => $l->orderBy('sort_order')]);
 
         $reviews = $course->reviews()->with('user')->where('status', ReviewStatus::Approved->value)->latest()->limit(10)->get();
 
         return view('site.courses.show', [
             'course' => $course,
+            'preview' => $preview,
             'reviews' => $reviews,
             'rating' => $reviews->count() ? round($reviews->avg('rating'), 1) : null,
             'lessonCount' => $course->sections->sum(fn ($s) => $s->lessons->count()),
             'questions' => \App\Models\Question::with(['user', 'answers.user'])->where('course_id', $course->id)->where('status', ReviewStatus::Approved->value)->has('answers')->latest()->limit(10)->get(),
+            // Hibrit: tarih seçilerek alınır (bilet + online erişim)
+            'sessions' => $course->hasSessions() ? $this->upcomingSessions($course) : collect(),
+            'enrolled' => $request->user() && app(\App\Services\Learning\CourseAccess::class)->canAccess($request->user(), $course),
         ]);
+    }
+
+    /**
+     * Yayındaki kurs; değilse (taslak, planlı, arşiv) yalnız yetkili personel "Taslak önizleme" ile görür, diğerlerine 404.
+     *
+     * @param  list<string>  $types
+     * @return array{0: Course, 1: bool}
+     */
+    private function findForView(Request $request, string $slug, array $types): array
+    {
+        $course = Course::published()->where('slug', $slug)->whereIn('type', $types)->first();
+        if ($course) {
+            return [$course, false];
+        }
+
+        $draft = Course::where('slug', $slug)->whereIn('type', $types)->first();
+        abort_unless($draft && $request->user()?->can('preview', $draft), 404);
+
+        return [$draft, true];
+    }
+
+    private function upcomingSessions(Course $course)
+    {
+        $sessions = $course->sessions()->where('status', '!=', EventSessionStatus::Cancelled->value)
+            ->where('starts_at', '>=', now())->with('days')->orderBy('starts_at')->get();
+        $sessions->each->setRelation('course', $course); // N+1 önleme
+
+        return $sessions;
     }
 
     public function events(Request $request)
@@ -65,7 +97,7 @@ class CatalogController extends Controller
 
         $sessions = CourseSession::query()
             ->with(['course', 'days'])
-            ->whereHas('course', fn ($c) => $c->published()->where('type', CourseType::InPerson->value)
+            ->whereHas('course', fn ($c) => $c->published()->whereIn('type', \App\Enums\CourseType::sessionValues())
                 ->when($format, fn ($q) => $q->where('is_live_online', $format === 'online')))
             ->where('status', '!=', EventSessionStatus::Cancelled->value)
             ->when($past, fn ($q) => $q->where('starts_at', '<', now())->orderByDesc('starts_at'), fn ($q) => $q->where('starts_at', '>=', now())->orderBy('starts_at'))
@@ -75,16 +107,12 @@ class CatalogController extends Controller
         return view('site.events.index', ['sessions' => $sessions, 'past' => $past, 'format' => $format]);
     }
 
-    public function event(string $slug)
+    public function event(Request $request, string $slug)
     {
-        $course = Course::published()->where('slug', $slug)->where('type', CourseType::InPerson->value)
-            ->with(['category', 'instructor.instructorProfile'])->firstOrFail();
+        [$course, $preview] = $this->findForView($request, $slug, [CourseType::InPerson->value]);
+        $course->load(['category', 'instructor.instructorProfile']);
 
-        $sessions = $course->sessions()->where('status', '!=', EventSessionStatus::Cancelled->value)
-            ->where('starts_at', '>=', now())->with('days')->orderBy('starts_at')->get();
-        $sessions->each->setRelation('course', $course); // N+1 önleme
-
-        return view('site.events.show', ['course' => $course, 'sessions' => $sessions]);
+        return view('site.events.show', ['course' => $course, 'sessions' => $this->upcomingSessions($course), 'preview' => $preview]);
     }
 
     public function consulting()

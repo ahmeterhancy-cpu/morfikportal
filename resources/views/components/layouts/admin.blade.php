@@ -15,7 +15,7 @@
                         <p class="px-3 pb-2 text-[0.7rem] font-semibold uppercase tracking-[0.08em] text-muted/80">{{ $group }}</p>
                         <ul class="space-y-0.5">
                             @foreach ($items as $item)
-                                @php($active = \App\Support\Navigation::isActive($item['match']))
+                                @php($active = \App\Support\Navigation::isActive($item['match'], $item['except'] ?? null))
                                 <li>
                                     <a href="{{ url($item['url']) }}" @if ($active) aria-current="page" @endif @class([
                                         'group relative flex h-9 items-center gap-3 rounded-md px-3 text-sm transition-colors',

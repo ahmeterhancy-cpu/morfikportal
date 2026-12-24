@@ -50,11 +50,11 @@ class CourseAccess
         if (feature('membership_page')) {
             $plans = Subscription::with('plan.courses')->where('user_id', $user->id)->where('status', 'active')->where('ends_at', '>', now())->get()->pluck('plan');
             $subscribed = $plans->contains(fn ($p) => $p->includes_all_courses)
-                ? Course::published()->where('type', 'online')->pluck('id')
+                ? Course::published()->whereIn('type', \App\Enums\CourseType::curriculumValues())->pluck('id')
                 : $plans->flatMap(fn ($p) => $p->courses->pluck('id'));
         }
 
-        return Course::published()->where('type', 'online')->whereIn('id', $purchased->merge($subscribed)->unique())->get();
+        return Course::published()->whereIn('type', \App\Enums\CourseType::curriculumValues())->whereIn('id', $purchased->merge($subscribed)->unique())->get();
     }
 
     /** Erişimin başladığı an (kademeli açılış için): en eski aktif kayıt, yoksa kapsayan abonelik. */

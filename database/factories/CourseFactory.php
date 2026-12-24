@@ -35,6 +35,11 @@ class CourseFactory extends Factory
         return $this->state(fn () => ['type' => CourseType::InPerson, 'location' => 'Lefkoşa']);
     }
 
+    public function hybrid(): static
+    {
+        return $this->state(fn () => ['type' => CourseType::Hybrid, 'location' => 'Lefkoşa']);
+    }
+
     public function draft(): static
     {
         return $this->state(fn () => ['status' => CourseStatus::Draft, 'published_at' => null]);

@@ -136,7 +136,7 @@ it('kurs ve etkinlik formunda şablon seçilir; boş = varsayılan; olmayan şab
     $tpl = CertificateTemplate::create(array_merge(CertificateTemplate::defaults(), ['name' => 'Kurs şablonu']));
     $base = ['title' => 'Şablonlu Kurs', 'price' => '100', 'status' => 'draft'];
 
-    $this->get('/yonetim/kurslar/'.$this->course->id)->assertOk()->assertSee('Sertifika şablonu')->assertSee('Kurs şablonu');
+    $this->get('/yonetim/kurslar/'.$this->course->id.'?adim=sertifika')->assertOk()->assertSee('Sertifika şablonu')->assertSee('Kurs şablonu'); // Kurs Oluşturucu 4. adım
     $this->put('/yonetim/kurslar/'.$this->course->id, $base + ['certificate_template_id' => $tpl->id])->assertSessionHasNoErrors();
     expect($this->course->fresh()->certificate_template_id)->toBe($tpl->id);
 
@@ -149,7 +149,7 @@ it('kurs ve etkinlik formunda şablon seçilir; boş = varsayılan; olmayan şab
     $this->put('/yonetim/kurslar/'.$this->course->id, $base + ['certificate_template_id' => 999999])->assertSessionHasErrors('certificate_template_id');
 
     $event = Course::factory()->inPerson()->create();
-    $this->get('/yonetim/etkinlikler/'.$event->id)->assertOk()->assertSee('Sertifika şablonu');
+    $this->get('/yonetim/etkinlikler/'.$event->id.'?adim=sertifika')->assertOk()->assertSee('Sertifika şablonu');
     $this->put('/yonetim/etkinlikler/'.$event->id, ['title' => 'Etkinlik', 'price' => '0', 'status' => 'draft', 'certificate_template_id' => $tpl->id])->assertSessionHasNoErrors();
     expect($event->fresh()->certificate_template_id)->toBe($tpl->id);
 });
@@ -255,5 +255,5 @@ it('sertifika modülü kapalıyken şablon sayfaları ve yeniden oluşturma 404,
     $this->get('/yonetim/sertifika-sablonlari/'.$this->default->id)->assertNotFound();
     $this->post('/yonetim/sertifika-sablonlari/onizle', certTplPayload())->assertNotFound();
     $this->post('/yonetim/sertifikalar/1/yeniden-olustur')->assertNotFound();
-    $this->get('/yonetim/kurslar/'.$this->course->id)->assertOk()->assertDontSee('Sertifika şablonu');
+    $this->get('/yonetim/kurslar/'.$this->course->id.'?adim=sertifika')->assertOk()->assertDontSee('Sertifika şablonu'); // adım yok, 1. adım açılır
 });

@@ -18,7 +18,7 @@ class CurriculumController extends Controller
     public function show(Course $course)
     {
         $this->authorize('update', $course);
-        abort_unless($course->type->value === 'online', 404);
+        abort_unless($course->hasCurriculum(), 404);
 
         $course->load(['sections' => fn ($q) => $q->orderBy('sort_order')->orderBy('id'), 'sections.lessons.attachments']);
         $orphans = $course->lessons()->with('attachments')->where(fn ($q) => $q->whereNull('section_id')->orWhereNotIn('section_id', $course->sections->pluck('id')))->orderBy('sort_order')->get();

@@ -27,7 +27,7 @@ class StudentController extends Controller
 
         return view('admin.students.show', [
             'student' => $student->load(['orders.items', 'enrollments.course', 'tickets.session.course', 'consultingCredits.package', 'subscriptions.plan', 'certificates.course']),
-            'courses' => Course::where('type', 'online')->orderBy('title')->pluck('title', 'id')->all(),
+            'courses' => Course::whereIn('type', \App\Enums\CourseType::curriculumValues())->orderBy('title')->pluck('title', 'id')->all(),
         ]);
     }
 

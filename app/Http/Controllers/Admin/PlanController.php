@@ -21,7 +21,7 @@ class PlanController extends Controller
 
         return view('admin.plans.index', [
             'plans' => SubscriptionPlan::withCount(['courses'])->orderBy('sort_order')->get(),
-            'courses' => Course::where('type', 'online')->orderBy('title')->pluck('title', 'id')->all(),
+            'courses' => Course::whereIn('type', \App\Enums\CourseType::curriculumValues())->orderBy('title')->pluck('title', 'id')->all(),
             'subscribers' => Subscription::with(['user', 'plan'])->orderByDesc('ends_at')->limit(50)->get(),
         ]);
     }

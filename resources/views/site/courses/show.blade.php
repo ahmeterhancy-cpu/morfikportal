@@ -1,13 +1,18 @@
-@php($prereq = $course->prerequisite_course_id ? \App\Models\Course::published()->where('type', 'online')->find($course->prerequisite_course_id) : null)
-<x-layouts.site :title="$course->seo_title ?: $course->title" :description="$course->seo_description ?: $course->summary" :image="upload_url($course->cover_path)">
+@php($prereq = $course->prerequisite_course_id ? \App\Models\Course::published()->whereIn('type', \App\Enums\CourseType::curriculumValues())->find($course->prerequisite_course_id) : null)
+<x-layouts.site :title="$course->seo_title ?: $course->title" :description="$course->seo_description ?: $course->summary" :image="upload_url($course->cover_path)" :noindex="$preview ?? false">
     <x-slot:head>
         <script type="application/ld+json">{!! json_encode(array_filter(['@'.'context' => 'https://schema.org', '@type' => 'Course', 'name' => $course->title, 'description' => $course->summary, 'provider' => ['@type' => 'Organization', 'name' => setting('company.title', config('app.name'))], 'offers' => ['@type' => 'Offer', 'price' => number_format($course->price / 100, 2, '.', ''), 'priceCurrency' => 'TRY', 'availability' => 'https://schema.org/InStock'], 'aggregateRating' => $rating ? ['@type' => 'AggregateRating', 'ratingValue' => $rating, 'reviewCount' => $reviews->count()] : null]), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) !!}</script>
     </x-slot:head>
     <div class="container-page py-10">
+        @include('site.courses._preview-banner')
+        @if (session('cart_error'))<x-ui.alert tone="danger" class="mb-6">{{ session('cart_error') }}</x-ui.alert>@endif
         <x-ui.breadcrumb :items="[__('Eğitimler') => url('/egitimler'), $course->title => null]" />
         <div class="mt-6 grid gap-10 lg:grid-cols-3">
             <div class="lg:col-span-2">
-                @if ($course->category)<p class="text-sm font-medium text-accent">{{ $course->category->name }}</p>@endif
+                <p class="flex flex-wrap items-center gap-2">
+                    @if ($course->isHybrid())<x-ui.badge tone="brand">{{ __('Hibrit') }}</x-ui.badge>@endif
+                    @if ($course->category)<span class="text-sm font-medium text-accent">{{ $course->category->name }}</span>@endif
+                </p>
                 <h1 class="mt-1 text-3xl md:text-4xl">{{ $course->title }}</h1>
                 <p class="mt-3 text-lg text-muted">{{ $course->summary }}</p>
                 <p class="mt-4 flex flex-wrap items-center gap-x-5 gap-y-1 text-sm text-muted">
@@ -63,12 +68,25 @@
                 @endif
             </div>
 
-            <aside class="lg:sticky lg:top-24 lg:self-start">
-                <x-ui.card class="space-y-4">
-                    <x-ui.price :amount="$course->price" :old="$course->compare_price" class="text-2xl" />
-                    <x-site.buy-button type="course" :id="$course->id" :label="__('Sepete ekle')" size="lg" />
-                    <ul class="space-y-1.5 text-sm text-muted"><li>✓ {{ $course->accessLabel() }}</li>@if (feature('certificates') && $course->certificate_enabled)<li>✓ {{ __('Tamamlama sertifikası') }}</li>@endif<li>✓ {{ __('Havale/EFT veya kart ile ödeme') }}</li></ul>
-                </x-ui.card>
+            <aside class="space-y-4 lg:sticky lg:top-24 lg:self-start">
+                @if ($course->hasSessions())
+                    {{-- Hibrit: tarih seçilerek alınır --}}
+                    @if ($enrolled)<x-ui.button :href="url('/panel/egitimlerim/'.$course->slug.'/izle')" size="lg" class="w-full">{{ __('Eğitime git') }}</x-ui.button>@endif
+                    @include('site.events._sessions', ['course' => $course, 'sessions' => $sessions])
+                    <ul class="space-y-1.5 text-sm text-muted"><li>✓ {{ $course->accessLabel() }}</li>@if (feature('certificates') && $course->certificate_enabled)<li>✓ {{ __('Tamamlama sertifikası') }}</li>@endif</ul>
+                @else
+                    <x-ui.card class="space-y-4">
+                        <x-ui.price :amount="$course->price" :old="$course->compare_price" class="text-2xl" />
+                        @if ($enrolled)
+                            <x-ui.button :href="url('/panel/egitimlerim/'.$course->slug.'/izle')" size="lg" class="w-full">{{ __('Eğitime git') }}</x-ui.button>
+                        @elseif ($course->isFree())
+                            <form method="POST" action="{{ url('/egitimler/'.$course->slug.'/kaydol') }}">@csrf<x-ui.button type="submit" size="lg" class="w-full">{{ __('Ücretsiz kaydol') }}</x-ui.button></form>
+                        @else
+                            <x-site.buy-button type="course" :id="$course->id" :label="__('Sepete ekle')" size="lg" />
+                        @endif
+                        <ul class="space-y-1.5 text-sm text-muted"><li>✓ {{ $course->accessLabel() }}</li>@if (feature('certificates') && $course->certificate_enabled)<li>✓ {{ __('Tamamlama sertifikası') }}</li>@endif @unless ($course->isFree())<li>✓ {{ __('Havale/EFT veya kart ile ödeme') }}</li>@endunless</ul>
+                    </x-ui.card>
+                @endif
             </aside>
         </div>
     </div>
