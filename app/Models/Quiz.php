@@ -56,7 +56,7 @@ class Quiz extends Model
             return $query;
         }
 
-        return $query->whereHas('course', fn ($c) => $c->where('instructor_id', $user->id));
+        return $query->whereHas('course', fn ($c) => $c->forInstructor($user->id));
     }
 
     /** Sorular sıralı, seçenekleri sıralı. */

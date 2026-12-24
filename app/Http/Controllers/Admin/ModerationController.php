@@ -39,7 +39,7 @@ class ModerationController extends Controller
 
     public function updateReview(Request $request, Review $review)
     {
-        $this->owns($request, $review->course->instructor_id);
+        $this->owns($request, $review->course);
         $review->update(['status' => $request->validate(['status' => ['required', Rule::enum(ReviewStatus::class)]])['status']]);
 
         return back()->with('status', __('Kaydedildi.'));
@@ -77,7 +77,7 @@ class ModerationController extends Controller
 
     public function updateQuestion(Request $request, Question $question)
     {
-        $this->owns($request, $question->course->instructor_id);
+        $this->owns($request, $question->course);
         $question->update(['status' => $request->validate(['status' => ['required', Rule::enum(ReviewStatus::class)]])['status']]);
 
         return back()->with('status', __('Kaydedildi.'));
@@ -85,7 +85,7 @@ class ModerationController extends Controller
 
     public function answer(Request $request, Question $question, AnswerQuestion $answer)
     {
-        $this->owns($request, $question->course->instructor_id);
+        $this->owns($request, $question->course);
         $data = $request->validate(['body' => ['required', 'string', 'min:2', 'max:3000']], [], ['body' => 'yanıt']);
 
         $answer->handle($question, $request->user(), $data['body']);
@@ -134,7 +134,7 @@ class ModerationController extends Controller
     private function shared(Request $request, Builder $base): array
     {
         $counts = $this->filtered($base, $request)->toBase()->selectRaw('status, count(*) as c')->groupBy('status')->pluck('c', 'status');
-        $courses = Course::query()->when(! $this->seesAll($request), fn ($q) => $q->where('instructor_id', $request->user()->id))->orderBy('title')->pluck('title', 'id')->all();
+        $courses = Course::query()->when(! $this->seesAll($request), fn ($q) => $q->forInstructor($request->user()->id))->orderBy('title')->pluck('title', 'id')->all();
 
         return [
             'counts' => ['pending' => (int) ($counts['pending'] ?? 0), 'approved' => (int) ($counts['approved'] ?? 0), 'rejected' => (int) ($counts['rejected'] ?? 0), 'all' => (int) $counts->sum()],
@@ -149,7 +149,7 @@ class ModerationController extends Controller
     private function filtered(Builder $query, Request $request, bool $withCourseFilter = true): Builder
     {
         if (! $this->seesAll($request)) {
-            $query->whereHas('course', fn ($c) => $c->where('instructor_id', $request->user()->id));
+            $query->whereHas('course', fn ($c) => $c->forInstructor($request->user()->id));
         }
         if ($withCourseFilter && ($course = $request->integer('kurs'))) {
             $query->where('course_id', $course);
@@ -177,9 +177,9 @@ class ModerationController extends Controller
         return $request->user()->hasAnyRole(['yonetici', 'asistan']);
     }
 
-    private function owns(Request $request, ?int $instructorId): void
+    private function owns(Request $request, ?Course $course): void
     {
         $user = $request->user();
-        abort_unless($this->seesAll($request) || ($user->hasRole('egitmen') && $instructorId === $user->id), 403);
+        abort_unless($this->seesAll($request) || ($user->hasRole('egitmen') && $course?->hasInstructor($user)), 403);
     }
 }

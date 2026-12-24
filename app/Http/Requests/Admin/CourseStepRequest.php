@@ -57,10 +57,17 @@ class CourseStepRequest extends FormRequest
                     ), fn ($row) => $row && ($row['q'] !== '' || $row['a'] !== ''))),
                     'slug' => $this->filled('slug') ? trim((string) $this->input('slug')) : null,
                 ];
-                foreach (['category_id', 'instructor_id', 'level', 'duration_minutes', 'prerequisite_course_id'] as $f) {
+                foreach (['category_id', 'level', 'duration_minutes', 'prerequisite_course_id'] as $f) {
                     if (! $this->filled($f)) {
                         $merge[$f] = null;
                     }
+                }
+                // Eğitmen seçici her zaman instructors_present gönderir (hiç seçilmezse boş liste → "en az bir" hatası).
+                // Eski tek alan (instructor_id) yalnız yöneticide tek kişilik liste sayılır.
+                if ($this->filled('instructors_present')) {
+                    $merge['instructor_ids'] = array_values(array_filter((array) $this->input('instructor_ids', []), fn ($v) => $v !== null && $v !== ''));
+                } elseif ($this->user()?->hasRole('yonetici') && $this->filled('instructor_id')) {
+                    $merge['instructor_ids'] = [$this->input('instructor_id')];
                 }
                 break;
             case 'fiyat':
@@ -96,6 +103,15 @@ class CourseStepRequest extends FormRequest
         unset($rules['curriculum']); // müfredat yayında modelden denetlenir
 
         return $rules;
+    }
+
+    public function messages(): array
+    {
+        return [
+            'instructor_ids.required_with' => __('En az bir eğitmen seçin.'),
+            'instructor_ids.max' => __('En çok :max eğitmen seçilebilir.'),
+            'instructor_ids.*.in' => __('Seçilen kişi eğitmen değil.'),
+        ];
     }
 
     public function attributes(): array

@@ -39,6 +39,6 @@ class QuizPolicy
 
     private function ownsCourse(User $user, Quiz $quiz): bool
     {
-        return $user->hasRole('egitmen') && $quiz->course && $quiz->course->instructor_id === $user->id;
+        return $user->hasRole('egitmen') && $quiz->course && $quiz->course->hasInstructor($user);
     }
 }

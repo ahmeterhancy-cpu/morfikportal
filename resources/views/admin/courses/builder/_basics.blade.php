@@ -72,12 +72,9 @@
         @error('description')<p class="mt-1.5 text-sm text-danger">{{ $message }}</p>@enderror
     </div>
 
+    @include('admin.courses.builder._instructors')
+
     <div class="grid gap-4 sm:grid-cols-2">
-        @if ($isAdmin)
-            <x-ui.select name="instructor_id" :label="__('Eğitmen')" :value="$course->instructor_id" :options="$instructors" :placeholder="__('Seçin')" />
-        @else
-            <div><x-ui.label>{{ __('Eğitmen') }}</x-ui.label><p class="flex h-11 items-center rounded-md border border-line bg-paper px-3.5 text-sm">{{ $course->instructor?->name ?? auth()->user()->name }}</p></div>
-        @endif
         <x-ui.select name="category_id" :label="__('Kategori')" :value="$course->category_id" :options="$categories" :placeholder="__('Seçin')" />
         <div x-show="curriculum"><x-ui.select name="level" :label="__('Zorluk')" :value="$course->level" :options="['baslangic' => __('Başlangıç'), 'orta' => __('Orta'), 'ileri' => __('İleri')]" :placeholder="__('Belirtilmemiş')" /></div>
         <div x-show="curriculum"><x-ui.select name="prerequisite_course_id" :label="__('Ön koşul kurs')" :value="$course->prerequisite_course_id" :options="$prerequisites" :placeholder="__('Yok')" /></div>

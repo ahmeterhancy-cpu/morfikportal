@@ -15,10 +15,10 @@
                 </p>
                 <h1 class="mt-1 text-3xl md:text-4xl">{{ $course->title }}</h1>
                 <p class="mt-3 text-lg text-muted">{{ $course->summary }}</p>
+                @include('site.courses._instructors')
                 @unless ($preview ?? false)<div class="mt-4"><x-site.favorite-button :course="$course" labelled /></div>@endunless
                 <p class="mt-4 flex flex-wrap items-center gap-x-5 gap-y-1 text-sm text-muted">
                     @if ($rating)<span>★ {{ number_format($rating, 1, ',', '') }} ({{ $reviews->count() }})</span>@endif
-                    @if ($course->instructor)@php($ip = $course->instructor->instructorProfile)@if ($ip?->is_public)<a href="{{ url('/egitmenler/'.$ip->slug) }}" class="underline hover:text-brand">{{ $course->instructor->name }}</a>@else<span>{{ $course->instructor->name }}</span>@endif @endif
                     <span>{{ __(':n ders', ['n' => $lessonCount]) }}</span>
                 </p>
                 @include('site.courses._intro')

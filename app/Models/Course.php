@@ -8,6 +8,7 @@ use App\Enums\CourseType;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Facades\DB;
 
 class Course extends Model
 {
@@ -48,9 +49,136 @@ class Course extends Model
         return $this->belongsTo(Category::class);
     }
 
+    /** En çok eğitmen sayısı (Kurs Oluşturucu). */
+    public const MAX_INSTRUCTORS = 10;
+
+    protected static function booted(): void
+    {
+        // Sorumlu eğitmen (instructor_id) her zaman listede ve ilk sırada (eski tek eğitmenli akışlar, fabrikalar, içe aktarma)
+        static::saved(function (Course $course) {
+            if ($course->instructor_id && ($course->wasRecentlyCreated || $course->wasChanged('instructor_id'))) {
+                $course->ensureLeadInstructor();
+            }
+        });
+    }
+
+    /** Sorumlu eğitmen (listede ilk). Erişim/kapsam için instructors() kullanın. */
     public function instructor()
     {
         return $this->belongsTo(User::class, 'instructor_id');
+    }
+
+    /** Kursun tüm eğitmenleri, sıralı (ilk = sorumlu). */
+    public function instructors()
+    {
+        return $this->belongsToMany(User::class, 'course_instructor')
+            ->withPivot(['share_pct', 'sort_order'])->withTimestamps()
+            ->orderByPivot('sort_order')->orderBy('course_instructor.id');
+    }
+
+    /** Kullanıcı bu kursun eğitmenlerinden biri mi? */
+    public function hasInstructor(User|int|null $user): bool
+    {
+        $id = $user instanceof User ? $user->id : $user;
+        if (! $id) {
+            return false;
+        }
+        if ((int) $this->instructor_id === (int) $id) {
+            return true;
+        }
+
+        return $this->relationLoaded('instructors')
+            ? $this->instructors->contains('id', $id)
+            : $this->exists && DB::table('course_instructor')->where('course_id', $this->id)->where('user_id', $id)->exists();
+    }
+
+    /** Kullanıcının eğitmenlerinden biri olduğu kurslar. */
+    public function scopeForInstructor($query, int $userId)
+    {
+        return $query->whereIn($query->qualifyColumn('id'), fn ($q) => $q->select('course_id')->from('course_instructor')->where('user_id', $userId));
+    }
+
+    /**
+     * Eğitmen listesini sıralı yazar; ilk kişi sorumlu (instructor_id). Kişiler değişirse pay yüzdeleri sıfırlanır (eşit bölüşüm).
+     *
+     * @param  list<int>  $userIds
+     */
+    public function syncInstructors(array $userIds): void
+    {
+        $userIds = array_values(array_unique(array_map('intval', array_filter($userIds))));
+        $current = DB::table('course_instructor')->where('course_id', $this->id)->pluck('share_pct', 'user_id')->all();
+        $sameMembers = collect(array_keys($current))->sort()->values()->all() === collect($userIds)->sort()->values()->all();
+
+        $rows = [];
+        foreach ($userIds as $i => $id) {
+            $rows[$id] = ['sort_order' => $i, 'share_pct' => $sameMembers ? ($current[$id] ?? null) : null];
+        }
+        $this->instructors()->sync($rows);
+
+        $lead = $userIds[0] ?? null;
+        if ((int) $this->instructor_id !== (int) $lead) {
+            $this->instructor_id = $lead;
+            $this->saveQuietly();
+        }
+        $this->unsetRelation('instructors');
+    }
+
+    /**
+     * Eğitmen payı yüzdeleri; null = eşit bölüşüm. Dolu ise toplam 100 olmalı (doğrulama formda).
+     *
+     * @param  array<int, int|null>|null  $shares  kullanıcı id => yüzde
+     */
+    public function setInstructorShares(?array $shares): void
+    {
+        $ids = DB::table('course_instructor')->where('course_id', $this->id)->pluck('user_id');
+        foreach ($ids as $id) {
+            DB::table('course_instructor')->where('course_id', $this->id)->where('user_id', $id)
+                ->update(['share_pct' => $shares === null ? null : ($shares[$id] ?? null), 'updated_at' => now()]);
+        }
+        $this->unsetRelation('instructors');
+    }
+
+    /** Sorumlu eğitmeni listeye ekler ve ilk sıraya alır. */
+    public function ensureLeadInstructor(): void
+    {
+        $ids = DB::table('course_instructor')->where('course_id', $this->id)->orderBy('sort_order')->orderBy('id')->pluck('user_id')->map(fn ($v) => (int) $v)->all();
+        $lead = (int) $this->instructor_id;
+        if (($ids[0] ?? null) === $lead) {
+            return;
+        }
+        $this->syncInstructors(array_merge([$lead], array_values(array_diff($ids, [$lead]))));
+    }
+
+    /** Eğitmen adları virgülle (sertifika, liste). */
+    public function instructorNames(): string
+    {
+        return $this->instructors->pluck('name')->filter()->implode(', ');
+    }
+
+    /** Liste/kart etiketi: sorumlu eğitmen, birden fazlaysa "+N". */
+    public function instructorSummary(): ?string
+    {
+        $list = $this->instructors;
+        if ($list->isEmpty()) {
+            return null; // sorumlu eğitmen her zaman listede
+        }
+
+        return $list->first()->name.($list->count() > 1 ? ' +'.($list->count() - 1) : '');
+    }
+
+    /**
+     * Eğitmen payını kişilere böler (kuruş, toplam tam). Tüm yüzdeler dolu ve toplam 100 ise yüzdeyle, değilse eşit; artan kuruş sorumluya.
+     *
+     * @return array<int, int> kullanıcı id => tutar
+     */
+    public function splitInstructorAmount(int $amount): array
+    {
+        $members = DB::table('course_instructor')->where('course_id', $this->id)->orderBy('sort_order')->orderBy('id')->get(['user_id', 'share_pct']);
+        if ($members->isEmpty()) {
+            return $this->instructor_id ? [(int) $this->instructor_id => $amount] : [];
+        }
+
+        return \App\Support\InstructorSplit::split($amount, $members->map(fn ($m) => [(int) $m->user_id, $m->share_pct === null ? null : (int) $m->share_pct])->all());
     }
 
     public function sections()

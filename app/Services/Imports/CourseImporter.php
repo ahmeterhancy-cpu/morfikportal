@@ -83,7 +83,7 @@ class CourseImporter extends Importer
             ->with(['sections' => fn ($q) => $q->orderBy('sort_order')->orderBy('id'), 'sections.lessons'])
             ->get()->keyBy('slug');
         $categories = Category::all();
-        $instructors = $isAdmin ? User::with('roles')->whereIn('email', collect($rows)->map(fn ($r) => mb_strtolower($r->get('instructor')))->filter()->unique())->get()
+        $instructors = $isAdmin ? User::with('roles')->whereIn('email', collect($rows)->flatMap(fn ($r) => self::emails($r->get('instructor')))->unique()->values())->get()
             ->keyBy(fn ($u) => mb_strtolower($u->email)) : collect();
 
         foreach (collect($rows)->filter(fn ($r) => isset($r->plan['slug']))->groupBy(fn ($r) => $r->plan['slug']) as $key => $group) {
@@ -218,11 +218,31 @@ class CourseImporter extends Importer
             if (! $isAdmin) {
                 $row->warn(__('Eğitmen sütunu yalnız yönetici için geçerli; yok sayıldı.'));
             } else {
-                $user = $instructors->get(mb_strtolower($row->get('instructor')));
-                $ok = $user && $user->hasAnyRole([Role::Instructor->value, Role::Admin->value]);
-                $set('instructor_id', $user?->id, $ok ? null : __('Eğitmen bulunamadı: :v', ['v' => $row->get('instructor')]));
+                // Birden çok e-posta "," veya ";" ile; ilk = sorumlu
+                $ids = [];
+                $missing = [];
+                foreach (self::emails($row->get('instructor')) as $email) {
+                    $user = $instructors->get($email);
+                    if ($user && $user->hasAnyRole([Role::Instructor->value, Role::Admin->value])) {
+                        $ids[] = $user->id;
+                    } else {
+                        $missing[] = $email;
+                    }
+                }
+                if (count(array_unique($ids)) > Course::MAX_INSTRUCTORS) {
+                    $missing = [];
+                    $row->fail(__('En çok :max eğitmen girilebilir.', ['max' => Course::MAX_INSTRUCTORS]));
+                } else {
+                    $set('instructor_ids', array_values(array_unique($ids)), $missing ? __('Eğitmen bulunamadı: :v', ['v' => implode(', ', $missing)]) : null);
+                }
             }
         }
+    }
+
+    /** @return list<string> "a@x.com, b@x.com; c@x.com" → küçük harfli e-postalar */
+    private static function emails(?string $raw): array
+    {
+        return array_values(array_unique(array_filter(array_map(fn ($v) => mb_strtolower(trim($v)), preg_split('/[,;]+/', (string) $raw)))));
     }
 
     private function lessonFields(ImportRow $row, Collection $sections, array &$seen, bool $courseExists): void
@@ -341,10 +361,13 @@ class CourseImporter extends Importer
             $course = $first->plan['course'] ?? null;
             $data = $first->plan['course_data'] ?? [];
 
+            $instructorIds = $data['instructor_ids'] ?? null;
+            unset($data['instructor_ids']);
+
             if (! $course) {
                 $course = new Course([
                     'type' => CourseType::Online, 'slug' => $key, 'status' => $data['status'] ?? CourseStatus::Draft, 'price' => $data['price'] ?? 0,
-                    'instructor_id' => $data['instructor_id'] ?? ($isAdmin ? null : $actor->id),
+                    'instructor_id' => $instructorIds[0] ?? ($isAdmin ? null : $actor->id),
                 ]);
                 $course->fill(array_intersect_key($data, array_flip(['title', 'compare_price', 'category_id', 'level', 'summary'])));
                 $course->save();
@@ -355,6 +378,9 @@ class CourseImporter extends Importer
                     $course->save();
                 }
                 $result->add(__('Güncellenen kurs'));
+            }
+            if ($instructorIds) {
+                $course->syncInstructors($instructorIds);
             }
 
             $byTitle = $course->sections()->get()->keyBy(fn ($s) => mb_strtolower($s->title));

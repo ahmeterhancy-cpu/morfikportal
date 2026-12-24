@@ -2335,6 +2335,13 @@
         ]
     },
     {
+        "key": "En çok :max eğitmen girilebilir.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Imports/CourseImporter.php"
+        ]
+    },
+    {
         "key": "Enerji ve şifa seansları. Seansı satın alın, ardından panelinizden müsait bir saat seçerek randevunuzu oluşturun.",
         "area": "Sistem mesajları",
         "files": [
@@ -2557,6 +2564,7 @@
         "files": [
             "resources/views/panel/appointments.blade.php",
             "resources/views/site/courses/show.blade.php",
+            "resources/views/site/courses/_instructors.blade.php",
             "app/Enums/Role.php"
         ]
     },
@@ -2582,6 +2590,20 @@
         ]
     },
     {
+        "key": "Eğitmen payları 0 ile 100 arasında tam sayı olmalı.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Support/InstructorSplit.php"
+        ]
+    },
+    {
+        "key": "Eğitmen paylarının hepsini doldurun ve toplamı 100 olsun (ya da hepsini boş bırakıp eşit bölün).",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Support/InstructorSplit.php"
+        ]
+    },
+    {
         "key": "Eğitmen sütunu yalnız yönetici için geçerli; yok sayıldı.",
         "area": "Sistem mesajları",
         "files": [
@@ -2599,6 +2621,7 @@
         "key": "Eğitmenler",
         "area": "Site sayfaları",
         "files": [
+            "resources/views/site/courses/_instructors.blade.php",
             "resources/views/site/instructors/index.blade.php",
             "resources/views/site/instructors/show.blade.php",
             "app/Support/Navigation.php"
@@ -3798,6 +3821,13 @@
             "resources/views/components/layouts/auth.blade.php",
             "resources/views/components/layouts/site.blade.php",
             "resources/views/components/site/intro.blade.php"
+        ]
+    },
+    {
+        "key": "Kendinizi eğitmen listesinden çıkaramazsınız.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Courses/CourseSteps.php"
         ]
     },
     {

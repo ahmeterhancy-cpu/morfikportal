@@ -33,13 +33,13 @@ class SessionListController extends Controller
 
         $base = fn (): Builder => CourseSession::query()
             ->whereHas('course', fn ($c) => $c->whereIn('type', \App\Enums\CourseType::sessionValues())
-                ->when($own, fn ($q) => $q->where('instructor_id', $own))
-                ->when($instructorId, fn ($q) => $q->where('instructor_id', $instructorId))
+                ->when($own, fn ($q) => $q->forInstructor($own))
+                ->when($instructorId, fn ($q) => $q->forInstructor($instructorId))
                 ->when($search !== '', fn ($q) => $q->where('title', 'like', '%'.$search.'%')))
             ->when($courseId, fn ($q) => $q->where('course_id', $courseId));
 
         $sessions = $base()
-            ->with(['course.instructor', 'days'])
+            ->with(['course.instructors', 'days'])
             ->withCount([
                 'tickets as sold_count' => fn ($q) => $q->where('status', '!=', TicketStatus::Cancelled->value),
                 'days as past_days_count' => fn ($q) => $q->where('starts_at', '<=', now()),
@@ -48,15 +48,15 @@ class SessionListController extends Controller
             ->tap(fn ($q) => $this->applyFilter($q, $filter))
             ->paginate(25)->withQueryString();
 
-        $scope = fn ($q) => $q->whereHas('course', fn ($c) => $c->whereIn('type', \App\Enums\CourseType::sessionValues())->when($own, fn ($x) => $x->where('instructor_id', $own)));
+        $scope = fn ($q) => $q->whereHas('course', fn ($c) => $c->whereIn('type', \App\Enums\CourseType::sessionValues())->when($own, fn ($x) => $x->forInstructor($own)));
         $todayDays = EventSessionDay::whereDate('starts_at', today())->whereHas('session', fn ($s) => $scope($s)->where('status', '!=', EventSessionStatus::Cancelled->value))->count();
         $upcoming = CourseSession::where('ends_at', '>=', now())->where('status', '!=', EventSessionStatus::Cancelled->value)->tap($scope);
         $pastIds = CourseSession::where('status', '!=', EventSessionStatus::Cancelled->value)->where('starts_at', '>=', now()->subDays(90))->where('starts_at', '<=', now())->tap($scope)->pluck('id');
 
         return view('admin.sessions.index', [
             'sessions' => $sessions, 'filter' => $filter, 'courseId' => $courseId, 'instructorId' => $instructorId, 'search' => $search, 'own' => $own,
-            'courses' => Course::whereIn('type', \App\Enums\CourseType::sessionValues())->when($own, fn ($q) => $q->where('instructor_id', $own))->orderBy('title')->pluck('title', 'id')->all(),
-            'instructors' => $own ? [] : User::whereIn('id', Course::whereIn('type', \App\Enums\CourseType::sessionValues())->whereNotNull('instructor_id')->select('instructor_id'))->orderBy('name')->pluck('name', 'id')->all(),
+            'courses' => Course::whereIn('type', \App\Enums\CourseType::sessionValues())->when($own, fn ($q) => $q->forInstructor($own))->orderBy('title')->pluck('title', 'id')->all(),
+            'instructors' => $own ? [] : User::whereIn('id', \Illuminate\Support\Facades\DB::table('course_instructor')->whereIn('course_id', Course::whereIn('type', \App\Enums\CourseType::sessionValues())->select('id'))->select('user_id'))->orderBy('name')->pluck('name', 'id')->all(),
             'stats' => [
                 'today' => $todayDays,
                 'upcoming' => (clone $upcoming)->count(),

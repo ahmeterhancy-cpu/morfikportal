@@ -74,11 +74,11 @@ class User extends Authenticatable implements MustVerifyEmail
         return $this->hasMany(AvailabilityRule::class, 'instructor_id');
     }
 
+    /** Eğitmenlerinden biri olduğu kurslar (sorumlu veya ortak; çöptekiler hariç). */
     public function taughtCourses()
     {
-        return $this->hasMany(Course::class, 'instructor_id');
+        return $this->belongsToMany(Course::class, 'course_instructor')->withPivot(['share_pct', 'sort_order'])->withTimestamps();
     }
-
     public function favorites()
     {
         return $this->hasMany(Favorite::class);

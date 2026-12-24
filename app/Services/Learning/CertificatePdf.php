@@ -45,7 +45,7 @@ class CertificatePdf
             return $certificate->pdf_path;
         }
 
-        $certificate->loadMissing(['user', 'course.instructor']);
+        $certificate->loadMissing(['user', 'course.instructor', 'course.instructors']);
         $template = $this->templateForCertificate($certificate);
 
         $path = 'certificates/'.$certificate->number.'.pdf';
@@ -77,24 +77,29 @@ class CertificatePdf
             'kurs' => (string) $course?->title,
             'tarih' => tr_date($certificate->issued_at),
             'sure' => self::duration($course?->duration_minutes),
-            'egitmen' => (string) $course?->instructor?->name,
+            'egitmen' => self::instructors($course),
             'numara' => $certificate->number,
             'kod' => $certificate->verification_code,
             'verify_url' => self::verifyUrl($certificate),
         ];
     }
 
+    /** {egitmen}: kursun tüm eğitmenleri sırayla, virgülle. */
+    private static function instructors(?Course $course): string
+    {
+        return $course ? ($course->instructorNames() ?: (string) $course->instructor?->name) : '';
+    }
+
     /** Önizleme verisi: gerçek bir kurs verilirse onun adı, süresi ve eğitmeni kullanılır. */
     public function sampleData(?Course $course = null): array
     {
-        $course?->loadMissing('instructor');
 
         return [
             'ad_soyad' => __('Ayşe Yılmaz'),
             'kurs' => $course?->title ?? __('Örnek Eğitim Programı'),
             'tarih' => tr_date(now()),
             'sure' => $course ? self::duration($course->duration_minutes) : self::duration(360),
-            'egitmen' => $course?->instructor?->name ?? __('Eğitmen Adı'),
+            'egitmen' => ($course ? self::instructors($course) : '') ?: __('Eğitmen Adı'),
             'numara' => sprintf('MP-%s-%06d', now()->format('Y'), 123),
             'kod' => 'ORNEK1234567',
             'verify_url' => url('/sertifika-dogrula?kod=ORNEK1234567'),

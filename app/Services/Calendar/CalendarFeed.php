@@ -27,7 +27,7 @@ class CalendarFeed
 
         $days = EventSessionDay::with('session.course', 'session.days')
             ->whereBetween('starts_at', [$from, $to])
-            ->whereHas('session.course', fn ($c) => $c->when($own, fn ($q) => $q->where('instructor_id', $own)))
+            ->whereHas('session.course', fn ($c) => $c->when($own, fn ($q) => $q->forInstructor($own)))
             ->orderBy('starts_at')->get();
         foreach ($days as $day) {
             $s = $day->session;
@@ -39,7 +39,7 @@ class CalendarFeed
         }
 
         $lessons = Lesson::with('course')->whereNotNull('live_starts_at')->whereBetween('live_starts_at', [$from, $to])
-            ->whereHas('course', fn ($c) => $c->when($own, fn ($q) => $q->where('instructor_id', $own)))
+            ->whereHas('course', fn ($c) => $c->when($own, fn ($q) => $q->forInstructor($own)))
             ->orderBy('live_starts_at')->get();
         foreach ($lessons as $lesson) {
             $items->push($this->item($lesson->live_starts_at, $lesson->title, url('/yonetim/kurslar/'.$lesson->course_id.'/mufredat'), 'accent', 'live', __('Canlı ders').' · '.$lesson->course?->title));

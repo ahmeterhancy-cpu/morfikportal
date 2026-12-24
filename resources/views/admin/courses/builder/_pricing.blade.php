@@ -37,5 +37,20 @@
     <section class="{{ $card }}" aria-labelledby="kb-shares">
         <h2 id="kb-shares" class="mb-3 text-base font-semibold">{{ __('Paylar') }}</h2>
         @include('admin._shares', ['model' => $course])
+        @if ($courseInstructors->count() > 1)
+            @php($equal = $courseInstructors->every(fn ($u) => $u->pivot->share_pct === null))
+            <div class="mt-5 space-y-2 border-t border-line pt-4">
+                <input type="hidden" name="instructor_shares_present" value="1">
+                <p class="text-sm font-medium">{{ __('Eğitmen payının bölüşümü (%)') }}</p>
+                <div class="grid gap-3 sm:grid-cols-2">
+                    @foreach ($courseInstructors as $person)
+                        <x-ui.input :name="'instructor_shares['.$person->id.']'" type="number" min="0" max="100" :label="$person->name.($loop->first ? ' · '.__('Sorumlu') : '')"
+                            :value="old('instructor_shares.'.$person->id, $person->pivot->share_pct)" :placeholder="__('Eşit')" />
+                    @endforeach
+                </div>
+                <p class="text-xs text-muted">{{ $equal ? __('Şu an eşit bölünüyor.') : __('Toplam 100 olmalı; hepsini boşaltırsanız eşit bölünür.') }}</p>
+                @error('instructor_shares')<p class="text-sm text-danger">{{ $message }}</p>@enderror
+            </div>
+        @endif
     </section>
 @endif
