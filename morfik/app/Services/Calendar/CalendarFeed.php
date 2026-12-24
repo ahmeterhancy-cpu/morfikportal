@@ -82,14 +82,14 @@ class CalendarFeed
             ->whereBetween('starts_at', [$from, $to])
             ->where('ends_at', '>=', now())
             ->whereHas('session', fn ($s) => $s->where('status', '!=', EventSessionStatus::Cancelled->value)
-                ->whereHas('course', fn ($c) => $c->published()->where('type', CourseType::InPerson->value)))
+                ->whereHas('course', fn ($c) => $c->published()->whereIn('type', \App\Enums\CourseType::sessionValues())))
             ->orderBy('starts_at')->get();
 
         return $days->map(function (EventSessionDay $day) {
             $s = $day->session;
             $meta = $s->isMultiDay() ? $day->displayLabel($s->days->search(fn ($d) => $d->id === $day->id) + 1) : null;
 
-            return $this->item($day->starts_at, $s->course->title, url('/etkinlikler/'.$s->course->slug), $s->course->is_live_online ? 'accent' : 'brand', 'session',
+            return $this->item($day->starts_at, $s->course->title, $s->course->publicUrl(), $s->course->is_live_online ? 'accent' : 'brand', 'session',
                 trim(($meta ? $meta.' · ' : '').($s->placeLabel() ?? ''), ' ·'), $day->starts_at->format('H:i').'–'.$day->ends_at->format('H:i'));
         })->values();
     }

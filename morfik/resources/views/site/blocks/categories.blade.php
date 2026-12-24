@@ -1,4 +1,4 @@
-@php($categories = \App\Models\Category::withCount(['courses as courses_count' => fn ($c) => $c->published()->where('type', 'online')])->whereHas('courses', fn ($c) => $c->published()->where('type', 'online'))->orderBy('sort_order')->get())
+@php($categories = \App\Models\Category::withCount(['courses as courses_count' => fn ($c) => $c->published()->whereIn('type', \App\Enums\CourseType::curriculumValues())])->whereHas('courses', fn ($c) => $c->published()->whereIn('type', \App\Enums\CourseType::curriculumValues()))->orderBy('sort_order')->get())
 @if ($categories->isNotEmpty())
 <section class="container-page pt-14">
     @if ($block->title)<x-site.section-title :title="$block->title" link="/egitimler" />@endif

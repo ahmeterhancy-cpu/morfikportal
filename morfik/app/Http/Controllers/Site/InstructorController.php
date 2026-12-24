@@ -24,7 +24,7 @@ class InstructorController extends Controller
         $profile = InstructorProfile::public()->with('user')->where('slug', $slug)->firstOrFail();
         $base = Course::published()->with('category')->where('instructor_id', $profile->user_id);
 
-        $courses = (clone $base)->where('type', CourseType::Online->value)->orderByDesc('is_featured')->orderByDesc('published_at')->get();
+        $courses = (clone $base)->whereIn('type', \App\Enums\CourseType::curriculumValues())->orderByDesc('is_featured')->orderByDesc('published_at')->get();
         $events = (clone $base)->where('type', CourseType::InPerson->value)->orderByDesc('published_at')->get();
         [$live, $events] = $events->partition(fn ($c) => (bool) $c->is_live_online); // canlı online eğitimler ayrı başlıkta
         $rating = Review::where('status', 'approved')->whereIn('course_id', $courses->pluck('id')->merge($events->pluck('id'))->merge($live->pluck('id')))->avg('rating');

@@ -32,9 +32,20 @@ class CourseController extends Controller
         $tab = in_array($request->query('durum'), ['published', 'draft', 'archived', 'cop'], true) ? $request->query('durum') : '';
         $sort = array_key_exists((string) $request->query('sirala'), $this->sorts()) ? $request->query('sirala') : 'yeni';
         $term = trim((string) $request->query('q', ''));
+        $kinds = $this->kindFilters($type);
+        $kind = array_key_exists((string) $request->query('tur'), $kinds) ? (string) $request->query('tur') : '';
 
-        $scoped = fn () => Course::query()->where('type', $type)
-            ->when($user->hasRole('egitmen') && ! $user->hasRole('yonetici'), fn ($q) => $q->where('instructor_id', $user->id));
+        $scoped = fn () => Course::query()->whereIn('type', CourseType::forGroup($type))
+            ->when($user->hasRole('egitmen') && ! $user->hasRole('yonetici'), fn ($q) => $q->where('instructor_id', $user->id))
+            ->tap(fn ($q) => match ($kind) {
+                'online' => $q->where('type', CourseType::Online->value),
+                'hibrit' => $q->where('type', CourseType::Hybrid->value),
+                'yuz-yuze' => $q->whereNull('format')->where('is_live_online', false),
+                'canli' => $q->where('is_live_online', true),
+                'atolye' => $q->where('format', 'workshop'),
+                'kamp' => $q->where('format', 'camp'),
+                default => $q,
+            });
 
         $byStatus = $scoped()->selectRaw('status, count(*) as n')->groupBy('status')->pluck('n', 'status');
         $counts = [
@@ -64,7 +75,7 @@ class CourseController extends Controller
 
         return view('admin.courses.index', [
             'courses' => $courses, 'type' => $type, 'tab' => $tab, 'counts' => $counts,
-            'sorts' => $this->sorts(), 'filters' => ['q' => $term, 'durum' => $tab, 'sirala' => $sort],
+            'sorts' => $this->sorts(), 'filters' => ['q' => $term, 'durum' => $tab, 'sirala' => $sort, 'tur' => $kind], 'kinds' => $kinds,
             'bulkOptions' => \App\Enums\CourseBulkAction::options($tab === 'cop'),
             'canBulk' => $user->hasAnyRole(['yonetici', 'egitmen']),
         ]);
@@ -81,7 +92,7 @@ class CourseController extends Controller
     public function duplicate(Request $request, Course $course, DuplicateCourse $duplicate)
     {
         $type = $this->type($request);
-        abort_unless($course->type->value === $type, 404);
+        abort_unless($course->type->group() === $type, 404);
         $this->authorize('create', Course::class);
         $this->authorize('update', $course);
 
@@ -111,14 +122,7 @@ class CourseController extends Controller
         return back()->with('status', __('Kalıcı olarak silindi.'));
     }
 
-    public function create(Request $request)
-    {
-        $type = $this->type($request);
-        $this->authorize('create', Course::class);
-
-        return view('admin.courses.form', $this->formData(new Course(['type' => $type, 'status' => CourseStatus::Draft, 'certificate_enabled' => true, 'instructor_id' => $request->user()->hasRole('egitmen') ? $request->user()->id : null]), $type));
-    }
-
+    /** Tek formla kayıt (uyumluluk; ekran Kurs Oluşturucu'dur). */
     public function store(CourseRequest $request)
     {
         $type = $this->type($request);
@@ -131,20 +135,11 @@ class CourseController extends Controller
         return redirect(route($this->routeName($type, 'edit'), $course))->with('status', __('Kaydedildi.'));
     }
 
-    public function edit(Request $request, Course $course)
-    {
-        $type = $this->type($request);
-        $this->authorize('update', $course);
-        abort_unless($course->type->value === $type, 404);
-
-        return view('admin.courses.form', $this->formData($course, $type));
-    }
-
     public function update(CourseRequest $request, Course $course)
     {
         $type = $this->type($request);
         $this->authorize('update', $course);
-        abort_unless($course->type->value === $type, 404);
+        abort_unless($course->type->group() === $type, 404);
 
         $this->fill($course, $request);
         $course->save();
@@ -171,17 +166,18 @@ class CourseController extends Controller
     {
         $data = $request->validated();
         $user = $request->user();
-        $isOnline = $this->type($request) === 'online';
+        $isOnline = $course->hasCurriculum();
 
         $course->fill([
             'title' => $data['title'],
             'slug' => $data['slug'] ?? $course->slug ?: $this->uniqueSlug($data['title']),
             'summary' => $data['summary'] ?? null,
-            'description' => Html::clean($data['description'] ?? null),
+            'description' => \App\Services\Courses\HtmlSanitizer::clean($data['description'] ?? null),
             'category_id' => $data['category_id'] ?? null,
             // Eğitmen yalnız kendisine atayabilir
             'instructor_id' => $user->hasRole('yonetici') ? ($data['instructor_id'] ?? null) : $user->id,
             'price' => $data['price'],
+            'is_free' => (int) $data['price'] === 0,
             'compare_price' => $data['compare_price'] ?? null,
             'status' => $data['status'],
             'level' => $data['level'] ?? null,
@@ -241,7 +237,7 @@ class CourseController extends Controller
 
     private function trashed(Request $request, int $id): Course
     {
-        return Course::onlyTrashed()->where('type', $this->type($request))->findOrFail($id);
+        return Course::onlyTrashed()->whereIn('type', CourseType::forGroup($this->type($request)))->findOrFail($id);
     }
 
     /** @return array<string, string> */
@@ -253,16 +249,12 @@ class CourseController extends Controller
         ];
     }
 
-    private function formData(Course $course, string $type): array
+    /** @return array<string, string> liste türü süzgeci (?tur=) */
+    private function kindFilters(string $group): array
     {
-        return [
-            'course' => $course, 'type' => $type,
-            'categories' => Category::orderBy('sort_order')->pluck('name', 'id')->all(),
-            'instructors' => User::role(['egitmen', 'yonetici'])->orderBy('name')->pluck('name', 'id')->all(),
-            'prerequisites' => $type === 'online'
-                ? Course::where('type', 'online')->when($course->exists, fn ($q) => $q->whereKeyNot($course->id))->orderBy('title')->pluck('title', 'id')->all()
-                : [],
-        ];
+        return $group === 'in_person'
+            ? ['' => __('Tümü'), 'yuz-yuze' => __('Yüz yüze'), 'canli' => __('Canlı online'), 'atolye' => __('Atölye'), 'kamp' => __('Kamp')]
+            : ['' => __('Tümü'), 'online' => __('Online'), 'hibrit' => __('Hibrit')];
     }
 
     private function routeName(string $type, string $action): string

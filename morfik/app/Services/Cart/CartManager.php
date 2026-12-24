@@ -166,7 +166,11 @@ class CartManager
 
     private function checkCourse(Course $course, ?User $user): void
     {
-        if ($course->status !== CourseStatus::Published || $course->type !== CourseType::Online) {
+        if ($course->type === CourseType::Hybrid) {
+            // Hibrit eğitim oturum üzerinden alınır: bilet + online erişim birlikte verilir
+            throw new InvalidArgumentException(__('Bu eğitim için bir tarih (oturum) seçin.'));
+        }
+        if ($course->status !== CourseStatus::Published || $course->type !== CourseType::Online || ! $course->isPubliclyVisible()) {
             throw new InvalidArgumentException(__('Bu eğitim şu an satışta değil.'));
         }
         if ($user && $user->enrollments()->where('course_id', $course->id)->where('status', 'active')->exists()) {

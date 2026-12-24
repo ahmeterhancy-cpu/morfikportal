@@ -47,7 +47,7 @@ class QuizController extends Controller
     {
         $course = Course::findOrFail($request->integer('course_id'));
         $this->authorize('update', $course);
-        abort_unless($course->type->value === 'online', 422);
+        abort_unless($course->hasCurriculum(), 422);
 
         $quiz = $course->quizzes()->create($request->settings($course));
 
@@ -155,7 +155,7 @@ class QuizController extends Controller
     public function index(Course $course)
     {
         $this->authorize('update', $course);
-        abort_unless($course->type->value === 'online', 404);
+        abort_unless($course->hasCurriculum(), 404);
 
         $course->load(['lessons', 'quizzes' => fn ($q) => $q->withCount(['questions',
             'attempts as pending_count' => fn ($a) => $a->where('status', QuizAttemptStatus::PendingReview->value)])
@@ -167,7 +167,7 @@ class QuizController extends Controller
     public function store(QuizRequest $request, Course $course)
     {
         $this->authorize('update', $course);
-        abort_unless($course->type->value === 'online', 404);
+        abort_unless($course->hasCurriculum(), 404);
         $quiz = $course->quizzes()->create($request->settings($course));
 
         return redirect()->route('admin.quizzes.edit', $quiz)->with('status', __('Sınav eklendi.'));
@@ -226,7 +226,7 @@ class QuizController extends Controller
             return collect();
         }
 
-        return Course::where('type', 'online')
+        return Course::whereIn('type', \App\Enums\CourseType::curriculumValues())
             ->when(! $user->hasRole('yonetici'), fn ($q) => $q->where('instructor_id', $user->id))
             ->orderBy('title')->pluck('title', 'id');
     }

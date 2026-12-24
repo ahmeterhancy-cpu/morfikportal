@@ -102,11 +102,11 @@ class CompleteOrder
         $enrollment = Enrollment::firstOrCreate(
             ['user_id' => $order->user_id, 'course_id' => $course->id, 'source' => EnrollmentSource::Purchase],
             // Erişim süresi tanımlı online kursta bitiş tarihi yazılır (null = ömür boyu)
-            ['order_item_id' => $item->id, 'starts_at' => now(), 'status' => 'active', 'ends_at' => $course->isOnline() ? $course->accessEndsAt() : null]
+            ['order_item_id' => $item->id, 'starts_at' => now(), 'status' => 'active', 'ends_at' => $course->hasCurriculum() ? $course->accessEndsAt() : null]
         );
 
         // Yeniden satın alma: süresi dolmuş/iptal erişim yenilenir, süreli erişim kalan sürenin üstüne uzar
-        if ($course->isOnline() && ! $enrollment->wasRecentlyCreated && $enrollment->order_item_id !== $item->id) {
+        if ($course->hasCurriculum() && ! $enrollment->wasRecentlyCreated && $enrollment->order_item_id !== $item->id) {
             $active = $enrollment->isActive();
             $lifetime = $active && $enrollment->ends_at === null; // ömür boyu erişim kısaltılmaz
             $endsAt = match (true) {

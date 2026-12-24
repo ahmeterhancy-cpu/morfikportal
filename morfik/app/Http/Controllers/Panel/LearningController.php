@@ -44,7 +44,7 @@ class LearningController extends Controller
     public function watch(Request $request, string $slug, VideoManager $video, CourseOutline $outline)
     {
         $user = $request->user();
-        $course = Course::published()->where('slug', $slug)->where('type', 'online')->with(['sections', 'lessons.attachments', 'quizzes.questions.options'])->firstOrFail();
+        $course = Course::published()->where('slug', $slug)->whereIn('type', \App\Enums\CourseType::curriculumValues())->with(['sections', 'lessons.attachments', 'quizzes.questions.options'])->firstOrFail();
         abort_unless($this->access->canAccess($user, $course), 403);
 
         $progress = LessonProgress::where('user_id', $user->id)->whereIn('lesson_id', $course->lessons->pluck('id'))->get()->keyBy('lesson_id');
@@ -147,7 +147,7 @@ class LearningController extends Controller
     /** Önizleme dersi: giriş gerekmez; yalnız is_preview dersler. */
     public function preview(string $slug, int $lesson, VideoManager $video)
     {
-        $course = Course::published()->where('slug', $slug)->where('type', 'online')->firstOrFail();
+        $course = Course::published()->where('slug', $slug)->whereIn('type', \App\Enums\CourseType::curriculumValues())->firstOrFail();
         $lesson = $course->lessons()->where('is_preview', true)->findOrFail($lesson);
 
         return view('site.courses.preview', ['course' => $course, 'lesson' => $lesson, 'embed' => $video->embedUrl($lesson)]);

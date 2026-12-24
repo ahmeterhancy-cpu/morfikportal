@@ -1,0 +1,41 @@
+{{-- 3 · Fiyat & Erişim --}}
+@php($card = 'rounded-lg border border-line bg-surface p-4 shadow-card sm:p-6')
+<section class="{{ $card }} space-y-4" aria-labelledby="kb-price">
+    <h2 id="kb-price" class="text-base font-semibold">{{ __('Fiyatlandırma') }}</h2>
+    <div class="grid max-w-md grid-cols-2 gap-2" role="radiogroup" aria-labelledby="kb-price">
+        @foreach (['paid' => [__('Ücretli'), __('Sepet ve ödeme ile')], 'free' => [__('Ücretsiz'), __('Ödemesiz kayıt')]] as $value => [$label, $desc])
+            <label class="cursor-pointer">
+                <input type="radio" name="pricing" value="{{ $value }}" x-model="pricing" class="peer sr-only" @checked($cfg['pricing'] === $value)>
+                <span class="block rounded-lg border-2 border-line p-3 peer-checked:border-brand peer-checked:bg-brand-50 peer-focus-visible:ring-2 peer-focus-visible:ring-brand/30"><strong class="block text-[0.95rem]">{{ $label }}</strong><span class="block text-xs text-muted">{{ $desc }}</span></span>
+            </label>
+        @endforeach
+    </div>
+    @error('pricing')<p class="text-sm text-danger">{{ $message }}</p>@enderror
+    <div x-show="pricing === 'paid'" class="grid gap-4 sm:grid-cols-2">
+        <x-ui.input name="price" :label="__('Fiyat (₺, KDV dahil)')" :value="$cfg['price']" x-model="price" inputmode="decimal" placeholder="0,00" />
+        <x-ui.input name="compare_price" :label="__('Eski fiyat (₺)')" :value="$cfg['compare']" x-model="compare" inputmode="decimal" :placeholder="__('Üstü çizili gösterilir')" />
+    </div>
+</section>
+
+@if ($course->hasCurriculum())
+    <section class="{{ $card }} space-y-4" aria-labelledby="kb-access">
+        <h2 id="kb-access" class="text-base font-semibold">{{ __('Erişim') }}</h2>
+        <div class="max-w-xs"><x-ui.select name="access_months" :label="__('Erişim süresi')" :value="$course->access_months" :placeholder="__('Ömür boyu')" x-model="access"
+            :options="collect(\App\Models\Course::ACCESS_MONTHS)->mapWithKeys(fn ($m) => [$m => __(':n ay', ['n' => $m])])->all()" /></div>
+        @if (feature('membership_page'))<div class="max-w-md border-t border-line"><x-ui.switch name="in_subscription" :checked="$course->in_subscription">{{ __('Abonelik kapsamında') }}</x-ui.switch></div>@endif
+    </section>
+@endif
+
+@if ($course->hasSessions())
+    <section class="{{ $card }}" aria-labelledby="kb-capacity">
+        <h2 id="kb-capacity" class="text-base font-semibold">{{ __('Kontenjan') }}</h2>
+        <div class="mt-3 max-w-xs"><x-ui.input name="default_capacity" type="number" min="1" max="100000" :label="__('Yeni oturumlar için varsayılan kontenjan')" :value="$course->default_capacity" :placeholder="__('Sınırsız')" /></div>
+    </section>
+@endif
+
+@if ($isAdmin)
+    <section class="{{ $card }}" aria-labelledby="kb-shares">
+        <h2 id="kb-shares" class="mb-3 text-base font-semibold">{{ __('Paylar') }}</h2>
+        @include('admin._shares', ['model' => $course])
+    </section>
+@endif

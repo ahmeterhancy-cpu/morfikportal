@@ -40,8 +40,8 @@
     </div>
 
     <div class="grid gap-3 sm:grid-cols-3">
-        <x-ui.input name="venue" :label="__('Mekân')" :value="$s?->venue" />
-        <x-ui.input name="capacity" type="number" :label="__('Kontenjan (boş = sınırsız)')" :value="$s?->capacity" />
+        <x-ui.input name="venue" :label="__('Mekân')" :value="$s ? $s->venue : ($defaults['venue'] ?? null)" />
+        <x-ui.input name="capacity" type="number" :label="__('Kontenjan (boş = sınırsız)')" :value="$s ? $s->capacity : ($defaults['capacity'] ?? null)" />
         <x-ui.input name="price" :label="__('Oturum fiyatı ₺ (boş = kurs fiyatı)')" :value="$s?->price !== null ? number_format($s->price / 100, 2, ',', '.') : ''" inputmode="decimal" />
     </div>
     <div class="grid gap-3 sm:grid-cols-[minmax(0,1fr)_14rem]">

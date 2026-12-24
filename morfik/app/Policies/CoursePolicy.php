@@ -23,6 +23,12 @@ class CoursePolicy
         return $user->hasRole('yonetici') || ($user->hasRole('egitmen') && $course->instructor_id === $user->id);
     }
 
+    /** Yayında olmayan (taslak, planlı, arşiv) kursun site sayfasını "Taslak önizleme" ile görme. */
+    public function preview(User $user, Course $course): bool
+    {
+        return $user->hasAnyRole(['yonetici', 'asistan']) || ($user->hasRole('egitmen') && $course->instructor_id === $user->id);
+    }
+
     public function delete(User $user, Course $course): bool
     {
         return $user->hasRole('yonetici');

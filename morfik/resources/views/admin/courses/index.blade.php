@@ -22,9 +22,18 @@
         @endforeach
     </nav>
 
+    {{-- Tür süzgeci --}}
+    <div class="mt-4 flex flex-wrap gap-1.5" role="group" aria-label="{{ __('Tür') }}">
+        @foreach ($kinds as $key => $label)
+            <a href="{{ request()->fullUrlWithQuery(['tur' => $key ?: null, 'page' => null]) }}" @if ($filters['tur'] === $key) aria-current="true" @endif
+               @class(['inline-flex h-8 items-center rounded-md border px-3 text-sm', 'border-brand bg-brand-50 font-medium text-brand' => $filters['tur'] === $key, 'border-line bg-surface text-muted hover:border-line-strong hover:text-ink' => $filters['tur'] !== $key])>{{ $label }}</a>
+        @endforeach
+    </div>
+
     {{-- Arama ve sıralama --}}
     <form method="GET" class="mt-4 flex flex-wrap items-center gap-2">
         @if ($tab !== '')<input type="hidden" name="durum" value="{{ $tab }}">@endif
+        @if ($filters['tur'] !== '')<input type="hidden" name="tur" value="{{ $filters['tur'] }}">@endif
         <div class="w-56"><x-ui.input name="q" :value="$filters['q']" :placeholder="__('Başlıkta ara…')" aria-label="{{ __('Ara') }}" /></div>
         <div class="w-48"><x-ui.select name="sirala" :value="$filters['sirala']" :options="$sorts" aria-label="{{ __('Sırala') }}" onchange="this.form.submit()" /></div>
         <x-ui.button type="submit" variant="secondary">{{ __('Uygula') }}</x-ui.button>
@@ -61,6 +70,7 @@
                                 @else<a href="{{ route('admin.'.$base.'.edit', $course) }}" class="font-medium break-words text-brand hover:underline">{{ $course->title }}</a>@endif
                                 <p class="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted">
                                     <x-ui.badge :tone="$tones[$course->status->value] ?? 'neutral'">{{ $course->status->label() }}</x-ui.badge>
+                                    <x-ui.badge tone="brand">{{ $course->kindLabel() }}</x-ui.badge>
                                     @if ($course->isScheduled())<x-ui.badge tone="brand">{{ __('Planlı: :d', ['d' => $course->published_at->format('d.m.Y H:i')]) }}</x-ui.badge>@endif
                                     <x-ui.price :amount="$course->price" :old="$course->compare_price" />
                                     <span>{{ __(':n öğrenci', ['n' => $course->students_count]) }}</span>
@@ -96,7 +106,7 @@
                                         <div class="min-w-0">
                                             @if ($isTrash)<p class="font-medium">{{ $course->title }}</p>
                                             @else<a href="{{ route('admin.'.$base.'.edit', $course) }}" class="font-medium text-brand hover:underline">{{ $course->title }}</a>@endif
-                                            <p class="text-xs text-muted">{{ $course->instructor?->name ?? __('Eğitmen atanmadı') }}@if ($isTrash) · {{ __('Silinme: :d', ['d' => $course->deleted_at->format('d.m.Y')]) }}@endif</p>
+                                            <p class="text-xs text-muted"><span class="font-medium text-brand">{{ $course->kindLabel() }}</span> · {{ $course->instructor?->name ?? __('Eğitmen atanmadı') }}@if ($isTrash) · {{ __('Silinme: :d', ['d' => $course->deleted_at->format('d.m.Y')]) }}@endif</p>
                                             @include('admin.courses._row-actions', ['compact' => false])
                                         </div>
                                     </div>
@@ -104,7 +114,7 @@
                                 <td class="px-4 py-3">{{ $course->category?->name }}</td>
                                 <td class="px-4 py-3 whitespace-nowrap"><x-ui.price :amount="$course->price" :old="$course->compare_price" /></td>
                                 <td class="px-4 py-3 text-right tabular-nums">{{ $course->students_count }}</td>
-                                <td class="px-4 py-3 text-right tabular-nums">{{ $isOnline ? $course->lessons_count : $course->sessions_count }}</td>
+                                <td class="px-4 py-3 text-right tabular-nums">{{ $isOnline ? $course->lessons_count : $course->sessions_count }}@if ($course->isHybrid())<span class="block text-xs text-muted">{{ __(':n oturum', ['n' => $course->sessions_count]) }}</span>@endif</td>
                                 <td class="px-4 py-3">
                                     <x-ui.badge :tone="$tones[$course->status->value] ?? 'neutral'">{{ $course->status->label() }}</x-ui.badge>
                                     @if ($course->isScheduled())<p class="mt-1 text-xs text-muted">{{ __('Planlı: :d', ['d' => $course->published_at->format('d.m.Y H:i')]) }}</p>@endif

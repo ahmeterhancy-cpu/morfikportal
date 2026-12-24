@@ -95,7 +95,7 @@ class QuizController extends Controller
     private function authorizeQuiz(Request $request, Quiz $quiz): void
     {
         $quiz->loadMissing('course');
-        abort_unless($quiz->course && $quiz->course->isOnline() && $this->access->canAccess($request->user(), $quiz->course), 403);
+        abort_unless($quiz->course && $quiz->course->hasCurriculum() && $this->access->canAccess($request->user(), $quiz->course), 403);
     }
 
     private function ownAttempt(Request $request, QuizAttempt $attempt): Quiz

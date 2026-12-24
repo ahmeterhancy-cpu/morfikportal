@@ -92,7 +92,7 @@ class Notifier
         $w->user->notify(new Transactional('waitlist_offer', __('Yer açıldı: :c', ['c' => $w->session->course->title]), [
             __('Beklediğiniz oturumda yer açıldı. Yeriniz :u tarihine kadar sizin için ayrıldı.', ['u' => $until]),
             __('Süre dolarsa yer sıradaki kişiye geçer.'),
-        ], [__('Satın al'), url('/etkinlikler/'.$w->session->course->slug)], [$w->user->name, $w->session->course->title, (string) $until]));
+        ], [__('Satın al'), $w->session->course->publicUrl()], [$w->user->name, $w->session->course->title, (string) $until]));
     }
 
     public function subscriptionExpiring(Subscription $s): void

@@ -11,6 +11,9 @@ Route::get('/', [PageController::class, 'home'])->name('home');
 
 Route::get('/egitimler', [CatalogController::class, 'courses'])->name('courses.index');
 Route::get('/egitimler/{slug}', [CatalogController::class, 'course'])->name('courses.show');
+// Ücretsiz online kursa sepetsiz kayıt (girişten dönen GET kurs sayfasına yönlenir)
+Route::post('/egitimler/{slug}/kaydol', [\App\Http\Controllers\Site\FreeEnrollmentController::class, 'store'])->middleware(['auth', 'verified', 'throttle:20,1'])->name('courses.enroll');
+Route::get('/egitimler/{slug}/kaydol', fn (string $slug) => redirect('/egitimler/'.$slug));
 
 require __DIR__.'/lms/site-events.php'; // takvim vb. ({slug} rotasından önce)
 Route::get('/etkinlikler', [CatalogController::class, 'events'])->name('events.index');

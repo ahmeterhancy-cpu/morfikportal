@@ -58,7 +58,7 @@ class UserImporter extends Importer
         $emails = collect($rows)->map(fn ($r) => mb_strtolower($r->get('email')))->filter()->unique()->values();
         $users = User::withTrashed()->with('roles')->whereIn('email', $emails)->get()->keyBy(fn ($u) => mb_strtolower($u->email));
         $slugs = collect($rows)->flatMap(fn ($r) => ImportValue::list($r->get('courses')))->unique()->values();
-        $courses = Course::where('type', 'online')->whereIn('slug', $slugs)->get()->keyBy('slug');
+        $courses = Course::whereIn('type', \App\Enums\CourseType::curriculumValues())->whereIn('slug', $slugs)->get()->keyBy('slug');
         $active = Enrollment::whereIn('user_id', $users->pluck('id'))->where('status', 'active')
             ->where(fn ($q) => $q->whereNull('ends_at')->orWhere('ends_at', '>', now()))
             ->get(['user_id', 'course_id'])->map(fn ($e) => $e->user_id.':'.$e->course_id)->flip();

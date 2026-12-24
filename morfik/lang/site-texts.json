@@ -198,7 +198,7 @@
         "area": "Üst menü ve alt bilgi",
         "files": [
             "resources/views/components/site/session-card.blade.php",
-            "resources/views/site/events/show.blade.php"
+            "resources/views/site/events/_sessions.blade.php"
         ]
     },
     {
@@ -227,7 +227,7 @@
         "area": "Üst menü ve alt bilgi",
         "files": [
             "resources/views/components/site/session-card.blade.php",
-            "resources/views/site/events/show.blade.php"
+            "resources/views/site/events/_sessions.blade.php"
         ]
     },
     {
@@ -614,7 +614,8 @@
         "key": "Atölye",
         "area": "Sistem mesajları",
         "files": [
-            "app/Enums/CalendarEventType.php"
+            "app/Enums/CalendarEventType.php",
+            "app/Enums/CourseFormat.php"
         ]
     },
     {
@@ -767,6 +768,20 @@
         ]
     },
     {
+        "key": "Başlık",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Courses/CourseChecklist.php"
+        ]
+    },
+    {
+        "key": "Başlık ve bağlantı",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Courses/CourseChecklist.php"
+        ]
+    },
+    {
         "key": "Beklediğiniz oturumda yer açıldı. Yeriniz :u tarihine kadar sizin için ayrıldı.",
         "area": "Sistem mesajları",
         "files": [
@@ -798,7 +813,7 @@
         "key": "Bekleme listesine katıl",
         "area": "Site sayfaları",
         "files": [
-            "resources/views/site/events/show.blade.php"
+            "resources/views/site/events/_sessions.blade.php"
         ]
     },
     {
@@ -996,6 +1011,13 @@
         ]
     },
     {
+        "key": "Bu eğitim için bir tarih (oturum) seçin.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Cart/CartManager.php"
+        ]
+    },
+    {
         "key": "Bu eğitim şu an satışta değil.",
         "area": "Sistem mesajları",
         "files": [
@@ -1014,6 +1036,13 @@
         "area": "Sistem mesajları",
         "files": [
             "app/Services/Cart/CartManager.php"
+        ]
+    },
+    {
+        "key": "Bu eğitime ücretsiz kayıt açık değil.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Actions/Enrollments/EnrollInFreeCourse.php"
         ]
     },
     {
@@ -1151,6 +1180,13 @@
         ]
     },
     {
+        "key": "Bu sipariş ücretsiz; onayladığınızda erişiminiz hemen açılır.",
+        "area": "Sepet ve ödeme",
+        "files": [
+            "resources/views/checkout/checkout.blade.php"
+        ]
+    },
+    {
         "key": "Bu soru dosyada iki kez geçiyor (satır :n).",
         "area": "Sistem mesajları",
         "files": [
@@ -1280,12 +1316,12 @@
     },
     {
         "key": "Canlı online",
-        "area": "Üst menü ve alt bilgi",
+        "area": "Öğrenci paneli",
         "files": [
-            "resources/views/components/site/session-card.blade.php",
             "resources/views/panel/tickets.blade.php",
             "resources/views/site/events/calendar.blade.php",
-            "resources/views/site/events/show.blade.php",
+            "resources/views/site/events/_sessions.blade.php",
+            "app/Models/Course.php",
             "app/Models/CourseSession.php"
         ]
     },
@@ -1849,6 +1885,13 @@
         ]
     },
     {
+        "key": "En az 1 ders",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Courses/CourseChecklist.php"
+        ]
+    },
+    {
         "key": "En az 8 karakter, harf ve rakam içermeli.",
         "area": "Giriş ve kayıt",
         "files": [
@@ -1907,6 +1950,13 @@
         ]
     },
     {
+        "key": "Eski fiyat, satış fiyatından yüksek olmalı.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Courses/CourseSteps.php"
+        ]
+    },
+    {
         "key": "Etkinlik biçimi",
         "area": "Site sayfaları",
         "files": [
@@ -1945,6 +1995,13 @@
         ]
     },
     {
+        "key": "Eğitim",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Support/Navigation.php"
+        ]
+    },
+    {
         "key": "Eğitim ara…",
         "area": "Site sayfaları",
         "files": [
@@ -1962,7 +2019,14 @@
         "key": "Eğitim canlı olarak online yapılır. Katılım bağlantısı, başlamadan kısa süre önce Panelim › Biletlerim'de görünür.",
         "area": "Site sayfaları",
         "files": [
-            "resources/views/site/events/show.blade.php"
+            "resources/views/site/events/_sessions.blade.php"
+        ]
+    },
+    {
+        "key": "Eğitime git",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/courses/show.blade.php"
         ]
     },
     {
@@ -2113,7 +2177,16 @@
         "key": "Fiyat",
         "area": "Sistem mesajları",
         "files": [
+            "app/Services/Courses/CourseChecklist.php",
+            "app/Services/Courses/CourseSteps.php",
             "app/Services/Imports/CourseImporter.php"
+        ]
+    },
+    {
+        "key": "Fiyat & Erişim",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Courses/CourseSteps.php"
         ]
     },
     {
@@ -2128,6 +2201,13 @@
         "area": "Site sayfaları",
         "files": [
             "resources/views/site/courses/index.blade.php"
+        ]
+    },
+    {
+        "key": "Fiyat: ücretsiz",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Courses/CourseChecklist.php"
         ]
     },
     {
@@ -2687,10 +2767,26 @@
         ]
     },
     {
+        "key": "Hibrit",
+        "area": "Üst menü ve alt bilgi",
+        "files": [
+            "resources/views/components/site/course-card.blade.php",
+            "resources/views/site/courses/show.blade.php",
+            "app/Enums/CourseType.php"
+        ]
+    },
+    {
         "key": "Hizmet türü",
         "area": "Site sayfaları",
         "files": [
             "resources/views/site/consulting.blade.php"
+        ]
+    },
+    {
+        "key": "Hizmetler",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Support/Navigation.php"
         ]
     },
     {
@@ -2766,6 +2862,13 @@
         ]
     },
     {
+        "key": "Kamp",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Enums/CourseFormat.php"
+        ]
+    },
+    {
         "key": "Kampanya ve duyurulardan e-posta/WhatsApp ile haberdar olmak istiyorum.",
         "area": "Öğrenci paneli",
         "files": [
@@ -2777,6 +2880,13 @@
         "area": "Giriş ve kayıt",
         "files": [
             "resources/views/auth/register.blade.php"
+        ]
+    },
+    {
+        "key": "Kapak görseli",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Courses/CourseChecklist.php"
         ]
     },
     {
@@ -2878,6 +2988,13 @@
             "resources/views/components/site/consent.blade.php",
             "resources/views/panel/account.blade.php",
             "resources/views/panel/watch.blade.php"
+        ]
+    },
+    {
+        "key": "Kaydınız tamamlandı, iyi çalışmalar.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Http/Controllers/Site/FreeEnrollmentController.php"
         ]
     },
     {
@@ -2997,10 +3114,17 @@
         ]
     },
     {
-        "key": "Kontenjan doldu",
+        "key": "Konaklama",
         "area": "Site sayfaları",
         "files": [
             "resources/views/site/events/show.blade.php"
+        ]
+    },
+    {
+        "key": "Kontenjan doldu",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/events/_sessions.blade.php"
         ]
     },
     {
@@ -3133,6 +3257,20 @@
         ]
     },
     {
+        "key": "Kurs Oluşturucu",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Support/Navigation.php"
+        ]
+    },
+    {
+        "key": "Kurs Oluşturucu’ya dön",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/courses/_preview-banner.blade.php"
+        ]
+    },
+    {
         "key": "Kurs adresi oluşturulamadı.",
         "area": "Sistem mesajları",
         "files": [
@@ -3200,6 +3338,13 @@
         "area": "Sistem mesajları",
         "files": [
             "app/Services/Imports/UserImporter.php"
+        ]
+    },
+    {
+        "key": "Kısa açıklama",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Courses/CourseChecklist.php"
         ]
     },
     {
@@ -3372,7 +3517,15 @@
         "key": "Müfredat",
         "area": "Site sayfaları",
         "files": [
-            "resources/views/site/courses/show.blade.php"
+            "resources/views/site/courses/show.blade.php",
+            "app/Services/Courses/CourseSteps.php"
+        ]
+    },
+    {
+        "key": "Müfredat / Oturumlar",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Courses/CourseSteps.php"
         ]
     },
     {
@@ -3492,7 +3645,8 @@
         "area": "Öğrenci paneli",
         "files": [
             "resources/views/panel/appointments.blade.php",
-            "app/Enums/ConsultingDelivery.php"
+            "app/Enums/ConsultingDelivery.php",
+            "app/Models/Course.php"
         ]
     },
     {
@@ -3546,6 +3700,13 @@
     },
     {
         "key": "Oturumlar",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Courses/CourseSteps.php"
+        ]
+    },
+    {
+        "key": "Oturumlar & Yoklama",
         "area": "Sistem mesajları",
         "files": [
             "app/Support/Navigation.php"
@@ -3710,7 +3871,7 @@
         "key": "Planlanmış tarih yok",
         "area": "Site sayfaları",
         "files": [
-            "resources/views/site/events/show.blade.php"
+            "resources/views/site/events/_sessions.blade.php"
         ]
     },
     {
@@ -3892,6 +4053,20 @@
         ]
     },
     {
+        "key": "SEO & Yayın",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Courses/CourseSteps.php"
+        ]
+    },
+    {
+        "key": "SEO başlığı ve açıklaması",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Courses/CourseChecklist.php"
+        ]
+    },
+    {
         "key": "Saat seçin",
         "area": "Öğrenci paneli",
         "files": [
@@ -4007,6 +4182,13 @@
         ]
     },
     {
+        "key": "Satışı veya kaydı olan eğitimin türü değiştirilemez.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Courses/CourseSteps.php"
+        ]
+    },
+    {
         "key": "Sayfa bulunamadı",
         "area": "Hata sayfaları",
         "files": [
@@ -4056,7 +4238,7 @@
         "files": [
             "resources/views/components/site/buy-button.blade.php",
             "resources/views/site/courses/show.blade.php",
-            "resources/views/site/events/show.blade.php"
+            "resources/views/site/events/_sessions.blade.php"
         ]
     },
     {
@@ -4085,6 +4267,13 @@
         "area": "Sepet ve ödeme",
         "files": [
             "resources/views/checkout/cart.blade.php"
+        ]
+    },
+    {
+        "key": "Sertifika",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Courses/CourseSteps.php"
         ]
     },
     {
@@ -4569,7 +4758,7 @@
         "files": [
             "resources/views/site/events/calendar.blade.php",
             "resources/views/site/events/index.blade.php",
-            "resources/views/site/events/show.blade.php",
+            "resources/views/site/events/_sessions.blade.php",
             "app/Support/Navigation.php"
         ]
     },
@@ -4618,11 +4807,18 @@
         ]
     },
     {
+        "key": "Tarih seçerek alırsınız: oturum biletiniz ve online içeriğe erişiminiz birlikte açılır.",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/events/_sessions.blade.php"
+        ]
+    },
+    {
         "key": "Tarih seçin",
         "area": "Öğrenci paneli",
         "files": [
             "resources/views/panel/appointments.blade.php",
-            "resources/views/site/events/show.blade.php"
+            "resources/views/site/events/_sessions.blade.php"
         ]
     },
     {
@@ -4631,6 +4827,13 @@
         "files": [
             "app/Enums/CourseStatus.php",
             "app/Enums/PageStatus.php"
+        ]
+    },
+    {
+        "key": "Taslak önizleme",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/courses/_preview-banner.blade.php"
         ]
     },
     {
@@ -4718,6 +4921,20 @@
         "area": "Sistem mesajları",
         "files": [
             "app/Services/Imports/UserImporter.php"
+        ]
+    },
+    {
+        "key": "Temel",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Courses/CourseSteps.php"
+        ]
+    },
+    {
+        "key": "Temel Bilgiler",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Courses/CourseSteps.php"
         ]
     },
     {
@@ -5026,6 +5243,13 @@
         ]
     },
     {
+        "key": "Yaklaşan oturum",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Courses/CourseChecklist.php"
+        ]
+    },
+    {
         "key": "Yaklaşan randevular",
         "area": "Öğrenci paneli",
         "files": [
@@ -5051,6 +5275,13 @@
         "area": "Sistem mesajları",
         "files": [
             "app/Models/Product.php"
+        ]
+    },
+    {
+        "key": "Yalnız YouTube, Vimeo veya Bunny video bağlantısı girilebilir.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Courses/CourseSteps.php"
         ]
     },
     {
@@ -5091,6 +5322,20 @@
         ]
     },
     {
+        "key": "Yayın",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Courses/CourseSteps.php"
+        ]
+    },
+    {
+        "key": "Yayın tarihi: :d",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/courses/_preview-banner.blade.php"
+        ]
+    },
+    {
         "key": "Yayında",
         "area": "Sistem mesajları",
         "files": [
@@ -5110,6 +5355,13 @@
         "area": "Sistem mesajları",
         "files": [
             "app/Enums/CourseBulkAction.php"
+        ]
+    },
+    {
+        "key": "Yayınlamak için en az bir ders ekleyin.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Courses/CourseSteps.php"
         ]
     },
     {
@@ -5196,7 +5448,7 @@
         "key": "Yeni tarihler eklenince duyuracağız.",
         "area": "Site sayfaları",
         "files": [
-            "resources/views/site/events/show.blade.php"
+            "resources/views/site/events/_sessions.blade.php"
         ]
     },
     {
@@ -5300,6 +5552,13 @@
         ]
     },
     {
+        "key": "Yüz Yüze",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Support/Navigation.php"
+        ]
+    },
+    {
         "key": "Yüz yüze",
         "area": "Öğrenci paneli",
         "files": [
@@ -5364,6 +5623,13 @@
         "area": "Üst menü ve alt bilgi",
         "files": [
             "resources/views/components/site/consent.blade.php"
+        ]
+    },
+    {
+        "key": "Ziyaretçiler bu sayfayı göremez.",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/courses/_preview-banner.blade.php"
         ]
     },
     {
@@ -5800,7 +6066,16 @@
         "key": "Ücretsiz",
         "area": "Sepet ve ödeme",
         "files": [
-            "resources/views/checkout/checkout.blade.php"
+            "resources/views/checkout/checkout.blade.php",
+            "resources/views/components/ui/price.blade.php"
+        ]
+    },
+    {
+        "key": "Ücretsiz kaydol",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/courses/show.blade.php",
+            "resources/views/site/events/_sessions.blade.php"
         ]
     },
     {
@@ -5969,7 +6244,7 @@
         "key": "İçerik",
         "area": "Sistem mesajları",
         "files": [
-            "app/Support/Navigation.php"
+            "app/Services/Courses/CourseSteps.php"
         ]
     },
     {

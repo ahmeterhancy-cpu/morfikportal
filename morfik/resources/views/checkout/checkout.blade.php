@@ -40,12 +40,17 @@
                     <div class="grid gap-4 sm:grid-cols-2"><x-ui.input name="billing_tax_office" :label="__('Vergi dairesi (kurumsal)')" /><x-ui.input name="billing_tax_number" :label="__('Vergi no / TCKN (kurumsal)')" /></div>
                     <x-ui.textarea name="note" :label="__('Sipariş notu (isteğe bağlı)')" rows="2" />
                 </x-ui.card>
+                @if ($summary->total === 0 && ! $shippingTable)
+                    {{-- Ücretsiz sipariş: ödeme adımı yok, onaylanınca erişim hemen açılır --}}
+                    <x-ui.alert tone="success">{{ __('Bu sipariş ücretsiz; onayladığınızda erişiminiz hemen açılır.') }}</x-ui.alert>
+                @else
                 <x-ui.card class="space-y-3">
                     <h2 class="text-xl">{{ __('Ödeme yöntemi') }}</h2>
                     @if ($cardEnabled)<label class="flex items-start gap-3 rounded-md border border-line p-3"><input type="radio" name="method" value="card" class="mt-1" @checked(old('method', 'card') === 'card')><span><strong>{{ __('Kredi / banka kartı') }}</strong><br><span class="text-sm text-muted">{{ __('Güvenli ödeme sayfasına yönlendirilirsiniz.') }}</span></span></label>@endif
                     @if ($bankEnabled)<label class="flex items-start gap-3 rounded-md border border-line p-3"><input type="radio" name="method" value="bank_transfer" class="mt-1" @checked(old('method') === 'bank_transfer')><span><strong>{{ __('Havale / EFT') }}</strong><br><span class="text-sm text-muted">{{ __('Banka bilgileri bir sonraki adımda gösterilir; ödemeniz onaylanınca erişiminiz açılır.') }}</span></span></label>@endif
                     @error('method')<p class="text-sm text-danger">{{ $message }}</p>@enderror
                 </x-ui.card>
+                @endif
                 @if ($summary->hasDigital())
                     <x-ui.checkbox name="digital_consent">{{ __('Dijital içeriğin (indirilebilir dosya) ödemeden hemen sonra teslim edilmesini istiyorum; indirme ile cayma hakkımın sona ereceğini kabul ediyorum.') }}</x-ui.checkbox>
                     @error('digital_consent')<p class="-mt-4 text-sm text-danger">{{ $message }}</p>@enderror

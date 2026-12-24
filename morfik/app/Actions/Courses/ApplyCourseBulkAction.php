@@ -16,7 +16,7 @@ class ApplyCourseBulkAction
     /** @param list<int> $ids @return int etkilenen kayıt sayısı */
     public function handle(User $user, string $type, CourseBulkAction $action, array $ids): int
     {
-        $courses = Course::withTrashed()->where('type', $type)->whereIn('id', $ids)->get();
+        $courses = Course::withTrashed()->whereIn('type', \App\Enums\CourseType::forGroup($type))->whereIn('id', $ids)->get();
 
         if ($courses->count() !== count(array_unique($ids))) {
             throw new AuthorizationException;

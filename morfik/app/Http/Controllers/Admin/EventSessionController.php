@@ -25,7 +25,7 @@ class EventSessionController extends Controller
     public function index(Course $course)
     {
         $this->authorize('attend', $course);
-        abort_unless($course->type->value === 'in_person', 404);
+        abort_unless($course->hasSessions(), 404);
 
         return view('admin.events.sessions', ['course' => $course, 'sessions' => $course->sessions()->with(['days' => fn ($q) => $q->withCount('attendances')])->withCount(['tickets as sold_count' => fn ($q) => $q->where('status', '!=', 'cancelled'), 'waitlists as waiting_count' => fn ($q) => $q->where('status', 'waiting')])->orderBy('starts_at')->get()]);
     }

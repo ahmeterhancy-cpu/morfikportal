@@ -31,9 +31,10 @@ Route::middleware(['web', 'auth', 'verified', 'role:yonetici|egitmen|asistan', \
     foreach (['kurslar' => 'online', 'etkinlikler' => 'in_person'] as $prefix => $type) {
         Route::prefix($prefix)->name($type === 'online' ? 'courses.' : 'events.')->group(function () use ($type) {
             Route::get('/', [CourseController::class, 'index'])->name('index')->defaults('type', $type);
-            Route::get('/yeni', [CourseController::class, 'create'])->name('create')->defaults('type', $type);
+            // Oluştur/düzenle ekranı Kurs Oluşturucu (adım adım). POST/PUT tek form uyumluluğu için duruyor.
+            Route::get('/yeni', [\App\Http\Controllers\Admin\CourseBuilderController::class, 'create'])->name('create')->defaults('type', $type);
             Route::post('/', [CourseController::class, 'store'])->name('store')->defaults('type', $type);
-            Route::get('/{course}', [CourseController::class, 'edit'])->name('edit')->defaults('type', $type);
+            Route::get('/{course}', [\App\Http\Controllers\Admin\CourseBuilderController::class, 'edit'])->name('edit')->defaults('type', $type);
             Route::put('/{course}', [CourseController::class, 'update'])->name('update')->defaults('type', $type);
             Route::delete('/{course}', [CourseController::class, 'destroy'])->name('destroy')->defaults('type', $type);
         });
@@ -202,6 +203,7 @@ Route::middleware(['web', 'auth', 'verified', 'role:yonetici|egitmen|asistan', \
 
     // LMS genişletmeleri (ayrı dosyalar)
     require __DIR__.'/lms/admin-courses.php';
+    require __DIR__.'/lms/admin-course-builder.php';
     require __DIR__.'/lms/admin-quizzes.php';
     require __DIR__.'/lms/admin-curriculum.php';
     require __DIR__.'/lms/admin-sessions.php';

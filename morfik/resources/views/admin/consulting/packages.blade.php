@@ -9,6 +9,6 @@
                     <form method="POST" action="{{ route('admin.consulting.packages.destroy', $p) }}" class="mt-3" onsubmit="return confirm('{{ __('Paket silinsin mi? Satılmışsa pasife alınır.') }}')">@csrf @method('DELETE')<x-ui.button type="submit" variant="danger" size="sm">{{ __('Sil') }}</x-ui.button></form></div></details></x-ui.card>
         @endforeach
         @endforeach
-        <x-ui.card><h2 class="text-lg">{{ __('Yeni paket') }}</h2><div class="mt-3">@include('admin.consulting._package-form', ['action' => route('admin.consulting.packages.store'), 'method' => 'POST', 'p' => null, 'instructors' => $instructors])</div></x-ui.card>
+        <x-ui.card id="yeni-paket" class="scroll-mt-24"><h2 class="text-lg">{{ __('Yeni paket') }}</h2><div class="mt-3">@include('admin.consulting._package-form', ['action' => route('admin.consulting.packages.store'), 'method' => 'POST', 'p' => null, 'instructors' => $instructors])</div></x-ui.card>
     </div>
 </x-layouts.admin>

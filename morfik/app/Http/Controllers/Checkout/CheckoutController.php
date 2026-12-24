@@ -39,6 +39,8 @@ class CheckoutController extends Controller
     {
         $summary = CartSummary::for($carts->current(), $request->user());
         $physical = $summary->hasPhysical();
+        // Ücretsiz sipariş (ücretsiz kurs/oturum veya %100 kupon): ödeme yöntemi sorulmaz, sipariş hemen tamamlanır
+        $free = $summary->lines->isNotEmpty() && $summary->total === 0 && ! $physical;
         $shippingRules = $physical ? [
             'ship_region' => ['required', Rule::in(\App\Services\Shop\Shipping::REGIONS)],
             'ship_name' => ['required', 'string', 'max:160'], 'ship_phone' => ['required', 'string', 'max:30'],
@@ -46,7 +48,7 @@ class CheckoutController extends Controller
             'ship_address' => ['required', 'string', 'max:500'], 'ship_postcode' => ['nullable', 'string', 'max:12'],
         ] : [];
         $data = $request->validate($shippingRules + ($summary->hasDigital() ? ['digital_consent' => ['accepted']] : []) + [
-            'method' => ['required', Rule::in(['card', 'bank_transfer'])],
+            'method' => [$free ? 'nullable' : 'required', Rule::in(['card', 'bank_transfer'])],
             'billing_name' => ['required', 'string', 'max:160'],
             'billing_phone' => ['required', 'string', 'max:30'],
             'billing_address' => ['nullable', 'string', 'max:500'],
@@ -61,8 +63,8 @@ class CheckoutController extends Controller
             'district' => $data['ship_district'], 'address' => $data['ship_address'], 'postcode' => $data['ship_postcode'] ?? null,
         ] : null;
 
-        $method = PaymentMethod::from($data['method']);
-        if (($method === PaymentMethod::Card && ! setting('payment.card_enabled', true)) || ($method === PaymentMethod::BankTransfer && ! setting('payment.bank_transfer_enabled', true))) {
+        $method = PaymentMethod::from($data['method'] ?? 'card');
+        if (! $free && ($method === PaymentMethod::Card && ! setting('payment.card_enabled', true)) || ($method === PaymentMethod::BankTransfer && ! setting('payment.bank_transfer_enabled', true))) {
             return back()->withInput()->with('cart_error', __('Bu ödeme yöntemi şu an kapalı.'));
         }
 
@@ -80,6 +82,12 @@ class CheckoutController extends Controller
         // Dijital içerik: teslimle cayma hakkının sona erdiği onayı ayrıca kaydedilir
         if (! empty($data['digital_consent'])) {
             \App\Models\Consent::create(['user_id' => $request->user()->id, 'type' => 'digital_content', 'granted' => true, 'version' => 'order:'.$order->number, 'ip' => $request->ip(), 'user_agent' => substr((string) $request->userAgent(), 0, 250)]);
+        }
+
+        if ($order->total === 0) {
+            app(CompleteOrder::class)->handle($order, 'free', 'FREE-'.$order->number, 0);
+
+            return redirect('/odeme/sonuc/'.$order->number);
         }
 
         if ($method === PaymentMethod::BankTransfer) {

@@ -8,8 +8,11 @@
             <form method="POST" action="{{ route('admin.'.$base.'.force-destroy', $course->id) }}" onsubmit="return confirm(@js(__('Kalıcı olarak silinsin mi? Bu işlem geri alınamaz.')))">@csrf @method('DELETE')<button type="submit" class="text-xs font-medium text-danger hover:underline">{{ __('Kalıcı sil') }}</button></form>
         @endcan
     @else
+        @can('update', $course)<a href="{{ $course->builderUrl() }}" class="{{ $link }}">{{ __('Düzenle') }}</a>@endcan
         @if ($course->isPubliclyVisible())
             <a href="{{ $course->publicUrl() }}" target="_blank" rel="noopener" class="{{ $link }}">{{ __('Görüntüle') }}</a>
+        @elseif ($user->can('preview', $course))
+            <a href="{{ $course->publicUrl() }}" target="_blank" rel="noopener" class="{{ $link }}">{{ __('Önizle') }}</a>
         @endif
         @if ($canCreate && $user->can('update', $course))
             <form method="POST" action="{{ route('admin.'.$base.'.duplicate', $course) }}">@csrf<button type="submit" class="{{ $link }}">{{ __('Kopyala') }}</button></form>
