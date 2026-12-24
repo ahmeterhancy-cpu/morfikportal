@@ -12,8 +12,8 @@ class TicketController extends Controller
 {
     public function index(Request $request)
     {
-        $tickets = $request->user()->tickets()->with(['session.course', 'session.days', 'attendances'])->where('status', '!=', 'cancelled')->get()->sortBy('session.starts_at')->values();
-        $waitlist = Waitlist::where('user_id', $request->user()->id)->with('session.course')->whereIn('status', ['waiting', 'offered'])->get();
+        $tickets = $request->user()->tickets()->with(['session.course' => fn ($q) => $q->withTrashed(), 'session.days', 'attendances'])->where('status', '!=', 'cancelled')->get()->sortBy('session.starts_at')->values();
+        $waitlist = Waitlist::where('user_id', $request->user()->id)->whereHas('session.course')->with('session.course')->whereIn('status', ['waiting', 'offered'])->get();
 
         return view('panel.tickets', ['tickets' => $tickets, 'waitlist' => $waitlist]);
     }
