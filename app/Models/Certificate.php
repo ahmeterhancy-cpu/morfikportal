@@ -22,7 +22,7 @@ class Certificate extends Model
 
     public function course()
     {
-        return $this->belongsTo(Course::class);
+        return $this->belongsTo(Course::class)->withTrashed();
     }
 
     /** PDF'in üretildiği şablon (anlık görüntü; yeniden indirmede aynı görünüm) */

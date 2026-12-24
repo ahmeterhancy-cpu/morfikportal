@@ -19,7 +19,7 @@ class InstructorController extends Controller
     public function index(Request $request)
     {
         $this->adminOnly($request);
-        $instructors = User::role('egitmen')->with('instructorProfile')->withCount('taughtCourses as courses_count')->orderBy('name')->get();
+        $instructors = User::role('egitmen')->with('instructorProfile.user')->withCount('taughtCourses as courses_count')->orderBy('name')->get();
 
         return view('admin.instructors.index', ['instructors' => $instructors]);
     }

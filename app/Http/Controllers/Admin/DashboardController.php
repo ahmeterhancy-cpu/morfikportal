@@ -62,7 +62,7 @@ class DashboardController extends Controller
             ];
         }
 
-        $data['upcoming'] = CourseSession::with('course')->withCount(['tickets as sold' => fn ($q) => $q->where('status', '!=', 'cancelled'), 'waitlists as waiting' => fn ($q) => $q->where('status', 'waiting')])
+        $data['upcoming'] = CourseSession::with('course')->whereHas('course')->withCount(['tickets as sold' => fn ($q) => $q->where('status', '!=', 'cancelled'), 'waitlists as waiting' => fn ($q) => $q->where('status', 'waiting')])
             ->where('status', 'scheduled')->where('starts_at', '>=', now())
             ->when($user->hasRole('egitmen') && ! $isAdmin, fn ($q) => $q->whereHas('course', fn ($c) => $c->where('instructor_id', $user->id)))
             ->orderBy('starts_at')->limit(6)->get();
