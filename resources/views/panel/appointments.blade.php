@@ -1,12 +1,4 @@
-@php
-    $weekdays = [1 => __('Pzt'), 2 => __('Sal'), 3 => __('Çar'), 4 => __('Per'), 5 => __('Cum'), 6 => __('Cmt'), 7 => __('Paz')];
-    $dayList = collect($days)->map(function ($times, $key) use ($weekdays) {
-        $d = \Illuminate\Support\Carbon::parse($key);
-        return ['key' => $key, 'w' => $weekdays[$d->isoWeekday()], 'n' => $d->day, 'm' => $d->translatedFormat('M'), 'label' => tr_date_long($d), 'times' => $times];
-    })->values();
-    $firstDay = $dayList->firstWhere('key', $requestedDate)['key'] ?? $dayList->first()['key'] ?? null;
-    $cancelHours = (int) setting('appointments.cancel_hours', 24);
-@endphp
+@php($cancelHours = (int) setting('appointments.cancel_hours', 24))
 <x-layouts.panel :title="__('Randevularım')">
     <h1 class="text-3xl">{{ __('Randevularım') }}</h1>
     @if (session('status'))<x-ui.alert tone="success" class="mt-4">{{ session('status') }}</x-ui.alert>@endif
@@ -42,10 +34,11 @@
                 <div class="mt-3 space-y-3">@forelse ($credits as $c)
                     @php($used = $c->total - $c->remaining)
                     <x-ui.card class="space-y-2">
-                        <div class="flex flex-wrap items-start justify-between gap-2"><p class="font-medium">{{ $c->package->title }}</p>
-                            @if ($c->expires_at?->isPast())<x-ui.badge tone="neutral">{{ __('Süresi doldu') }}</x-ui.badge>@elseif ($c->remaining < 1)<x-ui.badge tone="neutral">{{ __('Tamamlandı') }}</x-ui.badge>@endif</div>
+                        <div class="flex flex-wrap items-start justify-between gap-2"><p class="min-w-0 break-words font-medium">{{ $c->title() }}</p>
+                            @if ($c->expires_at?->isPast())<x-ui.badge tone="neutral">{{ __('Süresi doldu') }}</x-ui.badge>@elseif ($c->remaining < 1)<x-ui.badge tone="neutral">{{ __('Tamamlandı') }}</x-ui.badge>@elseif ($c->isCourseCredit())<x-ui.badge tone="brand">{{ __('Eğitimle') }}</x-ui.badge>@endif</div>
                         <x-ui.progress :value="$c->total ? $used * 100 / $c->total : 0" />
-                        <p class="text-sm text-muted">{{ __(':r / :t hak kaldı', ['r' => $c->remaining, 't' => $c->total]) }}@if ($c->scheduled_count) · {{ __(':n planlı', ['n' => $c->scheduled_count]) }}@endif @if ($c->expires_at) · {{ __(':d tarihine kadar', ['d' => tr_date($c->expires_at)]) }}@endif</p>
+                        <p class="text-sm text-muted">{{ __(':r / :t hak kaldı', ['r' => $c->remaining, 't' => $c->total]) }} · {{ __(':m dk', ['m' => $c->durationMinutes()]) }}@if ($c->scheduled_count) · {{ __(':n planlı', ['n' => $c->scheduled_count]) }}@endif @if ($c->expires_at) · {{ __(':d tarihine kadar', ['d' => tr_date($c->expires_at)]) }}@endif</p>
+                        @if ($c->isUsable() && ! $rescheduling && $c->id !== $credit?->id)<a href="{{ url('/panel/randevularim?kredi='.$c->id) }}#yeni-randevu" class="text-sm text-brand underline">{{ __('Bu hakla randevu al') }}</a>@endif
                     </x-ui.card>
                     @empty<x-ui.empty :title="__('Görüşme hakkınız yok')"><x-ui.button :href="url('/danismanlik')">{{ __('Paketlere bak') }}</x-ui.button></x-ui.empty>@endforelse</div></section>
         </div>
@@ -63,57 +56,21 @@
                         </div>
                     @else
                         <form method="GET" class="grid gap-3 sm:grid-cols-2">
-                            <x-ui.select name="kredi" :label="__('Paket')" :value="$credit->id" :options="$usable->mapWithKeys(fn ($c) => [$c->id => $c->package->title.' ('.$c->remaining.')'])->all()" onchange="this.form.submit()" />
+                            <x-ui.select name="kredi" :label="__('Görüşme hakkı')" :value="$credit->id" :options="$usable->mapWithKeys(fn ($c) => [$c->id => $c->title().' ('.$c->remaining.')'])->all()" onchange="this.form.submit()" />
                             <x-ui.select name="egitmen" :label="__('Eğitmen')" :value="$instructor->id" :options="$instructors->pluck('name', 'id')->all()" onchange="this.form.submit()" />
                         </form>
                     @endif
 
-                    @if ($dayList->isEmpty())
+                    @if (empty($days))
                         <p class="text-sm text-muted">{{ __('Önümüzdeki günlerde müsait saat yok.') }}</p>
                     @else
-                        <form method="POST" action="{{ $rescheduling ? route('panel.appointments.reschedule', $rescheduling) : url('/panel/randevularim') }}" class="space-y-4"
-                              x-data="{ labels: @js($dayList->pluck('label', 'key')), day: @js($firstDay), time: '', get current() { return this.day ? { label: this.labels[this.day] } : null } }">
+                        <form method="POST" action="{{ $rescheduling ? route('panel.appointments.reschedule', $rescheduling) : url('/panel/randevularim') }}">
                             @csrf
                             @unless ($rescheduling)<input type="hidden" name="credit" value="{{ $credit->id }}"><input type="hidden" name="instructor" value="{{ $instructor->id }}">@endunless
-                            <input type="hidden" name="start" :value="day && time ? day + ' ' + time : ''">
-
-                            <fieldset><legend class="mb-2 text-sm font-medium">{{ __('Gün') }}</legend>
-                                <div class="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1">
-                                    @foreach ($dayList as $d)
-                                        <button type="button" x-on:click="day = '{{ $d['key'] }}'; time = ''" :aria-pressed="day === '{{ $d['key'] }}'" aria-label="{{ $d['label'] }}"
-                                                :class="day === '{{ $d['key'] }}' ? 'border-brand bg-brand text-white' : 'border-line-strong hover:border-ink'"
-                                                class="flex w-16 shrink-0 flex-col items-center rounded-md border py-2 text-sm">
-                                            <span class="text-xs">{{ $d['w'] }}</span><span class="text-lg font-semibold leading-tight">{{ $d['n'] }}</span><span class="text-xs">{{ $d['m'] }}</span>
-                                        </button>
-                                    @endforeach
-                                </div>
-                            </fieldset>
-
-                            <fieldset><legend class="mb-2 text-sm font-medium">{{ __('Saat') }} <span class="font-normal text-muted" x-text="current ? '— ' + current.label : ''"></span></legend>
-                                @foreach ($dayList as $d)
-                                    <div class="flex flex-wrap gap-2" x-show="day === '{{ $d['key'] }}'" @if ($d['key'] !== $firstDay) x-cloak @endif>
-                                        @foreach ($d['times'] as $t)
-                                            <button type="button" x-on:click="time = '{{ $t }}'" :aria-pressed="day === '{{ $d['key'] }}' && time === '{{ $t }}'"
-                                                    :class="time === '{{ $t }}' ? 'border-brand bg-brand text-white' : 'border-line-strong hover:border-ink'"
-                                                    class="rounded-md border px-3 py-2 text-sm tabular-nums">{{ $t }}</button>
-                                        @endforeach
-                                    </div>
-                                @endforeach
-                            </fieldset>
-
-                            @php($pkg = $credit?->package)
-                            @if (! $rescheduling && $pkg && $pkg->cities())
-                                <fieldset class="space-y-2" x-data="{ mode: '{{ $pkg->delivery?->allowsOnline() ? 'online' : 'in_person' }}' }">
-                                    <legend class="mb-2 text-sm font-medium">{{ __('Görüşme şekli') }}</legend>
-                                    <div class="flex flex-wrap gap-2">
-                                        @if ($pkg->delivery?->allowsOnline())<label class="cursor-pointer"><input type="radio" name="mode" value="online" x-model="mode" class="peer sr-only"><span class="block rounded-md border border-line-strong px-3 py-2 text-sm peer-checked:border-brand peer-checked:bg-brand peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-brand/40">{{ __('Online') }}</span></label>@endif
-                                        <label class="cursor-pointer"><input type="radio" name="mode" value="in_person" x-model="mode" class="peer sr-only"><span class="block rounded-md border border-line-strong px-3 py-2 text-sm peer-checked:border-brand peer-checked:bg-brand peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-brand/40">{{ __('Yüz yüze') }}</span></label>
-                                    </div>
-                                    <div x-show="mode === 'in_person'" class="max-w-xs"><x-ui.select name="location" :label="__('Şehir')" :options="array_combine($pkg->cities(), $pkg->cities())" :placeholder="__('Şehir seçin')" x-bind:required="mode === 'in_person'" /></div>
-                                </fieldset>
-                            @endif
-
-                            <x-ui.button type="submit" x-bind:disabled="!time">{{ $rescheduling ? __('Yeni saati onayla') : __('Randevuyu onayla') }}</x-ui.button>
+                            <x-site.slot-picker :days="$days" :selected="$requestedDate">
+                                @if (! $rescheduling && $credit && $credit->cities())@include('site.booking._mode', ['credit' => $credit])@endif
+                                <x-ui.button type="submit" x-bind:disabled="!time">{{ $rescheduling ? __('Yeni saati onayla') : __('Randevuyu onayla') }}</x-ui.button>
+                            </x-site.slot-picker>
                         </form>
                     @endif
                 </x-ui.card>

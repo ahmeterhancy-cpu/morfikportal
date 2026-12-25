@@ -33,6 +33,10 @@ class Course extends Model
             'requirements' => 'array',
             'faq' => 'array',
             'access_months' => 'integer',
+            'meeting_credits' => 'integer',
+            'meeting_minutes' => 'integer',
+            'meeting_validity_days' => 'integer',
+            'meeting_instructors' => \App\Enums\MeetingInstructorScope::class,
         ];
     }
 
@@ -316,5 +320,30 @@ class Course extends Model
     public function accessEndsAt(?\DateTimeInterface $from = null): ?\Illuminate\Support\Carbon
     {
         return $this->access_months ? \Illuminate\Support\Carbon::instance($from ?? now())->addMonthsNoOverflow($this->access_months) : null;
+    }
+
+    /** Kursla birebir görüşme hakkı veriliyor mu (randevu modülü açıksa). */
+    public function offersMeetings(): bool
+    {
+        return (int) $this->meeting_credits > 0 && feature('appointments');
+    }
+
+    /** "2 birebir görüşme (60 dk)" */
+    public function meetingLabel(): string
+    {
+        return __(':n birebir görüşme (:m dk)', ['n' => (int) $this->meeting_credits, 'm' => (int) ($this->meeting_minutes ?: 60)]);
+    }
+
+    /** Görüşme hakkının kullanılabildiği eğitmenler (kimlikler). @return list<int> */
+    public function meetingInstructorIds(): array
+    {
+        if ($this->meeting_instructors === \App\Enums\MeetingInstructorScope::Lead) {
+            return array_values(array_filter([(int) $this->instructor_id]));
+        }
+        $ids = $this->relationLoaded('instructors')
+            ? $this->instructors->pluck('id')->all()
+            : DB::table('course_instructor')->where('course_id', $this->id)->orderBy('sort_order')->pluck('user_id')->all();
+
+        return array_values(array_unique(array_map('intval', $ids ?: array_filter([$this->instructor_id]))));
     }
 }

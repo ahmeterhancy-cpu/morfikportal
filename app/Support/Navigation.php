@@ -118,13 +118,15 @@ final class Navigation
             ['label' => __('Etkinlikler'), 'url' => '/yonetim/etkinlikler', 'icon' => 'calendar', 'match' => 'yonetim/etkinlikler*', 'group' => __('Yüz Yüze'), 'roles' => $all],
             ['label' => __('Oturumlar & Yoklama'), 'url' => '/yonetim/oturumlar', 'icon' => 'ticket', 'match' => 'yonetim/oturumlar*', 'group' => __('Yüz Yüze'), 'roles' => $all],
             ['label' => __('Takvim'), 'url' => '/yonetim/takvim', 'icon' => 'clock', 'match' => 'yonetim/takvim*', 'group' => __('Yüz Yüze'), 'roles' => $all],
-            ['label' => __('Danışmanlık'), 'url' => '/yonetim/danismanlik', 'icon' => 'phone', 'match' => 'yonetim/danismanlik*', 'except' => 'yonetim/danismanlik/takvim*', 'group' => __('Hizmetler'), 'roles' => $manage, 'feature' => 'appointments'],
+            ['label' => __('Danışmanlık'), 'url' => '/yonetim/danismanlik', 'icon' => 'phone', 'match' => 'yonetim/danismanlik*', 'except' => ['yonetim/danismanlik/takvim*', 'yonetim/danismanlik/musaitlik*'], 'group' => __('Hizmetler'), 'roles' => $manage, 'feature' => 'appointments'],
             ['label' => __('Randevu Takvimi'), 'url' => '/yonetim/danismanlik/takvim', 'icon' => 'clock', 'match' => 'yonetim/danismanlik/takvim*', 'group' => __('Hizmetler'), 'roles' => $all, 'feature' => 'appointments'],
             ['label' => __('Abonelik Planları'), 'url' => '/yonetim/abonelikler', 'icon' => 'repeat', 'match' => 'yonetim/abonelikler*', 'except' => 'yonetim/abonelikler/aboneler*', 'group' => __('Hizmetler'), 'roles' => $admin, 'feature' => 'membership_page'],
             ['label' => __('Aboneler'), 'url' => '/yonetim/abonelikler/aboneler', 'icon' => 'users', 'match' => 'yonetim/abonelikler/aboneler*', 'group' => __('Hizmetler'), 'roles' => $admin, 'feature' => 'membership_page'],
             ['label' => __('Siparişler & Ödemeler'), 'url' => '/yonetim/siparisler', 'icon' => 'receipt', 'match' => 'yonetim/siparisler*', 'group' => __('Satış'), 'roles' => $admin],
             ['label' => __('Ürünler'), 'url' => '/yonetim/urunler', 'icon' => 'box', 'match' => 'yonetim/urunler*', 'group' => __('Satış'), 'roles' => $admin, 'feature' => 'shop'],
             ['label' => __('Hakedişler'), 'url' => '/yonetim/hakedisler', 'icon' => 'wallet', 'match' => 'yonetim/hakedisler*', 'group' => __('Satış'), 'roles' => $admin],
+            ['label' => __('Müsaitliğim'), 'url' => '/yonetim/danismanlik/musaitlik', 'icon' => 'clock', 'match' => 'yonetim/danismanlik/musaitlik*', 'group' => __('Genel'), 'roles' => [Role::Instructor], 'feature' => 'appointments'],
+            ['label' => __('Müsaitlik'), 'url' => '/yonetim/danismanlik/musaitlik', 'icon' => 'clock', 'match' => 'yonetim/danismanlik/musaitlik*', 'group' => __('Hizmetler'), 'roles' => $admin, 'feature' => 'appointments'],
             ['label' => __('Kazançlarım'), 'url' => '/yonetim/kazanclarim', 'icon' => 'wallet', 'match' => 'yonetim/kazanclarim*', 'group' => __('Genel'), 'roles' => [Role::Instructor]],
             ['label' => __('Kuponlar'), 'url' => '/yonetim/kuponlar', 'icon' => 'percent', 'match' => 'yonetim/kuponlar*', 'group' => __('Satış'), 'roles' => $admin],
             ['label' => __('Öğrenciler'), 'url' => '/yonetim/ogrenciler', 'icon' => 'users', 'match' => 'yonetim/ogrenciler*', 'group' => __('Satış'), 'roles' => $admin],
@@ -164,9 +166,9 @@ final class Navigation
     }
 
     /** $except: eşleşse de etkin sayılmayan alt yol (ör. Kurslar menüsü, Kurs Oluşturucu açıkken etkin görünmez). */
-    public static function isActive(string|array $match, ?string $except = null): bool
+    public static function isActive(string|array $match, string|array|null $except = null): bool
     {
-        if ($except !== null && request()->is($except)) {
+        if ($except !== null && request()->is(...(array) $except)) {
             return false;
         }
 

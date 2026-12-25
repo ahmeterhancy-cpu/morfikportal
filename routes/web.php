@@ -19,6 +19,7 @@ require __DIR__.'/lms/site-events.php';
 require __DIR__.'/lms/site-community.php';
 require __DIR__.'/lms/site-consulting.php';
 require __DIR__.'/lms/site-content.php'; // takvim vb. ({slug} rotasından önce)
+require __DIR__.'/lms/site-booking.php'; // eğitmen profilinden randevu
 Route::get('/etkinlikler', [CatalogController::class, 'events'])->name('events.index');
 Route::get('/etkinlikler/{slug}', [CatalogController::class, 'event'])->name('events.show');
 

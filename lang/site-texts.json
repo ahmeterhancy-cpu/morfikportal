@@ -49,6 +49,13 @@
         ]
     },
     {
+        "key": ":course · birebir görüşme",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Models/ConsultingCredit.php"
+        ]
+    },
+    {
         "key": ":d / :t ders · %:p",
         "area": "Öğrenci paneli",
         "files": [
@@ -58,9 +65,9 @@
     },
     {
         "key": ":d gün geçerli",
-        "area": "Site sayfaları",
+        "area": "Üst menü ve alt bilgi",
         "files": [
-            "resources/views/site/consulting.blade.php"
+            "resources/views/components/site/package-card.blade.php"
         ]
     },
     {
@@ -81,7 +88,9 @@
         "key": ":d tarihine kadar",
         "area": "Öğrenci paneli",
         "files": [
-            "resources/views/panel/appointments.blade.php"
+            "resources/views/panel/appointments.blade.php",
+            "resources/views/panel/_meeting-credits.blade.php",
+            "resources/views/site/instructors/_booking.blade.php"
         ]
     },
     {
@@ -156,13 +165,16 @@
     },
     {
         "key": ":m dk",
-        "area": "Öğrenci paneli",
+        "area": "Üst menü ve alt bilgi",
         "files": [
+            "resources/views/components/site/package-card.blade.php",
+            "resources/views/panel/appointments.blade.php",
             "resources/views/panel/quizzes/show.blade.php",
             "resources/views/panel/quizzes/_course-quizzes.blade.php",
             "resources/views/panel/watch.blade.php",
+            "resources/views/panel/_meeting-credits.blade.php",
             "resources/views/site/blocks/consulting.blade.php",
-            "resources/views/site/consulting.blade.php"
+            "resources/views/site/instructors/_booking.blade.php"
         ]
     },
     {
@@ -174,6 +186,13 @@
     },
     {
         "key": ":n ay erişim",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Models/Course.php"
+        ]
+    },
+    {
+        "key": ":n birebir görüşme (:m dk)",
         "area": "Sistem mesajları",
         "files": [
             "app/Models/Course.php"
@@ -211,10 +230,10 @@
     },
     {
         "key": ":n görüşme",
-        "area": "Site sayfaları",
+        "area": "Üst menü ve alt bilgi",
         "files": [
-            "resources/views/site/blocks/consulting.blade.php",
-            "resources/views/site/consulting.blade.php"
+            "resources/views/components/site/package-card.blade.php",
+            "resources/views/site/blocks/consulting.blade.php"
         ]
     },
     {
@@ -284,9 +303,9 @@
     },
     {
         "key": ":n. görüşme",
-        "area": "Site sayfaları",
+        "area": "Üst menü ve alt bilgi",
         "files": [
-            "resources/views/site/consulting.blade.php"
+            "resources/views/components/site/package-card.blade.php"
         ]
     },
     {
@@ -318,6 +337,13 @@
         ]
     },
     {
+        "key": ":name ile birebir görüşme için giriş yapın. Görüşme hakkınız varsa müsait gün ve saatleri burada görürsünüz.",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/instructors/_booking.blade.php"
+        ]
+    },
+    {
         "key": ":p aboneliğiniz :d tarihinde sona eriyor.",
         "area": "Sistem mesajları",
         "files": [
@@ -335,7 +361,9 @@
         "key": ":r / :t hak kaldı",
         "area": "Öğrenci paneli",
         "files": [
-            "resources/views/panel/appointments.blade.php"
+            "resources/views/panel/appointments.blade.php",
+            "resources/views/panel/_meeting-credits.blade.php",
+            "resources/views/site/instructors/_booking.blade.php"
         ]
     },
     {
@@ -708,6 +736,13 @@
         ]
     },
     {
+        "key": "Aralık",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Events/SessionCalendar.php"
+        ]
+    },
+    {
         "key": "Arama veya filtreyi değiştirip tekrar deneyin.",
         "area": "Site sayfaları",
         "files": [
@@ -862,6 +897,20 @@
         "area": "Sistem mesajları",
         "files": [
             "app/Services/Imports/CourseImporter.php"
+        ]
+    },
+    {
+        "key": "Ağustos",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Events/SessionCalendar.php"
+        ]
+    },
+    {
+        "key": "Aşağıdaki paketlerden birini alabilirsiniz.",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/instructors/_booking.blade.php"
         ]
     },
     {
@@ -1074,6 +1123,27 @@
         "area": "Öğrenci paneli",
         "files": [
             "resources/views/panel/quizzes/take.blade.php"
+        ]
+    },
+    {
+        "key": "Birebir görüşme",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/_meeting-credits.blade.php"
+        ]
+    },
+    {
+        "key": "Birebir görüşme hakkı veren eğitimleri:",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/instructors/_booking.blade.php"
+        ]
+    },
+    {
+        "key": "Birebir görüşme: :r / :t hak kaldı",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/courses.blade.php"
         ]
     },
     {
@@ -1305,10 +1375,31 @@
         ]
     },
     {
+        "key": "Bu eğitmenle kullanabileceğiniz görüşme hakkınız yok.",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/instructors/_booking.blade.php"
+        ]
+    },
+    {
+        "key": "Bu görüşme hakkı seçilen eğitmenle kullanılamaz.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Actions/Booking/BookAppointment.php"
+        ]
+    },
+    {
         "key": "Bu görüşme hakkı size ait değil.",
         "area": "Sistem mesajları",
         "files": [
             "app/Actions/Booking/BookAppointment.php"
+        ]
+    },
+    {
+        "key": "Bu hakla randevu al",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/appointments.blade.php"
         ]
     },
     {
@@ -1631,6 +1722,7 @@
         "files": [
             "resources/views/panel/tickets.blade.php",
             "resources/views/site/events/calendar.blade.php",
+            "resources/views/site/events/index.blade.php",
             "resources/views/site/events/_sessions.blade.php",
             "app/Models/Course.php",
             "app/Models/CourseSession.php"
@@ -1690,7 +1782,7 @@
         "area": "Diğer",
         "files": [
             "resources/views/components/calendar/month.blade.php",
-            "resources/views/panel/appointments.blade.php"
+            "resources/views/components/ui/month-calendar.blade.php"
         ]
     },
     {
@@ -1698,7 +1790,7 @@
         "area": "Diğer",
         "files": [
             "resources/views/components/calendar/month.blade.php",
-            "resources/views/panel/appointments.blade.php"
+            "resources/views/components/ui/month-calendar.blade.php"
         ]
     },
     {
@@ -1738,6 +1830,13 @@
         "files": [
             "app/Http/Controllers/Panel/AppointmentController.php",
             "app/Services/Meeting/ZoomMeetingProvider.php"
+        ]
+    },
+    {
+        "key": "Danışmanlık paketleri",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/instructors/_booking.blade.php"
         ]
     },
     {
@@ -2251,6 +2350,13 @@
         ]
     },
     {
+        "key": "Ekim",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Events/SessionCalendar.php"
+        ]
+    },
+    {
         "key": "Eklenen bölüm",
         "area": "Sistem mesajları",
         "files": [
@@ -2439,10 +2545,18 @@
         ]
     },
     {
+        "key": "Eylül",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Events/SessionCalendar.php"
+        ]
+    },
+    {
         "key": "Eğitim",
         "area": "Öğrenci paneli",
         "files": [
             "resources/views/panel/questions.blade.php",
+            "app/Models/ConsultingCredit.php",
             "app/Services/Notifications/TemplateCatalog.php",
             "app/Support/Navigation.php"
         ]
@@ -2494,6 +2608,20 @@
         "area": "Site sayfaları",
         "files": [
             "resources/views/site/courses/preview.blade.php"
+        ]
+    },
+    {
+        "key": "Eğitimle",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/appointments.blade.php"
+        ]
+    },
+    {
+        "key": "Eğitimle birlikte :label",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/events/_sessions.blade.php"
         ]
     },
     {
@@ -2922,7 +3050,8 @@
         "area": "Giriş ve kayıt",
         "files": [
             "resources/views/auth/login.blade.php",
-            "resources/views/components/layouts/site.blade.php"
+            "resources/views/components/layouts/site.blade.php",
+            "resources/views/site/instructors/_booking.blade.php"
         ]
     },
     {
@@ -3020,6 +3149,13 @@
         ]
     },
     {
+        "key": "Görünüm",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/events/_sessions.blade.php"
+        ]
+    },
+    {
         "key": "Görüşme adresi size ayrıca bildirilecek.",
         "area": "Öğrenci paneli",
         "files": [
@@ -3070,6 +3206,15 @@
         ]
     },
     {
+        "key": "Görüşme hakkı",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/appointments.blade.php",
+            "resources/views/site/instructors/_booking.blade.php",
+            "app/Models/ConsultingCredit.php"
+        ]
+    },
+    {
         "key": "Görüşme hakkınız iade edildi; panelinizden yeni randevu alabilirsiniz.",
         "area": "Sistem mesajları",
         "files": [
@@ -3107,9 +3252,9 @@
     },
     {
         "key": "Görüşme şekli",
-        "area": "Öğrenci paneli",
+        "area": "Site sayfaları",
         "files": [
-            "resources/views/panel/appointments.blade.php"
+            "resources/views/site/booking/_mode.blade.php"
         ]
     },
     {
@@ -3134,10 +3279,10 @@
         ]
     },
     {
-        "key": "Gün",
-        "area": "Öğrenci paneli",
+        "key": "Gün seç",
+        "area": "Ortak öğeler",
         "files": [
-            "resources/views/panel/appointments.blade.php"
+            "resources/views/components/ui/month-calendar.blade.php"
         ]
     },
     {
@@ -3330,6 +3475,13 @@
         "area": "Öğrenci paneli",
         "files": [
             "resources/views/panel/order.blade.php"
+        ]
+    },
+    {
+        "key": "Haziran",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Events/SessionCalendar.php"
         ]
     },
     {
@@ -3722,6 +3874,13 @@
         ]
     },
     {
+        "key": "Kasım",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Events/SessionCalendar.php"
+        ]
+    },
+    {
         "key": "Kategori",
         "area": "Site sayfaları",
         "files": [
@@ -3785,7 +3944,8 @@
         "area": "Giriş ve kayıt",
         "files": [
             "resources/views/auth/register.blade.php",
-            "resources/views/components/layouts/site.blade.php"
+            "resources/views/components/layouts/site.blade.php",
+            "resources/views/site/instructors/_booking.blade.php"
         ]
     },
     {
@@ -4125,6 +4285,13 @@
         ]
     },
     {
+        "key": "Kursun tüm eğitmenleri",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Enums/MeetingInstructorScope.php"
+        ]
+    },
+    {
         "key": "Kuyruk",
         "area": "Sistem mesajları",
         "files": [
@@ -4174,6 +4341,13 @@
         ]
     },
     {
+        "key": "Liste",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/events/_sessions.blade.php"
+        ]
+    },
+    {
         "key": "Liste görünümü",
         "area": "Site sayfaları",
         "files": [
@@ -4188,10 +4362,31 @@
         ]
     },
     {
+        "key": "Lütfen gün ve saat seçin.",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Http/Requests/Site/ProfileBookingRequest.php"
+        ]
+    },
+    {
         "key": "Marka (mor)",
         "area": "Sistem mesajları",
         "files": [
             "app/Enums/AnnouncementTone.php"
+        ]
+    },
+    {
+        "key": "Mart",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Events/SessionCalendar.php"
+        ]
+    },
+    {
+        "key": "Mayıs",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Events/SessionCalendar.php"
         ]
     },
     {
@@ -4377,6 +4572,27 @@
         ]
     },
     {
+        "key": "Müsait günler",
+        "area": "Üst menü ve alt bilgi",
+        "files": [
+            "resources/views/components/site/slot-picker.blade.php"
+        ]
+    },
+    {
+        "key": "Müsaitlik",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Support/Navigation.php"
+        ]
+    },
+    {
+        "key": "Müsaitliğim",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Support/Navigation.php"
+        ]
+    },
+    {
         "key": "Müşteri",
         "area": "Diğer",
         "files": [
@@ -4402,6 +4618,13 @@
         "area": "Site sayfaları",
         "files": [
             "resources/views/site/courses/_intro.blade.php"
+        ]
+    },
+    {
+        "key": "Nisan",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Events/SessionCalendar.php"
         ]
     },
     {
@@ -4468,6 +4691,13 @@
         ]
     },
     {
+        "key": "Ocak",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Events/SessionCalendar.php"
+        ]
+    },
+    {
         "key": "Okundu",
         "area": "Sistem mesajları",
         "files": [
@@ -4521,6 +4751,7 @@
         "area": "Öğrenci paneli",
         "files": [
             "resources/views/panel/appointments.blade.php",
+            "resources/views/site/booking/_mode.blade.php",
             "app/Enums/ConsultingDelivery.php",
             "app/Models/Course.php"
         ]
@@ -4589,6 +4820,13 @@
         ]
     },
     {
+        "key": "Oturum takvimi",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/events/_sessions.blade.php"
+        ]
+    },
+    {
         "key": "Oturum ve güvenlik için gerekli, kapatılamaz.",
         "area": "Üst menü ve alt bilgi",
         "files": [
@@ -4621,13 +4859,6 @@
         "area": "Öğrenci paneli",
         "files": [
             "resources/views/panel/certificates.blade.php"
-        ]
-    },
-    {
-        "key": "Paket",
-        "area": "Öğrenci paneli",
-        "files": [
-            "resources/views/panel/appointments.blade.php"
         ]
     },
     {
@@ -4741,7 +4972,7 @@
         "area": "Diğer",
         "files": [
             "resources/views/components/calendar/month.blade.php",
-            "resources/views/panel/appointments.blade.php"
+            "resources/views/components/ui/month-calendar.blade.php"
         ]
     },
     {
@@ -4770,7 +5001,7 @@
         "area": "Diğer",
         "files": [
             "resources/views/components/calendar/month.blade.php",
-            "resources/views/panel/appointments.blade.php"
+            "resources/views/components/ui/month-calendar.blade.php"
         ]
     },
     {
@@ -4866,7 +5097,7 @@
         "area": "Diğer",
         "files": [
             "resources/views/components/calendar/month.blade.php",
-            "resources/views/panel/appointments.blade.php"
+            "resources/views/components/ui/month-calendar.blade.php"
         ]
     },
     {
@@ -4874,6 +5105,15 @@
         "area": "Sistem mesajları",
         "files": [
             "app/Support/Navigation.php"
+        ]
+    },
+    {
+        "key": "Randevu al",
+        "area": "Öğrenci paneli",
+        "files": [
+            "resources/views/panel/_meeting-credits.blade.php",
+            "resources/views/site/instructors/show.blade.php",
+            "resources/views/site/instructors/_booking.blade.php"
         ]
     },
     {
@@ -4984,7 +5224,8 @@
         "key": "Randevunuz oluşturuldu.",
         "area": "Sistem mesajları",
         "files": [
-            "app/Http/Controllers/Panel/AppointmentController.php"
+            "app/Http/Controllers/Panel/AppointmentController.php",
+            "app/Http/Controllers/Site/InstructorBookingController.php"
         ]
     },
     {
@@ -5013,7 +5254,8 @@
         "key": "Randevuyu onayla",
         "area": "Öğrenci paneli",
         "files": [
-            "resources/views/panel/appointments.blade.php"
+            "resources/views/panel/appointments.blade.php",
+            "resources/views/site/instructors/_booking.blade.php"
         ]
     },
     {
@@ -5081,9 +5323,9 @@
     },
     {
         "key": "Saat",
-        "area": "Öğrenci paneli",
+        "area": "Üst menü ve alt bilgi",
         "files": [
-            "resources/views/panel/appointments.blade.php"
+            "resources/views/components/site/slot-picker.blade.php"
         ]
     },
     {
@@ -5126,7 +5368,7 @@
         "area": "Diğer",
         "files": [
             "resources/views/components/calendar/month.blade.php",
-            "resources/views/panel/appointments.blade.php"
+            "resources/views/components/ui/month-calendar.blade.php"
         ]
     },
     {
@@ -5385,6 +5627,13 @@
         "area": "Sistem mesajları",
         "files": [
             "app/Services/Imports/CourseImporter.php"
+        ]
+    },
+    {
+        "key": "Seç",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/instructors/_booking.blade.php"
         ]
     },
     {
@@ -5719,6 +5968,13 @@
         ]
     },
     {
+        "key": "Sonraki ay",
+        "area": "Ortak öğeler",
+        "files": [
+            "resources/views/components/ui/month-calendar.blade.php"
+        ]
+    },
+    {
         "key": "Sonraki ders",
         "area": "Öğrenci paneli",
         "files": [
@@ -5896,6 +6152,7 @@
         "files": [
             "resources/views/panel/appointments.blade.php",
             "resources/views/panel/subscription.blade.php",
+            "resources/views/panel/_meeting-credits.blade.php",
             "app/Enums/EnrollmentStatus.php",
             "app/Enums/SubscriptionStatus.php",
             "app/Enums/WaitlistStatus.php",
@@ -6010,8 +6267,9 @@
     },
     {
         "key": "Takvim",
-        "area": "Site sayfaları",
+        "area": "Ortak öğeler",
         "files": [
+            "resources/views/components/ui/month-calendar.blade.php",
             "resources/views/site/events/calendar.blade.php",
             "resources/views/site/events/index.blade.php",
             "resources/views/site/events/_sessions.blade.php",
@@ -6053,6 +6311,7 @@
         "files": [
             "resources/views/panel/appointments.blade.php",
             "resources/views/panel/watch.blade.php",
+            "resources/views/panel/_meeting-credits.blade.php",
             "app/Enums/AppointmentStatus.php",
             "app/Enums/EventSessionStatus.php"
         ]
@@ -6097,6 +6356,13 @@
         "area": "Sistem mesajları",
         "files": [
             "app/Services/Notifications/TemplateCatalog.php"
+        ]
+    },
+    {
+        "key": "Tarihi yakında",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/events/index.blade.php"
         ]
     },
     {
@@ -6158,10 +6424,10 @@
     },
     {
         "key": "Tek seans",
-        "area": "Site sayfaları",
+        "area": "Üst menü ve alt bilgi",
         "files": [
-            "resources/views/site/blocks/consulting.blade.php",
-            "resources/views/site/consulting.blade.php"
+            "resources/views/components/site/package-card.blade.php",
+            "resources/views/site/blocks/consulting.blade.php"
         ]
     },
     {
@@ -6236,6 +6502,13 @@
         "area": "Site sayfaları",
         "files": [
             "resources/views/site/courses/index.blade.php"
+        ]
+    },
+    {
+        "key": "Temmuz",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Events/SessionCalendar.php"
         ]
     },
     {
@@ -6395,6 +6668,13 @@
         "area": "Sistem mesajları",
         "files": [
             "app/Services/Sales/CouponState.php"
+        ]
+    },
+    {
+        "key": "Tüm etkinlik takvimi",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/events/_sessions.blade.php"
         ]
     },
     {
@@ -6686,6 +6966,13 @@
         ]
     },
     {
+        "key": "Yalnız sorumlu eğitmen",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Enums/MeetingInstructorScope.php"
+        ]
+    },
+    {
         "key": "Yalnızca zorunlu",
         "area": "Üst menü ve alt bilgi",
         "files": [
@@ -6912,6 +7199,13 @@
         ]
     },
     {
+        "key": "Yeni tarihler eklenince duyuracağız",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/events/index.blade.php"
+        ]
+    },
+    {
         "key": "Yeni tarihler eklenince duyuracağız.",
         "area": "Site sayfaları",
         "files": [
@@ -7066,6 +7360,7 @@
         "area": "Öğrenci paneli",
         "files": [
             "resources/views/panel/appointments.blade.php",
+            "resources/views/site/booking/_mode.blade.php",
             "resources/views/site/events/calendar.blade.php",
             "resources/views/site/events/index.blade.php",
             "app/Enums/ConsultingDelivery.php",
@@ -7336,7 +7631,7 @@
         "area": "Diğer",
         "files": [
             "resources/views/components/calendar/month.blade.php",
-            "resources/views/panel/appointments.blade.php"
+            "resources/views/components/ui/month-calendar.blade.php"
         ]
     },
     {
@@ -7605,6 +7900,13 @@
         ]
     },
     {
+        "key": "Önceki ay",
+        "area": "Ortak öğeler",
+        "files": [
+            "resources/views/components/ui/month-calendar.blade.php"
+        ]
+    },
+    {
         "key": "Önceki slayt",
         "area": "Site sayfaları",
         "files": [
@@ -7638,7 +7940,8 @@
         "key": "Önümüzdeki günlerde müsait saat yok.",
         "area": "Öğrenci paneli",
         "files": [
-            "resources/views/panel/appointments.blade.php"
+            "resources/views/panel/appointments.blade.php",
+            "resources/views/site/instructors/_booking.blade.php"
         ]
     },
     {
@@ -7970,16 +8273,16 @@
     },
     {
         "key": "Şehir",
-        "area": "Öğrenci paneli",
+        "area": "Site sayfaları",
         "files": [
-            "resources/views/panel/appointments.blade.php"
+            "resources/views/site/booking/_mode.blade.php"
         ]
     },
     {
         "key": "Şehir seçin",
-        "area": "Öğrenci paneli",
+        "area": "Site sayfaları",
         "files": [
-            "resources/views/panel/appointments.blade.php"
+            "resources/views/site/booking/_mode.blade.php"
         ]
     },
     {
@@ -8022,6 +8325,13 @@
         "area": "Öğrenci paneli",
         "files": [
             "resources/views/panel/appointments.blade.php"
+        ]
+    },
+    {
+        "key": "Şubat",
+        "area": "Sistem mesajları",
+        "files": [
+            "app/Services/Events/SessionCalendar.php"
         ]
     },
     {

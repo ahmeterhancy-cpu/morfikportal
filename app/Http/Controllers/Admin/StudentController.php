@@ -49,8 +49,8 @@ class StudentController extends Controller
             'orders' => fn ($q) => $q->with('items')->latest('id'),
             'enrollments' => fn ($q) => $q->with('course')->latest('id'),
             'tickets' => fn ($q) => $q->with('session.course')->latest('id'),
-            'appointments' => fn ($q) => $q->with(['credit.package', 'instructor'])->latest('starts_at')->limit(20),
-            'consultingCredits.package',
+            'appointments' => fn ($q) => $q->with(['credit.package', 'credit.course', 'instructor'])->latest('starts_at')->limit(20),
+            'consultingCredits.package', 'consultingCredits.course',
             'subscriptions' => fn ($q) => $q->with('plan')->latest('ends_at'),
             'certificates.course',
             'consents' => fn ($q) => $q->latest('id')->limit(20),
@@ -89,6 +89,9 @@ class StudentController extends Controller
         $this->adminOnly($request);
         abort_unless($enrollment->user_id === $student->id, 404);
         $enrollment->update(['status' => 'revoked']);
+        if ($enrollment->order_item_id === null) {
+            app(\App\Services\Booking\CourseMeetingCredits::class)->revokeUnordered($student->id, $enrollment->course_id);
+        }
 
         return back()->with('status', __('Erişim kaldırıldı. İlerleme kaydı korunur.'));
     }

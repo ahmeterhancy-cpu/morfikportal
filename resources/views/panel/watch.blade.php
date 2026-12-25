@@ -31,6 +31,7 @@
         @if (session('quiz_failed'))<x-ui.alert tone="warning" class="mt-4">{{ session('quiz_failed') }}</x-ui.alert>@endif
         @if ($errors->any())<x-ui.alert tone="danger" class="mt-4">{{ $errors->first() }}</x-ui.alert>@endif
         <x-ui.alert tone="success" class="mt-4" x-show="autoDone" x-cloak>{{ __('Ders tamamlandı.') }}</x-ui.alert>
+        @include('panel._meeting-credits')
 
         <div class="mt-6 grid gap-6 xl:grid-cols-[minmax(0,1fr)_20rem]">
             {{-- Ders listesi: mobilde açılır panel, geniş ekranda yan sütun --}}

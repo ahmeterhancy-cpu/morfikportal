@@ -116,6 +116,7 @@ class ConsultingController extends Controller
 
         return view('admin.consulting.availability', [
             'instructors' => $instructors, 'instructor' => $instructor,
+            'profile' => \App\Models\InstructorProfile::where('user_id', $instructor->id)->first(),
             'rules' => AvailabilityRule::where('instructor_id', $instructor->id)->orderBy('weekday')->orderBy('start_time')->get(),
             'exceptions' => AvailabilityException::where('instructor_id', $instructor->id)->where('date', '>=', now()->toDateString())->orderBy('date')->get(),
             // Önizleme: öğrencinin göreceği boş saatler (60 dk görüşme, 14 gün)

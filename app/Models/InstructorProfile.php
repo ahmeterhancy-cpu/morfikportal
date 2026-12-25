@@ -11,7 +11,7 @@ class InstructorProfile extends Model
 
     protected function casts(): array
     {
-        return ['is_public' => 'boolean', 'is_featured' => 'boolean'];
+        return ['is_public' => 'boolean', 'is_featured' => 'boolean', 'accepts_bookings' => 'boolean'];
     }
 
     public function user()

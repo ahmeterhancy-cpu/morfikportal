@@ -27,6 +27,7 @@ class EnrollInFreeCourse
         }
 
         $enrollment->fill(['status' => 'active', 'starts_at' => now(), 'ends_at' => $course->accessEndsAt()])->save();
+        app(\App\Services\Booking\CourseMeetingCredits::class)->grant($user->id, $course);
 
         return $enrollment;
     }

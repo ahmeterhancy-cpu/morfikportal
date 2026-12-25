@@ -66,6 +66,16 @@
             @empty<p class="text-sm text-muted">{{ __('Önümüzdeki 14 günde boş saat yok.') }}</p>@endforelse
         </x-admin.section></div>
 
+        @if ($profile)
+            <div class="min-w-0"><x-admin.section :title="__('Profil sayfası')" :description="__('Randevu al bölümü')" icon="user">
+                <form method="POST" action="{{ route('admin.consulting.booking-profile') }}" class="space-y-2">@csrf @method('PUT')<input type="hidden" name="instructor_id" value="{{ $instructor->id }}">
+                    <x-ui.switch name="accepts_bookings" :checked="$profile->accepts_bookings" :description="__('Paketleriniz ve müsait saatleriniz profilinizde görünür.')">{{ __('Profilde randevu alınsın') }}</x-ui.switch>
+                    <div class="flex flex-wrap items-center gap-4"><x-ui.button type="submit" size="sm">{{ __('Kaydet') }}</x-ui.button>
+                        @if ($profile->is_public)<a href="{{ url('/egitmenler/'.$profile->slug) }}#randevu" target="_blank" rel="noopener" class="text-sm text-brand underline">{{ __('Profili görüntüle') }}</a>@endif</div>
+                </form>
+            </x-admin.section></div>
+        @endif
+
         @if (auth()->user()->hasRole('yonetici'))
             <div class="min-w-0"><x-admin.section :title="__('Randevu kuralları')" :description="__('tüm eğitmenler')" icon="settings" id="kurallar">
                 <form method="POST" action="{{ route('admin.consulting.options') }}" class="grid gap-3 sm:grid-cols-2">@csrf @method('PUT')

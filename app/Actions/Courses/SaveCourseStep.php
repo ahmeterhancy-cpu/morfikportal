@@ -129,6 +129,17 @@ class SaveCourseStep
         if ($shares !== null && $user->hasRole('yonetici')) {
             $course->fill($shares);
         }
+
+        // Birebir görüşme hakkı: yalnız form alanı geldiyse (randevu modülü açıkken gösterilir)
+        if (array_key_exists('meeting_credits', $data)) {
+            $count = (int) ($data['meeting_credits'] ?? 0);
+            $course->fill([
+                'meeting_credits' => $count,
+                'meeting_minutes' => $count ? (int) ($data['meeting_minutes'] ?? 60) : null,
+                'meeting_instructors' => $data['meeting_instructors'] ?? 'all',
+                'meeting_validity_days' => $count ? ($data['meeting_validity_days'] ?? null) : null,
+            ]);
+        }
     }
 
     private function publishing(Course $course, array $data): void

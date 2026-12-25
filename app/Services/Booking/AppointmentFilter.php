@@ -30,7 +30,7 @@ class AppointmentFilter
 
     public static function query(User $user, array $f): Builder
     {
-        $q = Appointment::with(['user', 'instructor', 'credit.package', 'creator'])
+        $q = Appointment::with(['user', 'instructor', 'credit.package', 'credit.course', 'creator'])
             ->when(! $user->hasAnyRole(['yonetici', 'asistan']), fn ($q) => $q->where('instructor_id', $user->id))
             ->when($f['egitmen'], fn ($q, $id) => $q->where('instructor_id', $id))
             ->when($f['durum'], fn ($q, $s) => $q->where('status', $s))
