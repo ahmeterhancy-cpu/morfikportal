@@ -16,11 +16,31 @@
             </div>
         </div>
         <div class="mt-8">
-            @if ($sessions->isEmpty())
+            @if ($sessions->isEmpty() && $undated->isEmpty())
                 <x-ui.empty :title="$past ? __('Geçmiş etkinlik yok') : __('Yaklaşan etkinlik yok')" :text="__('Yeni tarihler için bültene abone olabilirsiniz.')" />
             @else
-                <div class="grid gap-4 md:grid-cols-2">@foreach ($sessions as $session)<x-site.session-card :session="$session" />@endforeach</div>
-                <div class="mt-8">{{ $sessions->links() }}</div>
+                @if ($sessions->isNotEmpty())
+                    <div class="grid gap-4 md:grid-cols-2">@foreach ($sessions as $session)<x-site.session-card :session="$session" />@endforeach</div>
+                    <div class="mt-8">{{ $sessions->links() }}</div>
+                @endif
+                @if ($undated->isNotEmpty())
+                    <section @class(['mt-12' => $sessions->isNotEmpty()]) aria-labelledby="yakinda-baslik">
+                        <h2 id="yakinda-baslik" class="text-2xl">{{ __('Tarihi yakında') }}</h2>
+                        <div class="mt-5 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                            @foreach ($undated as $course)
+                                <x-ui.card :href="url('/etkinlikler/'.$course->slug)" padding="p-0" class="flex h-full flex-col overflow-hidden">
+                                    <x-site.cover :course="$course" ratio="aspect-[16/9]" />
+                                    <div class="flex flex-1 flex-col p-5">
+                                        <p class="text-xs font-semibold uppercase tracking-wide text-brand">{{ $course->is_live_online ? __('Canlı online') : __('Yüz yüze') }}@if ($course->category) · {{ $course->category->name }}@endif</p>
+                                        <h3 class="mt-2 text-lg">{{ $course->title }}</h3>
+                                        @if ($course->summary)<p class="mt-2 line-clamp-2 text-sm text-muted">{{ $course->summary }}</p>@endif
+                                        <p class="mt-auto pt-4 text-sm font-medium">{{ __('Yeni tarihler eklenince duyuracağız') }}</p>
+                                    </div>
+                                </x-ui.card>
+                            @endforeach
+                        </div>
+                    </section>
+                @endif
             @endif
         </div>
     </div>
