@@ -81,6 +81,8 @@ class PageController extends Controller
             'books' => ['books' => \App\Models\Product::published()->where('is_book', true)->orderBy('sort_order')->limit((int) ($block->settings['limit'] ?? 4))->get()],
             'faq' => ['faqs' => Faq::where('is_published', true)->orderBy('sort_order')->limit($limit)->get()],
             'posts' => ['posts' => feature('blog') ? \App\Models\Post::published()->with('category')->orderByDesc('is_featured')->latest('published_at')->limit(min($limit, 6))->get() : collect()],
+            // Satıştaki danışmanlık/şifa paketleri (yönetimdeki sıraya göre); modül kapalıysa boş
+            'consulting' => ['packages' => feature('appointments') ? \App\Models\ConsultingPackage::where('is_active', true)->orderBy('sort_order')->orderBy('price')->limit((int) ($block->settings['limit'] ?? 3))->get() : collect()],
             default => [],
         };
     }

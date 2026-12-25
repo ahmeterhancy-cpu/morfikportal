@@ -330,3 +330,21 @@ it('planlı blog yazısı "Şimdi yayınla" ile hemen yayına girer; formda site
     auth()->logout();
     $this->get('/blog/planli-yazi')->assertOk()->assertSee('Planlı yazı');
 });
+
+it('ana sayfa danışmanlık bloğu satıştaki paketleri gösterir; adet yönetimden ayarlanır', function () {
+    $this->seed(\Database\Seeders\DatabaseSeeder::class);
+    $admin = \App\Models\User::where('email', 'yonetici@demo.test')->first();
+    $block = \App\Models\HomeBlock::where('type', 'consulting')->firstOrFail();
+    $block->update(['is_active' => true]);
+    $active = \App\Models\ConsultingPackage::where('is_active', true)->orderBy('sort_order')->orderBy('price')->get();
+    expect($active)->not->toBeEmpty();
+
+    $this->get('/')->assertOk()->assertSee($active->first()->title)->assertSee('Tüm paketler');
+
+    $this->actingAs($admin)->put(route('admin.home-blocks.update', $block), ['is_active' => 1, 'title' => $block->title, 'text' => 'Tanıtım', 'limit' => 1])->assertRedirect();
+    expect($block->fresh()->settings['limit'])->toBe(1);
+    auth()->logout();
+    if ($active->count() > 1) {
+        $this->get('/')->assertOk()->assertSee($active->first()->title)->assertDontSee($active->get(1)->title);
+    }
+});
