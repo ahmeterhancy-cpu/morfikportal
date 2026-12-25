@@ -13,7 +13,7 @@ class HomeBlockRequest extends AdminRequest
     public const ICONS = ['book', 'award', 'ticket', 'calendar', 'leaf', 'users', 'star', 'shield', 'clock', 'phone', 'box', 'chart', 'help', 'layers', 'check'];
 
     /** Adet ayarı olan bloklar */
-    public const LIMITED = ['featured_courses', 'upcoming_events', 'reviews', 'instructors', 'faq', 'books', 'posts'];
+    public const LIMITED = ['featured_courses', 'upcoming_events', 'reviews', 'instructors', 'faq', 'books', 'posts', 'consulting'];
 
     public function rules(): array
     {

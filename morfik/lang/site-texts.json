@@ -161,6 +161,7 @@
             "resources/views/panel/quizzes/show.blade.php",
             "resources/views/panel/quizzes/_course-quizzes.blade.php",
             "resources/views/panel/watch.blade.php",
+            "resources/views/site/blocks/consulting.blade.php",
             "resources/views/site/consulting.blade.php"
         ]
     },
@@ -212,6 +213,7 @@
         "key": ":n görüşme",
         "area": "Site sayfaları",
         "files": [
+            "resources/views/site/blocks/consulting.blade.php",
             "resources/views/site/consulting.blade.php"
         ]
     },
@@ -4643,13 +4645,6 @@
         ]
     },
     {
-        "key": "Paketleri incele",
-        "area": "Site sayfaları",
-        "files": [
-            "resources/views/site/blocks/consulting.blade.php"
-        ]
-    },
-    {
         "key": "Panel menüsü",
         "area": "Üst menü ve alt bilgi",
         "files": [
@@ -6165,6 +6160,7 @@
         "key": "Tek seans",
         "area": "Site sayfaları",
         "files": [
+            "resources/views/site/blocks/consulting.blade.php",
             "resources/views/site/consulting.blade.php"
         ]
     },
@@ -6420,6 +6416,13 @@
         "area": "Site sayfaları",
         "files": [
             "resources/views/site/membership.blade.php"
+        ]
+    },
+    {
+        "key": "Tüm paketler",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/blocks/consulting.blade.php"
         ]
     },
     {
