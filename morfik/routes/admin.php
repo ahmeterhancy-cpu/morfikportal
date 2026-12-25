@@ -212,5 +212,6 @@ Route::middleware(['web', 'auth', 'verified', 'role:yonetici|egitmen|asistan', \
     require __DIR__.'/lms/admin-sales.php';
     require __DIR__.'/lms/admin-community.php';
     require __DIR__.'/lms/admin-consulting.php';
+    require __DIR__.'/lms/admin-booking.php';
     require __DIR__.'/lms/admin-content.php';
 });

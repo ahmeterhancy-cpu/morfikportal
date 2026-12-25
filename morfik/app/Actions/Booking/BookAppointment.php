@@ -30,8 +30,12 @@ class BookAppointment
         if (! $instructor->hasAnyRole(['egitmen', 'yonetici'])) {
             throw new InvalidArgumentException(__('Geçersiz eğitmen.'));
         }
+        // Eğitimle gelen hak yalnız o kursun (seçilen kapsamdaki) eğitmenleriyle kullanılır
+        if (! $credit->allowsInstructor($instructor)) {
+            throw new InvalidArgumentException(__('Bu görüşme hakkı seçilen eğitmenle kullanılamaz.'));
+        }
 
-        $duration = (int) $credit->package->duration_minutes;
+        $duration = $credit->durationMinutes();
         if (! $this->availability->isAvailable($instructor, $start, $duration)) {
             throw new InvalidArgumentException(__('Seçtiğiniz saat artık müsait değil. Lütfen başka bir saat seçin.'));
         }
@@ -72,20 +76,17 @@ class BookAppointment
     /** Paketin izin verdiği görüşme şeklini ve şehri doğrular. @return array{0: string, 1: ?string} */
     private function place(ConsultingCredit $credit, string $mode, ?string $location): array
     {
-        $package = $credit->package;
-        $delivery = $package->delivery ?? \App\Enums\ConsultingDelivery::Online;
-
         if ($mode === 'in_person') {
-            if (! $delivery->allowsInPerson()) {
+            if (! $credit->cities()) {
                 throw new InvalidArgumentException(__('Bu paket yalnızca online görüşme içindir.'));
             }
-            if (! in_array($location, $package->cities(), true)) {
+            if (! in_array($location, $credit->cities(), true)) {
                 throw new InvalidArgumentException(__('Lütfen görüşme yapılacak şehri seçin.'));
             }
 
             return ['in_person', $location];
         }
-        if (! $delivery->allowsOnline()) {
+        if (! $credit->allowsOnline()) {
             throw new InvalidArgumentException(__('Bu paket yalnızca yüz yüze görüşme içindir.'));
         }
 

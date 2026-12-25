@@ -104,6 +104,8 @@ class CompleteOrder
             // Erişim süresi tanımlı online kursta bitiş tarihi yazılır (null = ömür boyu)
             ['order_item_id' => $item->id, 'starts_at' => now(), 'status' => 'active', 'ends_at' => $course->hasCurriculum() ? $course->accessEndsAt() : null]
         );
+        // Eğitimle gelen birebir görüşme hakları (kalem başına bir kez; iade bu kalemle sıfırlanır)
+        app(\App\Services\Booking\CourseMeetingCredits::class)->grant($order->user_id, $course, $item->id);
 
         // Yeniden satın alma: süresi dolmuş/iptal erişim yenilenir, süreli erişim kalan sürenin üstüne uzar
         if ($course->hasCurriculum() && ! $enrollment->wasRecentlyCreated && $enrollment->order_item_id !== $item->id) {

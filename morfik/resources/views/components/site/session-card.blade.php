@@ -13,7 +13,7 @@
         <div class="mt-3 flex flex-wrap items-center gap-2">
             <x-ui.price :amount="$session->effectivePrice()" />
             @if ($left === 0)<x-ui.badge tone="warning">{{ __('Dolu') }}</x-ui.badge>
-            @elseif ($left !== null && $left <= 5)<x-ui.badge tone="accent">{{ __(':n yer kaldı', ['n' => $left]) }}</x-ui.badge>@endif
+            @elseif ($left !== null)<x-ui.badge :tone="$left <= 5 ? 'accent' : 'neutral'">{{ __(':n yer kaldı', ['n' => $left]) }}</x-ui.badge>@endif
         </div>
     </div>
 </x-ui.card>

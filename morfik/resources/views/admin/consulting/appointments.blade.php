@@ -37,7 +37,7 @@
                 <div class="flex flex-wrap items-start justify-between gap-2">
                     <div class="min-w-0">
                         <p class="font-medium"><a href="{{ route('admin.consulting.calendar', ['tarih' => $a->starts_at->format('Y-m-d'), 'randevu' => $a->id]) }}" class="hover:text-brand">{{ tr_date($a->starts_at) }} {{ $a->starts_at->format('H:i') }}–{{ $a->ends_at->format('H:i') }}</a> · {{ $a->user?->name }}</p>
-                        <p class="break-words text-sm text-muted">{{ $a->credit?->package?->title ?? __('Haksız kayıt') }} · {{ __('Eğitmen') }}: {{ $a->instructor?->name }} · <strong class="font-medium text-ink">{{ $a->mode === 'in_person' ? __('Yüz yüze').($a->location ? ' – '.$a->location : '') : __('Online') }}</strong>@if ($a->user?->phone) · {{ $a->user->phone }}@endif</p>
+                        <p class="break-words text-sm text-muted">{{ $a->credit?->title() ?? __('Haksız kayıt') }} · {{ __('Eğitmen') }}: {{ $a->instructor?->name }} · <strong class="font-medium text-ink">{{ $a->mode === 'in_person' ? __('Yüz yüze').($a->location ? ' – '.$a->location : '') : __('Online') }}</strong>@if ($a->user?->phone) · {{ $a->user->phone }}@endif</p>
                         @if ($a->creator || $a->reschedule_count || $a->rescheduled_at)<p class="text-xs text-muted">@if ($a->creator){{ __('Elle: :n', ['n' => $a->creator->name]) }}@endif @if ($a->rescheduled_at) · {{ __('Ertelendi :d', ['d' => tr_date($a->rescheduled_at)]) }}@endif</p>@endif
                     </div>
                     <x-ui.badge :tone="$tones[$a->status->value] ?? 'brand'">{{ $a->status->label() }}</x-ui.badge>

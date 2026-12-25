@@ -80,6 +80,15 @@ class CourseStepRequest extends FormRequest
                     }
                 }
                 $merge['pricing'] = $this->input('pricing', 'paid');
+                // Birebir görüşme alanları yalnız form gönderdiyse (modül kapalıyken kurs değeri değişmez)
+                if ($this->has('meeting_credits')) {
+                    $merge['meeting_credits'] = $this->filled('meeting_credits') ? $this->input('meeting_credits') : 0;
+                    foreach (['meeting_minutes', 'meeting_instructors', 'meeting_validity_days'] as $f) {
+                        if (! $this->filled($f)) {
+                            $merge[$f] = null;
+                        }
+                    }
+                }
                 break;
             case 'sertifika':
                 if (! $this->filled('certificate_template_id')) {

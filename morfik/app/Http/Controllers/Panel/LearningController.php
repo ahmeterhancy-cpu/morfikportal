@@ -34,7 +34,11 @@ class LearningController extends Controller
             return $course;
         });
 
-        return view('panel.courses', ['courses' => $courses]);
+        $meetings = feature('appointments')
+            ? \App\Models\ConsultingCredit::where('user_id', $user->id)->whereIn('course_id', $courses->pluck('id'))->get()->groupBy('course_id')
+            : collect();
+
+        return view('panel.courses', ['courses' => $courses, 'meetings' => $meetings]);
     }
 
     /**
@@ -87,6 +91,8 @@ class LearningController extends Controller
             'questions' => $current ? Question::with(['user', 'answers.user'])->where('lesson_id', $current->id)
                 ->where(fn ($q) => $q->where('status', ReviewStatus::Approved)->orWhere('user_id', $user->id))->latest()->limit(30)->get() : collect(),
             'attempts' => \App\Models\QuizAttempt::where('user_id', $user->id)->whereIn('quiz_id', $course->quizzes->pluck('id'))->latest('id')->get()->groupBy('quiz_id'),
+            // Eğitimle gelen birebir görüşme hakları (randevu modülü)
+            'meetingCredits' => feature('appointments') ? \App\Models\ConsultingCredit::where('user_id', $user->id)->where('course_id', $course->id)->orderBy('id')->get() : collect(),
         ]);
     }
 

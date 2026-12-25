@@ -76,10 +76,10 @@
                     <div>
                         <h3 class="mb-1.5 font-medium">{{ __('Danışmanlık hakları ve randevular') }}</h3>
                         @foreach ($student->consultingCredits as $c)
-                            <p class="py-1">{{ $c->package?->title }} <span class="text-muted">· {{ __(':r / :t hak kaldı', ['r' => $c->remaining, 't' => $c->total]) }}</span></p>
+                            <p class="py-1">{{ $c->title() }} <span class="text-muted">· {{ __(':r / :t hak kaldı', ['r' => $c->remaining, 't' => $c->total]) }}</span></p>
                         @endforeach
                         @foreach ($student->appointments as $a)
-                            <p class="flex flex-wrap justify-between gap-2 py-1"><span>{{ $a->starts_at->format('d.m.Y H:i') }} <span class="text-muted">· {{ $a->credit?->package?->title }} · {{ $a->instructor?->name }}</span></span><x-ui.badge>{{ $a->status->label() }}</x-ui.badge></p>
+                            <p class="flex flex-wrap justify-between gap-2 py-1"><span>{{ $a->starts_at->format('d.m.Y H:i') }} <span class="text-muted">· {{ $a->credit?->title() }} · {{ $a->instructor?->name }}</span></span><x-ui.badge>{{ $a->status->label() }}</x-ui.badge></p>
                         @endforeach
                         @if ($student->consultingCredits->isEmpty() && $student->appointments->isEmpty())<p class="text-muted">{{ __('Danışmanlık kaydı yok.') }}</p>@endif
                     </div>

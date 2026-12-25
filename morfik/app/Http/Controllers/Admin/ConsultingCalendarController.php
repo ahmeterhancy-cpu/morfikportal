@@ -43,7 +43,7 @@ class ConsultingCalendarController extends Controller
         $data = $calendar->build($from, $view === 'gun' ? 1 : 7, $instructor);
 
         $selected = $request->integer('randevu')
-            ? Appointment::with(['user', 'instructor', 'credit.package', 'creator'])->find($request->integer('randevu'))
+            ? Appointment::with(['user', 'instructor', 'credit.package', 'credit.course', 'creator'])->find($request->integer('randevu'))
             : null;
         if ($selected && ! $user->can('view', $selected)) {
             $selected = null;
@@ -108,7 +108,7 @@ class ConsultingCalendarController extends Controller
             foreach ($rows as $a) {
                 $writer->addRow(Row::fromValues([
                     $a->starts_at->format('d.m.Y'), $a->starts_at->format('H:i'), $a->ends_at->format('H:i'),
-                    $a->user?->name, $a->user?->email, $a->user?->phone, $a->instructor?->name, $a->credit?->package?->title ?? __('Haksız kayıt'),
+                    $a->user?->name, $a->user?->email, $a->user?->phone, $a->instructor?->name, $a->credit?->title() ?? __('Haksız kayıt'),
                     $a->mode === 'in_person' ? 'Yüz yüze' : 'Online', $a->location, $a->status->label(), $a->meeting_url, $a->notes, $a->creator?->name ?? 'Öğrenci',
                 ]));
             }
@@ -127,14 +127,14 @@ class ConsultingCalendarController extends Controller
 
         $users = User::where(fn ($q) => $q->where('name', 'like', "%{$term}%")->orWhere('email', 'like', "%{$term}%")->orWhere('phone', 'like', "%{$term}%"))
             ->orderBy('name')->limit(8)->get(['id', 'name', 'email', 'phone']);
-        $credits = ConsultingCredit::with('package')->whereIn('user_id', $users->pluck('id'))->where('remaining', '>', 0)
+        $credits = ConsultingCredit::with(['package', 'course'])->whereIn('user_id', $users->pluck('id'))->where('remaining', '>', 0)
             ->where(fn ($q) => $q->whereNull('expires_at')->orWhere('expires_at', '>', now()))->get()->groupBy('user_id');
 
         return response()->json($users->map(fn (User $u) => [
             'id' => $u->id, 'name' => $u->name, 'email' => $u->email, 'phone' => $u->phone,
             'credits' => ($credits[$u->id] ?? collect())->map(fn ($c) => [
-                'id' => $c->id, 'label' => $c->package->title.' ('.$c->remaining.'/'.$c->total.')', 'minutes' => (int) $c->package->duration_minutes,
-                'cities' => $c->package->cities(), 'online' => (bool) ($c->package->delivery?->allowsOnline() ?? true),
+                'id' => $c->id, 'label' => $c->title().' ('.$c->remaining.'/'.$c->total.')', 'minutes' => $c->durationMinutes(),
+                'cities' => $c->cities(), 'online' => $c->allowsOnline(),
             ])->values(),
         ])->values());
     }

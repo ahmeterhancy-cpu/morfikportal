@@ -25,7 +25,7 @@ class ConsultingCalendar
         $to = $from->copy()->addDays($dayCount);
         $instructorId = $instructor?->id ?? $onlyInstructorId;
 
-        $appointments = Appointment::with(['user', 'instructor', 'credit.package'])
+        $appointments = Appointment::with(['user', 'instructor', 'credit.package', 'credit.course'])
             ->where('status', '!=', AppointmentStatus::Cancelled->value)
             ->where('starts_at', '>=', $from)->where('starts_at', '<', $to)
             ->when($instructorId, fn ($q) => $q->where('instructor_id', $instructorId))

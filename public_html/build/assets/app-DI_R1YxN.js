@@ -1,1 +1,0 @@
-document.addEventListener(`alpine:init`,()=>{window.Alpine.data(`copy`,e=>({done:!1,async run(){try{await navigator.clipboard.writeText(e),this.done=!0,setTimeout(()=>this.done=!1,1800)}catch{}}}))});

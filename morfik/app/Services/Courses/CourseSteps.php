@@ -141,6 +141,11 @@ final class CourseSteps
                 'access_months' => ['nullable', 'integer', Rule::in(Course::ACCESS_MONTHS)],
                 'in_subscription' => ['nullable', 'boolean'],
                 'default_capacity' => ['nullable', 'integer', 'min:1', 'max:100000'],
+                // Birebir görüşme hakkı (randevu modülü)
+                'meeting_credits' => ['nullable', 'integer', 'min:0', 'max:10'],
+                'meeting_minutes' => ['nullable', 'integer', 'min:15', 'max:240'],
+                'meeting_instructors' => ['nullable', Rule::enum(\App\Enums\MeetingInstructorScope::class)],
+                'meeting_validity_days' => ['nullable', 'integer', 'min:1', 'max:1000'],
             ] + ($user->hasRole('yonetici') ? Shares::RULES : []),
             'sertifika' => [
                 'certificate_enabled' => ['nullable', 'boolean'],
@@ -166,7 +171,8 @@ final class CourseSteps
             'prerequisite_course_id' => 'ön koşul kurs', 'location' => 'mekân', 'accommodation' => 'konaklama', 'intro_video_url' => 'tanıtım videosu',
             'cover' => 'kapak görseli', 'outcomes' => 'kazanımlar', 'outcomes.*' => 'kazanım', 'requirements' => 'gereksinimler', 'requirements.*' => 'gereksinim',
             'faq' => 'SSS', 'faq.*.q' => 'soru', 'faq.*.a' => 'cevap', 'pricing' => 'fiyatlama', 'price' => 'fiyat', 'compare_price' => 'eski fiyat',
-            'access_months' => 'erişim süresi', 'default_capacity' => 'varsayılan kontenjan', 'certificate_template_id' => 'sertifika şablonu',
+            'access_months' => 'erişim süresi', 'default_capacity' => 'varsayılan kontenjan',
+            'meeting_credits' => 'görüşme sayısı', 'meeting_minutes' => 'görüşme süresi', 'meeting_instructors' => 'görüşme eğitmeni', 'meeting_validity_days' => 'geçerlilik süresi', 'certificate_template_id' => 'sertifika şablonu',
             'seo_title' => 'SEO başlığı', 'seo_description' => 'SEO açıklaması', 'status' => 'durum', 'published_at' => 'yayın tarihi', 'sort_order' => 'sıra',
         ];
     }
@@ -235,7 +241,7 @@ final class CourseSteps
 
         return match (true) {
             in_array($field, ['curriculum'], true) => 'mufredat',
-            in_array($field, ['pricing', 'price', 'compare_price', 'access_months', 'in_subscription', 'default_capacity', 'share_system_pct', 'share_manager_pct', 'share_instructor_pct', 'instructor_shares'], true) => 'fiyat',
+            in_array($field, ['pricing', 'price', 'compare_price', 'access_months', 'in_subscription', 'default_capacity', 'meeting_credits', 'meeting_minutes', 'meeting_instructors', 'meeting_validity_days', 'share_system_pct', 'share_manager_pct', 'share_instructor_pct', 'instructor_shares'], true) => 'fiyat',
             in_array($field, ['certificate_enabled', 'certificate_template_id'], true) => 'sertifika',
             in_array($field, ['seo_title', 'seo_description', 'status', 'published_at', 'is_featured', 'sort_order'], true) => 'yayin',
             default => 'temel',

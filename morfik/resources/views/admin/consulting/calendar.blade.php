@@ -108,7 +108,7 @@
                     <div class="mb-4 space-y-1 text-sm">
                         <p class="text-base font-medium">{{ tr_date_long($selected->starts_at) }} · {{ $selected->starts_at->format('H:i') }}–{{ $selected->ends_at->format('H:i') }}</p>
                         <p>{{ $selected->user?->name }} <span class="text-muted">· {{ $selected->user?->email }}@if ($selected->user?->phone) · {{ $selected->user->phone }}@endif</span></p>
-                        <p class="text-muted">{{ $selected->credit?->package?->title ?? __('Haksız kayıt') }}@if ($selected->credit) · {{ __(':r / :t hak kaldı', ['r' => $selected->credit->remaining, 't' => $selected->credit->total]) }}@endif</p>
+                        <p class="text-muted">{{ $selected->credit?->title() ?? __('Haksız kayıt') }}@if ($selected->credit) · {{ __(':r / :t hak kaldı', ['r' => $selected->credit->remaining, 't' => $selected->credit->total]) }}@endif</p>
                         <p class="text-muted">{{ __('Eğitmen') }}: {{ $selected->instructor?->name }} · {{ $selected->mode === 'in_person' ? __('Yüz yüze').($selected->location ? ' – '.$selected->location : '') : __('Online') }}</p>
                         <p><x-ui.badge :tone="match ($selected->status->value) { 'completed' => 'success', 'cancelled' => 'danger', 'no_show' => 'warning', default => 'brand' }">{{ $selected->status->label() }}</x-ui.badge>
                             @if ($selected->meeting_url)<a href="{{ $selected->meeting_url }}" target="_blank" rel="noopener" class="ml-2 text-brand underline">{{ __('Bağlantıyı aç') }}</a>@endif</p>

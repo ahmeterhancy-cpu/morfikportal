@@ -33,6 +33,28 @@
     </section>
 @endif
 
+@if (feature('appointments'))
+    @php($meetN = (int) old('meeting_credits', $course->meeting_credits ?? 0))
+    <section class="{{ $card }} space-y-4" aria-labelledby="kb-meetings" x-data="{ meetings: {{ $meetN }} }">
+        <div>
+            <h2 id="kb-meetings" class="text-base font-semibold">{{ __('Birebir görüşme hakkı') }}</h2>
+            <p class="mt-1 text-sm text-muted">{{ __('Eğitime erişen öğrenci bu kadar online görüşme hakkı alır.') }}</p>
+        </div>
+        <div class="grid gap-4 sm:grid-cols-2">
+            <x-ui.select name="meeting_credits" :label="__('Görüşme sayısı')" :value="$meetN" x-model.number="meetings"
+                :options="collect(range(0, 10))->mapWithKeys(fn ($n) => [$n => $n ? __(':n görüşme', ['n' => $n]) : __('Yok')])->all()" />
+            <div x-show="meetings > 0" @if (! $meetN) x-cloak @endif>
+                <x-ui.input name="meeting_minutes" type="number" min="15" max="240" step="5" :label="__('Süre (dk)')" :value="old('meeting_minutes', $course->meeting_minutes ?? 60)" />
+            </div>
+            <div x-show="meetings > 0" @if (! $meetN) x-cloak @endif>
+                <x-ui.select name="meeting_instructors" :label="__('Görüşme yapılacak eğitmen')" :value="old('meeting_instructors', $course->meeting_instructors?->value ?? 'all')" :options="\App\Enums\MeetingInstructorScope::options()" />
+            </div>
+            <div x-show="meetings > 0" @if (! $meetN) x-cloak @endif>
+                <x-ui.input name="meeting_validity_days" type="number" min="1" max="1000" :label="__('Geçerlilik (gün)')" :value="old('meeting_validity_days', $course->meeting_validity_days)" :placeholder="__('Süresiz')" />
+            </div>
+        </div>    </section>
+@endif
+
 @if ($isAdmin)
     <section class="{{ $card }}" aria-labelledby="kb-shares">
         <h2 id="kb-shares" class="mb-3 text-base font-semibold">{{ __('Paylar') }}</h2>

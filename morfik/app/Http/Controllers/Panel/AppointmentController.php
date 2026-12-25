@@ -21,10 +21,10 @@ class AppointmentController extends Controller
     public function index(Request $request, AvailabilityService $availability)
     {
         $user = $request->user();
-        $credits = ConsultingCredit::with('package')->withCount(['appointments as scheduled_count' => fn ($q) => $q->where('status', 'scheduled')->where('ends_at', '>=', now())])
+        $credits = ConsultingCredit::with(['package', 'course.instructors'])->withCount(['appointments as scheduled_count' => fn ($q) => $q->where('status', 'scheduled')->where('ends_at', '>=', now())])
             ->where('user_id', $user->id)->orderBy('expires_at')->get();
-        $usable = $credits->filter(fn ($c) => $c->remaining > 0 && (! $c->expires_at || $c->expires_at->isFuture()));
-        $instructors = User::role(['egitmen', 'yonetici'])->whereHas('availabilityRules', fn ($q) => $q->where('is_active', true))->orderBy('name')->get();
+        $usable = $credits->filter(fn ($c) => $c->isUsable());
+        $allInstructors = User::role(['egitmen', 'yonetici'])->whereHas('availabilityRules', fn ($q) => $q->where('is_active', true))->orderBy('name')->get();
 
         // Erteleme kipi: ?ertele={randevu}
         $rescheduling = null;
@@ -36,8 +36,10 @@ class AppointmentController extends Controller
         }
 
         $credit = $rescheduling?->credit ?? $usable->firstWhere('id', (int) $request->query('kredi')) ?? $usable->first();
+        // Eğitimle gelen hak yalnız o kursun eğitmenleriyle
+        $instructors = $credit && ! $rescheduling ? $allInstructors->filter(fn ($i) => $credit->allowsInstructor($i))->values() : $allInstructors;
         $instructor = $rescheduling?->instructor ?? $instructors->firstWhere('id', (int) $request->query('egitmen')) ?? $instructors->first();
-        $duration = $rescheduling ? $rescheduling->durationMinutes() : (int) ($credit?->package->duration_minutes ?? 60);
+        $duration = $rescheduling ? $rescheduling->durationMinutes() : ($credit?->durationMinutes() ?? 60);
 
         $days = ($credit || $rescheduling) && $instructor
             ? $availability->bookableDays($instructor, $duration, null, $rescheduling?->id)
@@ -57,10 +59,10 @@ class AppointmentController extends Controller
             'credit' => ['required', 'integer'], 'instructor' => ['required', 'integer'], 'start' => ['required', 'date'],
             'mode' => ['nullable', 'in:online,in_person'], 'location' => ['nullable', 'string', 'max:60'],
         ]);
-        $credit = ConsultingCredit::with('package')->where('user_id', $request->user()->id)->findOrFail($data['credit']);
+        $credit = ConsultingCredit::with(['package', 'course'])->where('user_id', $request->user()->id)->findOrFail($data['credit']);
         $instructor = User::findOrFail($data['instructor']);
         // Şekil seçilmediyse paketin izin verdiği tek şekil kullanılır
-        $mode = $data['mode'] ?? ($credit->package->delivery?->allowsOnline() === false ? 'in_person' : 'online');
+        $mode = $data['mode'] ?? ($credit->allowsOnline() ? 'online' : 'in_person');
 
         try {
             $book->handle($request->user(), $credit, $instructor, Carbon::parse($data['start']), $mode, $data['location'] ?? null);
@@ -99,11 +101,11 @@ class AppointmentController extends Controller
     public function calendar(Request $request, Appointment $appointment)
     {
         abort_unless($appointment->user_id === $request->user()->id && $appointment->status !== AppointmentStatus::Cancelled, 404);
-        $appointment->loadMissing('instructor', 'credit.package');
+        $appointment->loadMissing('instructor', 'credit.package', 'credit.course');
         $fmt = fn ($d) => $d->copy()->utc()->format('Ymd\THis\Z');
         $esc = fn ($t) => str_replace(["\r\n", "\n"], '\n', addcslashes((string) $t, ',;\\'));
         $host = parse_url((string) config('app.url'), PHP_URL_HOST) ?: 'morfikportal.com';
-        $title = $appointment->credit?->package?->title ?? __('Danışmanlık görüşmesi');
+        $title = $appointment->credit?->title() ?? __('Danışmanlık görüşmesi');
         $location = $appointment->mode === 'in_person' ? __('Yüz yüze · :c', ['c' => $appointment->location]) : __('Online (bağlantı Panelim › Randevularım’da)');
 
         $lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Morfik Portal//Randevu//TR', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',

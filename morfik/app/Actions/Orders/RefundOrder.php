@@ -47,6 +47,7 @@ class RefundOrder
             $order->update(['status' => OrderStatus::Refunded, 'refunded_at' => now(), 'refunded_by' => $by?->id, 'refund_reason' => $reason, 'refund_reference' => $reference]);
             OrderEvent::record($order, 'refunded', $by, $reason);
             Enrollment::whereIn('order_item_id', $itemIds)->update(['status' => 'revoked']);
+            // Paket hakları ve eğitimle gelen birebir görüşme hakları (kurs/oturum kalemine bağlı) birlikte sıfırlanır
             ConsultingCredit::whereIn('order_item_id', $itemIds)->update(['remaining' => 0]);
             Subscription::where('order_id', $order->id)->update(['status' => 'cancelled', 'cancelled_at' => now(), 'ends_at' => now()]);
             app(\App\Services\Earnings\EarningsService::class)->reverse($order);

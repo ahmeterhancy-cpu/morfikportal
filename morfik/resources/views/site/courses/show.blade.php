@@ -74,7 +74,7 @@
                     {{-- Hibrit: tarih seçilerek alınır --}}
                     @if ($enrolled)<x-ui.button :href="url('/panel/egitimlerim/'.$course->slug.'/izle')" size="lg" class="w-full">{{ __('Eğitime git') }}</x-ui.button>@endif
                     @include('site.events._sessions', ['course' => $course, 'sessions' => $sessions])
-                    <ul class="space-y-1.5 text-sm text-muted"><li>✓ {{ $course->accessLabel() }}</li>@if (feature('certificates') && $course->certificate_enabled)<li>✓ {{ __('Tamamlama sertifikası') }}</li>@endif</ul>
+                    <ul class="space-y-1.5 text-sm text-muted"><li>✓ {{ $course->accessLabel() }}</li>@if ($course->offersMeetings())<li>✓ {{ $course->meetingLabel() }}</li>@endif @if (feature('certificates') && $course->certificate_enabled)<li>✓ {{ __('Tamamlama sertifikası') }}</li>@endif</ul>
                 @else
                     <x-ui.card class="space-y-4">
                         <x-ui.price :amount="$course->price" :old="$course->compare_price" class="text-2xl" />
@@ -85,7 +85,7 @@
                         @else
                             <x-site.buy-button type="course" :id="$course->id" :label="__('Sepete ekle')" size="lg" />
                         @endif
-                        <ul class="space-y-1.5 text-sm text-muted"><li>✓ {{ $course->accessLabel() }}</li>@if (feature('certificates') && $course->certificate_enabled)<li>✓ {{ __('Tamamlama sertifikası') }}</li>@endif @unless ($course->isFree())<li>✓ {{ __('Havale/EFT veya kart ile ödeme') }}</li>@endunless</ul>
+                        <ul class="space-y-1.5 text-sm text-muted"><li>✓ {{ $course->accessLabel() }}</li>@if ($course->offersMeetings())<li>✓ {{ $course->meetingLabel() }}</li>@endif @if (feature('certificates') && $course->certificate_enabled)<li>✓ {{ __('Tamamlama sertifikası') }}</li>@endif @unless ($course->isFree())<li>✓ {{ __('Havale/EFT veya kart ile ödeme') }}</li>@endunless</ul>
                     </x-ui.card>
                 @endif
             </aside>

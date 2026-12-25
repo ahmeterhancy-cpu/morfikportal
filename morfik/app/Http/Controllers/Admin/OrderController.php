@@ -64,7 +64,7 @@ class OrderController extends Controller
             'order' => $order,
             'enrollments' => Enrollment::with('course')->whereIn('order_item_id', $itemIds)->get(),
             'tickets' => Ticket::with('session.course')->whereIn('order_item_id', $itemIds)->get(),
-            'credits' => ConsultingCredit::with('package')->whereIn('order_item_id', $itemIds)->get(),
+            'credits' => ConsultingCredit::with(['package', 'course'])->whereIn('order_item_id', $itemIds)->get(),
             'subscriptions' => Subscription::with('plan')->where('order_id', $order->id)->get(),
             'invoice' => $order->invoices->sortByDesc('id')->first(),
             'otherOrders' => Order::where('user_id', $order->user_id)->whereKeyNot($order->id)->count(),

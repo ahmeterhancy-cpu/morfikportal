@@ -22,7 +22,7 @@ class InstructorController extends Controller
         return view('site.instructors.index', ['profiles' => $profiles]);
     }
 
-    public function show(string $slug)
+    public function show(\Illuminate\Http\Request $request, string $slug, \App\Services\Booking\InstructorBooking $booking)
     {
         $profile = InstructorProfile::public()->with('user')->where('slug', $slug)->firstOrFail();
         $base = Course::published()->with('category')->forInstructor($profile->user_id);
@@ -32,6 +32,9 @@ class InstructorController extends Controller
         [$live, $events] = $events->partition(fn ($c) => (bool) $c->is_live_online); // canlı online eğitimler ayrı başlıkta
         $rating = Review::where('status', 'approved')->whereIn('course_id', $courses->pluck('id')->merge($events->pluck('id'))->merge($live->pluck('id')))->avg('rating');
 
-        return view('site.instructors.show', ['profile' => $profile, 'courses' => $courses, 'live' => $live->values(), 'events' => $events->values(), 'rating' => $rating]);
+        return view('site.instructors.show', [
+            'profile' => $profile, 'courses' => $courses, 'live' => $live->values(), 'events' => $events->values(), 'rating' => $rating,
+            'booking' => $booking->forProfile($profile, $request->user(), $request->integer('hak') ?: null),
+        ]);
     }
 }

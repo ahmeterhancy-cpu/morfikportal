@@ -104,7 +104,13 @@ class CatalogController extends Controller
             ->paginate(12)
             ->withQueryString();
 
-        return view('site.events.index', ['sessions' => $sessions, 'past' => $past, 'format' => $format]);
+        // Yayında olup henüz yaklaşan tarihi olmayan etkinlikler: "Tarihi yakında" olarak listelenir
+        $undated = $past ? collect() : Course::published()->whereIn('type', \App\Enums\CourseType::sessionValues())
+            ->when($format, fn ($q) => $q->where('is_live_online', $format === 'online'))
+            ->whereDoesntHave('sessions', fn ($s) => $s->where('status', '!=', EventSessionStatus::Cancelled->value)->where('starts_at', '>=', now()))
+            ->with('category')->orderByDesc('published_at')->limit(12)->get();
+
+        return view('site.events.index', ['sessions' => $sessions, 'past' => $past, 'format' => $format, 'undated' => $undated]);
     }
 
     public function event(Request $request, string $slug)
