@@ -40,6 +40,7 @@
         'cover' => upload_url($course->cover_path),
         'savedAt' => session('saved_at') ?? ($exists ? $course->updated_at?->format('H:i') : null),
         'autosave' => $exists && ! $published && $step !== 'mufredat',
+        'subForms' => $step === 'mufredat',
         'checklist' => $checklist,
         'labels' => $kindLabels,
         'statusLabels' => CourseStatus::options(),
@@ -166,6 +167,21 @@
                 const mark = (e) => { if (e.target.closest('[data-no-dirty]')) return; this.dirty = true; this.error = ''; this.queue(e); };
                 form.addEventListener('input', mark);
                 form.addEventListener('change', mark);
+                if (this.subForms) {
+                    // 2. adım: oturum/ders formları kendi düğmeleriyle kaydeder. Doldurulmuş ama gönderilmemiş
+                    // bir form varken üstteki Kaydet/Sonraki adım vb. önce o formu kaydeder (girilen bilgi kaybolmasın).
+                    const own = (f) => f && f !== form && !/^delete$/i.test(f.querySelector('input[name="_method"]')?.value || '');
+                    const touch = (e) => { const f = e.target.form || e.target.closest('form'); if (own(f) && !e.target.closest('[data-no-dirty]')) { f.dataset.pending = '1'; this.dirty = true; } };
+                    document.addEventListener('input', touch);
+                    document.addEventListener('change', touch);
+                    form.addEventListener('submit', (e) => {
+                        const pending = document.querySelector('form[data-pending]');
+                        if (!pending) return;
+                        e.preventDefault(); e.stopImmediatePropagation();
+                        pending.closest('details')?.setAttribute('open', '');
+                        pending.requestSubmit();
+                    });
+                }
                 // form="builder-form" düğmeleri (sekmeler, üst eylemler) de bu olayı tetikler
                 form.addEventListener('submit', () => { this.submitting = true; clearTimeout(this.timer); });
                 // Müfredat/oturum formları sayfayı yeniler; adımda kaydedilmemiş alan yoktur
