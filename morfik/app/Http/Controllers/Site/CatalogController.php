@@ -22,9 +22,13 @@ class CatalogController extends Controller
         $category = $request->query('kategori');
         $q = trim((string) $request->query('q', ''));
 
+        $kind = in_array($request->query('tur'), ['online', 'yuz-yuze', 'hibrit'], true) ? $request->query('tur') : null;
+
+        // Online, hibrit ve yüz yüze eğitimlerin hepsi; yüz yüzeler kendi etkinlik sayfasına bağlanır.
         $courses = Course::published()
-            ->whereIn('type', \App\Enums\CourseType::curriculumValues())
-            ->when($request->query('tur') === 'hibrit', fn ($query) => $query->where('type', CourseType::Hybrid->value))
+            ->when($kind === 'online', fn ($query) => $query->where('type', CourseType::Online->value))
+            ->when($kind === 'yuz-yuze', fn ($query) => $query->where('type', CourseType::InPerson->value))
+            ->when($kind === 'hibrit', fn ($query) => $query->where('type', CourseType::Hybrid->value))
             ->with('category')
             ->withAvg(['reviews as rating' => fn ($r) => $r->where('status', ReviewStatus::Approved->value)], 'rating')
             ->when($category, fn ($query) => $query->whereHas('category', fn ($c) => $c->where('slug', $category)))
@@ -38,7 +42,7 @@ class CatalogController extends Controller
         return view('site.courses.index', [
             'courses' => $courses,
             'categories' => Category::orderBy('sort_order')->get(),
-            'filters' => ['q' => $q, 'kategori' => $category, 'sirala' => $sort],
+            'filters' => ['q' => $q, 'kategori' => $category, 'sirala' => $sort, 'tur' => $kind],
         ]);
     }
 
