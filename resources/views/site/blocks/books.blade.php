@@ -1,7 +1,7 @@
 @if ($books->isNotEmpty())
 @php($shop = feature('shop'))
 <section class="container-page pt-14">
-    <x-site.section-title :title="$block->title" :link="$shop ? '/magaza?tur=kitap' : '/kitaplar'" />
+    <x-site.section-title :title="$block->title" :link="$shop ? '/magaza' : '/kitaplar'" />
     <div class="grid grid-cols-2 gap-5 md:grid-cols-4">
         @foreach ($books as $book)
             <a href="{{ $shop ? url('/magaza/'.$book->slug) : url('/kitaplar') }}" class="block">

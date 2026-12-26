@@ -78,7 +78,9 @@ class PageController extends Controller
             // Yalnız onaylı ve yöneticinin "Ana sayfada göster" işaretlediği yorumlar
             'reviews' => ['reviews' => Review::with(['user:id,name', 'course:id,title'])->where('status', ReviewStatus::Approved->value)->where('show_on_home', true)->whereHas('course')->latest()->limit($limit)->get()],
             'instructors' => ['profiles' => \App\Models\InstructorProfile::public()->with('user')->orderByDesc('is_featured')->orderBy('sort_order')->limit($limit)->get()],
-            'books' => ['books' => \App\Models\Product::published()->where('is_book', true)->orderBy('sort_order')->limit((int) ($block->settings['limit'] ?? 4))->get()],
+            // Mağaza açıkken tüm yayındaki ürünler (kitap, dijital, kargolu); kapalıyken yalnız kitap vitrini
+            'books' => ['books' => \App\Models\Product::published()->unless(feature('shop'), fn ($q) => $q->where('is_book', true))
+                ->orderBy('sort_order')->orderByDesc('id')->limit((int) ($block->settings['limit'] ?? 8))->get()],
             'faq' => ['faqs' => Faq::where('is_published', true)->orderBy('sort_order')->limit($limit)->get()],
             'posts' => ['posts' => feature('blog') ? \App\Models\Post::published()->with('category')->orderByDesc('is_featured')->latest('published_at')->limit(min($limit, 6))->get() : collect()],
             // Satıştaki danışmanlık/şifa paketleri (yönetimdeki sıraya göre); modül kapalıysa boş
