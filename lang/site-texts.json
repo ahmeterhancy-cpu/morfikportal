@@ -1182,6 +1182,13 @@
         ]
     },
     {
+        "key": "Biçim",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/courses/index.blade.php"
+        ]
+    },
+    {
         "key": "Blog",
         "area": "Site sayfaları",
         "files": [
@@ -3656,9 +3663,9 @@
     },
     {
         "key": "Hibrit",
-        "area": "Üst menü ve alt bilgi",
+        "area": "Site sayfaları",
         "files": [
-            "resources/views/components/site/course-card.blade.php",
+            "resources/views/site/courses/index.blade.php",
             "resources/views/site/courses/show.blade.php",
             "app/Enums/CourseType.php"
         ]
@@ -4752,6 +4759,7 @@
         "files": [
             "resources/views/panel/appointments.blade.php",
             "resources/views/site/booking/_mode.blade.php",
+            "resources/views/site/courses/index.blade.php",
             "app/Enums/ConsultingDelivery.php",
             "app/Models/Course.php"
         ]
@@ -4785,13 +4793,6 @@
         ]
     },
     {
-        "key": "Online eğitimleri keşfedin.",
-        "area": "Site sayfaları",
-        "files": [
-            "resources/views/site/courses/index.blade.php"
-        ]
-    },
-    {
         "key": "Online kurs",
         "area": "Sistem mesajları",
         "files": [
@@ -4803,6 +4804,13 @@
         "area": "Üst menü ve alt bilgi",
         "files": [
             "resources/views/components/layouts/site.blade.php"
+        ]
+    },
+    {
+        "key": "Online ve yüz yüze eğitimleri keşfedin.",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/courses/index.blade.php"
         ]
     },
     {
@@ -6671,6 +6679,13 @@
         ]
     },
     {
+        "key": "Tüm biçimler",
+        "area": "Site sayfaları",
+        "files": [
+            "resources/views/site/courses/index.blade.php"
+        ]
+    },
+    {
         "key": "Tüm etkinlik takvimi",
         "area": "Site sayfaları",
         "files": [
@@ -7361,6 +7376,7 @@
         "files": [
             "resources/views/panel/appointments.blade.php",
             "resources/views/site/booking/_mode.blade.php",
+            "resources/views/site/courses/index.blade.php",
             "resources/views/site/events/calendar.blade.php",
             "resources/views/site/events/index.blade.php",
             "app/Enums/ConsultingDelivery.php",

@@ -30,8 +30,9 @@ it('eğitim listesi arama, kategori ve sıralama yapar', function () {
 
     $this->get('/egitimler?q=Zebra')->assertSee('Zebra Kursu')->assertDontSee('Aslan Kursu');
     $this->get('/egitimler?kategori=ozel')->assertSee('Zebra Kursu')->assertDontSee('Aslan Kursu');
-    $this->get('/egitimler')->assertDontSee('Gizli Taslak')->assertDontSee('Demo Atölye');
-    $this->get('/egitimler?sirala=fiyat-azalan')->assertSeeInOrder(['Aslan Kursu', 'Zebra Kursu']);
+    $this->get('/egitimler')->assertDontSee('Gizli Taslak');
+    $this->get('/egitimler?tur=online')->assertDontSee('Demo Atölye');
+    $this->get('/egitimler?tur=online&sirala=fiyat-azalan')->assertSeeInOrder(['Aslan Kursu', 'Zebra Kursu']);
     $this->get('/egitimler?q=yokboyle')->assertSee('Eğitim bulunamadı');
 });
 
