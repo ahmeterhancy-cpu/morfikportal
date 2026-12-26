@@ -61,7 +61,7 @@ class HomeBlockController extends Controller
             'hero' => __('Slayt gösterisi'), 'features' => __('Avantajlar'), 'categories' => __('Kategoriler'),
             'featured_courses' => __('Öne çıkan eğitimler'), 'upcoming_events' => __('Yaklaşan etkinlikler'),
             'instructors' => __('Eğitmenler'), 'steps' => __('Nasıl çalışır'), 'consulting' => __('Danışmanlık tanıtımı'),
-            'plans' => __('Üyelik planları'), 'reviews' => __('Öğrenci yorumları'), 'books' => __('Kitaplar'),
+            'plans' => __('Üyelik planları'), 'reviews' => __('Öğrenci yorumları'), 'books' => __('Mağaza ürünleri'),
             'faq' => __('Sık sorulan sorular'), 'newsletter' => __('Bülten'), 'posts' => __('Blog yazıları'),
             default => $type,
         };
